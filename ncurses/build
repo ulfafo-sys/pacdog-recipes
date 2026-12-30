@@ -1,0 +1,14 @@
+#!/bin/bash
+./configure --prefix=/usr --mandir=/usr/share/man \
+    --with-shared --without-debug --without-normal --with-cxx-shared \
+    --enable-pc-files --with-pkg-config-libdir=/usr/lib/pkgconfig
+make
+make DESTDIR="$PKGDIR" install
+
+# Everything uses the wide-character library, also programs that ask for the old names.
+sed -e 's/^#if.*XOPEN.*$/#if 1/' -i "$PKGDIR/usr/include/curses.h"
+for lib in ncurses form panel menu; do
+    ln -s "lib${lib}w.so" "$PKGDIR/usr/lib/lib$lib.so"
+    ln -s "${lib}w.pc" "$PKGDIR/usr/lib/pkgconfig/$lib.pc"
+done
+ln -s libncursesw.so "$PKGDIR/usr/lib/libcurses.so"

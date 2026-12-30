@@ -1,0 +1,4 @@
+#!/bin/bash
+make prefix=/usr
+make prefix=/usr DESTDIR="$PKGDIR" install
+rm "$PKGDIR/usr/lib/libzstd.a"

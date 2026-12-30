@@ -1,0 +1,18 @@
+name    = "openssl"
+version = "4.0.1"
+release = 1
+summary = "TLS and cryptography toolkit"
+url     = "https://openssl-library.org"
+license = ["Apache-2.0"]
+deps    = ["zlib"]
+backup  = ["etc/ssl/openssl.cnf"]
+
+[[source]]
+url    = "https://github.com/openssl/openssl/releases/download/openssl-{version}/openssl-{version}.tar.gz"
+sha256 = "2db3f3a0d6ea4b59e1f094ace2c8cd536dffb87cdc39084c5afa1e6f7f37dd09"
+
+[update]
+source = "github"
+repo   = "openssl/openssl"
+prefix = "openssl-"
+ignore = ["alpha", "beta"]

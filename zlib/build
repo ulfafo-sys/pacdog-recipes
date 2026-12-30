@@ -1,0 +1,7 @@
+#!/bin/bash
+./configure --prefix=/usr
+make
+make DESTDIR="$PKGDIR" install
+if [ "$PACDOG_OPT_STATIC" = 0 ]; then
+    rm "$PKGDIR/usr/lib/libz.a"
+fi

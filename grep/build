@@ -1,0 +1,6 @@
+#!/bin/bash
+# egrep and fgrep would print a warning on every use.
+sed -i "s/echo/#echo/" src/egrep.sh
+./configure --prefix=/usr
+make
+make DESTDIR="$PKGDIR" install

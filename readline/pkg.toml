@@ -1,0 +1,15 @@
+name    = "readline"
+version = "8.3"
+release = 1
+summary = "Line editing and history for command prompts"
+url     = "https://tiswww.case.edu/php/chet/readline/rltop.html"
+license = ["GPL-3.0-or-later"]
+deps    = ["ncurses"]
+
+[[source]]
+url    = "https://ftpmirror.gnu.org/readline/readline-{version}.tar.gz"
+sha256 = "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc"
+
+[update]
+source  = "gnu-ftp"
+package = "readline"

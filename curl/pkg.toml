@@ -1,0 +1,18 @@
+name    = "curl"
+version = "8.21.0"
+release = 1
+summary = "Transfers data with URLs"
+url     = "https://curl.se"
+license = ["curl"]
+deps    = ["openssl", "zlib", "zstd"]
+
+[[source]]
+url    = "https://curl.se/download/curl-{version}.tar.xz"
+sha256 = "aa1b66a70eace83dc624508745646c08ae561de512ab403adffb93ac87fc72e6"
+
+[update]
+source       = "github"
+repo         = "curl/curl"
+prefix       = "curl-"
+from_pattern = '(\d+)_(\d+)_(\d+)'
+to_pattern   = '\1.\2.\3'

@@ -1,0 +1,17 @@
+name    = "pcre2"
+version = "10.47"
+release = 1
+summary = "Perl-compatible regular expressions"
+url     = "https://pcre2project.github.io/pcre2/"
+license = ["BSD-3-Clause"]
+deps    = ["readline", "zlib"]
+
+[[source]]
+url    = "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-{version}/pcre2-{version}.tar.bz2"
+sha256 = "47fe8c99461250d42f89e6e8fdaeba9da057855d06eb7fc08d9ca03fd08d7bc7"
+
+[update]
+source = "github"
+repo   = "PCRE2Project/pcre2"
+prefix = "pcre2-"
+ignore = ["RC"]
