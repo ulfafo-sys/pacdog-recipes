@@ -1,0 +1,54 @@
+# Recipes for pacdog
+
+One directory per package:
+
+    zlib/
+      pkg.toml      name, version, sources, dependencies
+      build         bash script that builds and installs into $PKGDIR
+      check         optional: runs the tests, if the option `tests` is on
+      keys/*.asc    upstream's signing keys, if it signs
+      *.patch       anything else the build needs
+
+Check them all for mistakes with `pacdog --repo . -Bl`, and build one with `pacdog --repo . -B zlib`.
+
+## pkg.toml
+
+```toml
+name    = "curl"
+version = "8.21.0"
+release = 1                       # goes up when the recipe changes and the version doesn't
+summary = "Command line tool and library for transferring data with URLs"
+url     = "https://curl.se"
+license = ["curl"]
+deps    = ["openssl", "zlib", "zstd"]
+makedeps = []                     # only needed for building
+backup  = ["etc/foo.conf"]        # config files the user may edit
+
+[[source]]
+url    = "https://curl.se/download/curl-{version}.tar.xz"
+sha256 = "..."
+sig    = "https://curl.se/download/curl-{version}.tar.xz.asc"
+
+[update]                          # how pacdog-bump finds new versions
+source = "github"
+repo   = "curl/curl"
+prefix = "curl-"
+```
+
+URLs can use `{version}`, `{version_}` (`8_21_0`), `{major}` and `{major_minor}`.
+
+## build
+
+It starts in the unpacked source, in a sandbox without network where only the build directory is
+writable. Any failing command stops it. It gets `$PKGDIR`, `$SRCDIR`, `$RECIPEDIR`, `$NAME`,
+`$VERSION`, `$JOBS`, the usual `CFLAGS` and friends, and `$PACDOG_OPT_<NAME>` as `1` or `0` for every
+option. `make` runs in parallel by itself. Libraries go to `/usr/lib`, programs to `/usr/bin`.
+
+## Conventions
+
+- **glibc and the toolchain are never listed** as dependencies. Everything needs them.
+- **List every library a package links to.** pacdog warns if one is missing.
+- **Before adding a key,** compare its fingerprint with a second source, such as upstream's website or
+  `validpgpkeys` in Arch's PKGBUILD. The key that made the signature proves nothing by itself.
+- **If a signature fails after an update,** upstream may have extended or replaced its key. Get the
+  new one, and check the fingerprint again.
