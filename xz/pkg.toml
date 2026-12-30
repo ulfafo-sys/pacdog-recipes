@@ -8,6 +8,7 @@ license = ["0BSD", "GPL-2.0-or-later", "LGPL-2.1-or-later"]
 [[source]]
 url    = "https://github.com/tukaani-project/xz/releases/download/v{version}/xz-{version}.tar.xz"
 sha256 = "fff1ffcf2b0da84d308a14de513a1aa23d4e9aa3464d17e64b9714bfdd0bbfb6"
+sig    = "https://github.com/tukaani-project/xz/releases/download/v{version}/xz-{version}.tar.xz.sig"
 
 [options.tests]
 

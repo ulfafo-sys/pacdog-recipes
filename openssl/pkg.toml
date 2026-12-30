@@ -10,6 +10,7 @@ backup  = ["etc/ssl/openssl.cnf"]
 [[source]]
 url    = "https://github.com/openssl/openssl/releases/download/openssl-{version}/openssl-{version}.tar.gz"
 sha256 = "2db3f3a0d6ea4b59e1f094ace2c8cd536dffb87cdc39084c5afa1e6f7f37dd09"
+sig    = "https://github.com/openssl/openssl/releases/download/openssl-{version}/openssl-{version}.tar.gz.asc"
 
 [update]
 source = "github"
