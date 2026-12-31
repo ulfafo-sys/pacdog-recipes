@@ -1,0 +1,21 @@
+# To add a finger: fprintd-enroll. To use it for sudo, put this at the top of /etc/pam.d/sudo:
+#   auth sufficient pam_fprintd.so
+name     = "fprintd"
+version  = "1.94.5"
+release  = 1
+summary  = "Login with a fingerprint"
+url      = "https://fprint.freedesktop.org"
+license  = ["GPL-2.0-or-later"]
+deps     = ["dbus", "glib2", "libfprint", "linux-pam", "polkit", "systemd"]
+makedeps = ["docbook", "gettext", "libxslt", "meson", "ninja", "perl", "pkgconf", "python"]
+backup   = ["etc/fprintd.conf"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/libfprint/fprintd/-/archive/v{version}/fprintd-v{version}.tar.bz2"
+sha256 = "597466f61fdd5bd1d8af4fe96d982eb07528d28e915200ad789279ed7d8dfb6d"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "libfprint/fprintd"
+prefix = "v"
