@@ -5,8 +5,8 @@ release  = 1
 summary  = "Debugger from LLVM"
 url      = "https://lldb.llvm.org"
 license  = ["Apache-2.0 WITH LLVM-exception"]
-deps     = ["libedit", "libxml2", "llvm", "ncurses", "python", "xz"]
-makedeps = ["cmake", "ninja", "swig", "zlib", "zstd"]
+deps     = ["libedit", "libxml2", "llvm", "ncurses", "python", "xz", "zlib"]
+makedeps = ["cmake", "ninja", "swig", "zstd"]
 
 [[source]]
 url    = "https://github.com/llvm/llvm-project/releases/download/llvmorg-{version}/llvm-project-{version}.src.tar.xz"
