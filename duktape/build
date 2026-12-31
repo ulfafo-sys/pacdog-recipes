@@ -1,0 +1,5 @@
+#!/bin/bash
+sed -i 's/-Os/-O2/' Makefile.sharedlibrary
+make -f Makefile.sharedlibrary INSTALL_PREFIX=/usr
+mkdir -p "$PKGDIR"/usr/{include,lib/pkgconfig}
+make -f Makefile.sharedlibrary INSTALL_PREFIX=/usr DESTDIR="$PKGDIR" install

@@ -1,0 +1,15 @@
+name    = "duktape"
+version = "2.7.0"
+release = 1
+summary = "Small JavaScript engine, for the rules of polkit"
+url     = "https://duktape.org"
+license = ["MIT"]
+
+[[source]]
+url    = "https://duktape.org/duktape-{version}.tar.xz"
+sha256 = "90f8d2fa8b5567c6899830ddef2c03f3c27960b11aca222fa17aa7ac613c2890"
+
+[update]
+source = "regex"
+url    = "https://duktape.org/"
+regex  = 'duktape-(\d[\d.]*)\.tar\.xz'
