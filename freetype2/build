@@ -1,0 +1,8 @@
+#!/bin/bash
+sed -ri "s:.*(AUX_MODULES.*valid):\\1:" modules.cfg
+sed -ri "s:.*(#.*SUBPIXEL_RENDERING) .*:\\1:" include/freetype/config/ftoption.h
+# HarfBuzz needs FreeType itself, so FreeType only looks for it while running.
+./configure --prefix=/usr --disable-static --enable-freetype-config --with-brotli=yes \
+    --with-bzip2=yes --with-harfbuzz=dynamic --with-librsvg=no --with-png=yes --with-zlib=yes
+make
+make DESTDIR="$PKGDIR" install
