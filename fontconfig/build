@@ -1,0 +1,7 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D doc=disabled \
+    -D tests=disabled -D tests-bwrap=disabled -D cache-build=disabled -D xml-backend=expat
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm644 doc/fc-*.1 -t "$PKGDIR/usr/share/man/man1" || true
+install -Dm644 "$RECIPEDIR/fonts.toml" -t "$PKGDIR/etc/pacdog/hooks"

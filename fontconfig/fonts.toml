@@ -1,0 +1,3 @@
+description = "Updating the list of fonts"
+paths = ["usr/share/fonts/**"]
+command = ["/usr/bin/fc-cache", "-s"]

@@ -1,0 +1,18 @@
+name     = "fontconfig"
+version  = "2.19.0"
+release  = 1
+summary  = "Finds fonts"
+url      = "https://www.freedesktop.org/wiki/Software/fontconfig/"
+license  = ["HPND"]
+deps     = ["expat", "freetype2"]
+makedeps = ["gettext", "gperf", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/{version}/fontconfig-{version}.tar.xz"
+sha256 = "726aa8ef573c08ae3a721ed537dea45070bd23f531b369a5b65034f4e3553227"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "fontconfig/fontconfig"
+ignore = ["2.18.9"]
