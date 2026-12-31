@@ -1,0 +1,17 @@
+name     = "flac"
+version  = "1.5.0"
+release  = 1
+summary  = "FLAC sound"
+url      = "https://xiph.org/flac/"
+license  = ["BSD-3-Clause AND GPL-2.0-or-later"]
+deps     = ["libogg"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://downloads.xiph.org/releases/flac/flac-{version}.tar.xz"
+sha256 = "f2c1c76592a82ffff8413ba3c4a1299b6c7ab06c734dee03fd88630485c2b920"
+
+[update]
+source = "regex"
+url    = "https://downloads.xiph.org/releases/flac/"
+regex  = 'flac-(\d[\d.]*)\.tar\.xz'
