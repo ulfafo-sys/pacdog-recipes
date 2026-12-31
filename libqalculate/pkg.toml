@@ -1,0 +1,17 @@
+name     = "libqalculate"
+version  = "5.13.1"
+release  = 1
+summary  = "Calculator that knows units and currencies"
+url      = "https://qalculate.github.io"
+license  = ["GPL-2.0-or-later"]
+deps     = ["curl", "gmp", "icu", "libxml2", "mpfr", "ncurses", "readline"]
+makedeps = ["gettext", "perl", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/Qalculate/libqalculate/releases/download/v{version}/libqalculate-{version}.tar.gz"
+sha256 = "cf8d3eaf3d85030115701e997b6585e69573e71add88e7758486c5d1b01d3cc3"
+
+[update]
+source = "github"
+repo   = "Qalculate/libqalculate"
+prefix = "v"

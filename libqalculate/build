@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --without-gnuplot-call
+make
+make DESTDIR="$PKGDIR" install
