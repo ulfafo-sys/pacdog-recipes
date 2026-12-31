@@ -1,0 +1,6 @@
+#!/bin/bash
+new='#if !defined OPENSSL_NO_SSL3_METHOD && OPENSSL_VERSION_NUMBER < 0x40000000L'
+sed -i "/SSL3/c $new" src/openssl.c
+./configure --prefix=/usr --sysconfdir=/etc --with-ssl=openssl --without-metalink
+make
+make DESTDIR="$PKGDIR" install
