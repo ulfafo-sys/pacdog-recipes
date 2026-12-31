@@ -1,0 +1,8 @@
+#!/bin/bash
+echo "$VERSION" > version
+autoreconf -fi
+# configure uses every library it can find, so turn off the ones that aren't dependencies.
+./configure --prefix=/usr --disable-input-jack --disable-input-portaudio \
+    --disable-input-pulse --disable-input-sndio --disable-output-sdl --disable-output-sdl-glsl
+make
+make DESTDIR="$PKGDIR" install

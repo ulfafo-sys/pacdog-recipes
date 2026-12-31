@@ -1,0 +1,16 @@
+name     = "cava"
+version  = "1.0.0"
+release  = 1
+summary  = "Shows sound as bars"
+url      = "https://github.com/karlstav/cava"
+license  = ["MIT"]
+deps     = ["alsa-lib", "fftw", "iniparser", "ncurses", "pipewire"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/karlstav/cava/archive/{version}/cava-{version}.tar.gz"
+sha256 = "2866cea11d0bd38406924ab2b47d5577f14909a7321ee928b6836391f375af7e"
+
+[update]
+source = "github"
+repo   = "karlstav/cava"
