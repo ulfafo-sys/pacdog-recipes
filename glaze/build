@@ -1,0 +1,5 @@
+#!/bin/bash
+cmake -B build -S . -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D glaze_DEVELOPER_MODE=OFF -D glaze_ENABLE_AVX2=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
