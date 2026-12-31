@@ -1,0 +1,18 @@
+name     = "slurp"
+version  = "1.5.0"
+release  = 1
+summary  = "Selects a part of the screen"
+url      = "https://github.com/emersion/slurp"
+license  = ["MIT"]
+deps     = ["cairo", "libxkbcommon", "wayland"]
+makedeps = ["meson", "ninja", "pkgconf", "python", "scdoc", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/emersion/slurp/releases/download/v{version}/slurp-{version}.tar.gz"
+sha256 = "eeb282b2adc8db5614b852596340b69da6f3954cf6cfbdc4392da509c934208a"
+sig    = "https://github.com/emersion/slurp/releases/download/v{version}/slurp-{version}.tar.gz.sig"
+
+[update]
+source = "github"
+repo   = "emersion/slurp"
+prefix = "v"
