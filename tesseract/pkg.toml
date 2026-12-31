@@ -1,0 +1,35 @@
+# With English and Norwegian. For more languages, add sources like the last ones.
+name     = "tesseract"
+version  = "5.5.6"
+release  = 1
+summary  = "Reads text in pictures"
+url      = "https://github.com/tesseract-ocr/tesseract"
+license  = ["Apache-2.0"]
+deps     = ["leptonica"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/tesseract-ocr/tesseract/archive/{version}/tesseract-{version}.tar.gz"
+sha256 = "0344a7f4dee60cb59aa3898537db71e704657e7ed5d1ab3d4abf21f15c8a6cdd"
+
+[[source]]
+url    = "https://github.com/tesseract-ocr/tessdata_fast/raw/4.1.0/eng.traineddata"
+name   = "tessdata_fast-4.1.0-eng.traineddata"
+sha256 = "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+extract = false
+
+[[source]]
+url    = "https://github.com/tesseract-ocr/tessdata_fast/raw/4.1.0/nor.traineddata"
+name   = "tessdata_fast-4.1.0-nor.traineddata"
+sha256 = "0451eb4f8049ae78196806bf878a389a2f40f1386fe038568cf4441226ba6ef2"
+extract = false
+
+[[source]]
+url    = "https://github.com/tesseract-ocr/tessdata_fast/raw/4.1.0/osd.traineddata"
+name   = "tessdata_fast-4.1.0-osd.traineddata"
+sha256 = "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+extract = false
+
+[update]
+source = "github"
+repo   = "tesseract-ocr/tesseract"

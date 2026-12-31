@@ -1,0 +1,9 @@
+#!/bin/bash
+./autogen.sh
+./configure --prefix=/usr --disable-static --disable-doc --without-archive --without-curl
+make
+make DESTDIR="$PKGDIR" install
+for language in eng nor osd; do
+    install -Dm644 "../tessdata_fast-4.1.0-$language.traineddata" \
+        "$PKGDIR/usr/share/tessdata/$language.traineddata"
+done
