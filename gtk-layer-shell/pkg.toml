@@ -1,0 +1,17 @@
+name     = "gtk-layer-shell"
+version  = "0.10.1"
+release  = 1
+summary  = "Bars and panels on Wayland, with GTK 3"
+url      = "https://github.com/wmww/gtk-layer-shell"
+license  = ["LGPL-3.0-or-later"]
+deps     = ["glib2", "gtk3", "wayland"]
+makedeps = ["meson", "ninja", "pkgconf", "python", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/wmww/gtk-layer-shell/archive/v{version}/gtk-layer-shell-{version}.tar.gz"
+sha256 = "88c3a3e0a5300532f3d368d5df64838a87f1fb85273f22d41df0a6b8d0ec59c6"
+
+[update]
+source = "github"
+repo   = "wmww/gtk-layer-shell"
+prefix = "v"
