@@ -1,0 +1,19 @@
+# For example: sudo framework_tool --power, or --versions.
+name     = "framework-system"
+version  = "0.6.7"
+release  = 1
+summary  = "Reads and changes settings of Framework laptops"
+url      = "https://github.com/FrameworkComputer/framework-system"
+license  = ["BSD-3-Clause"]
+deps     = ["libusb", "systemd"]
+makedeps = ["pkgconf", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/FrameworkComputer/framework-system/archive/v{version}/framework-system-{version}.tar.gz"
+sha256 = "be7e31266dd09d5838507eeff61cc5174b2bc97e6ae18be27c82fc7c91ecb537"
+
+[update]
+source = "github"
+repo   = "FrameworkComputer/framework-system"
+prefix = "v"

@@ -1,0 +1,5 @@
+#!/bin/bash
+cargo build --release --locked
+install -Dm755 target/release/framework_tool -t "$PKGDIR/usr/bin"
+install -Dm644 framework_tool/completions/bash/framework_tool -t "$PKGDIR/usr/share/bash-completion/completions"
+install -Dm644 framework_tool/completions/zsh/_framework_tool -t "$PKGDIR/usr/share/zsh/site-functions"
