@@ -1,0 +1,18 @@
+name     = "xcb-util"
+version  = "0.4.1"
+release  = 1
+summary  = "Helpers for libxcb"
+url      = "https://xcb.freedesktop.org"
+license  = ["MIT"]
+deps     = ["libxcb"]
+makedeps = ["m4", "pkgconf"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/archive/individual/lib/xcb-util-{version}.tar.xz"
+sha256 = "5abe3bbbd8e54f0fa3ec945291b7e8fa8cfd3cccc43718f8758430f94126e512"
+sig    = "https://xorg.freedesktop.org/archive/individual/lib/xcb-util-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://xorg.freedesktop.org/archive/individual/lib/"
+regex  = 'xcb-util-(\d[\d.]*)\.tar\.xz'
