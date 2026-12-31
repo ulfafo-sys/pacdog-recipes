@@ -1,6 +1,6 @@
 name     = "jinja2"
 version  = "3.1.6"
-release  = 1
+release  = 2
 summary  = "Templates for Python"
 url      = "https://palletsprojects.com/projects/jinja/"
 license  = ["BSD-3-Clause"]
