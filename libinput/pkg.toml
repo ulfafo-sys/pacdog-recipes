@@ -1,0 +1,18 @@
+# Without libwacom, which knows about drawing tablets.
+name     = "libinput"
+version  = "1.33.1"
+release  = 1
+summary  = "Handles touchpads, mice and keyboards"
+url      = "https://wayland.freedesktop.org/libinput/doc/latest/"
+license  = ["MIT"]
+deps     = ["libevdev", "mtdev", "systemd"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/libinput/libinput/-/archive/{version}/libinput-{version}.tar.gz"
+sha256 = "3e76b6840a74ad2392cf03bfa16ca21209ed555e1c50c7bc193821c9c209053b"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "libinput/libinput"
