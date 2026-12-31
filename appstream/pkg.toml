@@ -1,0 +1,18 @@
+name     = "appstream"
+version  = "1.2.4"
+release  = 1
+summary  = "Descriptions of programs, for app stores"
+url      = "https://www.freedesktop.org/wiki/Distributions/AppStream/"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["curl", "glib2", "libfyaml", "libxml2", "libxmlb", "systemd", "zstd"]
+makedeps = ["docbook", "gettext", "gperf", "libxslt", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://www.freedesktop.org/software/appstream/releases/AppStream-{version}.tar.xz"
+sha256 = "2c47e781e9c51962bb4b37e5f016aa975f39be016d880878c5778215a737e551"
+sig    = "https://www.freedesktop.org/software/appstream/releases/AppStream-{version}.tar.xz.asc"
+
+[update]
+source = "regex"
+url    = "https://www.freedesktop.org/software/appstream/releases/"
+regex  = 'AppStream-(\d[\d.]*)\.tar\.xz'
