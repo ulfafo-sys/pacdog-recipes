@@ -1,0 +1,3 @@
+#!/bin/bash
+make PREFIX=/usr all
+make PREFIX=/usr DESTDIR="$PKGDIR" install
