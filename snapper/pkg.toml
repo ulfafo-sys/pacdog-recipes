@@ -1,5 +1,6 @@
-# To start: snapper -c root create-config /. Then systemctl enable --now snapper-timeline.timer
-# snapper-cleanup.timer for regular snapshots. The patches are Arch's, for the paths.
+# To start: snapper -c root create-config / also turns on snapper-timeline.timer, a snapshot every hour.
+# Old ones are only deleted after systemctl enable --now snapper-cleanup.timer.
+# The patches are Arch's, for the paths.
 name     = "snapper"
 version  = "0.13.2"
 release  = 1
