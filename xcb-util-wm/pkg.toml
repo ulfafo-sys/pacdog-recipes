@@ -1,0 +1,18 @@
+name     = "xcb-util-wm"
+version  = "0.4.2"
+release  = 1
+summary  = "Window managers for libxcb"
+url      = "https://xcb.freedesktop.org"
+license  = ["MIT"]
+deps     = ["libxcb"]
+makedeps = ["m4", "pkgconf"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/archive/individual/lib/xcb-util-wm-{version}.tar.xz"
+sha256 = "62c34e21d06264687faea7edbf63632c9f04d55e72114aa4a57bb95e4f888a0b"
+sig    = "https://xorg.freedesktop.org/archive/individual/lib/xcb-util-wm-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://xorg.freedesktop.org/archive/individual/lib/"
+regex  = 'xcb-util-wm-(\d[\d.]*)\.tar\.xz'
