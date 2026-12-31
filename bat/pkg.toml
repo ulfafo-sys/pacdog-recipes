@@ -1,0 +1,17 @@
+name     = "bat"
+version  = "0.27.0"
+release  = 1
+summary  = "Shows files, with colors and line numbers"
+url      = "https://github.com/sharkdp/bat"
+license  = ["MIT OR Apache-2.0"]
+makedeps = ["rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/sharkdp/bat/archive/v{version}/bat-{version}.tar.gz"
+sha256 = "e7da57c30a7bf3c731bbc95d0be29ef14bab9e26ef8f0871df8ccaee241678dc"
+
+[update]
+source = "github"
+repo   = "sharkdp/bat"
+prefix = "v"
