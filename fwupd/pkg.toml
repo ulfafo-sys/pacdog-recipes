@@ -1,0 +1,19 @@
+# fwupdmgr refresh, fwupdmgr get-updates, fwupdmgr update
+name     = "fwupd"
+version  = "2.1.10"
+release  = 1
+summary  = "Updates the firmware of the computer and its devices"
+url      = "https://fwupd.org"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["curl", "fwupd-efi", "glib2", "gnutls", "json-glib", "libdrm", "libjcat", "libusb", "libxmlb", "polkit", "readline", "sqlite", "systemd", "tpm2-tss", "util-linux", "xz", "zlib"]
+makedeps = ["gettext", "hwdata", "jinja2", "meson", "ninja", "pkgconf", "python"]
+backup   = ["etc/fwupd/fwupd.conf", "etc/fwupd/remotes.d/lvfs.conf", "etc/fwupd/remotes.d/lvfs-testing.conf", "etc/fwupd/remotes.d/vendor-directory.conf"]
+
+[[source]]
+url    = "https://github.com/fwupd/fwupd/releases/download/{version}/fwupd-{version}.tar.xz"
+sha256 = "cb23ab505cabaf616dacfc199f710f883329e8782ca3aa67548bdb7181d62fab"
+sig    = "https://github.com/fwupd/fwupd/releases/download/{version}/fwupd-{version}.tar.xz.asc"
+
+[update]
+source = "github"
+repo   = "fwupd/fwupd"

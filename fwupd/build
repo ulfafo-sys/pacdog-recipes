@@ -1,0 +1,13 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D docs=disabled \
+    -D efi_binary=false -D introspection=disabled -D libmnl=disabled -D p2p_policy=none \
+    -D passim=disabled -D plugin_modem_manager=disabled -D plugin_uefi_capsule_splash=false \
+    -D supported_build=enabled -D systemd_unit_user=fwupd -D tests=false \
+    -D umockdev_tests=disabled -D valgrind=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# Its user, and it finds the module for the processor's registers by itself.
+printf 'u fwupd - "Firmware update daemon" /var/lib/fwupd\n' |
+    install -Dm644 /dev/stdin "$PKGDIR/usr/lib/sysusers.d/fwupd.conf"
+# dbxtool is also the name of another program.
+[[ ! -e $PKGDIR/usr/bin/dbxtool ]] || mv "$PKGDIR"/usr/bin/{,fwupd-}dbxtool
