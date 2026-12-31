@@ -1,0 +1,17 @@
+name    = "gpgme"
+version = "2.3.1"
+release = 1
+summary = "GnuPG for other programs"
+url     = "https://www.gnupg.org/software/gpgme/"
+license = ["LGPL-2.1-or-later"]
+deps    = ["gnupg", "libassuan", "libgpg-error"]
+
+[[source]]
+url    = "https://www.gnupg.org/ftp/gcrypt/gpgme/gpgme-{version}.tar.bz2"
+sha256 = "2bf94e0e677e5a8fc31f79dd323f91c5416b36fb851058bc1e8bce39f2642434"
+sig    = "https://www.gnupg.org/ftp/gcrypt/gpgme/gpgme-{version}.tar.bz2.sig"
+
+[update]
+source = "regex"
+url    = "https://www.gnupg.org/ftp/gcrypt/gpgme/"
+regex  = 'gpgme-(\d[\d.]*)\.tar\.bz2'
