@@ -1,0 +1,17 @@
+name     = "vulkan-tools"
+version  = "1.4.370.0"
+release  = 1
+summary  = "vulkaninfo and vkcube, to see if Vulkan works"
+url      = "https://github.com/KhronosGroup/Vulkan-Tools"
+license  = ["Apache-2.0"]
+deps     = ["libx11", "libxcb", "vulkan-loader", "wayland"]
+makedeps = ["cmake", "glslang", "libxkbcommon", "ninja", "pkgconf", "python", "volk", "vulkan-headers", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/KhronosGroup/Vulkan-Tools/archive/vulkan-sdk-{version}/Vulkan-Tools-vulkan-sdk-{version}.tar.gz"
+sha256 = "1fd217d1a7adc4dd224840bd4c606bd8d8423771ce98f7d6288baba2419fccc7"
+
+[update]
+source = "github"
+repo   = "KhronosGroup/Vulkan-Tools"
+prefix = "vulkan-sdk-"
