@@ -1,0 +1,16 @@
+name     = "exfatprogs"
+version  = "1.4.5"
+release  = 1
+summary  = "Creates and repairs exFAT, the file system of many USB drives"
+url      = "https://github.com/exfatprogs/exfatprogs"
+license  = ["GPL-2.0-or-later"]
+deps     = ["util-linux"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/exfatprogs/exfatprogs/archive/{version}/exfatprogs-{version}.tar.gz"
+sha256 = "7f2c8aa42e8c416326573e3b77f4c9984917d037a2158d24123f88d412956680"
+
+[update]
+source = "github"
+repo   = "exfatprogs/exfatprogs"
