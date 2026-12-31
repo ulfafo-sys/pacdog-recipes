@@ -1,0 +1,18 @@
+name     = "xcb-util-cursor"
+version  = "0.1.6"
+release  = 1
+summary  = "Cursors for libxcb"
+url      = "https://xcb.freedesktop.org"
+license  = ["MIT"]
+deps     = ["libxcb", "xcb-util-image", "xcb-util-renderutil"]
+makedeps = ["m4", "pkgconf"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/archive/individual/lib/xcb-util-cursor-{version}.tar.xz"
+sha256 = "fdeb8bd127873519be5cc70dcd0d3b5d33b667877200f9925a59fdcad8f7a933"
+sig    = "https://xorg.freedesktop.org/archive/individual/lib/xcb-util-cursor-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://xorg.freedesktop.org/archive/individual/lib/"
+regex  = 'xcb-util-cursor-(\d[\d.]*)\.tar\.xz'
