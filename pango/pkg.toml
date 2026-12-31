@@ -1,0 +1,18 @@
+name     = "pango"
+version  = "1.59.0"
+release  = 1
+summary  = "Lays out text"
+url      = "https://www.gtk.org/docs/architecture/pango"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["cairo", "fontconfig", "freetype2", "fribidi", "glib2", "harfbuzz"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/pango/{major_minor}/pango-{version}.tar.xz"
+sha256 = "83e24a8cb7fa42c7a679789bd9793179c9f1777524f25e301b77efd7d1f2bbc0"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/pango"
+ignore = ["alpha", "beta", "rc"]
