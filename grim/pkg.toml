@@ -1,0 +1,18 @@
+name     = "grim"
+version  = "1.5.0"
+release  = 1
+summary  = "Takes screenshots"
+url      = "https://gitlab.freedesktop.org/emersion/grim"
+license  = ["MIT"]
+deps     = ["libjpeg-turbo", "libpng", "pixman", "wayland"]
+makedeps = ["meson", "ninja", "pkgconf", "python", "scdoc", "wayland-protocols"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/emersion/grim/-/releases/v{version}/downloads/grim-{version}.tar.gz"
+sha256 = "99708950205d5bfd2e769519fcb6423a9f545175a29c46c7c1cf7965afc4b8eb"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "emersion/grim"
+prefix = "v"
