@@ -1,0 +1,18 @@
+name     = "gtk3"
+version  = "3.24.52"
+release  = 1
+summary  = "Windows, buttons and file dialogs"
+url      = "https://www.gtk.org"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["at-spi2-core", "cairo", "dconf", "fontconfig", "fribidi", "gdk-pixbuf", "glib2", "harfbuzz", "hicolor-icon-theme", "libepoxy", "librsvg", "libx11", "libxcomposite", "libxcursor", "libxdamage", "libxext", "libxfixes", "libxi", "libxinerama", "libxkbcommon", "libxrandr", "pango", "shared-mime-info", "wayland"]
+makedeps = ["docbook", "gettext", "libxslt", "meson", "ninja", "pkgconf", "python", "wayland-protocols", "xorgproto"]
+backup   = ["etc/gtk-3.0/im-multipress.conf"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/gtk/{major_minor}/gtk-{version}.tar.xz"
+sha256 = "80931fa472a77b9a164f6740e3c0b444fac6770054632d35a7ff9d679e5e7b9f"
+
+[update]
+source = "regex"
+url    = "https://download.gnome.org/sources/gtk/3.24/"
+regex  = 'gtk-(3\.24\.\d+)\.tar\.xz'
