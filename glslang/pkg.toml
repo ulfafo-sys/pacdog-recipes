@@ -1,0 +1,16 @@
+name     = "glslang"
+version  = "16.7.0"
+release  = 1
+summary  = "Compiles shaders"
+url      = "https://github.com/KhronosGroup/glslang"
+license  = ["BSD-3-Clause AND Apache-2.0 AND MIT"]
+deps     = ["spirv-tools"]
+makedeps = ["cmake", "ninja", "pkgconf", "python", "spirv-headers"]
+
+[[source]]
+url    = "https://github.com/KhronosGroup/glslang/archive/{version}/glslang-{version}.tar.gz"
+sha256 = "68b6beb0d4575fdac61b0530a46a427993543124f751fd08954048b4bf6ec04e"
+
+[update]
+source = "github"
+repo   = "KhronosGroup/glslang"
