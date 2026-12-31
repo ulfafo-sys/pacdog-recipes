@@ -1,0 +1,6 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D update-mimedb=false \
+    -D build-tests=false -D build-spec=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm644 "$RECIPEDIR/mime.toml" -t "$PKGDIR/etc/pacdog/hooks"

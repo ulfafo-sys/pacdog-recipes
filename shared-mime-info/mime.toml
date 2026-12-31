@@ -1,0 +1,3 @@
+description = "Updating the list of file types"
+paths = ["usr/share/mime/packages/*.xml"]
+command = ["/usr/bin/update-mime-database", "/usr/share/mime"]
