@@ -1,0 +1,16 @@
+name     = "xkeyboard-config"
+version  = "2.49"
+release  = 1
+summary  = "Keyboard layouts"
+url      = "https://www.freedesktop.org/wiki/Software/XKeyboardConfig/"
+license  = ["MIT"]
+makedeps = ["gettext", "meson", "ninja", "perl", "pkgconf", "python"]
+
+[[source]]
+url    = "https://anduin.linuxfromscratch.org/BLFS/xkeyboard/xkeyboard-config-{version}.tar.xz"
+sha256 = "c49cb51f26d6c3061d329fd2771ce429fe6de20eba295f4e3abd8950252ac845"
+
+[update]
+source = "regex"
+url    = "https://anduin.linuxfromscratch.org/BLFS/xkeyboard/"
+regex  = 'xkeyboard-config-(\d[\d.]*)\.tar\.xz'
