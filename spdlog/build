@@ -1,0 +1,8 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+cmake -B build -S . -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D SPDLOG_BUILD_SHARED=ON -D SPDLOG_BUILD_TESTS=OFF -D SPDLOG_FMT_EXTERNAL=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

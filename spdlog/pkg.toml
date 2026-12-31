@@ -1,0 +1,17 @@
+name     = "spdlog"
+version  = "1.17.0"
+release  = 1
+summary  = "Writes logs quickly, for C++"
+url      = "https://github.com/gabime/spdlog"
+license  = ["MIT"]
+deps     = ["fmt"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/gabime/spdlog/archive/v{version}/spdlog-{version}.tar.gz"
+sha256 = "d8862955c6d74e5846b3f580b1605d2428b11d97a410d86e2fb13e857cd3a744"
+
+[update]
+source = "github"
+repo   = "gabime/spdlog"
+prefix = "v"
