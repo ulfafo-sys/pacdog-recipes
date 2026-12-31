@@ -1,0 +1,16 @@
+name     = "platformdirs"
+version  = "4.16.0"
+release  = 1
+summary  = "Finds the right directories for settings and caches"
+url      = "https://github.com/tox-dev/platformdirs"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["hatch-fancy-pypi-readme", "hatch-vcs", "hatchling"]
+
+[[source]]
+url    = "https://files.pythonhosted.org/packages/source/p/platformdirs/platformdirs-{version}.tar.gz"
+sha256 = "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
+
+[update]
+source  = "pypi"
+package = "platformdirs"
