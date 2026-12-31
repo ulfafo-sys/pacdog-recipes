@@ -1,0 +1,7 @@
+#!/bin/bash
+# configure uses every library it can find, so turn off the ones that aren't dependencies.
+./configure --prefix=/usr --sysconfdir=/etc --with-readline=slang --without-pcre --without-onig \
+    --without-png --without-z
+make -j1 RPATH=
+make -j1 RPATH= DESTDIR="$PKGDIR" install-all
+rm "$PKGDIR/usr/lib/libslang.a"
