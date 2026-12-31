@@ -1,0 +1,10 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+echo 'touch changelog' > git2log
+sed -i '/linux\/fs.h/d' src/hd/hd.c
+# Its parts don't wait for each other.
+make -j1 CFLAGS+=" -fPIC -I$PWD/src/hd -w" HWINFO_VERSION="$VERSION" LIBDIR=/usr/lib
+make HWINFO_VERSION="$VERSION" LIBDIR=/usr/lib DESTDIR="$PKGDIR" install
+install -Dm644 doc/hwinfo.8 -t "$PKGDIR/usr/share/man/man8"
