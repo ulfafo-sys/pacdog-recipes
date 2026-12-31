@@ -1,0 +1,16 @@
+name    = "libgpg-error"
+version = "1.62"
+release = 1
+summary = "Error messages of GnuPG"
+url     = "https://www.gnupg.org/software/libgpg-error/"
+license = ["LGPL-2.1-or-later"]
+
+[[source]]
+url    = "https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-{version}.tar.bz2"
+sha256 = "d83366a8b18ed79fcd8225bf5711bf7091edde40728b6a490b8ad0a7c012efd7"
+sig    = "https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-{version}.tar.bz2.sig"
+
+[update]
+source = "regex"
+url    = "https://www.gnupg.org/ftp/gcrypt/libgpg-error/"
+regex  = 'libgpg-error-(\d[\d.]*)\.tar\.bz2'
