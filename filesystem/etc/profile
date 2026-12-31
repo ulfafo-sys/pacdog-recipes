@@ -17,4 +17,11 @@ else
   done
 fi
 
+for script in /etc/profile.d/*.sh; do
+  if [ -r "$script" ]; then
+    source "$script"
+  fi
+done
+unset script
+
 # End /etc/profile

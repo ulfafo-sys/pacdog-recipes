@@ -2,7 +2,7 @@
 # password until you set one with passwd.
 name    = "filesystem"
 version = "13.1"
-release = 2
+release = 3
 summary = "Directories, users and basic settings"
 url     = "https://www.linuxfromscratch.org"
 license = ["MIT"]
