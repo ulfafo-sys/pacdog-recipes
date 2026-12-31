@@ -1,0 +1,8 @@
+#!/bin/bash
+patch -Np1 -i ../glib-skip_warnings-1.patch
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D glib_debug=disabled \
+    -D introspection=disabled -D libelf=disabled -D man-pages=enabled -D selinux=disabled \
+    -D sysprof=disabled -D dtrace=disabled -D systemtap=disabled -D tests=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm644 "$RECIPEDIR"/{schemas,giomodules}.toml -t "$PKGDIR/etc/pacdog/hooks"
