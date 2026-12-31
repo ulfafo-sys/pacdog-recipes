@@ -1,0 +1,16 @@
+name     = "pathspec"
+version  = "1.1.1"
+release  = 1
+summary  = "Compares file names with patterns, like .gitignore"
+url      = "https://github.com/cpburnz/python-pathspec"
+license  = ["MPL-2.0"]
+deps     = ["python"]
+makedeps = ["flit-core"]
+
+[[source]]
+url    = "https://files.pythonhosted.org/packages/source/p/pathspec/pathspec-{version}.tar.gz"
+sha256 = "17db5ecd524104a120e173814c90367a96a98d07c45b2e10c2f3919fff91bf5a"
+
+[update]
+source  = "pypi"
+package = "pathspec"
