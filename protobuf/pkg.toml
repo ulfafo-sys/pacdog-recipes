@@ -1,0 +1,17 @@
+name     = "protobuf"
+version  = "37.1"
+release  = 1
+summary  = "Stores and sends structured data"
+url      = "https://protobuf.dev"
+license  = ["BSD-3-Clause"]
+deps     = ["abseil-cpp", "zlib"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/protocolbuffers/protobuf/releases/download/v{version}/protobuf-{version}.tar.gz"
+sha256 = "860ce50b453364b758cec7edd13d9adbb999e00eca5a535bc5bbe5c0d2e7cb61"
+
+[update]
+source = "github"
+repo   = "protocolbuffers/protobuf"
+prefix = "v"
