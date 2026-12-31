@@ -4,7 +4,7 @@ release  = 1
 summary  = "Newer and rarer formats for GStreamer"
 url      = "https://gstreamer.freedesktop.org"
 license  = ["LGPL-2.0-or-later"]
-deps     = ["bluez", "bzip2", "curl", "fdk-aac", "glib2", "gst-plugins-base", "gstreamer", "libass", "libdrm", "libgudev", "librsvg", "libsndfile", "libva", "libwebp", "libxml2", "nettle", "openssl", "opus", "pango", "svt-av1", "wayland", "x265"]
+deps     = ["bluez", "bzip2", "cairo", "curl", "fdk-aac", "glib2", "gst-plugins-base", "gstreamer", "libass", "libdrm", "libgudev", "librsvg", "libsndfile", "libva", "libwebp", "libxml2", "nettle", "openssl", "opus", "pango", "svt-av1", "wayland", "x265"]
 makedeps = ["gettext", "meson", "ninja", "pkgconf", "python"]
 
 [[source]]
