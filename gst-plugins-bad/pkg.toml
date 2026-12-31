@@ -1,0 +1,17 @@
+name     = "gst-plugins-bad"
+version  = "1.28.10"
+release  = 1
+summary  = "Newer and rarer formats for GStreamer"
+url      = "https://gstreamer.freedesktop.org"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["bluez", "bzip2", "curl", "fdk-aac", "glib2", "gst-plugins-base", "gstreamer", "libass", "libdrm", "libgudev", "librsvg", "libsndfile", "libva", "libwebp", "libxml2", "nettle", "openssl", "opus", "pango", "svt-av1", "wayland", "x265"]
+makedeps = ["gettext", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://gstreamer.freedesktop.org/src/gst-plugins-bad/gst-plugins-bad-{version}.tar.xz"
+sha256 = "d1f977b31a955f2e4056bf76e4140aedb6514dd4ac6cf827677053b6778b37ae"
+
+[update]
+source = "regex"
+url    = "https://gstreamer.freedesktop.org/src/gst-plugins-bad/"
+regex  = 'gst-plugins-bad-(\d[\d.]*)\.tar\.xz'
