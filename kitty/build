@@ -1,0 +1,11 @@
+#!/bin/bash
+# The build looks for this font to put it into kitty.
+install -Dm644 ../SymbolsNerdFontMono-Regular.ttf -t fonts
+python3 setup.py linux-package --update-check-interval=0
+mkdir -p "$PKGDIR/usr"
+cp -r linux-package/* "$PKGDIR/usr"
+for shell in bash:bash-completion/completions/kitty fish:fish/vendor_completions.d/kitty.fish \
+    zsh:zsh/site-functions/_kitty; do
+    linux-package/bin/kitten __complete__ setup "${shell%%:*}" |
+        install -Dm644 /dev/stdin "$PKGDIR/usr/share/${shell#*:}"
+done
