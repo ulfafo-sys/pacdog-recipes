@@ -1,0 +1,5 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --libexecdir=lib/gamemode \
+    -D with-examples=false -D with-sd-bus-provider=systemd
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
