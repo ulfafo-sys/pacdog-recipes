@@ -1,0 +1,19 @@
+# Update it together with llvm.
+name     = "lldb"
+version  = "23.1.0"
+release  = 1
+summary  = "Debugger from LLVM"
+url      = "https://lldb.llvm.org"
+license  = ["Apache-2.0 WITH LLVM-exception"]
+deps     = ["libedit", "libxml2", "llvm", "ncurses", "python", "xz"]
+makedeps = ["cmake", "ninja", "swig", "zlib", "zstd"]
+
+[[source]]
+url    = "https://github.com/llvm/llvm-project/releases/download/llvmorg-{version}/llvm-project-{version}.src.tar.xz"
+sha256 = "ab1f0e3ec52448c33e8782eaf0422504b87c7b016b22514653ee0d8fcee479ff"
+sig    = "https://github.com/llvm/llvm-project/releases/download/llvmorg-{version}/llvm-project-{version}.src.tar.xz.sig"
+
+[update]
+source = "github"
+repo   = "llvm/llvm-project"
+prefix = "llvmorg-"
