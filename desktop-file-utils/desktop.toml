@@ -1,0 +1,3 @@
+description = "Updating the list of programs for each file type"
+paths = ["usr/share/applications/*.desktop"]
+command = ["/usr/bin/update-desktop-database", "-q", "/usr/share/applications"]

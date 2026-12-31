@@ -1,0 +1,18 @@
+name     = "desktop-file-utils"
+version  = "0.29"
+release  = 1
+summary  = "Finds out which program opens what"
+url      = "https://www.freedesktop.org/wiki/Software/desktop-file-utils/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["glib2"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://www.freedesktop.org/software/desktop-file-utils/releases/desktop-file-utils-{version}.tar.xz"
+sha256 = "661f225be4c667abc4962f075717db4252b63c84480f6d37b26050d029da8fa0"
+sig    = "https://www.freedesktop.org/software/desktop-file-utils/releases/desktop-file-utils-{version}.tar.xz.asc"
+
+[update]
+source = "regex"
+url    = "https://www.freedesktop.org/software/desktop-file-utils/releases/"
+regex  = 'desktop-file-utils-(\d[\d.]*)\.tar\.xz'
