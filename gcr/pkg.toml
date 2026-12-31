@@ -1,0 +1,18 @@
+# gnome-keyring needs this old version, which isn't the newest gcr.
+name     = "gcr"
+version  = "3.41.2"
+release  = 1
+summary  = "Certificates and password dialogs for gnome-keyring"
+url      = "https://gitlab.gnome.org/GNOME/gcr"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["cairo", "gdk-pixbuf", "glib2", "gnupg", "gtk3", "libgcrypt", "libsecret", "p11-kit", "pango"]
+makedeps = ["gettext", "libxslt", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/gcr/{major_minor}/gcr-{version}.tar.xz"
+sha256 = "bad10f3c553a0e1854649ab59c5b2434da22ca1a54ae6138f1f53961567e1ab7"
+
+[update]
+source = "regex"
+url    = "https://download.gnome.org/sources/gcr/3.41/"
+regex  = 'gcr-(3\.41\.\d+)\.tar\.xz'
