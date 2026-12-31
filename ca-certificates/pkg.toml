@@ -1,0 +1,23 @@
+# Bump it together with nss. After adding your own certificates to /etc/ssl/local, run make-ca -r.
+name    = "ca-certificates"
+version = "3.135"
+release = 1
+summary = "Mozilla's list of trusted certificate authorities"
+url     = "https://github.com/lfs-book/make-ca"
+license = ["MPL-2.0"]
+deps    = ["openssl", "p11-kit"]
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/security/nss/releases/NSS_3_135_RTM/src/nss-{version}.tar.gz"
+sha256 = "47d7eee0f01d71180545ab3f20b55bbfafca7420ae764b2e0ef3cf5fbf93f819"
+
+[[source]]
+url    = "https://github.com/lfs-book/make-ca/archive/v1.16.1/make-ca-1.16.1.tar.gz"
+sha256 = "98c7e6fded1938b972d0177b5d5e925d318be87f84ee9e4cad680656a8c29414"
+
+[update]
+source       = "github"
+repo         = "nss-dev/nss"
+prefix       = "NSS_"
+from_pattern = '(\d+)_(\d+)(?:_(\d+))?_RTM'
+to_pattern   = '\1.\2'

@@ -1,0 +1,25 @@
+#!/bin/bash
+# The list comes from NSS, and its version is the version of this package.
+cd "../make-ca-1.16.1"
+sed '/mktemp/s/-t //' -i make-ca
+make DESTDIR="$PKGDIR" install
+
+# make-ca writes the new list to $PKGDIR, but then has p11-kit convert the list of the running
+# system. This makes p11-kit read the new one.
+export HOME=$SRCDIR/home
+modules=$HOME/.config/pkcs11/modules
+mkdir -p "$modules"
+grep -v '^x-init-reserved' /usr/share/p11-kit/modules/p11-kit-trust.module > "$modules/p11-kit-trust.module"
+echo "x-init-reserved: paths='$PKGDIR/etc/pki/anchors'" >> "$modules/p11-kit-trust.module"
+bash ./make-ca --force --destdir "$PKGDIR" --certdata "$SRCDIR/nss-$VERSION/nss/lib/ckfw/builtins/certdata.txt"
+
+anchors=$(ls "$PKGDIR/etc/pki/anchors" | wc -l)
+listed=$(trust list | grep -c 'type: certificate')
+bundled=$(grep -c 'BEGIN CERTIFICATE' "$PKGDIR/etc/pki/tls/certs/ca-bundle.crt")
+echo "$anchors certificates, p11-kit reads $listed, $bundled are for websites"
+[ "$anchors" = "$listed" ] && [ "$bundled" -gt 100 ]
+
+chmod 755 "$PKGDIR/etc/ssl/certs"
+mkdir -p "$PKGDIR/etc/ssl/local"
+# New lists come as new versions of this package, so there's no timer that downloads them.
+rm -r "$PKGDIR/usr/lib/systemd"
