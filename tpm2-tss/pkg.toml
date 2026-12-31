@@ -1,0 +1,16 @@
+name     = "tpm2-tss"
+version  = "4.2.2"
+release  = 1
+summary  = "Talks to the security chip (TPM)"
+url      = "https://github.com/tpm2-software/tpm2-tss"
+license  = ["BSD-2-Clause"]
+deps     = ["curl", "json-c", "libusb", "openssl", "util-linux"]
+makedeps = ["pkgconf", "systemd"]
+
+[[source]]
+url    = "https://github.com/tpm2-software/tpm2-tss/releases/download/{version}/tpm2-tss-{version}.tar.gz"
+sha256 = "bd4efc89ee01aca8ff771cae268d84333b7594c2d4afee50bb13b859f1113c3f"
+
+[update]
+source = "github"
+repo   = "tpm2-software/tpm2-tss"
