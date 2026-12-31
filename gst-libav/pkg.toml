@@ -1,0 +1,17 @@
+name     = "gst-libav"
+version  = "1.28.10"
+release  = 1
+summary  = "All formats of FFmpeg for GStreamer"
+url      = "https://gstreamer.freedesktop.org"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["ffmpeg", "glib2", "gst-plugins-base", "gstreamer"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://gstreamer.freedesktop.org/src/gst-libav/gst-libav-{version}.tar.xz"
+sha256 = "0a1988dff6fee52a238544187c58a843091d054b2c93bcb559cb505153930153"
+
+[update]
+source = "regex"
+url    = "https://gstreamer.freedesktop.org/src/gst-libav/"
+regex  = 'gst-libav-(\d[\d.]*)\.tar\.xz'
