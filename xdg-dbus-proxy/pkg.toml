@@ -1,0 +1,16 @@
+name     = "xdg-dbus-proxy"
+version  = "0.1.9"
+release  = 1
+summary  = "Lets sandboxed programs talk to some others"
+url      = "https://github.com/flatpak/xdg-dbus-proxy"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2"]
+makedeps = ["docbook", "libxslt", "meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/flatpak/xdg-dbus-proxy/releases/download/{version}/xdg-dbus-proxy-{version}.tar.xz"
+sha256 = "5450dda586ec3bb3ca709d311e845487883faa3b09cf562608d7e84f4311dced"
+
+[update]
+source = "github"
+repo   = "flatpak/xdg-dbus-proxy"
