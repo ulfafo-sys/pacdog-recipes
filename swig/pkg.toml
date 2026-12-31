@@ -1,0 +1,16 @@
+name    = "swig"
+version = "4.5.1"
+release = 1
+summary = "Makes C and C++ libraries usable from other languages"
+url     = "https://www.swig.org"
+license = ["GPL-3.0-or-later"]
+deps    = ["pcre2"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/swig/swig-{version}.tar.gz"
+sha256 = "7fec50b27deddab5455a9633780b6341eddfb96215a7619e93a76eb27178f653"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/swig/rss"
+regex  = 'swig-(\d[\d.]*)\.tar\.gz'
