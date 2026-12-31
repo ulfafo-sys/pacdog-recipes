@@ -1,0 +1,3 @@
+#!/bin/bash
+install -Dm644 ./*.ttf -t "$PKGDIR/usr/share/fonts/google-fonts"
+install -Dm644 OFL.txt -t "$PKGDIR/usr/share/licenses/$NAME"

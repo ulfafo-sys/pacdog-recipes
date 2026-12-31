@@ -1,0 +1,39 @@
+# The version is the date of the commit in the URLs.
+name    = "google-fonts"
+version = "20261202"
+release = 1
+summary = "Google Sans Flex, Readex Pro, Rubik and Space Grotesk"
+url     = "https://fonts.google.com"
+license = ["OFL-1.1"]
+deps    = ["fontconfig"]
+strip   = false
+
+[[source]]
+url    = "https://raw.githubusercontent.com/google/fonts/edd5662b010dc0319ce8e9b02970fed8d85cd129/ofl/googlesansflex/GoogleSansFlex%5BROND%2Copsz%2Cslnt%2Cwdth%2Cwght%5D.ttf"
+name   = "GoogleSansFlex-VariableFont.ttf"
+sha256 = "a9ac770798857d5e8ac593ced42b22e40a7c08cec98319f92b0eccc2783a77ba"
+
+[[source]]
+url    = "https://raw.githubusercontent.com/google/fonts/edd5662b010dc0319ce8e9b02970fed8d85cd129/ofl/readexpro/ReadexPro%5BHEXP%2Cwght%5D.ttf"
+name   = "ReadexPro-VariableFont.ttf"
+sha256 = "268bba7e1e8f3b14d798b3fb0e40ebaa3fc39308c9ac0020e2faf6df181cc30e"
+
+[[source]]
+url    = "https://raw.githubusercontent.com/google/fonts/edd5662b010dc0319ce8e9b02970fed8d85cd129/ofl/rubik/Rubik%5Bwght%5D.ttf"
+name   = "Rubik-VariableFont.ttf"
+sha256 = "1b3a7437ba2af80e465e773ed60c5036d1ba6ace492d89046dbcf18fb31e4e88"
+
+[[source]]
+url    = "https://raw.githubusercontent.com/google/fonts/edd5662b010dc0319ce8e9b02970fed8d85cd129/ofl/rubik/Rubik-Italic%5Bwght%5D.ttf"
+name   = "Rubik-Italic-VariableFont.ttf"
+sha256 = "08c6c4018a5ada8b517407b46897e46cf6ebb106853fbd3e89addb51d3b59c62"
+
+[[source]]
+url    = "https://raw.githubusercontent.com/google/fonts/edd5662b010dc0319ce8e9b02970fed8d85cd129/ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf"
+name   = "SpaceGrotesk-VariableFont.ttf"
+sha256 = "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72"
+
+[[source]]
+url    = "https://raw.githubusercontent.com/google/fonts/edd5662b010dc0319ce8e9b02970fed8d85cd129/ofl/googlesansflex/OFL.txt"
+name   = "OFL.txt"
+sha256 = "fc13d69f63e36d284b6e383d4d1463d8ad404f0aa065e57cf961252d51063137"
