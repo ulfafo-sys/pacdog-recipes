@@ -243,3 +243,7 @@ CONFIG_NFT_REJECT=m
 
 # Faster networking for virtual machines
 CONFIG_VHOST_NET=m
+
+# Modules that fwupd and iwd load at boot: firmware updates over I2C, and Wi-Fi with a certificate.
+CONFIG_I2C_CHARDEV=m
+CONFIG_PKCS8_PRIVATE_KEY_PARSER=m
