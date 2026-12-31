@@ -1,0 +1,17 @@
+name     = "libevdev"
+version  = "1.14.0"
+release  = 1
+summary  = "Reads input devices"
+url      = "https://www.freedesktop.org/wiki/Software/libevdev/"
+license  = ["MIT"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://www.freedesktop.org/software/libevdev/libevdev-{version}.tar.xz"
+sha256 = "5a0966c7110648665983848bad696c7acba614a2160d2865d535397101007332"
+sig    = "https://www.freedesktop.org/software/libevdev/libevdev-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://www.freedesktop.org/software/libevdev/"
+regex  = 'libevdev-(\d[\d.]*)\.tar\.xz'
