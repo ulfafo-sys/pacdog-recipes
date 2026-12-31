@@ -1,0 +1,17 @@
+name     = "hyprpicker"
+version  = "0.4.8"
+release  = 1
+summary  = "Picks a color from the screen"
+url      = "https://hypr.land"
+license  = ["BSD-3-Clause"]
+deps     = ["cairo", "glib2", "harfbuzz", "hyprutils", "libjpeg-turbo", "libxkbcommon", "pango", "wayland"]
+makedeps = ["cmake", "hyprwayland-scanner", "ninja", "pkgconf", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/hyprwm/hyprpicker/archive/v{version}/hyprpicker-{version}.tar.gz"
+sha256 = "b3c1714d25bed3a1d59b813a7c59156a7c55f1f1cf2bea2306ba6b01cf8d49a7"
+
+[update]
+source = "github"
+repo   = "hyprwm/hyprpicker"
+prefix = "v"
