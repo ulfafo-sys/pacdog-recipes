@@ -220,3 +220,26 @@ CONFIG_LOCALVERSION="-langhund"
 # For virtual machines, and for testing Wi-Fi without a network card.
 CONFIG_DRM_VIRTIO_GPU=m
 CONFIG_MAC80211_HWSIM=m
+
+# USB serial chips, such as those on Arduinos
+CONFIG_USB_ACM=m
+CONFIG_USB_SERIAL=m
+CONFIG_USB_SERIAL_CH341=m
+CONFIG_USB_SERIAL_CP210X=m
+CONFIG_USB_SERIAL_FTDI_SIO=m
+CONFIG_USB_SERIAL_PL2303=m
+
+# Firewall rules, as Tailscale makes them
+CONFIG_NF_TABLES=m
+CONFIG_NF_TABLES_INET=y
+CONFIG_NF_TABLES_IPV4=y
+CONFIG_NF_TABLES_IPV6=y
+CONFIG_NFT_CT=m
+CONFIG_NFT_LIMIT=m
+CONFIG_NFT_LOG=m
+CONFIG_NFT_MASQ=m
+CONFIG_NFT_NAT=m
+CONFIG_NFT_REJECT=m
+
+# Faster networking for virtual machines
+CONFIG_VHOST_NET=m
