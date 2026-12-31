@@ -1,0 +1,16 @@
+name    = "translate-shell"
+version = "0.9.7.1"
+release = 1
+summary = "Translates text on the command line"
+url     = "https://www.soimort.org/translate-shell/"
+license = ["Unlicense"]
+deps    = ["bash", "curl", "fribidi", "gawk"]
+
+[[source]]
+url    = "https://github.com/soimort/translate-shell/archive/v{version}/translate-shell-{version}.tar.gz"
+sha256 = "f949f379779b9e746bccb20fcd180d041fb90da95816615575b49886032bcefa"
+
+[update]
+source = "github"
+repo   = "soimort/translate-shell"
+prefix = "v"
