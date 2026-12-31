@@ -1,8 +1,9 @@
-# Installs nothing but the release files itself. The kernel is separate: linux.
+# Installs nothing but the release files itself, and you can give your system its own name there. The kernel is separate: linux.
 name    = "base"
 version = "13.1"
-release = 1
+release = 2
 summary = "Everything in Linux From Scratch 13.1 (systemd)"
 url     = "https://www.linuxfromscratch.org"
 license = ["MIT"]
 deps    = ["acl", "attr", "autoconf", "automake", "bash", "bc", "binutils", "bison", "bzip2", "coreutils", "dbus", "dejagnu", "diffutils", "e2fsprogs", "expat", "expect", "file", "filesystem", "findutils", "flex", "flit-core", "gawk", "gcc", "gdbm", "gettext", "glibc", "gmp", "gperf", "grep", "groff", "grub", "gzip", "iana-etc", "inetutils", "iproute2", "jinja2", "kbd", "kmod", "less", "libcap", "libelf", "libffi", "libpipeline", "libtool", "libxcrypt", "linux-api-headers", "lz4", "m4", "make", "man-db", "man-pages", "markupsafe", "meson", "mpc", "mpdecimal", "mpfr", "ncurses", "ninja", "openssl", "packaging", "patch", "pcre2", "perl", "pkgconf", "procps-ng", "psmisc", "python", "readline", "sed", "setuptools", "shadow", "sqlite", "systemd", "tar", "tcl", "texinfo", "tzdata", "util-linux", "vim", "wheel", "xz", "zlib", "zstd"]
+backup  = ["etc/lfs-release", "etc/lsb-release", "etc/os-release"]
