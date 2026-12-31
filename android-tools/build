@@ -1,0 +1,7 @@
+#!/bin/bash
+# The part of adb that finds phones over Wi-Fi is written in Rust, and has no Cargo.lock of its own.
+cp "$RECIPEDIR/Cargo.lock" vendor/adb/client/adbmdns/
+cmake -B build -S . -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D ANDROID_TOOLS_ADB_ENABLE_MDNS=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

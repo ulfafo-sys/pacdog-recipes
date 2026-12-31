@@ -1,0 +1,17 @@
+name     = "android-tools"
+version  = "37.0.1"
+release  = 1
+summary  = "adb and fastboot, for Android phones"
+url      = "https://github.com/nmeum/android-tools"
+license  = ["Apache-2.0 AND MIT"]
+deps     = ["abseil-cpp", "brotli", "fmt", "libusb", "lz4", "pcre2", "protobuf", "zstd"]
+makedeps = ["cmake", "corrosion", "go", "gtest", "ninja", "perl", "pkgconf", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/nmeum/android-tools/releases/download/{version}/android-tools-{version}.tar.xz"
+sha256 = "bf9647dd9cdfebf9540765c075c002b4a562bae911d226ef47be4db38a37cc03"
+
+[update]
+source = "github"
+repo   = "nmeum/android-tools"
