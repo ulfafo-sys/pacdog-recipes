@@ -1,0 +1,6 @@
+#!/bin/bash
+sed -i 's:"/desktop:"/org:' schema/*.xml
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D debug-mode=false \
+    -D libcap-ng=disabled -D selinux=disabled -D ssh-agent=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
