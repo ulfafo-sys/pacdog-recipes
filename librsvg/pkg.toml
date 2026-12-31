@@ -1,0 +1,19 @@
+name     = "librsvg"
+version  = "2.63.5"
+release  = 1
+summary  = "SVG pictures"
+url      = "https://gitlab.gnome.org/GNOME/librsvg"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["cairo", "fontconfig", "freetype2", "glib2", "harfbuzz", "libxml2", "pango"]
+makedeps = ["cargo-c", "meson", "ninja", "pkgconf", "python", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://download.gnome.org/sources/librsvg/{major_minor}/librsvg-{version}.tar.xz"
+sha256 = "66c5f04477d5a7b12da2d14fc7d7f4773b43ad3db77746d97d5d4c53c9858b2d"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/librsvg"
+ignore = ["alpha", "beta", "rc"]
