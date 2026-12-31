@@ -1,0 +1,4 @@
+#!/bin/bash
+make
+make PREFIX=/usr DESTDIR="$PKGDIR" install
+rm "$PKGDIR/usr/lib/libgif.a"
