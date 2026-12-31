@@ -1,0 +1,22 @@
+# NetworkManager uses wpa_supplicant. To use iwd instead, put this into
+# /etc/NetworkManager/conf.d/iwd.conf, and enable iwd.service:
+#   [device]
+#   wifi.backend = iwd
+name     = "iwd"
+version  = "3.12"
+release  = 1
+summary  = "Wi-Fi login, instead of wpa_supplicant"
+url      = "https://iwd.wiki.kernel.org"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["dbus", "ell", "readline", "systemd"]
+makedeps = ["autoconf", "automake", "docutils", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://www.kernel.org/pub/linux/network/wireless/iwd-{version}.tar.xz"
+sha256 = "d89a5e45c7180170e19be828f9e944a768c593758094fc57a358d0e7c4cb1a49"
+sig    = "https://www.kernel.org/pub/linux/network/wireless/iwd-{version}.tar.sign"
+
+[update]
+source = "regex"
+url    = "https://www.kernel.org/pub/linux/network/wireless/"
+regex  = 'iwd-(\d[\d.]*)\.tar\.xz'

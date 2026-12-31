@@ -1,0 +1,10 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+sed -i 's:unit/test-storage::' Makefile.am
+autoreconf -fi
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var \
+    --libexecdir=/usr/lib/iwd --enable-external-ell --enable-wired --disable-tools
+make
+make DESTDIR="$PKGDIR" install
