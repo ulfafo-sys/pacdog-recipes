@@ -1,0 +1,13 @@
+#!/bin/bash
+# Neovim needs exact versions of some libraries, and builds them itself. It would download them, but
+# there's no network here. So put them where it looks first.
+for file in ../nvim-dep.*; do
+    IFS=. read -r _ library name <<< "${file##*/}"
+    install -Dm644 "$file" ".deps/build/downloads/$library/$name"
+done
+cmake -S cmake.deps -B .deps -G Ninja -D CMAKE_BUILD_TYPE=Release -D USE_BUNDLED_LIBUV=OFF \
+    -D USE_BUNDLED_UTF8PROC=OFF
+ninja -C .deps
+cmake -B build -S . -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

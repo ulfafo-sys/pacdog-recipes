@@ -1,0 +1,90 @@
+# The versions of the libraries are in cmake.deps/deps.txt. Compare them for a new version.
+name     = "neovim"
+version  = "0.13.0"
+release  = 1
+summary  = "Newer version of Vim"
+url      = "https://neovim.io"
+license  = ["Apache-2.0 AND Vim"]
+deps     = ["libuv", "utf8proc"]
+makedeps = ["cmake", "gettext", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/neovim/neovim/archive/v{version}/neovim-{version}.tar.gz"
+sha256 = "1f2ca24d1286b611400d6db83edf46d98d67c0a52fa67d17929d5af3436e55e3"
+
+[[source]]
+url    = "https://github.com/luajit/luajit/archive/b82d612fe6d4d9901e63cb9fb9d7ddd201b03180.tar.gz"
+name   = "nvim-dep.luajit.b82d612fe6d4d9901e63cb9fb9d7ddd201b03180.tar.gz"
+sha256 = "f3d3ac2702e8fac5e7db30d8ac8092e5180113f769d6f5ae0ac88d1f79c2ae9e"
+extract = false
+
+[[source]]
+url    = "https://github.com/neovim/unibilium/archive/v2.1.4.tar.gz"
+name   = "nvim-dep.unibilium.v2.1.4.tar.gz"
+sha256 = "7360907bcf79ba49f6fc4a504767ff86e93ab9018477026fcc70d5ab77e1f2c1"
+extract = false
+
+[[source]]
+url    = "https://github.com/luvit/luv/archive/1.53.0-1.tar.gz"
+name   = "nvim-dep.luv.1.53.0-1.tar.gz"
+sha256 = "e7d7c872637560e9e9ac0cdcaad1b06c4058152fb0eb9d039f38612b183d01a7"
+extract = false
+
+[[source]]
+url    = "https://github.com/lunarmodules/lua-compat-5.3/archive/v0.13.tar.gz"
+name   = "nvim-dep.lua_compat53.v0.13.tar.gz"
+sha256 = "f5dc30e7b1fda856ee4d392be457642c1f0c259264a9b9bfbcb680302ce88fc2"
+extract = false
+
+[[source]]
+url    = "https://github.com/tree-sitter-grammars/tree-sitter-c/archive/v0.24.3.tar.gz"
+name   = "nvim-dep.treesitter_c.v0.24.3.tar.gz"
+sha256 = "5dfc26299754bfec28fc91db880a16b32c67be28eef728222978b5ae923a00f7"
+extract = false
+
+[[source]]
+url    = "https://github.com/tree-sitter-grammars/tree-sitter-diff/archive/v0.2.0.tar.gz"
+name   = "nvim-dep.treesitter_diff.v0.2.0.tar.gz"
+sha256 = "6092f7fd11e186d96d3c130fdbe8d03cfc426ee9cc62cf4a2112571b1b0372e6"
+extract = false
+
+[[source]]
+url    = "https://github.com/tree-sitter-grammars/tree-sitter-lua/archive/v0.5.0.tar.gz"
+name   = "nvim-dep.treesitter_lua.v0.5.0.tar.gz"
+sha256 = "cf01b93f4b61b96a6d27942cf28eeda4cbce7d503c3bef773a8930b3d778a2d9"
+extract = false
+
+[[source]]
+url    = "https://github.com/tree-sitter-grammars/tree-sitter-vim/archive/v0.8.1.tar.gz"
+name   = "nvim-dep.treesitter_vim.v0.8.1.tar.gz"
+sha256 = "93cafb9a0269420362454ace725a118ff1c3e08dcdfdc228aa86334b54d53c2a"
+extract = false
+
+[[source]]
+url    = "https://github.com/neovim/tree-sitter-vimdoc/archive/v4.3.0.tar.gz"
+name   = "nvim-dep.treesitter_vimdoc.v4.3.0.tar.gz"
+sha256 = "4c46119abf86fcb29bc66878eb9a37666a936589769bea2b76308cd2119dfaf5"
+extract = false
+
+[[source]]
+url    = "https://github.com/tree-sitter-grammars/tree-sitter-query/archive/v0.8.0.tar.gz"
+name   = "nvim-dep.treesitter_query.v0.8.0.tar.gz"
+sha256 = "c2b23b9a54cffcc999ded4a5d3949daf338bebb7945dece229f832332e6e6a7d"
+extract = false
+
+[[source]]
+url    = "https://github.com/tree-sitter-grammars/tree-sitter-markdown/archive/v0.5.4.tar.gz"
+name   = "nvim-dep.treesitter_markdown.v0.5.4.tar.gz"
+sha256 = "481ce2c1cce7b1130bc8455c186052bd0fa461f1ff488666994c6a3da7fca2ac"
+extract = false
+
+[[source]]
+url    = "https://github.com/tree-sitter/tree-sitter/archive/v0.27.2.tar.gz"
+name   = "nvim-dep.treesitter.v0.27.2.tar.gz"
+sha256 = "356528363bf7fbad12a2cfeb5a2678c0118ef886a4d69ad9a379db5fdef0735f"
+extract = false
+
+[update]
+source = "github"
+repo   = "neovim/neovim"
+prefix = "v"
