@@ -1,0 +1,18 @@
+name     = "libxcb"
+version  = "1.17.0"
+release  = 1
+summary  = "Talks to X"
+url      = "https://xcb.freedesktop.org"
+license  = ["MIT"]
+deps     = ["libxau", "libxdmcp"]
+makedeps = ["pkgconf", "python", "xcb-proto"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/archive/individual/lib/libxcb-{version}.tar.xz"
+sha256 = "599ebf9996710fea71622e6e184f3a8ad5b43d0e5fa8c4e407123c88a59a6d55"
+sig    = "https://xorg.freedesktop.org/archive/individual/lib/libxcb-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://xorg.freedesktop.org/archive/individual/lib/"
+regex  = 'libxcb-(\d[\d.]*)\.tar\.xz'
