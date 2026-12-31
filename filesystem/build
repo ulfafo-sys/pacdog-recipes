@@ -14,7 +14,7 @@ ln -s usr/lib lib
 ln -s usr/lib lib64
 ln -s /run var/run
 ln -s /run/lock var/lock
-ln -s /proc/self/mounts etc/mtab
+ln -s ../proc/self/mounts etc/mtab
 
 cp "$RECIPEDIR"/etc/* etc
 touch var/log/{btmp,faillog,lastlog,wtmp}
