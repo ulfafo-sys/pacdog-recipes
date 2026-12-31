@@ -1,0 +1,7 @@
+# Only counts while a new system is set up. systemd-networkd would do the same job.
+enable NetworkManager.service
+enable NetworkManager-dispatcher.service
+disable NetworkManager-wait-online.service
+disable systemd-networkd.service
+disable systemd-networkd.socket
+disable systemd-networkd-wait-online.service

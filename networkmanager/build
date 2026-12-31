@@ -1,0 +1,16 @@
+#!/bin/bash
+grep -rl '^#!.*python$' | xargs sed -i '1s/python/&3/'
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D clat=false \
+    -D crypto=nss -D docs=false -D firewalld_zone=false -D ifupdown=false -D introspection=false \
+    -D libaudit=no -D man=false -D modem_manager=false -D nbft=false -D nm_cloud_setup=false \
+    -D nmtui=true -D ovs=false -D ppp=false -D qt=false -D readline=libreadline -D selinux=false \
+    -D session_tracking=systemd -D tests=no -D vapi=false \
+    -D dbus_conf_dir=/usr/share/dbus-1/system.d
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# These come with the source, ready to use.
+for page in man/*.[1578]; do
+    install -Dm644 "$page" -t "$PKGDIR/usr/share/man/man${page##*.}"
+done
+install -Dm644 "$RECIPEDIR/NetworkManager.conf" -t "$PKGDIR/etc/NetworkManager"
+install -Dm644 "$RECIPEDIR/70-networkmanager.preset" -t "$PKGDIR/usr/lib/systemd/system-preset"

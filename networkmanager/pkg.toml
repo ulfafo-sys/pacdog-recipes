@@ -1,0 +1,24 @@
+# In a system that's already set up, switch to it with:
+#   systemctl disable systemd-networkd systemd-networkd-wait-online && systemctl enable NetworkManager
+name     = "networkmanager"
+version  = "1.58.1"
+release  = 1
+summary  = "Manages network connections; use it with nmcli or nmtui"
+url      = "https://networkmanager.dev"
+license  = ["GPL-2.0-or-later"]
+deps     = ["ca-certificates", "curl", "dbus", "glib2", "iptables", "libndp", "libpsl", "newt", "nspr", "nss", "polkit", "readline", "slang", "systemd", "util-linux", "wpa_supplicant"]
+makedeps = ["gettext", "meson", "ninja", "perl", "pkgconf", "python"]
+backup   = ["etc/NetworkManager/NetworkManager.conf"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/releases/{version}/downloads/NetworkManager-{version}.tar.xz"
+sha256 = "262864cfd198123d3e5dbe91937441b97ee9059d6d712e1a5bfbb1c54668d14d"
+
+[perms]
+"etc/NetworkManager/system-connections" = { mode = "0700" }
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "NetworkManager/NetworkManager"
+ignore = ["dev", "rc", "1.59."]
