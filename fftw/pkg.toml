@@ -1,0 +1,15 @@
+name    = "fftw"
+version = "3.3.11"
+release = 1
+summary = "Fourier transforms"
+url     = "https://www.fftw.org"
+license = ["GPL-2.0-or-later"]
+
+[[source]]
+url    = "https://www.fftw.org/fftw-{version}.tar.gz"
+sha256 = "5630c24cdeb33b131612f7eb4b1a9934234754f9f388ff8617458d0be6f239a1"
+
+[update]
+source = "regex"
+url    = "https://www.fftw.org/"
+regex  = 'fftw-(\d[\d.]*)\.tar\.gz'

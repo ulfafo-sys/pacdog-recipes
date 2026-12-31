@@ -1,0 +1,6 @@
+#!/bin/bash
+# Only double precision. Add the others when a program needs them.
+./configure --prefix=/usr --disable-static --enable-shared --enable-threads --enable-sse2 \
+    --enable-avx --enable-avx2
+make
+make DESTDIR="$PKGDIR" install
