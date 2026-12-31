@@ -1,0 +1,13 @@
+# gtkmm 3 needs version 2.46.
+name     = "pangomm"
+version  = "2.46.5"
+release  = 1
+summary  = "Pango for C++ programs"
+url      = "https://gtkmm.gnome.org"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["cairomm", "glib2", "glibmm", "libsigc++", "pango"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/pangomm/{major_minor}/pangomm-{version}.tar.xz"
+sha256 = "38ca0b050b065de4e3da0c182df657437757063bbf0c4b6c9567ddba019b1d68"
