@@ -1,0 +1,16 @@
+name     = "brightnessctl"
+version  = "0.5.1"
+release  = 1
+summary  = "Sets the brightness of the screen"
+url      = "https://github.com/Hummer12007/brightnessctl"
+license  = ["MIT"]
+deps     = ["systemd"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/Hummer12007/brightnessctl/archive/{version}/brightnessctl-{version}.tar.gz"
+sha256 = "a68869e23f56ac4f2e28f1783002810ddbf10f95e1af9b48b2912fb169f46994"
+
+[update]
+source = "github"
+repo   = "Hummer12007/brightnessctl"
