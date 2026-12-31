@@ -4,7 +4,7 @@ release  = 1
 summary  = "Stores versions of whole directories, like git"
 url      = "https://ostreedev.github.io/ostree/"
 license  = ["LGPL-2.0-or-later"]
-deps     = ["curl", "e2fsprogs", "fuse", "glib2", "gpgme", "libarchive", "openssl", "systemd", "util-linux", "xz", "zlib"]
+deps     = ["curl", "e2fsprogs", "fuse", "glib2", "gpgme", "libarchive", "libgpg-error", "openssl", "systemd", "util-linux", "xz", "zlib"]
 makedeps = ["bison", "docbook", "libxslt", "pkgconf"]
 
 [[source]]
