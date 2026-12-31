@@ -1,0 +1,6 @@
+#!/bin/bash
+# The rest of LVM isn't built.
+./configure --prefix=/usr --sbindir=/usr/sbin --enable-pkgconfig --enable-udev_rules --enable-udev_sync \
+    --with-udevdir=/usr/lib/udev/rules.d --with-systemdsystemunitdir=/usr/lib/systemd/system
+make device-mapper
+make DESTDIR="$PKGDIR" install_device-mapper
