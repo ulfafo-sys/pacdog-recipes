@@ -1,0 +1,18 @@
+name     = "libsoup3"
+version  = "3.8.2"
+release  = 1
+summary  = "HTTP for GLib programs"
+url      = "https://gitlab.gnome.org/GNOME/libsoup"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["brotli", "glib-networking", "glib2", "libpsl", "nghttp2", "sqlite", "zlib", "zstd"]
+makedeps = ["gettext", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/libsoup/{major_minor}/libsoup-{version}.tar.xz"
+sha256 = "9e15633566bf262f052a7cd5b873538df83477b966ac5c7ca9705b2d0bad9570"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/libsoup"
+ignore = ["alpha", "beta", "rc"]
