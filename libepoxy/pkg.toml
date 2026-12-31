@@ -1,0 +1,15 @@
+name     = "libepoxy"
+version  = "1.5.10"
+release  = 1
+summary  = "Finds OpenGL functions"
+url      = "https://github.com/anholt/libepoxy"
+license  = ["MIT"]
+makedeps = ["libx11", "mesa", "meson", "ninja", "pkgconf", "python", "xorgproto"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/libepoxy/{major_minor}/libepoxy-{version}.tar.xz"
+sha256 = "072cda4b59dd098bba8c2363a6247299db1fa89411dc221c8b81b8ee8192e623"
+
+[update]
+source = "github"
+repo   = "anholt/libepoxy"
