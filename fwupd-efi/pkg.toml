@@ -1,0 +1,16 @@
+name     = "fwupd-efi"
+version  = "1.9"
+release  = 1
+summary  = "Installs firmware before the system starts"
+url      = "https://github.com/fwupd/fwupd-efi"
+license  = ["LGPL-2.1-or-later"]
+makedeps = ["gnu-efi", "meson", "ninja", "pefile", "pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/fwupd/fwupd-efi/releases/download/{version}/fwupd-efi-{version}.tar.xz"
+sha256 = "0a03491d07be2ad05798cc7fecb495ac5b9d77e046b7e56988515204bea1a9ea"
+sig    = "https://github.com/fwupd/fwupd-efi/releases/download/{version}/fwupd-efi-{version}.tar.xz.asc"
+
+[update]
+source = "github"
+repo   = "fwupd/fwupd-efi"

@@ -1,0 +1,8 @@
+#!/bin/bash
+unset CFLAGS CPPFLAGS LDFLAGS
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback \
+    -D efi_sbat_distro_id=langhund -D efi_sbat_distro_summary="Lang Hund Linux" \
+    -D efi_sbat_distro_pkgname=fwupd-efi -D efi_sbat_distro_version="$VERSION" \
+    -D efi_sbat_distro_url=https://fwupd.org -D genpeimg=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
