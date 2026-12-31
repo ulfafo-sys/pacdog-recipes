@@ -1,0 +1,9 @@
+#!/bin/bash
+# configure uses every library it can find, so turn off the ones that aren't dependencies.
+./configure --prefix=/usr --disable-static --sysconfdir=/etc --enable-hdri --with-modules \
+    --with-rsvg --without-djvu --without-dmr --without-dps --without-fftw --without-flif \
+    --without-fpx --without-gslib --without-gvc --without-heic --without-jbig --without-lqr \
+    --without-openexr --without-openjp2 --without-perl --without-raqm --without-raw --without-tiff \
+    --without-uhdr --without-wmf
+make
+make DESTDIR="$PKGDIR" install

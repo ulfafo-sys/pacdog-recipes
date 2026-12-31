@@ -1,0 +1,13 @@
+# Upstream calls it 7.1.2-39. A version can't have a dash here, so the URL has to be changed by hand.
+name     = "imagemagick"
+version  = "7.1.2.39"
+release  = 1
+summary  = "Converts and changes pictures"
+url      = "https://imagemagick.org"
+license  = ["ImageMagick"]
+deps     = ["bzip2", "cairo", "fontconfig", "freetype2", "glib2", "harfbuzz", "lcms2", "libjpeg-turbo", "libjxl", "libpng", "librsvg", "libtool", "libwebp", "libx11", "libxext", "libxml2", "libzip", "pango", "xz", "zlib", "zstd"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-39/ImageMagick-7.1.2-39.tar.xz"
+sha256 = "d768bbb8f7ff49a9c02fdeae4e04e5497073c4b81ade2c1101044701b32f9c77"
