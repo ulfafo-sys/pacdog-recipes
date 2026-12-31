@@ -1,0 +1,7 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --sysconfdir=/etc --localstatedir=/var \
+    --libexecdir=/usr/lib --disable-gtk-doc --disable-introspection --with-curl --with-libarchive \
+    --with-openssl --without-avahi --without-composefs --without-dracut --without-mkinitcpio \
+    --without-selinux --without-smack --without-soup --without-soup3
+make
+make DESTDIR="$PKGDIR" install
