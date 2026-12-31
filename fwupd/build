@@ -6,6 +6,8 @@ meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D do
     -D umockdev_tests=disabled -D valgrind=disabled
 ninja -C build
 DESTDIR="$PKGDIR" ninja -C build install
+# systemd is built without seccomp, and fwupd won't start if the filter it asks for is missing.
+sed -i '/FWUPD_SYSCALL_FILTER/d' "$PKGDIR/usr/lib/systemd/system/fwupd.service"
 # Its user, and it finds the module for the processor's registers by itself.
 printf 'u fwupd - "Firmware update daemon" /var/lib/fwupd\n' |
     install -Dm644 /dev/stdin "$PKGDIR/usr/lib/sysusers.d/fwupd.conf"
