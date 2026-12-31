@@ -1,0 +1,17 @@
+name     = "librsync"
+version  = "2.3.4"
+release  = 1
+summary  = "Sends only what changed in a file"
+url      = "https://librsync.github.io"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["popt"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/librsync/librsync/archive/v{version}/librsync-{version}.tar.gz"
+sha256 = "a0dedf9fff66d8e29e7c25d23c1f42beda2089fb4eac1b36e6acd8a29edfbd1f"
+
+[update]
+source = "github"
+repo   = "librsync/librsync"
+prefix = "v"
