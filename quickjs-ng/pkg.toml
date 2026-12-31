@@ -1,0 +1,16 @@
+name     = "quickjs-ng"
+version  = "0.19.0"
+release  = 1
+summary  = "Small JavaScript engine"
+url      = "https://quickjs-ng.github.io/quickjs/"
+license  = ["MIT"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/quickjs-ng/quickjs/archive/v{version}/quickjs-ng-{version}.tar.gz"
+sha256 = "99e20b45dc75293abad3a795957de1a5302e16bdbc707c93550aaf20c9891baf"
+
+[update]
+source = "github"
+repo   = "quickjs-ng/quickjs"
+prefix = "v"
