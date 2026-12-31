@@ -1,0 +1,19 @@
+# It starts by itself with the first notification. Only for Wayland.
+name     = "dunst"
+version  = "1.13.2"
+release  = 1
+summary  = "Shows notifications"
+url      = "https://dunst-project.org"
+license  = ["BSD-3-Clause"]
+deps     = ["cairo", "dbus", "gdk-pixbuf", "glib2", "libnotify", "pango", "wayland"]
+makedeps = ["perl", "pkgconf", "systemd", "wayland-protocols"]
+backup   = ["etc/xdg/dunst/dunstrc"]
+
+[[source]]
+url    = "https://github.com/dunst-project/dunst/archive/v{version}/dunst-{version}.tar.gz"
+sha256 = "c68645cecef4a45840cd67c19a18a3a21ecae6b331e9864c2b745c31aee5fc85"
+
+[update]
+source = "github"
+repo   = "dunst-project/dunst"
+prefix = "v"

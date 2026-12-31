@@ -1,0 +1,4 @@
+#!/bin/bash
+options="PREFIX=/usr SYSCONFDIR=/etc/xdg X11=0 VERSION=$VERSION"
+make $options
+make $options DESTDIR="$PKGDIR" install
