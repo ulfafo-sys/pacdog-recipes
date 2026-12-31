@@ -1,0 +1,3 @@
+description = "Adding fish to the list of login shells"
+paths = ["usr/bin/fish"]
+command = ["/usr/bin/bash", "-c", "grep -qx /usr/bin/fish /etc/shells || echo /usr/bin/fish >> /etc/shells"]

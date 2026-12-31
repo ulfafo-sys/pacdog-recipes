@@ -1,0 +1,41 @@
+# Make it your login shell with `chsh -s /usr/bin/fish`. For a new version, take the
+# commits of the crates from git from its Cargo.toml, and remove their `source` from Cargo.lock.
+name     = "fish"
+version  = "4.10.0"
+release  = 1
+summary  = "Shell with suggestions and colors"
+url      = "https://fishshell.com"
+license  = ["GPL-2.0-only AND BSD-3-Clause AND ISC AND MIT AND PSF-2.0"]
+deps     = ["pcre2"]
+makedeps = ["cmake", "gettext", "ninja", "pkgconf", "python", "rust"]
+backup   = ["etc/fish/config.fish"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/fish-shell/fish-shell/releases/download/{version}/fish-{version}.tar.xz"
+sha256 = "bb9e3147840f6160f0e45c495981ae78409e699df1f99df81f93f0b408482e98"
+sig    = "https://github.com/fish-shell/fish-shell/releases/download/{version}/fish-{version}.tar.xz.asc"
+
+[[source]]
+url    = "https://github.com/danielrainer/fluent-ftl-tools/archive/17be1e678558d776f2bde068eacedf5fa79bf6fb.tar.gz"
+name   = "fluent-ftl-tools-17be1e678558d776f2bde068eacedf5fa79bf6fb.tar.gz"
+sha256 = "947dd9fbc63d2fb2299723439f00ec02f32cbde1814581250209cb445ef4e0b5"
+
+[[source]]
+url    = "https://github.com/fish-shell/rust-pcre2/archive/85b7afba1a9d9bd445779800e5bcafeb732e4421.tar.gz"
+name   = "rust-pcre2-85b7afba1a9d9bd445779800e5bcafeb732e4421.tar.gz"
+sha256 = "b5bb6d49f8e779d6a54778229d45c4213d56bfabb264481744d8e1b42dbb4dec"
+
+[[source]]
+url    = "https://github.com/nix-rust/nix/archive/90c3b73392e221425b29a0aa6bf41364b9e164c4.tar.gz"
+name   = "nix-90c3b73392e221425b29a0aa6bf41364b9e164c4.tar.gz"
+sha256 = "1b3509b78c5e0bb12c1beeab530a20968993deced4b45241edd645ad5ac2f73e"
+
+[[source]]
+url    = "https://github.com/projectfluent/fluent-rs/archive/0f87afbbc3fe7d20c61a3fc75cb5d0e123aefdda.tar.gz"
+name   = "fluent-rs-0f87afbbc3fe7d20c61a3fc75cb5d0e123aefdda.tar.gz"
+sha256 = "320571ff53cda52bc287247f07d52a5bb396660bb6e875c2ce31d5acbf8799ac"
+
+[update]
+source = "github"
+repo   = "fish-shell/fish-shell"

@@ -1,0 +1,23 @@
+#!/bin/bash
+# Some crates come from git and not from crates.io. Their sources are next to fish, and Cargo.lock in
+# the recipe has no `source` for them.
+cp "$RECIPEDIR/Cargo.lock" .
+for name in fluent-ftl-tools fluent-rs nix rust-pcre2; do
+    mv "../$name"-* "../$name"
+done
+while read -r crate path; do
+    sed -i -E "s,^$crate = \\{ git = \"[^\"]*\"\\, (rev|tag) = \"[^\"]*\",$crate = { path = \"../$path\"," \
+        Cargo.toml ../fluent-ftl-tools/Cargo.toml
+done << EOF
+fluent fluent-rs/fluent
+fluent-ftl-tools fluent-ftl-tools
+fluent-syntax fluent-rs/fluent-syntax
+nix nix
+pcre2 rust-pcre2
+EOF
+cmake -B build -S . -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_INSTALL_SYSCONFDIR=/etc -D FISH_USE_SYSTEM_PCRE2=ON -D WITH_DOCS=OFF \
+    -D WITH_MESSAGE_LOCALIZATION=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm644 "$RECIPEDIR/shells.toml" "$PKGDIR/etc/pacdog/hooks/fish-shells.toml"
