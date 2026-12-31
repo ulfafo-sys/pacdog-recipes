@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --disable-asciidoc --disable-ssh-token
+make
+make DESTDIR="$PKGDIR" install
