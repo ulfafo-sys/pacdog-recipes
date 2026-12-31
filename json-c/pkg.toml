@@ -1,0 +1,11 @@
+name     = "json-c"
+version  = "0.19"
+release  = 1
+summary  = "JSON for C programs"
+url      = "https://github.com/json-c/json-c"
+license  = ["MIT"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://s3.amazonaws.com/json-c_releases/releases/json-c-{version}.tar.gz"
+sha256 = "37ad0249902e301bd9052bf712e511fcc6acff4ecaad4b5900aad9ce564e26de"
