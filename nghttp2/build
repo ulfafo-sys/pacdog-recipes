@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --enable-lib-only
+make
+make DESTDIR="$PKGDIR" install

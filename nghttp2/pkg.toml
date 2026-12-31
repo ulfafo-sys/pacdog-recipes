@@ -1,0 +1,15 @@
+name    = "nghttp2"
+version = "1.72.0"
+release = 1
+summary = "HTTP/2 library"
+url     = "https://nghttp2.org"
+license = ["MIT"]
+
+[[source]]
+url    = "https://github.com/nghttp2/nghttp2/releases/download/v{version}/nghttp2-{version}.tar.xz"
+sha256 = "19c0d906518f5bdd83d15a682380c5feada51af719ba80060d0d8b770ee7ef6e"
+
+[update]
+source = "github"
+repo   = "nghttp2/nghttp2"
+prefix = "v"
