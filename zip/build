@@ -1,0 +1,6 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+make -f unix/Makefile generic CC="gcc -std=gnu89"
+make -f unix/Makefile prefix="$PKGDIR/usr" MANDIR="$PKGDIR/usr/share/man/man1" install
