@@ -1,0 +1,23 @@
+# shadow, sudo, polkit and systemd use it. Without the man pages, which need DocBook 5.
+name     = "linux-pam"
+version  = "1.7.4"
+release  = 1
+summary  = "Decides how logins are checked"
+url      = "https://github.com/linux-pam/linux-pam"
+license  = ["BSD-3-Clause OR GPL-2.0-or-later"]
+deps     = ["libxcrypt"]
+makedeps = ["bison", "flex", "meson", "ninja", "pkgconf", "python"]
+backup   = ["etc/environment", "etc/pam.d/other", "etc/pam.d/system-account", "etc/pam.d/system-auth", "etc/pam.d/system-password", "etc/pam.d/system-session", "etc/security/access.conf", "etc/security/faillock.conf", "etc/security/group.conf", "etc/security/limits.conf", "etc/security/namespace.conf", "etc/security/pam_env.conf", "etc/security/pwhistory.conf", "etc/security/time.conf"]
+
+[[source]]
+url    = "https://github.com/linux-pam/linux-pam/releases/download/v{version}/Linux-PAM-{version}.tar.xz"
+sha256 = "c343f85891c6fbdd039599612a63144a4c6ebc1b74cad7cfd1e49315d67c0ab2"
+sig    = "https://github.com/linux-pam/linux-pam/releases/download/v{version}/Linux-PAM-{version}.tar.xz.asc"
+
+[perms]
+"usr/sbin/unix_chkpwd" = { mode = "4755" }
+
+[update]
+source = "github"
+repo   = "linux-pam/linux-pam"
+prefix = "v"
