@@ -1,0 +1,11 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+autoreconf -fi -I /usr/share/gettext/m4
+UDEV_RULES_PATH=/usr/lib/udev/rules.d MOUNT_FUSE_PATH=/usr/sbin INIT_D_PATH=/etc/init.d \
+    ./configure --prefix=/usr --disable-static --disable-example
+make
+make DESTDIR="$PKGDIR" install
+# /etc/fuse.conf is optional, and systemd makes the device.
+rm -rf "$PKGDIR"/{dev,etc}

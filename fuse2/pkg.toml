@@ -1,0 +1,15 @@
+name     = "fuse2"
+version  = "2.9.9"
+release  = 1
+summary  = "Older version of fuse, for AppImages"
+url      = "https://github.com/libfuse/libfuse"
+license  = ["GPL-2.0-only"]
+makedeps = ["autoconf", "automake", "gettext", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/libfuse/libfuse/releases/download/fuse-{version}/fuse-{version}.tar.gz"
+sha256 = "d0e69d5d608cc22ff4843791ad097f554dd32540ddc9bed7638cc6fea7c1b4b5"
+sig    = "https://github.com/libfuse/libfuse/releases/download/fuse-{version}/fuse-{version}.tar.gz.asc"
+
+[perms]
+"usr/bin/fusermount" = { mode = "4755" }
