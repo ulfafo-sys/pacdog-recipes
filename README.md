@@ -1,7 +1,7 @@
 # Recipes for pacdog
 
-Linux From Scratch (systemd) and parts of Beyond Linux From Scratch, one recipe per package. These have
-hardly any files of their own and pull in the rest:
+Linux From Scratch (systemd), parts of Beyond Linux From Scratch, and other programs such as Neovim,
+Flatpak and QEMU, one recipe per package. These have hardly any files of their own and pull in the rest:
 
 | Package | What you get |
 |---|---|
@@ -10,7 +10,8 @@ hardly any files of their own and pull in the rest:
 | `hyprland-desktop` | Hyprland with sound, screen sharing, file dialogs, a terminal and a launcher |
 
 The tag `lfs-13.1` marks the exact versions from the 13.1 book. After that, versions follow the
-development books of LFS and BLFS, and the kernel follows the newest stable release.
+development books of LFS and BLFS, and the kernel follows the newest stable release. What isn't in the
+books follows upstream's releases.
 
 One directory per package:
 
@@ -83,6 +84,12 @@ option. `make` runs in parallel by itself. Libraries go to `/usr/lib`, programs 
   them on. Sound is different: PipeWire starts with every login.
 - **Some versions go together:** `nss` and `ca-certificates`, `git` and its man pages, the `vulkan-*` and
   `spirv-*` packages, and everything from Hyprland.
+- **The GStreamer packages** (`gstreamer`, `gst-plugins-*`, `gst-libav`) also need the same version, and
+  `yt-dlp` asks for one exact version of its YouTube scripts. Its build stops if they don't match.
+- **If a source from gitlab.freedesktop.org fails its checksum,** the server may just have packed it
+  again, with other compression or another folder name. Compare the contents with an older copy, or the
+  output of `git get-tar-commit-id` with the release's tag, before changing the checksum.
+- **There is no separate `libtinfo`.** `libncursesw` includes it, so change `-ltinfo` to `-lncursesw`.
 - **Two packages are called slang.** `slang` is the S-Lang library, `shader-slang` the shader compiler
   kitty is built with. The second one lives in `/usr/lib/shader-slang`.
 - **Mesa provides OpenGL by itself,** without libglvnd. If a program looks for `libOpenGL` or
