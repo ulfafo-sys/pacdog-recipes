@@ -1,0 +1,22 @@
+name     = "scrcpy"
+version  = "5.2"
+release  = 1
+summary  = "Shows and controls an Android phone"
+url      = "https://github.com/Genymobile/scrcpy"
+license  = ["Apache-2.0"]
+deps     = ["android-tools", "ffmpeg", "libusb", "sdl3"]
+makedeps = ["meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/Genymobile/scrcpy/archive/v{version}/scrcpy-{version}.tar.gz"
+sha256 = "c920f5d70b2eec242cf8f227e68ad01a8e75e2e7328ee579940d937986f2ff34"
+
+[[source]]
+url    = "https://github.com/Genymobile/scrcpy/releases/download/v{version}/scrcpy-server-v{version}"
+sha256 = "24c077cb675b72adfa759e9d46a561585201a999fba172e196de85c71aae7e56"
+extract = false
+
+[update]
+source = "github"
+repo   = "Genymobile/scrcpy"
+prefix = "v"

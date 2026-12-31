@@ -1,0 +1,7 @@
+#!/bin/bash
+# With prebuilt_server, nothing is compiled for the phone: that part comes ready-made from the same project.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D compile_server=true \
+    -D prebuilt_server="$PWD/../scrcpy-server-v$VERSION"
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+test -s "$PKGDIR/usr/share/scrcpy/scrcpy-server"
