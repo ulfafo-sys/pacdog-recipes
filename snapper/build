@@ -1,0 +1,13 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# ncursesw includes tinfo here.
+sed -i 's/-ltinfo/-lncursesw/' client/utils/Makefile.am
+autoreconf -fi
+./configure --prefix=/usr --disable-static --with-conf=/etc/conf.d \
+    --with-pam-security=/usr/lib/security --disable-ext4 --disable-lvm --disable-zypp
+make
+make DESTDIR="$PKGDIR" install
+install -Dm644 data/sysconfig.snapper "$PKGDIR/etc/conf.d/snapper"
+rm -rf "$PKGDIR/usr/lib/snapper/testsuite"

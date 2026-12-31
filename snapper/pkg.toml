@@ -1,0 +1,20 @@
+# To start: snapper -c root create-config /. Then systemctl enable --now snapper-timeline.timer
+# snapper-cleanup.timer for regular snapshots. The patches are Arch's, for the paths.
+name     = "snapper"
+version  = "0.13.2"
+release  = 1
+summary  = "Takes and compares btrfs snapshots"
+url      = "http://snapper.io"
+license  = ["GPL-2.0-only"]
+deps     = ["acl", "boost", "btrfs-progs", "dbus", "e2fsprogs", "json-c", "libxml2", "linux-pam", "ncurses", "openssl", "systemd", "util-linux", "zlib"]
+makedeps = ["autoconf", "automake", "docbook", "gettext", "libtool", "libxslt", "pkgconf"]
+backup   = ["etc/conf.d/snapper"]
+
+[[source]]
+url    = "https://github.com/openSUSE/snapper/archive/v{version}/snapper-{version}.tar.gz"
+sha256 = "6cd92e2597c35801e4ad9e2b62713db42d8884ef0d9c75d522bca3fbd78b1821"
+
+[update]
+source = "github"
+repo   = "openSUSE/snapper"
+prefix = "v"
