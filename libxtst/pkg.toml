@@ -1,0 +1,18 @@
+name     = "libxtst"
+version  = "1.2.6"
+release  = 1
+summary  = "X test extension"
+url      = "https://www.x.org"
+license  = ["MIT"]
+deps     = ["libx11", "libxext", "libxi"]
+makedeps = ["pkgconf", "util-macros", "xorgproto"]
+
+[[source]]
+url    = "https://www.x.org/pub/individual/lib/libXtst-{version}.tar.xz"
+sha256 = "f94f0b37c07d80d877f3eda2c2405cc7e62aa9842f6310354aa349e3d66a4fe5"
+sig    = "https://www.x.org/pub/individual/lib/libXtst-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://www.x.org/pub/individual/lib/"
+regex  = 'libXtst-(\d[\d.]*)\.tar\.xz'
