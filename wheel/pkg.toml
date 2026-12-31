@@ -1,6 +1,6 @@
 name     = "wheel"
 version  = "0.48.0"
-release  = 1
+release  = 2
 summary  = "Python wheel files"
 url      = "https://wheel.readthedocs.io"
 license  = ["MIT"]
