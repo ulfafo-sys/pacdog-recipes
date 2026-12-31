@@ -1,5 +1,5 @@
 name     = "man-db"
-version  = "2.13.1"
+version  = "2.13.3"
 release  = 1
 summary  = "Shows manual pages"
 url      = "https://man-db.nongnu.org"
@@ -11,7 +11,7 @@ backup   = ["etc/man_db.conf"]
 [[source]]
 url    = "https://download.savannah.gnu.org/releases/man-db/man-db-{version}.tar.xz"
 sig    = "https://download.savannah.gnu.org/releases/man-db/man-db-{version}.tar.xz.asc"
-sha256 = "8afebb6f7eb6bb8542929458841f5c7e6f240e30c86358c1fbcefbea076c87d9"
+sha256 = "7c10ac705433c740af91264fc29eee471090ead63a408541ab9736284a8c9deb"
 
 [options.tests]
 
