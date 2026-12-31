@@ -1,0 +1,15 @@
+name    = "libndp"
+version = "1.9"
+release = 1
+summary = "IPv6 neighbor discovery"
+url     = "http://libndp.org"
+license = ["LGPL-2.1-or-later"]
+
+[[source]]
+url    = "http://libndp.org/files/libndp-{version}.tar.gz"
+sha256 = "a8ab214e01dc3a9b615276905395637f391298c84d77651f0cbf0b1082dd2dd4"
+
+[update]
+source = "regex"
+url    = "http://libndp.org/files/"
+regex  = 'libndp-(\d[\d.]*)\.tar\.gz'
