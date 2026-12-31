@@ -1,0 +1,9 @@
+#!/bin/bash
+options=(NO_RUST=1 NO_TCLTK=1 NO_INSTALL_HARDLINKS=1 perllibdir="$(perl -MConfig -e 'print $Config{sitelib}')")
+./configure --prefix=/usr --with-gitconfig=/etc/gitconfig --with-python=python3 --with-libpcre2
+make "${options[@]}"
+make "${options[@]}" DESTDIR="$PKGDIR" install
+mkdir -p "$PKGDIR/usr/share/man"
+cp -r ../man[1-9] "$PKGDIR/usr/share/man"
+install -Dm644 contrib/completion/git-completion.bash "$PKGDIR/usr/share/bash-completion/completions/git"
+install -Dm644 contrib/completion/git-prompt.sh -t "$PKGDIR/usr/share/git"
