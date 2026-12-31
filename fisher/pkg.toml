@@ -1,0 +1,15 @@
+name    = "fisher"
+version = "5.0.0"
+release = 1
+summary = "Installs plugins for fish"
+url     = "https://github.com/jorgebucaran/fisher"
+license = ["MIT"]
+deps    = ["curl", "fish"]
+
+[[source]]
+url    = "https://github.com/jorgebucaran/fisher/archive/{version}/fisher-{version}.tar.gz"
+sha256 = "a58f93c34629bc0e456be5ca2fad6d059dbe3ff1d9035536325e827945f8a968"
+
+[update]
+source = "github"
+repo   = "jorgebucaran/fisher"
