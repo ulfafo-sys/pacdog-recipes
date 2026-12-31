@@ -1,0 +1,19 @@
+# Upstream's version has dashes, so change the URL as well when bumping it.
+name     = "re2"
+version  = "2026.12.08"
+release  = 1
+summary  = "Regular expressions that are never slow"
+url      = "https://github.com/google/re2"
+license  = ["BSD-3-Clause"]
+deps     = ["abseil-cpp"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/google/re2/releases/download/2026-12-08/re2-2026-12-08.tar.gz"
+sha256 = "d1f900f69d85bf46f5c3245b447d19f1830cc0d965bc8a5554545489d5244e0e"
+
+[update]
+source       = "github"
+repo         = "google/re2"
+from_pattern = '(\d+)-(\d+)-(\d+)'
+to_pattern   = '\1.\2.\3'
