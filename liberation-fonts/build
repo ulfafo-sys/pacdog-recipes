@@ -1,0 +1,2 @@
+#!/bin/bash
+install -Dm644 *.ttf -t "$PKGDIR/usr/share/fonts/liberation"

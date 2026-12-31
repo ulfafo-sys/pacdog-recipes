@@ -1,0 +1,10 @@
+name    = "liberation-fonts"
+version = "2.1.5"
+release = 1
+summary = "Fonts as wide as Arial, Times New Roman and Courier New"
+url     = "https://github.com/liberationfonts/liberation-fonts"
+license = ["OFL-1.1"]
+
+[[source]]
+url    = "https://github.com/liberationfonts/liberation-fonts/files/7261482/liberation-fonts-ttf-{version}.tar.gz"
+sha256 = "7191c669bf38899f73a2094ed00f7b800553364f90e2637010a69c0e268f25d0"
