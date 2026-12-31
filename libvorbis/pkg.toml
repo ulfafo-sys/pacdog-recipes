@@ -1,0 +1,18 @@
+name     = "libvorbis"
+version  = "1.3.7"
+release  = 1
+summary  = "Vorbis sound"
+url      = "https://xiph.org/vorbis/"
+license  = ["BSD-3-Clause"]
+deps     = ["libogg"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://downloads.xiph.org/releases/vorbis/libvorbis-{version}.tar.xz"
+sha256 = "b33cc4934322bcbf6efcbacf49e3ca01aadbea4114ec9589d1b1e9d20f72954b"
+sig    = "https://downloads.xiph.org/releases/vorbis/libvorbis-{version}.tar.xz.asc"
+
+[update]
+source = "regex"
+url    = "https://downloads.xiph.org/releases/vorbis/"
+regex  = 'libvorbis-(\d[\d.]*)\.tar\.xz'
