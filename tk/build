@@ -1,0 +1,11 @@
+#!/bin/bash
+source=$PWD
+cd unix
+# Like in tcl, the scripts go to /usr/lib/tk9.0 instead of the end of the library.
+./configure --prefix=/usr --mandir=/usr/share/man --with-tcl=/usr/lib --disable-rpath --disable-xss \
+    --disable-zipfs
+make
+sed -e "s|$source/unix|/usr/lib|" -e "s|$source|/usr/include|" -i tkConfig.sh
+make DESTDIR="$PKGDIR" install install-private-headers
+chmod 644 "$PKGDIR/usr/lib/libtkstub.a"
+ln -s wish9.0 "$PKGDIR/usr/bin/wish"
