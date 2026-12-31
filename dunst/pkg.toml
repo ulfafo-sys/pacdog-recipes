@@ -5,7 +5,7 @@ release  = 1
 summary  = "Shows notifications"
 url      = "https://dunst-project.org"
 license  = ["BSD-3-Clause"]
-deps     = ["cairo", "dbus", "gdk-pixbuf", "glib2", "libnotify", "pango", "wayland"]
+deps     = ["cairo", "dbus", "gdk-pixbuf", "glib2", "harfbuzz", "libnotify", "pango", "wayland"]
 makedeps = ["perl", "pkgconf", "systemd", "wayland-protocols"]
 backup   = ["etc/xdg/dunst/dunstrc"]
 
