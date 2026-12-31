@@ -1,0 +1,19 @@
+# All qt6 packages have to have the same version.
+name     = "qt6-base"
+version  = "6.12.1"
+release  = 1
+summary  = "Windows, networking and everything else that Qt programs start from"
+url      = "https://www.qt.io"
+license  = ["LGPL-3.0-only", "GPL-3.0-only"]
+deps     = ["brotli", "dbus", "double-conversion", "fontconfig", "freetype2", "glib2", "harfbuzz", "icu", "libdrm", "libinput", "libjpeg-turbo", "libpng", "libx11", "libxcb", "libxkbcommon", "mesa", "mtdev", "openssl", "pcre2", "shared-mime-info", "sqlite", "systemd", "wayland", "xcb-util", "xcb-util-cursor", "xcb-util-image", "xcb-util-keysyms", "xcb-util-renderutil", "xcb-util-wm", "zlib", "zstd"]
+makedeps = ["cmake", "ninja", "perl", "pkgconf", "python", "vulkan-headers", "wayland-protocols", "xorgproto"]
+
+[[source]]
+url    = "https://download.qt.io/official_releases/qt/{major_minor}/{version}/submodules/qtbase-everywhere-src-{version}.tar.xz"
+sha256 = "cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53"
+
+[update]
+source = "github"
+repo   = "qt/qtbase"
+prefix = "v"
+ignore = ["alpha", "beta", "rc"]

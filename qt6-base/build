@@ -1,0 +1,16 @@
+#!/bin/bash
+# The book puts Qt into /opt. Here only its internal programs have a directory of their own.
+cmake -B build -S . -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D QT_GENERATE_SBOM=OFF -D INSTALL_ARCHDATADIR=lib/qt6 -D INSTALL_BINDIR=lib/qt6/bin \
+    -D INSTALL_DATADIR=share/qt6 -D INSTALL_DOCDIR=share/doc/qt6 \
+    -D INSTALL_EXAMPLESDIR=share/doc/qt6/examples -D INSTALL_INCLUDEDIR=include/qt6 \
+    -D INSTALL_LIBEXECDIR=lib/qt6 -D INSTALL_MKSPECSDIR=lib/qt6/mkspecs \
+    -D INSTALL_PUBLICBINDIR=bin -D INSTALL_SYSCONFDIR=/etc/xdg -D QT_BUILD_EXAMPLES=OFF \
+    -D QT_BUILD_TESTS=OFF -D FEATURE_cups=OFF -D FEATURE_dbus_linked=ON -D FEATURE_gssapi=OFF \
+    -D FEATURE_gtk3=OFF -D FEATURE_journald=ON -D FEATURE_libproxy=OFF \
+    -D FEATURE_mimetype_database=OFF -D FEATURE_openssl_linked=ON -D FEATURE_sql_mysql=OFF \
+    -D FEATURE_sql_odbc=OFF -D FEATURE_sql_psql=OFF -D FEATURE_system_doubleconversion=ON \
+    -D FEATURE_system_harfbuzz=ON -D FEATURE_system_pcre2=ON -D FEATURE_system_sqlite=ON \
+    -D FEATURE_tslib=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
