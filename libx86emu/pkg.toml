@@ -1,0 +1,15 @@
+name     = "libx86emu"
+version  = "3.7"
+release  = 1
+summary  = "Runs old BIOS code"
+url      = "https://github.com/wfeldt/libx86emu"
+license  = ["HPND"]
+makedeps = ["perl"]
+
+[[source]]
+url    = "https://github.com/wfeldt/libx86emu/archive/{version}/libx86emu-{version}.tar.gz"
+sha256 = "03754aede79530baa0e862e1aad5527e9c1bd3371736b1ab5a2bc769e4a3d680"
+
+[update]
+source = "github"
+repo   = "wfeldt/libx86emu"

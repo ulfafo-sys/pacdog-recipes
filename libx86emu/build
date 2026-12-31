@@ -1,0 +1,5 @@
+#!/bin/bash
+echo "$VERSION" > VERSION
+touch changelog
+make LIBDIR=/usr/lib GIT2LOG=true CFLAGS="$CFLAGS -fPIC -fvisibility=hidden"
+make LIBDIR=/usr/lib GIT2LOG=true DESTDIR="$PKGDIR" install
