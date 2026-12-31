@@ -1,0 +1,18 @@
+name     = "btrfs-progs"
+version  = "7.3"
+release  = 1
+summary  = "Makes, checks and repairs btrfs file systems"
+url      = "https://btrfs.readthedocs.io"
+license  = ["GPL-2.0-only"]
+deps     = ["e2fsprogs", "lzo", "systemd", "util-linux", "zlib", "zstd"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://www.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v{version}.tar.xz"
+sha256 = "d37b63403d25fe025704c758e6a3da0979ae50c30c5f02aa78e4410e7b346e3a"
+sig    = "https://www.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v{version}.tar.sign"
+
+[update]
+source = "regex"
+url    = "https://www.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/"
+regex  = 'btrfs-progs-v(\d[\d.]*)\.tar\.xz'
