@@ -1,0 +1,16 @@
+name     = "vcs-versioning"
+version  = "2.6.0"
+release  = 1
+summary  = "Finds the version in git, for setuptools-scm"
+url      = "https://github.com/pypa/setuptools-scm"
+license  = ["MIT"]
+deps     = ["packaging", "python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://files.pythonhosted.org/packages/source/v/vcs-versioning/vcs_versioning-{version}.tar.gz"
+sha256 = "22e9159288e2d8bca2fa6f6c31c34c9c66aec157f60e9e526f5d160d2516d60f"
+
+[update]
+source  = "pypi"
+package = "vcs-versioning"
