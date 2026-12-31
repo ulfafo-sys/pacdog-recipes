@@ -1,0 +1,17 @@
+name     = "hyprwire"
+version  = "0.3.1"
+release  = 1
+summary  = "Lets Hyprland programs talk to each other"
+url      = "https://hypr.land"
+license  = ["BSD-3-Clause"]
+deps     = ["hyprutils", "libffi", "pugixml"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/hyprwm/hyprwire/archive/v{version}/hyprwire-{version}.tar.gz"
+sha256 = "92a673d40ae6a7d66fbcd0a34ec071e026e17eaeeb0040c3375e4b2a80dba737"
+
+[update]
+source = "github"
+repo   = "hyprwm/hyprwire"
+prefix = "v"
