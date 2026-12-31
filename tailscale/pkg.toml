@@ -1,0 +1,20 @@
+# To use it: systemctl enable --now tailscaled, then tailscale up.
+name     = "tailscale"
+version  = "1.106.6"
+release  = 1
+summary  = "Private network between your own devices"
+url      = "https://tailscale.com"
+license  = ["BSD-3-Clause"]
+deps     = ["iptables"]
+makedeps = ["go"]
+backup   = ["etc/default/tailscaled"]
+modules  = "go.modules"
+
+[[source]]
+url    = "https://github.com/tailscale/tailscale/archive/v{version}/tailscale-{version}.tar.gz"
+sha256 = "cf9175a76c7167d0bd11d95b084cd896925ed04c48536df7031004345362e18d"
+
+[update]
+source = "github"
+repo   = "tailscale/tailscale"
+prefix = "v"

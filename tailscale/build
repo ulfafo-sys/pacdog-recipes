@@ -1,0 +1,15 @@
+#!/bin/bash
+for program in tailscale tailscaled; do
+    go build -tags xversion -o "$program" -ldflags="-s \
+        -X tailscale.com/version.longStamp=$VERSION \
+        -X tailscale.com/version.shortStamp=$VERSION" "./cmd/$program"
+done
+install -Dm755 tailscale -t "$PKGDIR/usr/bin"
+install -Dm755 tailscaled -t "$PKGDIR/usr/sbin"
+install -Dm644 cmd/tailscaled/tailscaled.service -t "$PKGDIR/usr/lib/systemd/system"
+install -Dm644 cmd/tailscaled/tailscaled.defaults "$PKGDIR/etc/default/tailscaled"
+for shell in bash:bash-completion/completions/tailscale fish:fish/vendor_completions.d/tailscale.fish \
+    zsh:zsh/site-functions/_tailscale; do
+    ./tailscale completion "${shell%%:*}" |
+        install -Dm644 /dev/stdin "$PKGDIR/usr/share/${shell#*:}"
+done
