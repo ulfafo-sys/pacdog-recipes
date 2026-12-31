@@ -1,0 +1,18 @@
+name     = "qt6-declarative"
+version  = "6.12.1"
+release  = 1
+summary  = "QML, the language for user interfaces in Qt"
+url      = "https://www.qt.io"
+license  = ["LGPL-3.0-only", "GPL-3.0-only"]
+deps     = ["qt6-base"]
+makedeps = ["cmake", "ninja", "pkgconf", "python", "qt6-shadertools", "qt6-svg", "vulkan-headers"]
+
+[[source]]
+url    = "https://download.qt.io/official_releases/qt/{major_minor}/{version}/submodules/qtdeclarative-everywhere-src-{version}.tar.xz"
+sha256 = "91853e52d7ba958bfd85ea46b5efcf4a3b28b02e7bcd0e7c97a7b797ed6d1ecc"
+
+[update]
+source = "github"
+repo   = "qt/qtdeclarative"
+prefix = "v"
+ignore = ["alpha", "beta", "rc"]
