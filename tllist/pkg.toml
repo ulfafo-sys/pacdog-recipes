@@ -1,0 +1,17 @@
+name     = "tllist"
+version  = "1.1.0"
+release  = 1
+summary  = "Lists for C"
+url      = "https://codeberg.org/dnkl/tllist"
+license  = ["MIT"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://codeberg.org/dnkl/tllist/archive/{version}.tar.gz"
+name   = "tllist-{version}.tar.gz"
+sha256 = "0e7b7094a02550dd80b7243bcffc3671550b0f1d8ba625e4dff52517827d5d23"
+
+[update]
+source = "regex"
+url    = "https://codeberg.org/dnkl/tllist/archive/"
+regex  = '(\d[\d.]*)\.tar\.gz'
