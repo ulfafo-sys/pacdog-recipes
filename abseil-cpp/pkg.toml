@@ -1,0 +1,16 @@
+name     = "abseil-cpp"
+version  = "20260817.0"
+release  = 1
+summary  = "C++ building blocks from Google"
+url      = "https://abseil.io"
+license  = ["Apache-2.0"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/abseil/abseil-cpp/releases/download/{version}/abseil-cpp-{version}.tar.gz"
+sha256 = "f7e05179df39c45434cad433f5783840bb3788ef322976f9138bc6b72b3a107d"
+
+[update]
+source = "github"
+repo   = "abseil/abseil-cpp"
+ignore = ["rc"]
