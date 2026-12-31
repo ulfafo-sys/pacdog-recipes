@@ -1,0 +1,13 @@
+# Newer versions are part of nvme-cli.
+name     = "libnvme"
+version  = "1.17.1"
+release  = 1
+summary  = "Talks to NVMe disks"
+url      = "https://github.com/linux-nvme/libnvme"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["json-c", "keyutils", "openssl"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/linux-nvme/libnvme/archive/v{version}/libnvme-{version}.tar.gz"
+sha256 = "4e935f8d23df7f4a77eec1d84b200ea862c051fc08c6981316d73b882e9689c2"
