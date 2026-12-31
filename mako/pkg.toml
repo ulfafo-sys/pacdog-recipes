@@ -1,0 +1,16 @@
+name     = "mako"
+version  = "1.4.3"
+release  = 1
+summary  = "Templates for Python"
+url      = "https://www.makotemplates.org"
+license  = ["MIT"]
+deps     = ["markupsafe", "python"]
+makedeps = ["packaging", "setuptools", "wheel"]
+
+[[source]]
+url    = "https://files.pythonhosted.org/packages/source/m/mako/mako-{version}.tar.gz"
+sha256 = "cd6537fe88d5fec315c55c2f8529bc4ce7a9a352ad7db3eeaa6a66e2dd4ec37a"
+
+[update]
+source  = "pypi"
+package = "mako"
