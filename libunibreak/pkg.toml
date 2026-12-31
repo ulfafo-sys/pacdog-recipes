@@ -1,0 +1,10 @@
+name    = "libunibreak"
+version = "7.0"
+release = 1
+summary = "Finds where a line of text may break"
+url     = "https://github.com/adah1972/libunibreak"
+license = ["Zlib"]
+
+[[source]]
+url    = "https://github.com/adah1972/libunibreak/releases/download/libunibreak_7_0/libunibreak-{version}.tar.gz"
+sha256 = "8c9a6e121736cd0d5c890ae3ae96f3f4010a19aa040f1dbded833a62a87717d3"
