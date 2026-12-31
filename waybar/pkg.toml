@@ -5,7 +5,7 @@ release  = 1
 summary  = "Bar for Hyprland and others"
 url      = "https://github.com/Alexays/Waybar"
 license  = ["MIT"]
-deps     = ["fmt", "glib2", "glibmm", "gtk-layer-shell", "gtk3", "gtkmm3", "jsoncpp", "libevdev", "libinput", "libnl", "libsigc++", "libxkbcommon", "playerctl", "spdlog", "systemd", "upower", "wayland", "wireplumber"]
+deps     = ["atkmm", "cairo", "cairomm", "fmt", "glib2", "glibmm", "gtk-layer-shell", "gtk3", "gtkmm3", "jsoncpp", "libevdev", "libinput", "libnl", "libsigc++", "libxkbcommon", "pango", "pangomm", "pipewire", "playerctl", "spdlog", "systemd", "upower", "wayland", "wireplumber"]
 makedeps = ["cmake", "meson", "ninja", "pkgconf", "python", "scdoc", "wayland-protocols"]
 
 [[source]]
