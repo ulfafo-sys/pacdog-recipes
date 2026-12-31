@@ -1,0 +1,15 @@
+name    = "poetry-core"
+version = "2.5.0"
+release = 1
+summary = "Builds Python packages made with Poetry"
+url     = "https://github.com/python-poetry/poetry-core"
+license = ["MIT"]
+deps    = ["python"]
+
+[[source]]
+url    = "https://files.pythonhosted.org/packages/source/p/poetry-core/poetry_core-{version}.tar.gz"
+sha256 = "81d04c9253b19d0604718268d781867c8f7b2128e5b25bbf1e84141eec6b89c4"
+
+[update]
+source  = "pypi"
+package = "poetry-core"
