@@ -1,0 +1,12 @@
+# gtkmm 3 needs version 2. Version 3 is a different library.
+name     = "libsigc++"
+version  = "2.12.1"
+release  = 1
+summary  = "Callbacks for C++ programs"
+url      = "https://libsigcplusplus.github.io/libsigcplusplus/"
+license  = ["LGPL-2.1-or-later"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/libsigc++/{major_minor}/libsigc++-{version}.tar.xz"
+sha256 = "a9dbee323351d109b7aee074a9cb89ca3e7bcf8ad8edef1851f4cf359bd50843"
