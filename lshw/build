@@ -1,0 +1,5 @@
+#!/bin/bash
+make VERSION="$VERSION" SBINDIR=/usr/sbin
+make VERSION="$VERSION" SBINDIR=/usr/sbin DESTDIR="$PKGDIR" install
+# These are in hwdata.
+rm -f "$PKGDIR"/usr/share/lshw/{pci,usb}.ids "$PKGDIR"/usr/share/hwdata/{pci,usb}.ids
