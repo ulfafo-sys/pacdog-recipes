@@ -1,0 +1,16 @@
+name    = "dosfstools"
+version = "4.2"
+release = 1
+summary = "Makes and checks FAT file systems, such as the EFI partition"
+url     = "https://github.com/dosfstools/dosfstools"
+license = ["GPL-3.0-or-later"]
+
+[[source]]
+url    = "https://github.com/dosfstools/dosfstools/releases/download/v{version}/dosfstools-{version}.tar.gz"
+sha256 = "64926eebf90092dca21b14259a5301b7b98e7b1943e8a201c7d726084809b527"
+sig    = "https://github.com/dosfstools/dosfstools/releases/download/v{version}/dosfstools-{version}.tar.gz.sig"
+
+[update]
+source = "github"
+repo   = "dosfstools/dosfstools"
+prefix = "v"
