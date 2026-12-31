@@ -1,0 +1,19 @@
+name     = "foot"
+version  = "1.29.0"
+release  = 1
+summary  = "Terminal for Wayland"
+url      = "https://codeberg.org/dnkl/foot"
+license  = ["MIT"]
+deps     = ["fcft", "fontconfig", "libxkbcommon", "pixman", "utf8proc", "wayland"]
+makedeps = ["meson", "ncurses", "ninja", "pkgconf", "python", "scdoc", "tllist", "wayland-protocols"]
+backup   = ["etc/xdg/foot/foot.ini"]
+
+[[source]]
+url    = "https://codeberg.org/dnkl/foot/releases/download/{version}/foot-{version}.tar.gz"
+sha256 = "492c4017de59ccd6a49601e4b706274d24359a8e7b9afe3d70a0ec089f9b2fa0"
+sig    = "https://codeberg.org/dnkl/foot/releases/download/{version}/foot-{version}.tar.gz.sig"
+
+[update]
+source = "regex"
+url    = "https://codeberg.org/dnkl/foot/releases/download/1.29.0/"
+regex  = 'foot-(\d[\d.]*)\.tar\.gz'
