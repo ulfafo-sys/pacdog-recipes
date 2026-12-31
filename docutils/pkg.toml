@@ -1,0 +1,16 @@
+name     = "docutils"
+version  = "0.23.2"
+release  = 1
+summary  = "Turns reStructuredText into man pages and HTML"
+url      = "https://docutils.sourceforge.io"
+license  = ["BSD-2-Clause"]
+deps     = ["python"]
+makedeps = ["flit-core", "packaging", "wheel"]
+
+[[source]]
+url    = "https://files.pythonhosted.org/packages/source/d/docutils/docutils-{version}.tar.gz"
+sha256 = "fec9e0c783ddf63dd47727924e28382f5ba2ceae089eb68f150781cd8c4a8bee"
+
+[update]
+source  = "pypi"
+package = "docutils"
