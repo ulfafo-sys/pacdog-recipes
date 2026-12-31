@@ -4,7 +4,7 @@ release  = 1
 summary  = "Writes MP3"
 url      = "https://lame.sourceforge.io"
 license  = ["LGPL-2.0-or-later"]
-deps     = ["mpg123"]
+deps     = ["mpg123", "ncurses"]
 makedeps = ["nasm", "pkgconf"]
 
 [[source]]
