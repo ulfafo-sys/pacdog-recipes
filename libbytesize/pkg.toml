@@ -1,0 +1,16 @@
+name     = "libbytesize"
+version  = "2.12"
+release  = 1
+summary  = "Calculates with sizes like 2 GiB"
+url      = "https://github.com/storaged-project/libbytesize"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["gmp", "mpfr", "pcre2"]
+makedeps = ["gettext", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/storaged-project/libbytesize/releases/download/{version}/libbytesize-{version}.tar.gz"
+sha256 = "8356bac2cafd2f31f39bf1ad373cef8448cab08b817aeaee5c526d54e81c3c5a"
+
+[update]
+source = "github"
+repo   = "storaged-project/libbytesize"

@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --without-gtk-doc --without-python3 --without-tools
+make
+make DESTDIR="$PKGDIR" install
