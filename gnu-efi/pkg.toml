@@ -1,0 +1,14 @@
+name    = "gnu-efi"
+version = "4.0.4"
+release = 1
+summary = "Builds programs that start before the system"
+url     = "https://github.com/ncroxon/gnu-efi"
+license = ["BSD-2-Clause"]
+
+[[source]]
+url    = "https://github.com/ncroxon/gnu-efi/archive/{version}/gnu-efi-{version}.tar.gz"
+sha256 = "40b61e842a4efcbf80f3e53b2f220c044e8cfe46eb4dd6396c83b751240b1c0d"
+
+[update]
+source = "github"
+repo   = "ncroxon/gnu-efi"

@@ -1,0 +1,6 @@
+#!/bin/bash
+sed -i 's/-Werror//g' Make.defaults
+# The usual options are for normal programs.
+unset CFLAGS CPPFLAGS LDFLAGS
+make PREFIX=/usr
+make PREFIX=/usr INSTALLROOT="$PKGDIR" install
