@@ -1,0 +1,15 @@
+name    = "sl"
+version = "5.05"
+release = 1
+summary = "Steam locomotive, for when you mistype ls"
+url     = "https://github.com/eyJhb/sl"
+license = ["sl"]
+deps    = ["ncurses"]
+
+[[source]]
+url    = "https://github.com/eyJhb/sl/archive/{version}/sl-{version}.tar.gz"
+sha256 = "6c941b526e3d01be7f91a3af4ae20a89d1e5d66b3b2d804c80123b1b1be96384"
+
+[update]
+source = "github"
+repo   = "eyJhb/sl"
