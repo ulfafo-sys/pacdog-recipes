@@ -1,0 +1,7 @@
+#!/bin/bash
+sed -i '/"lib64"/s/64//' Modules/GNUInstallDirs.cmake
+./bootstrap --prefix=/usr --parallel="$JOBS" --system-libs --mandir=/share/man \
+    --no-system-jsoncpp --no-system-cppdap --no-system-librhash --docdir="/share/doc/cmake-$VERSION" \
+    -- -D CMAKE_USE_OPENSSL=OFF -D BUILD_CursesDialog=OFF
+make
+make DESTDIR="$PKGDIR" install
