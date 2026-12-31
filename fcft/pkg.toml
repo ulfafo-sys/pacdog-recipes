@@ -1,0 +1,18 @@
+name     = "fcft"
+version  = "3.4.1"
+release  = 1
+summary  = "Loads fonts for foot and fuzzel"
+url      = "https://codeberg.org/dnkl/fcft"
+license  = ["MIT"]
+deps     = ["fontconfig", "freetype2", "harfbuzz", "pixman", "utf8proc"]
+makedeps = ["meson", "ninja", "pkgconf", "python", "scdoc", "tllist"]
+
+[[source]]
+url    = "https://codeberg.org/dnkl/fcft/archive/{version}.tar.gz"
+name   = "fcft-{version}.tar.gz"
+sha256 = "fa3cb16c3e089f6fb2aa014d559a6af8e120651a5f25f48db3a73cbb1dd61bf8"
+
+[update]
+source = "regex"
+url    = "https://codeberg.org/dnkl/fcft/archive/"
+regex  = '(\d[\d.]*)\.tar\.gz'
