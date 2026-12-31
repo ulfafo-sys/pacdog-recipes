@@ -1,5 +1,5 @@
 name    = "shadow"
-version = "4.20.2"
+version = "4.20.4"
 release = 1
 summary = "Users, groups and passwords"
 url     = "https://github.com/shadow-maint/shadow"
@@ -10,7 +10,7 @@ backup  = ["etc/default/useradd", "etc/login.defs"]
 [[source]]
 url    = "https://github.com/shadow-maint/shadow/releases/download/{version}/shadow-{version}.tar.xz"
 sig    = "https://github.com/shadow-maint/shadow/releases/download/{version}/shadow-{version}.tar.xz.asc"
-sha256 = "b89f432b75ae55a2d852b446d0365484795fdf533ab97d550e325fa15594a224"
+sha256 = "639d03cd7821b4086deba50485a1b8041acbb0d1d3c33c20ebd4708e0eeb9bc7"
 
 [perms]
 "usr/bin/chage"     = { mode = "4755" }
