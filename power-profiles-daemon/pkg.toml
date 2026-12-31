@@ -1,0 +1,17 @@
+name     = "power-profiles-daemon"
+version  = "0.30"
+release  = 1
+summary  = "Switches between saving power and speed"
+url      = "https://gitlab.freedesktop.org/upower/power-profiles-daemon"
+license  = ["GPL-3.0-or-later"]
+deps     = ["glib2", "libgudev", "polkit", "systemd", "upower"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/upower/power-profiles-daemon/-/archive/{version}/power-profiles-daemon-{version}.tar.gz"
+sha256 = "90f2c95024861d9f4062abedd514084939224e7a49edd468f001af7260ec8e6c"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "upower/power-profiles-daemon"

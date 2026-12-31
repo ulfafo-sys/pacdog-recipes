@@ -1,0 +1,11 @@
+#!/bin/bash
+# A small replacement for upstream's powerprofilesctl, which needs PyGObject.
+name=org.freedesktop.UPower.PowerProfiles
+path=/org/freedesktop/UPower/PowerProfiles
+case ${1-get} in
+get) busctl get-property $name $path $name ActiveProfile | cut -d '"' -f 2 ;;
+list) busctl --json=short get-property $name $path $name Profiles |
+    grep -o '"Profile":{[^}]*}' | cut -d '"' -f 10 ;;
+set) busctl set-property $name $path $name ActiveProfile s "${2-}" ;;
+*) echo "usage: powerprofilesctl [get|list|set PROFILE]" >&2; exit 2 ;;
+esac
