@@ -1,0 +1,18 @@
+# Only for Wayland. With yt-dlp installed, it also plays videos from the web.
+name     = "mpv"
+version  = "0.42.0"
+release  = 1
+summary  = "Plays video and music"
+url      = "https://mpv.io"
+license  = ["GPL-2.0-or-later"]
+deps     = ["alsa-lib", "curl", "ffmpeg", "lcms2", "libarchive", "libass", "libdisplay-info", "libdrm", "libjpeg-turbo", "libplacebo", "libva", "libx11", "libxfixes", "libxkbcommon", "luajit", "mesa", "pipewire", "vulkan-loader", "wayland", "zlib"]
+makedeps = ["meson", "ninja", "pkgconf", "python", "vulkan-headers", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/mpv-player/mpv/archive/v{version}/mpv-{version}.tar.gz"
+sha256 = "bcfebbfa2b65a6d88dc97ea18117831072373e38b5785a2afb874ed4df5070dd"
+
+[update]
+source = "github"
+repo   = "mpv-player/mpv"
+prefix = "v"
