@@ -1,0 +1,7 @@
+#!/bin/bash
+# Without introspection, meson stops at this loop. The library needs a header from the tests.
+sed -i 's/^\( *foreach driver_test: drivers_tests\)$/\1.keys()/' tests/meson.build
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D doc=false \
+    -D drivers=all -D gtk-examples=false -D installed-tests=false -D introspection=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

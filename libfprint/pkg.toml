@@ -1,0 +1,18 @@
+name     = "libfprint"
+version  = "1.94.100"
+release  = 1
+summary  = "Fingerprint readers"
+url      = "https://fprint.freedesktop.org"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "libgudev", "libgusb", "openssl", "pixman", "systemd"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/libfprint/libfprint/-/archive/v{version}/libfprint-v{version}.tar.bz2"
+sha256 = "ee5d07aa6c0acd8465b5b1b8b9d7bd96d4ce459d4091abc2c2656e876b7cfa52"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "libfprint/libfprint"
+prefix = "v"
