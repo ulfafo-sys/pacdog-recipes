@@ -1,0 +1,17 @@
+# For the console: FONT=ter-132n in /etc/vconsole.conf. The number is the height, b is bold and n normal.
+name     = "terminus-font"
+version  = "4.49.1"
+release  = 1
+summary  = "Clear font for the console and the terminal"
+url      = "https://terminus-font.sourceforge.net"
+license  = ["OFL-1.1"]
+makedeps = ["python"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/project/terminus-font/terminus-font-4.49/terminus-font-{version}.tar.gz"
+sha256 = "d961c1b781627bf417f9b340693d64fc219e0113ad3a3af1a3424c7aa373ef79"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/terminus-font/rss"
+regex  = 'terminus-font-(\d[\d.]*)\.tar\.gz'
