@@ -1,0 +1,16 @@
+name     = "dav1d"
+version  = "1.6.0"
+release  = 1
+summary  = "Decodes AV1 video"
+url      = "https://code.videolan.org/videolan/dav1d"
+license  = ["BSD-2-Clause"]
+makedeps = ["meson", "nasm", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://code.videolan.org/videolan/dav1d/-/archive/{version}/dav1d-{version}.tar.gz"
+sha256 = "e3793e721f13318e5793f6c6d38dd4584a53870b24a39af76f1ad2cb2c6d294a"
+
+[update]
+source = "gitlab"
+host   = "code.videolan.org"
+repo   = "videolan/dav1d"
