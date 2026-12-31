@@ -1,0 +1,16 @@
+name     = "vulkan-loader"
+version  = "1.4.370.0"
+release  = 1
+summary  = "Finds Vulkan drivers"
+url      = "https://www.vulkan.org"
+license  = ["Apache-2.0"]
+makedeps = ["cmake", "libx11", "libxcb", "libxrandr", "ninja", "pkgconf", "python", "vulkan-headers", "wayland"]
+
+[[source]]
+url    = "https://github.com/KhronosGroup/Vulkan-Loader/archive/vulkan-sdk-{version}/Vulkan-Loader-vulkan-sdk-{version}.tar.gz"
+sha256 = "9cee8f35624609197e5d9893867bd49b6be2c527099925bf782c916883abaff3"
+
+[update]
+source = "github"
+repo   = "KhronosGroup/Vulkan-Loader"
+prefix = "vulkan-sdk-"
