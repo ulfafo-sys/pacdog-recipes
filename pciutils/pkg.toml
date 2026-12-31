@@ -1,0 +1,18 @@
+name     = "pciutils"
+version  = "3.15.0"
+release  = 1
+summary  = "lspci: lists PCI devices"
+url      = "https://mj.ucw.cz/sw/pciutils/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["hwdata", "kmod"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://mj.ucw.cz/download/linux/pci/pciutils-{version}.tar.gz"
+sha256 = "a42e6e3f76fb6b1f6ac2e08cdd151f6bf78bc4f6312c591f4b6ec197582ede3a"
+sig    = "https://mj.ucw.cz/download/linux/pci/pciutils-{version}.tar.gz.sign"
+
+[update]
+source = "regex"
+url    = "https://mj.ucw.cz/download/linux/pci/"
+regex  = 'pciutils-(\d[\d.]*)\.tar\.gz'
