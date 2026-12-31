@@ -1,0 +1,18 @@
+# Start a game with it: mangohud PROGRAM. In Steam: mangohud %command%
+name     = "mangohud"
+version  = "0.8.4"
+release  = 1
+summary  = "Shows frame rate and temperatures in games"
+url      = "https://github.com/flightlessmango/MangoHud"
+license  = ["MIT"]
+deps     = ["dbus", "libx11", "libxkbcommon", "spdlog", "wayland"]
+makedeps = ["glslang", "mako", "mesa", "meson", "ninja", "nlohmann-json", "pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/flightlessmango/MangoHud/releases/download/v{version}/MangoHud-v{version}-Source.tar.xz"
+sha256 = "bbe5a2b976313c53f21dc24b98bbed03226589460a0cce20d923cb2c36c9d8b0"
+
+[update]
+source = "github"
+repo   = "flightlessmango/MangoHud"
+prefix = "v"
