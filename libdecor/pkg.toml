@@ -1,0 +1,17 @@
+name     = "libdecor"
+version  = "0.2.5"
+release  = 1
+summary  = "Window frames for Wayland programs that have none"
+url      = "https://gitlab.freedesktop.org/libdecor/libdecor"
+license  = ["MIT"]
+deps     = ["cairo", "dbus", "glib2", "pango", "wayland"]
+makedeps = ["meson", "ninja", "pkgconf", "python", "wayland-protocols"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/libdecor/libdecor/-/releases/{version}/downloads/libdecor-{version}.tar.xz"
+sha256 = "7fd50f780a4fee90a03f7b2c09055033e488654cbaff4a0c4bbae616bac9cd1c"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "libdecor/libdecor"
