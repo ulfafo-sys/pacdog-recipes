@@ -1,0 +1,5 @@
+#!/bin/bash
+patch -Np1 -i "../libxkbcommon-$VERSION-upstream_fix-1.patch"
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D enable-docs=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
