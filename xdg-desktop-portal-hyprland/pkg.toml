@@ -1,0 +1,17 @@
+name     = "xdg-desktop-portal-hyprland"
+version  = "1.5.0"
+release  = 1
+summary  = "Screen sharing for Hyprland"
+url      = "https://hypr.land"
+license  = ["BSD-3-Clause"]
+deps     = ["aquamarine", "cairo", "glib2", "harfbuzz", "hyprgraphics", "hyprlang", "hyprtoolkit", "hyprutils", "libdrm", "mesa", "pango", "pipewire", "sdbus-cpp", "systemd", "util-linux", "wayland", "xdg-desktop-portal"]
+makedeps = ["cmake", "hyprland-protocols", "hyprwayland-scanner", "ninja", "pkgconf", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/hyprwm/xdg-desktop-portal-hyprland/archive/v{version}/xdg-desktop-portal-hyprland-{version}.tar.gz"
+sha256 = "8f9eddad706b0bbca2dc24f9894e07969ec5aed163249d6eac3932cfaf38e6a9"
+
+[update]
+source = "github"
+repo   = "hyprwm/xdg-desktop-portal-hyprland"
+prefix = "v"
