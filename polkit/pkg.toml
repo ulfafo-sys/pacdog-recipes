@@ -1,0 +1,23 @@
+name     = "polkit"
+version  = "128"
+release  = 1
+summary  = "Lets programs ask for permission to do what only root can"
+url      = "https://github.com/polkit-org/polkit"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["duktape", "expat", "glib2", "linux-pam", "systemd"]
+makedeps = ["docbook", "gettext", "libxslt", "meson", "ninja", "pkgconf", "python"]
+backup   = ["etc/pam.d/polkit-1"]
+
+[[source]]
+url    = "https://github.com/polkit-org/polkit/archive/{version}/polkit-{version}.tar.gz"
+sha256 = "6edb06bf1448e49e428f9597a97af6a05d62146dd0b58f86eeaebcee3f5ecfaa"
+
+[perms]
+"etc/polkit-1/rules.d"                   = { mode = "0750", group = 27 }
+"usr/bin/pkexec"                         = { mode = "4755" }
+"usr/lib/polkit-1/polkit-agent-helper-1" = { mode = "4755" }
+"usr/share/polkit-1/rules.d"             = { mode = "0755" }
+
+[update]
+source = "github"
+repo   = "polkit-org/polkit"
