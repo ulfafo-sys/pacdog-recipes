@@ -1,0 +1,12 @@
+#!/bin/bash
+make newns
+install -Dm755 os-prober linux-boot-prober -t "$PKGDIR/usr/bin"
+install -Dm755 newns -t "$PKGDIR/usr/lib/os-prober"
+install -Dm755 common.sh -t "$PKGDIR/usr/share/os-prober"
+for dir in os-probes{,/mounted,/init} linux-boot-probes{,/mounted}; do
+    mkdir -p "$PKGDIR/usr/lib/$dir"
+    for kind in common x86; do
+        [[ ! -d $dir/$kind ]] || cp -r "$dir/$kind"/* "$PKGDIR/usr/lib/$dir"
+    done
+done
+mkdir -p "$PKGDIR/var/lib/os-prober"
