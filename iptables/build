@@ -1,0 +1,5 @@
+#!/bin/bash
+# configure uses every library it can find, so turn off the ones that aren't dependencies.
+./configure --prefix=/usr --disable-static --disable-nftables --disable-connlabel --enable-libipq
+make
+make DESTDIR="$PKGDIR" install
