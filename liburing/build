@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --libdir=/usr/lib --libdevdir=/usr/lib --mandir=/usr/share/man
+make
+make DESTDIR="$PKGDIR" install
+rm -f "$PKGDIR"/usr/lib/*.a

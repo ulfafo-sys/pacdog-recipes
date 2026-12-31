@@ -1,0 +1,15 @@
+name    = "liburing"
+version = "2.16"
+release = 1
+summary = "Fast reading and writing with io_uring"
+url     = "https://github.com/axboe/liburing"
+license = ["MIT"]
+
+[[source]]
+url    = "https://github.com/axboe/liburing/archive/liburing-{version}/liburing-liburing-{version}.tar.gz"
+sha256 = "6120bdc3e5ee45ac05a55016355524c2532c3de9f62b945132b723ddf0d7604a"
+
+[update]
+source = "github"
+repo   = "axboe/liburing"
+prefix = "liburing-"
