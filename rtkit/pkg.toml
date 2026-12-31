@@ -1,0 +1,19 @@
+name     = "rtkit"
+version  = "0.14"
+release  = 1
+summary  = "Lets sound programs run ahead of others"
+url      = "https://gitlab.freedesktop.org/pipewire/rtkit"
+license  = ["GPL-3.0-or-later", "MIT"]
+deps     = ["dbus", "libcap", "polkit", "systemd"]
+makedeps = ["meson", "ninja", "pkgconf", "python", "vim"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/pipewire/rtkit/-/archive/v{version}/rtkit-v{version}.tar.gz"
+name   = "rtkit-{version}.tar.gz"
+sha256 = "b896741902847f3b4934bf0c75536ace5b07364402adcc9b20568578e5bb45b3"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "pipewire/rtkit"
+prefix = "v"
