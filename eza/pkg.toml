@@ -1,0 +1,18 @@
+name     = "eza"
+version  = "0.23.5"
+release  = 1
+summary  = "Lists files, with colors and icons"
+url      = "https://github.com/eza-community/eza"
+license  = ["EUPL-1.2"]
+deps     = ["zlib"]
+makedeps = ["cmake", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/eza-community/eza/archive/v{version}/eza-{version}.tar.gz"
+sha256 = "bbf179f2611c904014431740b559e8055276c12fcf978a7e31c271663548337f"
+
+[update]
+source = "github"
+repo   = "eza-community/eza"
+prefix = "v"
