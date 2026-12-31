@@ -1,0 +1,16 @@
+name     = "libgusb"
+version  = "0.4.9"
+release  = 1
+summary  = "USB devices for GLib programs"
+url      = "https://github.com/hughsie/libgusb"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "hwdata", "json-glib", "libusb"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/hughsie/libgusb/releases/download/{version}/libgusb-{version}.tar.xz"
+sha256 = "9df5ef301d6a4b361002aa52cce1165a87a89744055879bdbab31e7e86f1e846"
+
+[update]
+source = "github"
+repo   = "hughsie/libgusb"
