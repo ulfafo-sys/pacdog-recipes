@@ -1,5 +1,5 @@
 name    = "openssl"
-version = "4.0.1"
+version = "4.1.1"
 release = 1
 summary = "TLS and cryptography toolkit"
 url     = "https://openssl-library.org"
@@ -9,7 +9,7 @@ backup  = ["etc/ssl/openssl.cnf"]
 
 [[source]]
 url    = "https://github.com/openssl/openssl/releases/download/openssl-{version}/openssl-{version}.tar.gz"
-sha256 = "2db3f3a0d6ea4b59e1f094ace2c8cd536dffb87cdc39084c5afa1e6f7f37dd09"
+sha256 = "cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62"
 sig    = "https://github.com/openssl/openssl/releases/download/openssl-{version}/openssl-{version}.tar.gz.asc"
 
 [update]
