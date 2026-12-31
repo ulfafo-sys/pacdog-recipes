@@ -1,0 +1,12 @@
+# x264 has no releases. This is the snapshot that BLFS uses.
+name     = "x264"
+version  = "20250815"
+release  = 1
+summary  = "Writes H.264 video"
+url      = "https://www.videolan.org/developers/x264.html"
+license  = ["GPL-2.0-or-later"]
+makedeps = ["nasm"]
+
+[[source]]
+url    = "https://anduin.linuxfromscratch.org/BLFS/x264/x264-{version}.tar.xz"
+sha256 = "eb9c8febcf4889d01a4fd97f67a9bec74981a67c89d04e492b74e81edd720031"
