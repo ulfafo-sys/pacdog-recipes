@@ -1,0 +1,18 @@
+name     = "feh"
+version  = "3.14"
+release  = 1
+summary  = "Small picture viewer"
+url      = "https://feh.finalrewind.org"
+license  = ["MIT-feh"]
+deps     = ["curl", "file", "imlib2", "libdecor", "libexif", "libpng", "libx11", "libxinerama", "libxkbcommon", "wayland"]
+makedeps = ["pkgconf", "wayland-protocols"]
+
+[[source]]
+url    = "https://feh.finalrewind.org/feh-{version}.tar.bz2"
+sha256 = "18d720b19b71f1c37fa730d73ae5fca00887266c75865fd4023c5a1226e42fa7"
+sig    = "https://feh.finalrewind.org/feh-{version}.tar.bz2.asc"
+
+[update]
+source = "regex"
+url    = "https://feh.finalrewind.org/"
+regex  = 'feh-(\d[\d.]*)\.tar\.bz2'

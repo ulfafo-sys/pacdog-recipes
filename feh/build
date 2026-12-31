@@ -1,0 +1,6 @@
+#!/bin/bash
+# feh doesn't use libXt, only the headers that this one includes.
+sed -i 's|^#include <X11/Intrinsic.h>.*|#include <X11/Xlib.h>\n#include <X11/Xutil.h>\n#include <X11/Xresource.h>|' \
+    src/wallpaper.h
+make PREFIX=/usr exif=1 magic=1 wayland=1
+make PREFIX=/usr exif=1 magic=1 wayland=1 DESTDIR="$PKGDIR" install
