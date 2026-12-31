@@ -1,0 +1,6 @@
+#!/bin/bash
+# configure uses every library it can find, so turn off the ones that aren't dependencies.
+./configure --prefix=/usr --disable-static --disable-jbig --disable-lerc --disable-libdeflate \
+    --disable-opengl
+make
+make DESTDIR="$PKGDIR" install

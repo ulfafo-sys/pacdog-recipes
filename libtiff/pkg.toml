@@ -1,0 +1,17 @@
+name    = "libtiff"
+version = "4.7.2"
+release = 1
+summary = "TIFF pictures"
+url     = "https://libtiff.gitlab.io/libtiff/"
+license = ["libtiff"]
+deps    = ["libjpeg-turbo", "libwebp", "xz", "zlib", "zstd"]
+
+[[source]]
+url    = "https://download.osgeo.org/libtiff/tiff-{version}.tar.xz"
+sha256 = "4996f0c4f93094719b1ca5c6279b20e588773ba8a247533e486416fb662ddb88"
+sig    = "https://download.osgeo.org/libtiff/tiff-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.osgeo.org/libtiff/"
+regex  = 'tiff-(\d[\d.]*)\.tar\.xz'
