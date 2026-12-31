@@ -1,11 +1,11 @@
 name    = "shadow"
 version = "4.20.4"
-release = 1
+release = 2
 summary = "Users, groups and passwords"
 url     = "https://github.com/shadow-maint/shadow"
 license = ["BSD-3-Clause"]
-deps    = ["acl", "libxcrypt"]
-backup  = ["etc/default/useradd", "etc/login.defs"]
+deps    = ["acl", "libxcrypt", "linux-pam"]
+backup  = ["etc/default/useradd", "etc/login.defs", "etc/pam.d/login", "etc/pam.d/passwd", "etc/pam.d/su"]
 
 [[source]]
 url    = "https://github.com/shadow-maint/shadow/releases/download/{version}/shadow-{version}.tar.xz"
