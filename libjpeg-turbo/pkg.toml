@@ -1,0 +1,16 @@
+name     = "libjpeg-turbo"
+version  = "3.2.2"
+release  = 1
+summary  = "JPEG pictures"
+url      = "https://libjpeg-turbo.org"
+license  = ["IJG AND BSD-3-Clause"]
+makedeps = ["cmake", "nasm", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/{version}/libjpeg-turbo-{version}.tar.gz"
+sha256 = "6d47c2b56790451c118a7a5d6a905c7a0f0ca51ba7adeaf5321f576d95ed385a"
+sig    = "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/{version}/libjpeg-turbo-{version}.tar.gz.sig"
+
+[update]
+source = "github"
+repo   = "libjpeg-turbo/libjpeg-turbo"
