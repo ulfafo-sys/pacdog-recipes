@@ -1,0 +1,6 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D cairo=disabled \
+    -D chafa=disabled -D docs=disabled -D gpu_demo=disabled -D icu=disabled \
+    -D introspection=disabled -D tests=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
