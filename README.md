@@ -1,8 +1,16 @@
 # Recipes for pacdog
 
-Linux From Scratch (systemd), one recipe per package, plus curl. `base` pulls in all of LFS except the
-kernel, which is `linux`. The tag `lfs-13.1` marks the exact versions from the 13.1 book. After that,
-versions follow LFS's development book, and the kernel follows the newest stable release.
+Linux From Scratch (systemd) and parts of Beyond Linux From Scratch, one recipe per package. These have
+hardly any files of their own and pull in the rest:
+
+| Package | What you get |
+|---|---|
+| `base` | all of LFS except the kernel, which is `linux` |
+| `laptop` | firmware, NetworkManager, Bluetooth, power profiles, sudo, SSH, git, btrfs |
+| `hyprland-desktop` | Hyprland with sound, screen sharing, a terminal and a launcher |
+
+The tag `lfs-13.1` marks the exact versions from the 13.1 book. After that, versions follow the
+development books of LFS and BLFS, and the kernel follows the newest stable release.
 
 One directory per package:
 
@@ -41,6 +49,10 @@ prefix = "curl-"
 
 URLs can use `{version}`, `{version_}` (`8_21_0`), `{major}` and `{major_minor}`.
 
+Programs written in Rust name upstream's `Cargo.lock`, with a copy of it in the recipe:
+`crates = "Cargo.lock"`. pacdog downloads the crates it lists, and cargo finds them by itself.
+pacdog-bump replaces the copy.
+
 ## build
 
 It starts in the unpacked source, in a sandbox without network where only the build directory is
@@ -61,6 +73,17 @@ option. `make` runs in parallel by itself. Libraries go to `/usr/lib`, programs 
 - **Differences from the book** have a comment in `build`. The notable ones: `/lib64` is a symlink to
   `usr/lib`, time zones are their own package (`tzdata`), and `filesystem` has the files from chapters 7
   and 9.
+- **Turn off what isn't a dependency.** Most build scripts use every library they can find, so the same
+  recipe would give different packages on different systems.
+- **System users** come from a file in `usr/lib/sysusers.d`, with the numbers from the BLFS book.
+- **New services** are off, unless a system is set up from scratch. The recipe's comment says how to turn
+  them on. Sound is different: PipeWire starts with every login.
+- **Some versions go together:** `nss` and `ca-certificates`, `git` and its man pages, the `vulkan-*` and
+  `spirv-*` packages, and everything from Hyprland.
+- **Mesa provides OpenGL by itself,** without libglvnd. If a program looks for `libOpenGL` or
+  `OpenGL::OpenGL`, make it use `libGL` or `OpenGL::GL`.
+- **A list that is made from the running system** is wrong in a package. `ca-certificates` shows how to
+  make it from the package's own files, and stops if it comes out empty.
 - **Tcl and Expect go together.** Expect needs a patch that is made for one version of Tcl.
 - **A new Python version** (3.15 to 3.16) needs a higher `release` for every Python module whose own
   version stays the same. Modules are installed for one version of Python only.
