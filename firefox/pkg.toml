@@ -1,0 +1,19 @@
+# It keeps the user's data, but a profile that was used by a newer version doesn't work with an older one.
+name     = "firefox"
+version  = "162.0.2"
+release  = 1
+summary  = "Web browser"
+url      = "https://www.firefox.com"
+license  = ["MPL-2.0"]
+deps     = ["alsa-lib", "at-spi2-core", "cairo", "dbus", "dejavu-fonts", "ffmpeg", "fontconfig", "freetype2", "gdk-pixbuf", "glib2", "gtk3", "hicolor-icon-theme", "icu", "libffi", "libjpeg-turbo", "libpng", "libpulse", "libwebp", "libx11", "libxcb", "libxcomposite", "libxcursor", "libxdamage", "libxext", "libxfixes", "libxi", "libxrandr", "nspr", "nss", "pango", "pixman", "shared-mime-info", "zlib"]
+makedeps = ["cbindgen", "llvm", "m4", "nasm", "nodejs", "perl", "pkgconf", "python", "rust", "which", "xorgproto"]
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/firefox/releases/{version}/source/firefox-{version}.source.tar.xz"
+sha256 = "179f6e2001555ac363f766f7cd1d846799e134b45f27edf870491ad776fd33e9"
+sig    = "https://archive.mozilla.org/pub/firefox/releases/{version}/source/firefox-{version}.source.tar.xz.asc"
+
+[update]
+source = "regex"
+url    = "https://product-details.mozilla.org/1.0/firefox_versions.json"
+regex  = '"LATEST_FIREFOX_VERSION": "([\d.]+)"'
