@@ -1,0 +1,16 @@
+name     = "spirv-headers"
+version  = "1.4.370.0"
+release  = 1
+summary  = "Headers for SPIR-V, the language of Vulkan shaders"
+url      = "https://www.khronos.org/spirv/"
+license  = ["MIT"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/KhronosGroup/SPIRV-Headers/archive/vulkan-sdk-{version}/SPIRV-Headers-vulkan-sdk-{version}.tar.gz"
+sha256 = "81774784df75dbb93a5eb0561e66e90f656bf412f5ddd232cce7360e13fe0263"
+
+[update]
+source = "github"
+repo   = "KhronosGroup/SPIRV-Headers"
+prefix = "vulkan-sdk-"
