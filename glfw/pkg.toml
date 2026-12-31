@@ -1,0 +1,16 @@
+name     = "glfw"
+version  = "3.5.1"
+release  = 1
+summary  = "Windows and input for OpenGL and Vulkan programs"
+url      = "https://www.glfw.org"
+license  = ["Zlib"]
+deps     = ["libxkbcommon", "mesa", "wayland"]
+makedeps = ["cmake", "libx11", "libxcursor", "libxi", "libxinerama", "libxrandr", "ninja", "pkgconf", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/glfw/glfw/archive/{version}/glfw-{version}.tar.gz"
+sha256 = "5234f4f29473e9a06bc7847d8371858dd135d38466eeeaa652fdc9f8f9ff0c20"
+
+[update]
+source = "github"
+repo   = "glfw/glfw"
