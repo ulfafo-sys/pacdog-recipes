@@ -1,8 +1,10 @@
 #!/bin/bash
 source=$PWD
 cd unix
-./configure --prefix=/usr --mandir=/usr/share/man --disable-rpath
-make
+# By default, Tcl's own scripts are in a zip file at the end of libtcl9.0.so, and stripping the library
+# would remove them. This puts them in /usr/lib/tcl9.0 instead.
+./configure --prefix=/usr --mandir=/usr/share/man --disable-rpath --disable-zipfs
+LD_LIBRARY_PATH=$PWD make
 
 # These files tell other packages where to find Tcl. They shouldn't point to the build directory.
 sed -e "s|$source/unix|/usr/lib|" -e "s|$source|/usr/include|" -i tclConfig.sh
@@ -10,15 +12,15 @@ for config in pkgs/{tdbc,itcl}[0-9]*/*Config.sh; do
     package=$(basename "$(dirname "$config")")
     sed -e "s|$source/unix/pkgs/$package|/usr/lib/$package|" \
         -e "s|$source/pkgs/$package/generic|/usr/include|" \
-        -e "s|$source/pkgs/$package/library|/usr/lib/tcl8.6|" \
+        -e "s|$source/pkgs/$package/library|/usr/lib/tcl9.0|" \
         -e "s|$source/pkgs/$package|/usr/include|" \
         -i "$config"
 done
 
 make DESTDIR="$PKGDIR" install
 make DESTDIR="$PKGDIR" install-private-headers
-chmod 644 "$PKGDIR/usr/lib/libtclstub8.6.a"
-chmod u+w "$PKGDIR/usr/lib/libtcl8.6.so"
-ln -s tclsh8.6 "$PKGDIR/usr/bin/tclsh"
+chmod 644 "$PKGDIR/usr/lib/libtclstub.a"
+chmod u+w "$PKGDIR/usr/lib/libtcl9.0.so"
+ln -s tclsh9.0 "$PKGDIR/usr/bin/tclsh"
 # Perl has a Thread.3 as well.
 mv "$PKGDIR/usr/share/man/man3"/{Thread,Tcl_Thread}.3
