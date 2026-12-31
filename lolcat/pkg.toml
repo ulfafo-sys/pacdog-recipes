@@ -1,0 +1,27 @@
+name    = "lolcat"
+version = "100.0.1"
+release = 1
+summary = "Rainbow colors for text"
+url     = "https://github.com/busyloop/lolcat"
+license = ["BSD-3-Clause"]
+deps    = ["ruby"]
+
+[[source]]
+url    = "https://rubygems.org/downloads/lolcat-{version}.gem"
+sha256 = "983c8a9bc2742bfcd3a5174564b2710cf177ae96884ee9f112cfe1b61188e88e"
+extract = false
+
+[[source]]
+url    = "https://rubygems.org/downloads/optimist-3.0.1.gem"
+sha256 = "336b753676d6117cad9301fac7e91dab4228f747d4e7179891ad3a163c64e2ed"
+extract = false
+
+[[source]]
+url    = "https://rubygems.org/downloads/paint-2.3.0.gem"
+sha256 = "327d623e4038619d5bd99ae5db07973859cd78400c7f0329eea283cef8e83be5"
+extract = false
+
+[update]
+source = "github"
+repo   = "busyloop/lolcat"
+prefix = "v"

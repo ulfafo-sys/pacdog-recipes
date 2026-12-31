@@ -1,0 +1,8 @@
+#!/bin/bash
+# With the two small libraries it needs.
+gems=$(gem env gemdir)
+gem install --local --force --ignore-dependencies --no-document --no-user-install \
+    --install-dir "$PKGDIR$gems" --bindir "$PKGDIR/usr/bin" *.gem
+rm -rf "$PKGDIR$gems"/{cache,build_info,doc,plugins}
+# manpages only links its manual page, and ruby would refuse to start lolcat without it.
+sed -i '/"manpages"/d' "$PKGDIR$gems"/specifications/lolcat-*.gemspec
