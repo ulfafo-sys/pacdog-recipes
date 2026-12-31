@@ -1,0 +1,16 @@
+name    = "xxhash"
+version = "0.8.4"
+release = 1
+summary = "Fast checksums"
+url     = "https://xxhash.com"
+license = ["BSD-2-Clause", "GPL-2.0-or-later"]
+
+[[source]]
+url    = "https://github.com/Cyan4973/xxHash/archive/v{version}/xxHash-{version}.tar.gz"
+name   = "xxhash-{version}.tar.gz"
+sha256 = "5738270935e7c3d38a79b3adf7c9692566ce7895a25f67de43ad52ab504acd32"
+
+[update]
+source = "github"
+repo   = "Cyan4973/xxHash"
+prefix = "v"
