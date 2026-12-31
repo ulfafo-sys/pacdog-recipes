@@ -1,0 +1,17 @@
+name     = "wayland-protocols"
+version  = "1.50"
+release  = 1
+summary  = "Extensions of the Wayland protocol"
+url      = "https://wayland.freedesktop.org"
+license  = ["MIT"]
+makedeps = ["meson", "ninja", "pkgconf", "python", "wayland"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/{version}/downloads/wayland-protocols-{version}.tar.xz"
+sha256 = "4460c20cfcf68b994a5ee206ed15fc19ad312f16c96075186e83b0e3f4aa48a5"
+sig    = "https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/{version}/downloads/wayland-protocols-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "wayland/wayland-protocols"
