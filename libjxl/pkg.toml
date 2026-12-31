@@ -1,0 +1,17 @@
+name     = "libjxl"
+version  = "0.13.0"
+release  = 1
+summary  = "JPEG XL pictures"
+url      = "https://github.com/libjxl/libjxl"
+license  = ["BSD-3-Clause"]
+deps     = ["brotli", "giflib", "highway", "lcms2", "libjpeg-turbo", "libpng", "zlib"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/libjxl/libjxl/archive/v{version}/libjxl-{version}.tar.gz"
+sha256 = "24d18c9af2d1f5a17730b3f8d3f70a5c16e5ac303f5d9d5fe9dc00cf7ca82af2"
+
+[update]
+source = "github"
+repo   = "libjxl/libjxl"
+prefix = "v"
