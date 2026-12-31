@@ -1,0 +1,16 @@
+name     = "utf8proc"
+version  = "2.12.0"
+release  = 1
+summary  = "Works with Unicode text"
+url      = "https://juliastrings.github.io/utf8proc/"
+license  = ["MIT"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/JuliaStrings/utf8proc/releases/download/v{version}/utf8proc-{version}.tar.gz"
+sha256 = "a393fbef160835fb315bc3e91ba8d86f7a73a7cec9e6198b6c60b848b498bfeb"
+
+[update]
+source = "github"
+repo   = "JuliaStrings/utf8proc"
+prefix = "v"
