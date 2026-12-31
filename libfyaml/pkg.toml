@@ -1,0 +1,16 @@
+name     = "libfyaml"
+version  = "0.9.6"
+release  = 1
+summary  = "Reads YAML"
+url      = "https://github.com/pantoniou/libfyaml"
+license  = ["MIT"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/pantoniou/libfyaml/releases/download/v{version}/libfyaml-{version}.tar.gz"
+sha256 = "a59cc3331e2eb903ec36933ad52a45888041cac31e44f553a00511131242c483"
+
+[update]
+source = "github"
+repo   = "pantoniou/libfyaml"
+prefix = "v"

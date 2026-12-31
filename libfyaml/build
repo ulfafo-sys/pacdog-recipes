@@ -1,0 +1,5 @@
+#!/bin/bash
+# It would use libclang if it is there.
+./configure --prefix=/usr --disable-static --without-libclang
+make
+make DESTDIR="$PKGDIR" install
