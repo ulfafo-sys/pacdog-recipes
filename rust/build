@@ -1,0 +1,42 @@
+#!/bin/bash
+# x.py checks these against its own list and doesn't download them again.
+mkdir -p build/cache/2026-10-01
+mv ../*-1.99.0-*.tar.xz build/cache/2026-10-01
+cat > bootstrap.toml << EOF
+change-id = "ignore"
+
+[llvm]
+link-shared = true
+
+[build]
+description = "pacdog"
+docs = false
+extended = true
+jobs = $JOBS
+tools = ["cargo", "clippy", "rustdoc", "rustfmt"]
+vendor = true
+
+[install]
+prefix = "/usr"
+sysconfdir = "/etc"
+docdir = "share/doc/rust"
+
+[rust]
+channel = "stable"
+codegen-units = 1
+llvm-bitcode-linker = false
+lto = "thin"
+
+[target.x86_64-unknown-linux-gnu]
+llvm-config = "/usr/bin/llvm-config"
+EOF
+export LIBSSH2_SYS_USE_PKG_CONFIG=1 LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+python3 x.py build
+DESTDIR="$PKGDIR" python3 x.py install
+# Only the uninstaller needs these.
+rm "$PKGDIR"/usr/lib/rustlib/{components,install.log,manifest-*,rust-installer-version,uninstall.sh}
+mkdir -p "$PKGDIR/usr/share/bash-completion/completions"
+mv "$PKGDIR/etc/bash_completion.d/cargo" "$PKGDIR/usr/share/bash-completion/completions"
+# What is left there describes the format for custom compiler targets.
+rm -r "$PKGDIR/etc"
+rm "$PKGDIR"/usr/share/doc/rust/*.old
