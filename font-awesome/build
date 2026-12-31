@@ -1,0 +1,5 @@
+#!/bin/bash
+python3 -m zipfile -e "fontawesome-free-$VERSION-desktop.zip" .
+cd "fontawesome-free-$VERSION-desktop"
+install -Dm644 otfs/*.otf -t "$PKGDIR/usr/share/fonts/font-awesome"
+install -Dm644 LICENSE.txt -t "$PKGDIR/usr/share/licenses/font-awesome"

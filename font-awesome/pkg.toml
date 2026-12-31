@@ -1,0 +1,15 @@
+name     = "font-awesome"
+version  = "7.3.1"
+release  = 1
+summary  = "Icons as a font, used by Waybar"
+url      = "https://fontawesome.com"
+license  = ["CC-BY-4.0", "OFL-1.1"]
+makedeps = ["python"]
+
+[[source]]
+url = "https://github.com/FortAwesome/Font-Awesome/releases/download/{version}/fontawesome-free-{version}-desktop.zip"
+sha256 = "c61edde261707f33376a28e9a30bb8c70c1a20bf0bd975206b809f3b3b70add5"
+
+[update]
+source = "github"
+repo   = "FortAwesome/Font-Awesome"
