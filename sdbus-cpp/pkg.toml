@@ -1,0 +1,17 @@
+name     = "sdbus-cpp"
+version  = "2.4.0"
+release  = 1
+summary  = "D-Bus for C++"
+url      = "https://github.com/Kistler-Group/sdbus-cpp"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["systemd"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/Kistler-Group/sdbus-cpp/archive/v{version}/sdbus-cpp-{version}.tar.gz"
+sha256 = "83aa631f6a51646ef3e7b12bb0d2705ae2059ae96c593d493621f27da46338ec"
+
+[update]
+source = "github"
+repo   = "Kistler-Group/sdbus-cpp"
+prefix = "v"
