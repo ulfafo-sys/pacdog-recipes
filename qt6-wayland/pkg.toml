@@ -1,0 +1,18 @@
+name     = "qt6-wayland"
+version  = "6.12.1"
+release  = 1
+summary  = "Wayland for Qt"
+url      = "https://www.qt.io"
+license  = ["LGPL-3.0-only", "GPL-3.0-only"]
+deps     = ["libdrm", "libxkbcommon", "mesa", "qt6-base", "qt6-declarative", "wayland"]
+makedeps = ["cmake", "ninja", "pkgconf", "qt6-svg", "vulkan-headers", "wayland-protocols"]
+
+[[source]]
+url    = "https://download.qt.io/official_releases/qt/{major_minor}/{version}/submodules/qtwayland-everywhere-src-{version}.tar.xz"
+sha256 = "226cafcfd3b8c009f178d157d0772f902f6ee693ee39d219aba50eef0473c143"
+
+[update]
+source = "github"
+repo   = "qt/qtwayland"
+prefix = "v"
+ignore = ["alpha", "beta", "rc"]
