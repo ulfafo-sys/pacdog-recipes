@@ -1,6 +1,6 @@
 name     = "glibc"
 version  = "2.44"
-release  = 1
+release  = 2
 summary  = "The C library"
 url      = "https://www.gnu.org/software/libc/"
 license  = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
@@ -17,8 +17,8 @@ file   = "glibc-fhs-1.patch"
 sha256 = "643552db030e2f2d7ffde4f558e0f5f83d3fabf34a2e0e56ebdb49750ac27b0d"
 
 [[source]]
-file   = "glibc-2.44-upstream_fixes-1.patch"
-sha256 = "500567ff0a22e295bfe3b55e9b397796f71a19f01e1ff7fb29c9189482ee1809"
+file   = "glibc-2.44-upstream_fixes-5.patch"
+sha256 = "9fcd6ff3a06fc61f0f8807ba1c46f4445ef5821adc8662d6d7a74d783bb79748"
 
 [options.tests]
 
