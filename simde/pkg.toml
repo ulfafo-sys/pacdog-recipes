@@ -1,0 +1,16 @@
+name     = "simde"
+version  = "0.8.4"
+release  = 1
+summary  = "Fast vector instructions for C, on any processor"
+url      = "https://github.com/simd-everywhere/simde"
+license  = ["MIT"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/simd-everywhere/simde/archive/v{version}/simde-{version}.tar.gz"
+sha256 = "922bd25ef695f5e518418170c9b91f14255eee9216447d63bc2bb61d92d39cd0"
+
+[update]
+source = "github"
+repo   = "simd-everywhere/simde"
+prefix = "v"
