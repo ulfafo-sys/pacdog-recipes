@@ -1,0 +1,17 @@
+name     = "fd"
+version  = "10.5.2"
+release  = 1
+summary  = "Finds files, simpler than find"
+url      = "https://github.com/sharkdp/fd"
+license  = ["MIT OR Apache-2.0"]
+makedeps = ["rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/sharkdp/fd/archive/v{version}/fd-{version}.tar.gz"
+sha256 = "8991b6504cac33c00528050622dfe3f2a0db1be1a6faf99f69b46d1a8f737dc5"
+
+[update]
+source = "github"
+repo   = "sharkdp/fd"
+prefix = "v"
