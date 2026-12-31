@@ -1,0 +1,16 @@
+name     = "double-conversion"
+version  = "3.4.0"
+release  = 1
+summary  = "Turns numbers into text and back"
+url      = "https://github.com/google/double-conversion"
+license  = ["BSD-3-Clause"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/google/double-conversion/archive/v{version}/double-conversion-{version}.tar.gz"
+sha256 = "42fd4d980ea86426e457b24bdfa835a6f5ad9517ddb01cdb42b99ab9c8dd5dc9"
+
+[update]
+source = "github"
+repo   = "google/double-conversion"
+prefix = "v"
