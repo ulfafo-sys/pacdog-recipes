@@ -1,0 +1,5 @@
+#!/bin/bash
+cp "$RECIPEDIR/Cargo.lock" .
+# Without ronn there are no man pages.
+make NOMAN=1 CARGOFLAGS=--locked build
+make NOMAN=1 NOBUILD=1 DESTDIR="$PKGDIR" install

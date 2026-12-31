@@ -1,0 +1,22 @@
+# To turn it on, put this into /etc/systemd/zram-generator.conf and restart:
+#   [zram0]
+#   zram-size = min(ram / 2, 4096)
+# Upstream has no Cargo.lock, so the one here was made with cargo generate-lockfile.
+name     = "zram-generator"
+version  = "1.2.1"
+release  = 1
+summary  = "Swap in compressed memory"
+url      = "https://github.com/systemd/zram-generator"
+license  = ["MIT"]
+deps     = ["systemd"]
+makedeps = ["pkgconf", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/systemd/zram-generator/archive/v{version}/zram-generator-{version}.tar.gz"
+sha256 = "9c82cd3db386e82fba2adfe01c3d09436c9e9cfe3ca8bb341d7eb882768c58af"
+
+[update]
+source = "github"
+repo   = "systemd/zram-generator"
+prefix = "v"
