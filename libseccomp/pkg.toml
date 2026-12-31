@@ -1,0 +1,17 @@
+name     = "libseccomp"
+version  = "2.6.2"
+release  = 1
+summary  = "Limits what a program may ask the kernel for"
+url      = "https://github.com/seccomp/libseccomp"
+license  = ["LGPL-2.1-or-later"]
+makedeps = ["gperf"]
+
+[[source]]
+url    = "https://github.com/seccomp/libseccomp/releases/download/v{version}/libseccomp-{version}.tar.gz"
+sha256 = "6b845d352c6d7887d8d134c43d86850d40f5dcee11ad1675c18197ae4d869d42"
+sig    = "https://github.com/seccomp/libseccomp/releases/download/v{version}/libseccomp-{version}.tar.gz.asc"
+
+[update]
+source = "github"
+repo   = "seccomp/libseccomp"
+prefix = "v"
