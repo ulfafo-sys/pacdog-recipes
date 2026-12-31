@@ -1,0 +1,17 @@
+name     = "hicolor-icon-theme"
+version  = "0.18"
+release  = 1
+summary  = "Where programs put their icons"
+url      = "https://www.freedesktop.org/wiki/Software/icon-theme/"
+license  = ["GPL-2.0-only"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://icon-theme.freedesktop.org/releases/hicolor-icon-theme-{version}.tar.xz"
+sha256 = "db0e50a80aa3bf64bb45cbca5cf9f75efd9348cf2ac690b907435238c3cf81d7"
+sig    = "https://icon-theme.freedesktop.org/releases/hicolor-icon-theme-{version}.tar.xz.asc"
+
+[update]
+source = "regex"
+url    = "https://icon-theme.freedesktop.org/releases/"
+regex  = 'hicolor-icon-theme-(\d[\d.]*)\.tar\.xz'
