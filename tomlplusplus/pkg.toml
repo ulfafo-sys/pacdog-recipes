@@ -1,0 +1,16 @@
+name     = "tomlplusplus"
+version  = "3.5.3"
+release  = 1
+summary  = "TOML for C++"
+url      = "https://marzer.github.io/tomlplusplus/"
+license  = ["MIT"]
+makedeps = ["cmake", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/marzer/tomlplusplus/archive/v{version}/tomlplusplus-{version}.tar.gz"
+sha256 = "0ba539d97d351fb66484f8331ba5225706d4ec7060dfa544738efa2846675919"
+
+[update]
+source = "github"
+repo   = "marzer/tomlplusplus"
+prefix = "v"
