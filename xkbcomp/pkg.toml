@@ -1,0 +1,17 @@
+name     = "xkbcomp"
+version  = "1.5.0"
+release  = 1
+summary  = "Compiles keyboard descriptions"
+url      = "https://www.x.org"
+license  = ["MIT"]
+deps     = ["libx11", "libxkbfile"]
+makedeps = ["bison", "pkgconf", "util-macros", "xorgproto"]
+
+[[source]]
+url    = "https://www.x.org/pub/individual/app/xkbcomp-{version}.tar.xz"
+sha256 = "2ac31f26600776db6d9cd79b3fcd272263faebac7eb85fb2f33c7141b8486060"
+
+[update]
+source = "regex"
+url    = "https://www.x.org/pub/individual/app/"
+regex  = 'xkbcomp-(\d[\d.]*)\.tar\.xz'
