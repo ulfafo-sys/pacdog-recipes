@@ -1,0 +1,15 @@
+name    = "lzo"
+version = "2.10"
+release = 1
+summary = "Fast compression"
+url     = "https://www.oberhumer.com/opensource/lzo/"
+license = ["GPL-2.0-or-later"]
+
+[[source]]
+url    = "https://www.oberhumer.com/opensource/lzo/download/lzo-{version}.tar.gz"
+sha256 = "c0f892943208266f9b6543b3ae308fab6284c5c90e627931446fb49b4221a072"
+
+[update]
+source = "regex"
+url    = "https://www.oberhumer.com/opensource/lzo/download/"
+regex  = 'lzo-(\d[\d.]*)\.tar\.gz'
