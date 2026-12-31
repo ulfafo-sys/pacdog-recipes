@@ -1,0 +1,21 @@
+#!/bin/bash
+cd wpa_supplicant
+# Everything upstream recommends, with WPA3, and what NetworkManager uses.
+cp defconfig .config
+cat >> .config << "EOF"
+CONFIG_BGSCAN_LEARN=y
+CONFIG_DEBUG_FILE=y
+CONFIG_DEBUG_SYSLOG=y
+CONFIG_DEBUG_SYSLOG_FACILITY=LOG_DAEMON
+CONFIG_MBO=y
+CONFIG_READLINE=y
+CONFIG_WNM=y
+CFLAGS += -I/usr/include/libnl3
+EOF
+make BINDIR=/usr/sbin LIBDIR=/usr/lib
+install -Dm755 wpa_{cli,passphrase,supplicant} -t "$PKGDIR/usr/sbin"
+install -Dm644 doc/docbook/wpa_supplicant.conf.5 -t "$PKGDIR/usr/share/man/man5"
+install -Dm644 doc/docbook/wpa_{cli,passphrase,supplicant}.8 -t "$PKGDIR/usr/share/man/man8"
+install -Dm644 systemd/*.service -t "$PKGDIR/usr/lib/systemd/system"
+install -Dm644 dbus/fi.w1.wpa_supplicant1.service -t "$PKGDIR/usr/share/dbus-1/system-services"
+install -Dm644 dbus/dbus-wpa_supplicant.conf "$PKGDIR/usr/share/dbus-1/system.d/wpa_supplicant.conf"

@@ -1,0 +1,18 @@
+name     = "wpa_supplicant"
+version  = "2.12.2"
+release  = 1
+summary  = "Connects to protected Wi-Fi networks"
+url      = "https://w1.fi/wpa_supplicant/"
+license  = ["BSD-3-Clause"]
+deps     = ["dbus", "libnl", "ncurses", "openssl", "readline"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://w1.fi/releases/wpa_supplicant-{version}.tar.gz"
+sha256 = "69355cba5418b1beefbb0ab1dee8516ad863b19abab942b22535b6cd113012c5"
+sig    = "https://w1.fi/releases/wpa_supplicant-{version}.tar.gz.asc"
+
+[update]
+source = "regex"
+url    = "https://w1.fi/releases/"
+regex  = 'wpa_supplicant-(\d[\d.]*)\.tar\.gz'
