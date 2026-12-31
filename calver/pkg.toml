@@ -1,0 +1,16 @@
+name     = "calver"
+version  = "2025.10.20"
+release  = 1
+summary  = "Version numbers from the date, for Python packages"
+url      = "https://github.com/di/calver"
+license  = ["Apache-2.0"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://files.pythonhosted.org/packages/source/c/calver/calver-{version}.tar.gz"
+sha256 = "c98b376c2424642224d456b2f70c51402343e008c63d204634665e1a2a2835f5"
+
+[update]
+source  = "pypi"
+package = "calver"
