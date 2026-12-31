@@ -1,0 +1,8 @@
+#!/bin/bash
+cargo build --release --locked
+install -Dm755 target/release/starship -t "$PKGDIR/usr/bin"
+for shell in bash:bash-completion/completions/starship \
+    fish:fish/vendor_completions.d/starship.fish zsh:zsh/site-functions/_starship; do
+    target/release/starship completions "${shell%%:*}" |
+        install -Dm644 /dev/stdin "$PKGDIR/usr/share/${shell#*:}"
+done

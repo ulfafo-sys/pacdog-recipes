@@ -1,0 +1,17 @@
+name     = "starship"
+version  = "1.28.1"
+release  = 1
+summary  = "Prompt for every shell"
+url      = "https://starship.rs"
+license  = ["ISC"]
+makedeps = ["cmake", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/starship/starship/archive/v{version}/starship-{version}.tar.gz"
+sha256 = "5594f98715739cd399f5ffccedafe1ae3b159985d8bcd6cbc73ccf7e1b2c2c34"
+
+[update]
+source = "github"
+repo   = "starship/starship"
+prefix = "v"
