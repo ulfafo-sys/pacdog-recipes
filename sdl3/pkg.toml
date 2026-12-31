@@ -1,0 +1,18 @@
+# It opens most libraries only when it runs, and does without those that are missing.
+name     = "sdl3"
+version  = "3.4.22"
+release  = 1
+summary  = "Windows, input and sound for games"
+url      = "https://www.libsdl.org"
+license  = ["Zlib"]
+deps     = ["dbus", "libxkbcommon", "mesa", "systemd", "wayland"]
+makedeps = ["alsa-lib", "cmake", "libdecor", "libdrm", "libusb", "libx11", "libxcursor", "libxext", "libxfixes", "libxi", "libxrandr", "libxtst", "ninja", "pipewire", "pkgconf", "vulkan-headers", "wayland-protocols"]
+
+[[source]]
+url    = "https://www.libsdl.org/release/SDL3-{version}.tar.gz"
+sha256 = "60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427"
+
+[update]
+source = "regex"
+url    = "https://www.libsdl.org/release/"
+regex  = 'SDL3-(\d[\d.]*)\.tar\.gz'
