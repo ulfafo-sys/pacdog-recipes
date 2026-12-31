@@ -1,5 +1,5 @@
 name     = "util-linux"
-version  = "2.42.2"
+version  = "2.42.4"
 release  = 1
 summary  = "mount, fdisk, lsblk and many more"
 url      = "https://github.com/util-linux/util-linux"
@@ -10,7 +10,7 @@ makedeps = ["pkgconf"]
 [[source]]
 url    = "https://www.kernel.org/pub/linux/utils/util-linux/v{major_minor}/util-linux-{version}.tar.xz"
 sig    = "https://www.kernel.org/pub/linux/utils/util-linux/v{major_minor}/util-linux-{version}.tar.sign"
-sha256 = "03a05d3adf9602ef128f2da05b84b3205ce60c351e5737c0370f74000679ce8a"
+sha256 = "fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec"
 
 [options.tests]
 
