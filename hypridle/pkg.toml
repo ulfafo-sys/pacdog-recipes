@@ -1,0 +1,17 @@
+name     = "hypridle"
+version  = "0.1.8"
+release  = 1
+summary  = "Does something when nobody uses the computer"
+url      = "https://hypr.land"
+license  = ["BSD-3-Clause"]
+deps     = ["hyprlang", "hyprutils", "sdbus-cpp", "systemd", "wayland"]
+makedeps = ["cmake", "hyprland-protocols", "hyprwayland-scanner", "ninja", "pkgconf", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/hyprwm/hypridle/archive/v{version}/hypridle-{version}.tar.gz"
+sha256 = "08703613cc33cc796c2179bcaa6076e8618113f67b938daaf7535f90c7d39595"
+
+[update]
+source = "github"
+repo   = "hyprwm/hypridle"
+prefix = "v"
