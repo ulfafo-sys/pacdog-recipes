@@ -1,0 +1,13 @@
+# gtkmm 3 needs version 2.66. The newer ones are for gtkmm 4.
+name     = "glibmm"
+version  = "2.66.10"
+release  = 1
+summary  = "GLib for C++ programs"
+url      = "https://gtkmm.gnome.org"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "libsigc++"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/glibmm/{major_minor}/glibmm-{version}.tar.xz"
+sha256 = "2b61780203aed98e701d3ea57c8f353e7c8ada9706a79be782f6c5153dd035c0"
