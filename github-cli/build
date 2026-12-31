@@ -1,0 +1,13 @@
+#!/bin/bash
+# Like on Arch: it only sends usage data if you turn that on.
+sed -i '/Key: *telemetryKey/,/}/s/"enabled",$/"disabled",/' internal/config/config.go
+grep -A3 'Key: *telemetryKey' internal/config/config.go | grep -q 'DefaultValue: *"disabled"'
+go build -trimpath -ldflags="-s -X github.com/cli/cli/v2/internal/build.Version=$VERSION" -o gh ./cmd/gh
+go run ./cmd/gen-docs --man-page --doc-path man
+install -Dm755 gh -t "$PKGDIR/usr/bin"
+install -Dm644 man/*.1 -t "$PKGDIR/usr/share/man/man1"
+for shell in bash:bash-completion/completions/gh fish:fish/vendor_completions.d/gh.fish \
+    zsh:zsh/site-functions/_gh; do
+    ./gh completion -s "${shell%%:*}" |
+        install -Dm644 /dev/stdin "$PKGDIR/usr/share/${shell#*:}"
+done
