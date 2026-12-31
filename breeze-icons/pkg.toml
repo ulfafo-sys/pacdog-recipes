@@ -1,0 +1,19 @@
+name     = "breeze-icons"
+version  = "6.32.0"
+release  = 1
+summary  = "Icons of KDE"
+url      = "https://invent.kde.org/frameworks/breeze-icons"
+license  = ["LGPL-3.0-or-later"]
+deps     = ["hicolor-icon-theme", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/breeze-icons-{version}.tar.xz"
+sha256 = "3e14087f180ece104dbf9cb23f2c7140759b9dd7c35d8d9defdfcfdee538628f"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/breeze-icons-{version}.tar.xz.sig"
+
+[update]
+source = "github"
+repo   = "KDE/breeze-icons"
+prefix = "v"
+ignore = ["-rc"]
