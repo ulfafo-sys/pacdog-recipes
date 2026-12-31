@@ -1,0 +1,7 @@
+name    = "hyprland-desktop"
+version = "1"
+release = 1
+summary = "Hyprland with sound, a terminal and the usual small tools"
+url     = "https://hypr.land"
+license = ["MIT"]
+deps    = ["alsa-utils", "brightnessctl", "dejavu-fonts", "foot", "fuzzel", "grim", "hicolor-icon-theme", "hypridle", "hyprland", "hyprlock", "hyprpaper", "hyprpicker", "hyprsunset", "mesa", "pipewire", "slurp", "vulkan-loader", "wireplumber", "wl-clipboard", "xdg-desktop-portal-hyprland", "xdg-user-dirs"]
