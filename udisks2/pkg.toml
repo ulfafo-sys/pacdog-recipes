@@ -1,0 +1,19 @@
+# For example: udisksctl mount -b /dev/sda1
+name     = "udisks2"
+version  = "2.12.1"
+release  = 1
+summary  = "Mounts USB drives and other disks"
+url      = "https://www.freedesktop.org/wiki/Software/udisks/"
+license  = ["GPL-2.0-or-later AND LGPL-2.0-or-later"]
+deps     = ["acl", "glib2", "libblockdev", "libgudev", "polkit", "systemd", "util-linux"]
+makedeps = ["docbook", "gettext", "libxslt", "pkgconf"]
+backup   = ["etc/udisks2/udisks2.conf"]
+
+[[source]]
+url    = "https://github.com/storaged-project/udisks/releases/download/udisks-{version}/udisks-{version}.tar.bz2"
+sha256 = "8ce6fec464c309d6413869b19bc7bc6e80491c36c9a7cb0bd03332712d5d2381"
+
+[update]
+source = "github"
+repo   = "storaged-project/udisks"
+prefix = "udisks-"

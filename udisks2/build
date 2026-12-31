@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --sysconfdir=/etc --localstatedir=/var \
+    --libexecdir=/usr/lib --disable-gtk-doc --disable-introspection --enable-btrfs
+make
+make DESTDIR="$PKGDIR" install
