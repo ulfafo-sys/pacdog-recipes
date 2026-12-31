@@ -1,0 +1,15 @@
+name    = "scdoc"
+version = "1.11.5"
+release = 1
+summary = "Makes man pages"
+url     = "https://git.sr.ht/~sircmpwn/scdoc"
+license = ["MIT"]
+
+[[source]]
+url    = "https://git.sr.ht/~sircmpwn/scdoc/archive/{version}.tar.gz"
+name   = "scdoc-{version}.tar.gz"
+sha256 = "98780bbdf16c1bce89ef3a8c0f537ac6e4ea77087b609e7698857614488a2a62"
+
+[update]
+source = "git"
+url    = "https://git.sr.ht/~sircmpwn/scdoc"

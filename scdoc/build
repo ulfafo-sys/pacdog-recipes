@@ -1,0 +1,5 @@
+#!/bin/bash
+# The Makefile makes warnings into errors, and newer compilers have new warnings.
+sed -i "s/-Werror//" Makefile
+make PREFIX=/usr
+make PREFIX=/usr DESTDIR="$PKGDIR" install
