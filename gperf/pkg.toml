@@ -1,0 +1,17 @@
+name    = "gperf"
+version = "3.3"
+release = 1
+summary = "Generates perfect hash functions"
+url     = "https://www.gnu.org/software/gperf/"
+license = ["GPL-3.0-or-later"]
+
+[[source]]
+url    = "https://ftpmirror.gnu.org/gperf/gperf-{version}.tar.gz"
+sig    = "https://ftpmirror.gnu.org/gperf/gperf-{version}.tar.gz.sig"
+sha256 = "fd87e0aba7e43ae054837afd6cd4db03a3f2693deb3619085e6ed9d8d9604ad8"
+
+[options.tests]
+
+[update]
+source  = "gnu-ftp"
+package = "gperf"

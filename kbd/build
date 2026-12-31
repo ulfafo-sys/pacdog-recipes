@@ -1,0 +1,10 @@
+#!/bin/bash
+patch -Np1 -i "../kbd-$VERSION-backspace-1.patch"
+sed -i '/RESIZECONS_PROGS=/s/yes/no/' configure
+sed -i 's/resizecons.8 //' docs/man/man8/Makefile.in
+# configure uses every library it can find, so turn off the ones that aren't dependencies.
+./configure --prefix=/usr --disable-vlock --disable-xkb
+make
+make DESTDIR="$PKGDIR" install
+mkdir -p "$PKGDIR/usr/share/doc"
+cp -R docs/doc "$PKGDIR/usr/share/doc/kbd-$VERSION"

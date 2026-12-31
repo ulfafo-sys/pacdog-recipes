@@ -1,0 +1,19 @@
+name     = "bison"
+version  = "3.8.2"
+release  = 1
+summary  = "Generates parsers"
+url      = "https://www.gnu.org/software/bison/"
+license  = ["GPL-3.0-or-later"]
+deps     = ["gettext", "m4"]
+makedeps = ["perl"]
+
+[[source]]
+url    = "https://ftpmirror.gnu.org/bison/bison-{version}.tar.xz"
+sig    = "https://ftpmirror.gnu.org/bison/bison-{version}.tar.xz.sig"
+sha256 = "9bba0214ccf7f1079c5d59210045227bcf619519840ebfa80cd3849cff5a5bf2"
+
+[options.tests]
+
+[update]
+source  = "gnu-ftp"
+package = "bison"

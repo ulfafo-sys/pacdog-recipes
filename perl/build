@@ -1,0 +1,13 @@
+#!/bin/bash
+export BUILD_ZLIB=False BUILD_BZIP2=0
+lib=/usr/lib/perl5/${VERSION%.*}
+sh Configure -des -D prefix=/usr -D vendorprefix=/usr \
+    -D privlib=$lib/core_perl -D archlib=$lib/core_perl \
+    -D sitelib=$lib/site_perl -D sitearch=$lib/site_perl \
+    -D vendorlib=$lib/vendor_perl -D vendorarch=$lib/vendor_perl \
+    -D man1dir=/usr/share/man/man1 -D man3dir=/usr/share/man/man3 \
+    -D pager="/usr/bin/less -isR" -D useshrplib -D usethreads
+make
+make DESTDIR="$PKGDIR" install
+# Lists of installed files, which every Perl module would want to change.
+find "$PKGDIR" \( -name perllocal.pod -o -name .packlist \) -delete

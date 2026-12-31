@@ -1,0 +1,23 @@
+name     = "dbus"
+version  = "1.16.2"
+release  = 1
+summary  = "Lets programs talk to each other"
+url      = "https://www.freedesktop.org/wiki/Software/dbus/"
+license  = ["AFL-2.1 OR GPL-2.0-or-later"]
+deps     = ["expat", "systemd"]
+makedeps = ["meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://dbus.freedesktop.org/releases/dbus/dbus-{version}.tar.xz"
+sig    = "https://dbus.freedesktop.org/releases/dbus/dbus-{version}.tar.xz.asc"
+sha256 = "0ba2a1a4b16afe7bceb2c07e9ce99a8c2c3508e5dec290dbb643384bd6beb7e2"
+
+[options.tests]
+
+[perms]
+"usr/libexec/dbus-daemon-launch-helper" = { mode = "4750", group = 18 }
+
+[update]
+source = "regex"
+url    = "https://dbus.freedesktop.org/releases/dbus/"
+regex  = 'dbus-(\d+\.\d*[02468]\.\d+)\.tar\.xz'

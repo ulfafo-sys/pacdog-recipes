@@ -1,0 +1,19 @@
+#!/bin/bash
+sed -e '/m64=/s/lib64/lib/' -i gcc/config/i386/t-linux64
+# configure uses every library it can find, so turn off the ones that aren't dependencies.
+mkdir build
+cd build
+../configure --prefix=/usr LD=ld --enable-languages=c,c++ --enable-default-pie --enable-default-ssp \
+    --enable-host-pie --enable-targets=all --disable-multilib --disable-bootstrap \
+    --disable-fixincludes --with-system-zlib --without-isl
+make
+make DESTDIR="$PKGDIR" install
+
+ln -s gcc "$PKGDIR/usr/bin/cc"
+ln -s gcc.1 "$PKGDIR/usr/share/man/man1/cc.1"
+ln -s ../bin/cpp "$PKGDIR/usr/lib/cpp"
+# Lets ar and nm read objects built with -flto.
+mkdir -p "$PKGDIR/usr/lib/bfd-plugins"
+ln -sr "$PKGDIR"/usr/libexec/gcc/*/"$VERSION"/liblto_plugin.so "$PKGDIR/usr/lib/bfd-plugins/"
+mkdir -p "$PKGDIR/usr/share/gdb/auto-load/usr/lib"
+mv "$PKGDIR"/usr/lib/*gdb.py "$PKGDIR/usr/share/gdb/auto-load/usr/lib"

@@ -1,0 +1,6 @@
+#!/bin/bash
+./configure --prefix=/usr --without-bash-malloc --with-installed-readline \
+    --docdir="/usr/share/doc/bash-$VERSION"
+make
+make DESTDIR="$PKGDIR" install
+ln -s bash "$PKGDIR/usr/bin/sh"

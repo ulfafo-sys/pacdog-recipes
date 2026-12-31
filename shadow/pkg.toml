@@ -1,0 +1,29 @@
+name    = "shadow"
+version = "4.20.2"
+release = 1
+summary = "Users, groups and passwords"
+url     = "https://github.com/shadow-maint/shadow"
+license = ["BSD-3-Clause"]
+deps    = ["acl", "libxcrypt"]
+backup  = ["etc/default/useradd", "etc/login.defs"]
+
+[[source]]
+url    = "https://github.com/shadow-maint/shadow/releases/download/{version}/shadow-{version}.tar.xz"
+sig    = "https://github.com/shadow-maint/shadow/releases/download/{version}/shadow-{version}.tar.xz.asc"
+sha256 = "b89f432b75ae55a2d852b446d0365484795fdf533ab97d550e325fa15594a224"
+
+[perms]
+"usr/bin/chage"     = { mode = "4755" }
+"usr/bin/chfn"      = { mode = "4755" }
+"usr/bin/chsh"      = { mode = "4755" }
+"usr/bin/gpasswd"   = { mode = "4755" }
+"usr/bin/newgidmap" = { mode = "4755" }
+"usr/bin/newgrp"    = { mode = "4755" }
+"usr/bin/newuidmap" = { mode = "4755" }
+"usr/bin/passwd"    = { mode = "4755" }
+"usr/bin/su"        = { mode = "4755" }
+
+[update]
+source = "github"
+repo   = "shadow-maint/shadow"
+ignore = ["1999", "2000"]

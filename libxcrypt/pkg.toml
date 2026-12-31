@@ -1,0 +1,19 @@
+name     = "libxcrypt"
+version  = "4.5.2"
+release  = 1
+summary  = "Hashes passwords"
+url      = "https://github.com/besser82/libxcrypt"
+license  = ["LGPL-2.1-or-later"]
+makedeps = ["perl"]
+
+[[source]]
+url    = "https://github.com/besser82/libxcrypt/releases/download/v{version}/libxcrypt-{version}.tar.xz"
+sig    = "https://github.com/besser82/libxcrypt/releases/download/v{version}/libxcrypt-{version}.tar.xz.asc"
+sha256 = "71513a31c01a428bccd5367a32fd95f115d6dac50fb5b60c779d5c7942aec071"
+
+[options.tests]
+
+[update]
+source = "github"
+repo   = "besser82/libxcrypt"
+prefix = "v"

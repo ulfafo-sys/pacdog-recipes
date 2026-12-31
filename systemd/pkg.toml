@@ -1,0 +1,22 @@
+name     = "systemd"
+version  = "261.2"
+release  = 1
+summary  = "Starts and manages everything else"
+url      = "https://systemd.io"
+license  = ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
+deps     = ["acl", "kmod", "libxcrypt", "lz4", "openssl", "pcre2", "util-linux", "xz", "zlib", "zstd"]
+makedeps = ["gperf", "jinja2", "libcap", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/systemd/systemd/archive/v{version}/systemd-{version}.tar.gz"
+sha256 = "ed1059ff964f5df35b6056434cc17cc83f86dc913f10489948a0b19b6081c5ec"
+
+[[source]]
+url    = "https://anduin.linuxfromscratch.org/LFS/systemd-man-pages-{version}.tar.xz"
+sha256 = "9be13865c9c7f9fecba7b86fc5185aecef00164c87ed68b4f6884283aefebe50"
+
+[update]
+source = "github"
+repo   = "systemd/systemd"
+prefix = "v"
+ignore = ["rc"]

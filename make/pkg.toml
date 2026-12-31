@@ -1,0 +1,18 @@
+name      = "make"
+version   = "4.4.1"
+release   = 1
+summary   = "Runs builds"
+url       = "https://www.gnu.org/software/make/"
+license   = ["GPL-3.0-or-later"]
+checkdeps = ["perl"]
+
+[[source]]
+url    = "https://ftpmirror.gnu.org/make/make-{version}.tar.gz"
+sig    = "https://ftpmirror.gnu.org/make/make-{version}.tar.gz.sig"
+sha256 = "dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3"
+
+[options.tests]
+
+[update]
+source  = "gnu-ftp"
+package = "make"

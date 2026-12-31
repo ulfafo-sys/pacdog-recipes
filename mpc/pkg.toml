@@ -1,0 +1,19 @@
+name     = "mpc"
+version  = "1.4.1"
+release  = 1
+summary  = "Complex numbers with any precision"
+url      = "https://www.multiprecision.org/mpc/"
+license  = ["LGPL-3.0-or-later"]
+deps     = ["gmp", "mpfr"]
+makedeps = ["texinfo"]
+
+[[source]]
+url    = "https://ftpmirror.gnu.org/mpc/mpc-{version}.tar.xz"
+sig    = "https://ftpmirror.gnu.org/mpc/mpc-{version}.tar.xz.sig"
+sha256 = "91204cd32f164bd3b7c992d4a6a8ce6519511aadab30f78b6982d0bf8d73e931"
+
+[options.tests]
+
+[update]
+source  = "gnu-ftp"
+package = "mpc"

@@ -1,0 +1,19 @@
+name    = "vim"
+version = "9.2.1025"
+release = 1
+summary = "Text editor"
+url     = "https://www.vim.org"
+license = ["Vim"]
+deps    = ["acl", "ncurses"]
+backup  = ["etc/vimrc"]
+
+[[source]]
+url    = "https://github.com/vim/vim/archive/v{version}/vim-{version}.tar.gz"
+sha256 = "cb0dbf701f8550bb54940304fa4d8b875e078db84967e5b36a0eb7ebe8a6d0cc"
+
+[options.tests]
+
+[update]
+source = "github"
+repo   = "vim/vim"
+prefix = "v"

@@ -1,0 +1,5 @@
+#!/bin/bash
+# configure uses every library it can find, so turn off the ones that aren't dependencies.
+PAGE=A4 ./configure --prefix=/usr --without-x --without-uchardet
+make -j1
+make DESTDIR="$PKGDIR" install

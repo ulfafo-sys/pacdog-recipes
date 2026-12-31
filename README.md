@@ -1,5 +1,8 @@
 # Recipes for pacdog
 
+Linux From Scratch 13.1 (systemd), one recipe per package, plus curl. `base` pulls in all of LFS
+except the kernel, which is `linux`. The tag `lfs-13.1` marks the exact versions from the book.
+
 One directory per package:
 
     zlib/
@@ -52,3 +55,9 @@ option. `make` runs in parallel by itself. Libraries go to `/usr/lib`, programs 
   `validpgpkeys` in Arch's PKGBUILD. The key that made the signature proves nothing by itself.
 - **If a signature fails after an update,** upstream may have extended or replaced its key. Get the
   new one, and check the fingerprint again.
+- **The toolchain moves with LFS releases.** `linux-api-headers`, `glibc`, `binutils` and `gcc` belong
+  together, so don't bump one by itself.
+- **Differences from the book** have a comment in `build`. The notable ones: `/lib64` is a symlink to
+  `usr/lib`, time zones are their own package (`tzdata`), and `filesystem` has the files from chapters 7
+  and 9.
+- **The kernel's configuration** is `linux/config`: only what differs from the defaults.

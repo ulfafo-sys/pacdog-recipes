@@ -1,0 +1,15 @@
+#!/bin/bash
+# man-pages has better versions of these two.
+find man -name Makefile.in -exec sed -i 's/getspnam\.3 / /' {} \;
+find man -name Makefile.in -exec sed -i 's/passwd\.5 / /' {} \;
+sed -e 's:#ENCRYPT_METHOD SHA512:ENCRYPT_METHOD YESCRYPT:' \
+    -e 's:/var/spool/mail:/var/mail:' \
+    -e '/PATH=/{s@/sbin:@@;s@/bin:@@}' \
+    -i etc/login.defs
+# configure uses every library it can find, so turn off the ones that aren't dependencies.
+./configure --sysconfdir=/etc --disable-static --with-{b,yes}crypt --without-libbsd \
+    --without-audit --without-libpam --disable-logind --with-group-name-max-length=32
+make
+make exec_prefix=/usr DESTDIR="$PKGDIR" install
+make -C man DESTDIR="$PKGDIR" install-man
+install -Dm644 "$RECIPEDIR/useradd" -t "$PKGDIR/etc/default"

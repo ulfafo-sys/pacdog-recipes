@@ -1,0 +1,18 @@
+name    = "libtool"
+version = "2.6.2"
+release = 1
+summary = "Builds shared libraries the same way everywhere"
+url     = "https://www.gnu.org/software/libtool/"
+license = ["GPL-2.0-or-later"]
+deps    = ["autoconf", "automake"]
+
+[[source]]
+url    = "https://ftpmirror.gnu.org/libtool/libtool-{version}.tar.xz"
+sig    = "https://ftpmirror.gnu.org/libtool/libtool-{version}.tar.xz.sig"
+sha256 = "2ef1067c16c97db930fd740cc9bc3d3ba9a583804ae5ac42cc3e8719e49e191e"
+
+[options.tests]
+
+[update]
+source  = "gnu-ftp"
+package = "libtool"

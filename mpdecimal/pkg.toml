@@ -1,0 +1,17 @@
+name    = "mpdecimal"
+version = "4.0.1"
+release = 1
+summary = "Decimal arithmetic"
+url     = "https://www.bytereef.org/mpdecimal/"
+license = ["BSD-2-Clause"]
+
+[[source]]
+url    = "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-{version}.tar.gz"
+sha256 = "96d33abb4bb0070c7be0fed4246cd38416188325f820468214471938545b1ac8"
+
+[options.tests]
+
+[update]
+source = "regex"
+url    = "https://www.bytereef.org/mpdecimal/download.html"
+regex  = 'mpdecimal-(\d[\d.]*)\.tar\.gz'

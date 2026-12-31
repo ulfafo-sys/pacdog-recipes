@@ -1,0 +1,6 @@
+description = "Updating the index of info pages"
+paths = ["usr/share/info/*"]
+command = [
+    "/usr/bin/bash", "-c",
+    "cd /usr/share/info && rm -f dir && for f in *; do install-info $f dir 2>/dev/null; done; true",
+]

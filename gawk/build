@@ -1,0 +1,7 @@
+#!/bin/bash
+sed -i 's/extras//' Makefile.in
+./configure --prefix=/usr
+make
+make DESTDIR="$PKGDIR" install
+ln -s gawk.1 "$PKGDIR/usr/share/man/man1/awk.1"
+install -Dm644 doc/{awkforai.txt,*.{eps,pdf,jpg}} -t "$PKGDIR/usr/share/doc/gawk-$VERSION"

@@ -1,0 +1,21 @@
+name     = "e2fsprogs"
+version  = "1.47.4"
+release  = 1
+summary  = "Creates and checks ext2, ext3 and ext4"
+url      = "https://e2fsprogs.sourceforge.net"
+license  = ["GPL-2.0-only", "LGPL-2.0-only"]
+deps     = ["util-linux"]
+makedeps = ["pkgconf", "texinfo"]
+backup   = ["etc/mke2fs.conf"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/project/e2fsprogs/e2fsprogs/v{version}/e2fsprogs-{version}.tar.gz"
+sig    = "https://downloads.sourceforge.net/project/e2fsprogs/e2fsprogs/v{version}/e2fsprogs-{version}.tar.gz.asc"
+sha256 = "2cec05f39c20ee621f14926195664e66e6017190ac8e4bbdb16d86082e43c5da"
+
+[options.tests]
+
+[update]
+source = "regex"
+url    = "https://www.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/"
+regex  = 'href="v(\d[\d.]*)/"'

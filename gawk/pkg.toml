@@ -1,0 +1,18 @@
+name    = "gawk"
+version = "5.4.1"
+release = 1
+summary = "Processes text line by line"
+url     = "https://www.gnu.org/software/gawk/"
+license = ["GPL-3.0-or-later"]
+deps    = ["gmp", "mpfr", "readline"]
+
+[[source]]
+url    = "https://ftpmirror.gnu.org/gawk/gawk-{version}.tar.xz"
+sig    = "https://ftpmirror.gnu.org/gawk/gawk-{version}.tar.xz.sig"
+sha256 = "07f6f7342b7febe4313fc2c2542ad93d64fe20ad8717200109f105a826f5fd37"
+
+[options.tests]
+
+[update]
+source  = "gnu-ftp"
+package = "gawk"

@@ -1,0 +1,19 @@
+name     = "libcap"
+version  = "2.78"
+release  = 1
+summary  = "Capabilities: root powers in smaller pieces"
+url      = "https://sites.google.com/site/fullycapable/"
+license  = ["BSD-3-Clause OR GPL-2.0-only"]
+makedeps = ["perl"]
+
+[[source]]
+url    = "https://www.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-{version}.tar.xz"
+sig    = "https://www.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-{version}.tar.sign"
+sha256 = "0d621e562fd932ccf67b9660fb018e468a683d7b827541df27813228c996bb11"
+
+[options.tests]
+
+[update]
+source = "regex"
+url    = "https://www.kernel.org/pub/linux/libs/security/linux-privs/libcap2/"
+regex  = 'libcap-(\d[\d.]*)\.tar\.xz'

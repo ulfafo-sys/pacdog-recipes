@@ -1,0 +1,21 @@
+name      = "binutils"
+version   = "2.47"
+release   = 1
+summary   = "Linker, assembler and other tools for object files"
+url       = "https://www.gnu.org/software/binutils/"
+license   = ["GPL-3.0-or-later"]
+deps      = ["flex", "zlib", "zstd"]
+makedeps  = ["pkgconf", "texinfo"]
+checkdeps = ["dejagnu"]
+backup    = ["etc/gprofng.rc"]
+
+[[source]]
+url    = "https://sourceware.org/pub/binutils/releases/binutils-{version}.tar.xz"
+sig    = "https://sourceware.org/pub/binutils/releases/binutils-{version}.tar.xz.sig"
+sha256 = "154ab23b60070e8f27013c22977f1129425d67d1e8acd6e13010e617811e4cff"
+
+[options.tests]
+
+[update]
+source  = "gnu-ftp"
+package = "binutils"

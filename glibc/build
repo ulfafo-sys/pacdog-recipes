@@ -1,0 +1,25 @@
+#!/bin/bash
+patch -Np1 -i ../glibc-fhs-1.patch
+patch -Np1 -i "../glibc-$VERSION-upstream_fixes-1.patch"
+mkdir build
+cd build
+echo "rootsbindir=/usr/sbin" > configparms
+../configure --prefix=/usr --disable-werror --disable-nscd libc_cv_slibdir=/usr/lib \
+    --enable-stack-protector=strong --enable-kernel=5.10
+make
+
+# This check looks at the running system, not at the one being built.
+sed '/test-installation/s@$(PERL)@echo not running@' -i ../Makefile
+make DESTDIR="$PKGDIR" install
+sed '/RTLDLIST=/s@/usr@@g' -i "$PKGDIR/usr/bin/ldd"
+
+rm -f "$PKGDIR/etc/ld.so.cache"
+
+# To add a locale, add it to the list and raise the release.
+mkdir -p "$PKGDIR/usr/lib/locale"
+while read -r input charset name; do
+    I18NPATH=../localedata localedef --prefix="$PKGDIR" -i "$input" -f "$charset" "$name"
+done < "$RECIPEDIR/locales"
+
+install -Dm644 "$RECIPEDIR"/{nsswitch,ld.so}.conf -t "$PKGDIR/etc"
+mkdir -p "$PKGDIR/etc/ld.so.conf.d"

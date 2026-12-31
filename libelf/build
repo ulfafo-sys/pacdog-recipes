@@ -1,0 +1,8 @@
+#!/bin/bash
+# Only the library, out of all of elfutils.
+./configure --prefix=/usr --disable-debuginfod --enable-libdebuginfod=dummy
+make -C lib
+make -C libelf
+make -C libelf DESTDIR="$PKGDIR" install
+install -Dm644 config/libelf.pc -t "$PKGDIR/usr/lib/pkgconfig"
+rm "$PKGDIR/usr/lib/libelf.a"

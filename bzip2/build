@@ -1,0 +1,16 @@
+#!/bin/bash
+patch -Np1 -i "../bzip2-$VERSION-install_docs-1.patch"
+sed -i 's@\(ln -s -f \)$(PREFIX)/bin/@\1@' Makefile
+sed -i "s@(PREFIX)/man@(PREFIX)/share/man@g" Makefile
+make -f Makefile-libbz2_so
+make clean
+make
+make PREFIX="$PKGDIR/usr" install
+
+cp -a libbz2.so.* "$PKGDIR/usr/lib"
+ln -s "libbz2.so.$VERSION" "$PKGDIR/usr/lib/libbz2.so"
+ln -sf "libbz2.so.$VERSION" "$PKGDIR/usr/lib/libbz2.so.1"
+cp bzip2-shared "$PKGDIR/usr/bin/bzip2"
+ln -sf bzip2 "$PKGDIR/usr/bin/bzcat"
+ln -sf bzip2 "$PKGDIR/usr/bin/bunzip2"
+rm "$PKGDIR/usr/lib/libbz2.a"

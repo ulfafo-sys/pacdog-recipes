@@ -1,0 +1,17 @@
+name    = "diffutils"
+version = "3.12"
+release = 1
+summary = "Compares files"
+url     = "https://www.gnu.org/software/diffutils/"
+license = ["GPL-3.0-or-later"]
+
+[[source]]
+url    = "https://ftpmirror.gnu.org/diffutils/diffutils-{version}.tar.xz"
+sig    = "https://ftpmirror.gnu.org/diffutils/diffutils-{version}.tar.xz.sig"
+sha256 = "7c8b7f9fc8609141fdea9cece85249d308624391ff61dedaf528fcb337727dfd"
+
+[options.tests]
+
+[update]
+source  = "gnu-ftp"
+package = "diffutils"

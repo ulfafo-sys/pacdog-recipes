@@ -1,0 +1,6 @@
+#!/bin/bash
+patch -Np1 -i "../tar-$VERSION-acl_fix-1.patch"
+./configure --prefix=/usr
+make
+make DESTDIR="$PKGDIR" install
+make -C doc DESTDIR="$PKGDIR" install-html docdir="/usr/share/doc/tar-$VERSION"

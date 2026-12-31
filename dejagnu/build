@@ -1,0 +1,8 @@
+#!/bin/bash
+mkdir build
+cd build
+../configure --prefix=/usr
+makeinfo --html --no-split -o doc/dejagnu.html ../doc/dejagnu.texi
+makeinfo --plaintext -o doc/dejagnu.txt ../doc/dejagnu.texi
+make DESTDIR="$PKGDIR" install
+install -Dm644 doc/dejagnu.{html,txt} -t "$PKGDIR/usr/share/doc/dejagnu-$VERSION"

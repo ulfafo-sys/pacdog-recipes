@@ -1,0 +1,18 @@
+name     = "meson"
+version  = "1.12.0"
+release  = 1
+summary  = "Build system"
+url      = "https://mesonbuild.com"
+license  = ["Apache-2.0"]
+deps     = ["ninja", "python"]
+makedeps = ["setuptools"]
+
+[[source]]
+url    = "https://github.com/mesonbuild/meson/releases/download/{version}/meson-{version}.tar.gz"
+sig    = "https://github.com/mesonbuild/meson/releases/download/{version}/meson-{version}.tar.gz.asc"
+sha256 = "88afe0c20e52030218924ac37d0c81c59b4b5f3ae3752c8c6d7470c7d365886c"
+
+[update]
+source = "github"
+repo   = "mesonbuild/meson"
+ignore = ["rc"]

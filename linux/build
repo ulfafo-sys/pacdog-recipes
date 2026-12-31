@@ -1,0 +1,14 @@
+#!/bin/bash
+make mrproper
+make defconfig
+scripts/kconfig/merge_config.sh -m .config "$RECIPEDIR/config"
+make olddefconfig
+make
+
+release=$(make -s kernelrelease)
+make INSTALL_MOD_PATH="$PKGDIR/usr" modules_install
+rm -f "$PKGDIR/usr/lib/modules/$release/build"
+mkdir -p "$PKGDIR/boot"
+cp arch/x86/boot/bzImage "$PKGDIR/boot/vmlinuz-$release"
+cp System.map "$PKGDIR/boot/System.map-$release"
+cp .config "$PKGDIR/boot/config-$release"

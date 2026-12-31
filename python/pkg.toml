@@ -1,0 +1,25 @@
+# Every Python package has to be rebuilt for 3.15, so updates stay within 3.14.
+name     = "python"
+version  = "3.14.7"
+release  = 1
+summary  = "Programming language"
+url      = "https://www.python.org"
+license  = ["PSF-2.0"]
+deps     = ["bzip2", "expat", "gdbm", "libffi", "mpdecimal", "ncurses", "openssl", "readline", "sqlite", "util-linux", "xz", "zlib", "zstd"]
+makedeps = ["pkgconf"]
+backup   = ["etc/pip.conf"]
+
+[[source]]
+url    = "https://www.python.org/ftp/python/{version}/Python-{version}.tar.xz"
+sha256 = "3b48dac8fb59f62eaa67ac83c1eb12bda1b7a08406dd286e252c11a66be27f81"
+
+[[source]]
+file   = "Python-3.14.7-openssl_4-1.patch"
+sha256 = "707a0c457192ac2f3b5b8a51481bc5ebd12db22d57c1dbe0256138ee6e070792"
+
+[options.tests]
+
+[update]
+source = "regex"
+url    = "https://www.python.org/ftp/python/"
+regex  = 'href="(3\.14\.\d+)/"'

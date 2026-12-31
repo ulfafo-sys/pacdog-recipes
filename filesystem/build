@@ -1,0 +1,20 @@
+#!/bin/bash
+cd "$PKGDIR"
+mkdir -p {boot,dev,home,media,mnt,opt,proc,root,run,srv,sys,tmp}
+mkdir -p etc/{opt,sysconfig}
+mkdir -p usr/{bin,sbin,lib/{firmware,locale},local/{bin,lib,sbin}}
+mkdir -p usr/{,local/}{include,src}
+mkdir -p usr/{,local/}share/{color,dict,doc,info,locale,misc,terminfo,zoneinfo}
+mkdir -p usr/{,local/}share/man/man{1..8}
+mkdir -p var/{cache,local,log,mail,opt,spool,tmp} var/lib/{color,misc,locate}
+
+ln -s usr/bin bin
+ln -s usr/sbin sbin
+ln -s usr/lib lib
+ln -s usr/lib lib64
+ln -s /run var/run
+ln -s /run/lock var/lock
+ln -s /proc/self/mounts etc/mtab
+
+cp "$RECIPEDIR"/etc/* etc
+touch var/log/{btmp,faillog,lastlog,wtmp}

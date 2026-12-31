@@ -1,0 +1,18 @@
+name    = "automake"
+version = "1.18.1"
+release = 1
+summary = "Generates makefiles"
+url     = "https://www.gnu.org/software/automake/"
+license = ["GPL-2.0-or-later"]
+deps    = ["autoconf", "perl"]
+
+[[source]]
+url    = "https://ftpmirror.gnu.org/automake/automake-{version}.tar.xz"
+sig    = "https://ftpmirror.gnu.org/automake/automake-{version}.tar.xz.sig"
+sha256 = "168aa363278351b89af56684448f525a5bce5079d0b6842bd910fdd3f1646887"
+
+[options.tests]
+
+[update]
+source  = "gnu-ftp"
+package = "automake"

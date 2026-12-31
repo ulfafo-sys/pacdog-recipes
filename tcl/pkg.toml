@@ -1,0 +1,14 @@
+# Expect needs the 8.6 series, so there is no [update] section: Tcl 9 would be found instead.
+name    = "tcl"
+version = "8.6.18"
+release = 1
+summary = "Tool Command Language"
+url     = "https://www.tcl-lang.org"
+license = ["TCL"]
+deps    = ["zlib"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/tcl/tcl{version}-src.tar.gz"
+sha256 = "14f9af32b1767ff718477a8f974ad03c34341097e6b43f4ce54644ee974e268e"
+
+[options.tests]

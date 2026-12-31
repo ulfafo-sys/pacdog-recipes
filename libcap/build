@@ -1,0 +1,5 @@
+#!/bin/bash
+sed -i '/install -m.*STA/d' libcap/Makefile
+make prefix=/usr lib=lib
+# Without RAISE_SETFCAP=no it tries to give setcap a capability, and only root can.
+make prefix=/usr lib=lib RAISE_SETFCAP=no DESTDIR="$PKGDIR" install

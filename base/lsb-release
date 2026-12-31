@@ -1,0 +1,4 @@
+DISTRIB_ID="Linux From Scratch"
+DISTRIB_RELEASE="13.1-systemd"
+DISTRIB_CODENAME="pacdog"
+DISTRIB_DESCRIPTION="Linux From Scratch"

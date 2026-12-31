@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --docdir="/usr/share/doc/$NAME-$VERSION"
+make
+make DESTDIR="$PKGDIR" install
+install -m644 doc/*.{html,css} "$PKGDIR/usr/share/doc/expat-$VERSION"

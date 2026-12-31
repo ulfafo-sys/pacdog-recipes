@@ -2,6 +2,13 @@
 # Don't leave .old copies of the libraries behind.
 sed -i '/MV.*old/d' Makefile.in
 sed -i '/{OLDSUFF}/c:' support/shlib-install
+sed -i 's/-Wl,-rpath,[^ ]*//' support/shobj-conf
+# From the LFS book: handle the end of input while a key sequence is being read.
+sed -e '270a\
+     else\
+       chars_avail = 1;' \
+    -e '288i\   result = -1;' \
+    -i input.c
 ./configure --prefix=/usr --disable-static --with-curses \
     --docdir="/usr/share/doc/readline-$VERSION"
 make SHLIB_LIBS="-lncursesw"

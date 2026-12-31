@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --docdir="/usr/share/doc/procps-ng-$VERSION" --disable-static \
+    --disable-kill --enable-watch8bit --with-systemd
+make
+make DESTDIR="$PKGDIR" install

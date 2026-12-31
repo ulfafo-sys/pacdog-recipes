@@ -1,0 +1,26 @@
+name     = "util-linux"
+version  = "2.42.2"
+release  = 1
+summary  = "mount, fdisk, lsblk and many more"
+url      = "https://github.com/util-linux/util-linux"
+license  = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+deps     = ["libxcrypt", "ncurses", "readline", "systemd", "zlib"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://www.kernel.org/pub/linux/utils/util-linux/v{major_minor}/util-linux-{version}.tar.xz"
+sig    = "https://www.kernel.org/pub/linux/utils/util-linux/v{major_minor}/util-linux-{version}.tar.sign"
+sha256 = "03a05d3adf9602ef128f2da05b84b3205ce60c351e5737c0370f74000679ce8a"
+
+[options.tests]
+
+[perms]
+"usr/bin/mount"  = { mode = "4755" }
+"usr/bin/umount" = { mode = "4755" }
+"usr/bin/wall"   = { mode = "2755", group = 5 }
+
+[update]
+source = "github"
+repo   = "util-linux/util-linux"
+prefix = "v"
+ignore = ["rc"]

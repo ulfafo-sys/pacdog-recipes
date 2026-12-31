@@ -1,0 +1,9 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback \
+    -D apparmor=disabled -D libaudit=disabled -D selinux=disabled -D x11_autolaunch=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# systemd creates it on every boot.
+rm -r "$PKGDIR/run"
+mkdir -p "$PKGDIR/var/lib/dbus"
+ln -sf /etc/machine-id "$PKGDIR/var/lib/dbus"

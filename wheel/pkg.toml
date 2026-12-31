@@ -1,0 +1,16 @@
+name     = "wheel"
+version  = "0.48.0"
+release  = 1
+summary  = "Python wheel files"
+url      = "https://wheel.readthedocs.io"
+license  = ["MIT"]
+deps     = ["packaging", "python"]
+makedeps = ["flit-core"]
+
+[[source]]
+url    = "https://pypi.org/packages/source/w/wheel/wheel-{version}.tar.gz"
+sha256 = "94800765601e9171bf5d58d066e640662842bcedcbab982b2c90787a2c987322"
+
+[update]
+source  = "pypi"
+package = "wheel"

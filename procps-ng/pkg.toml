@@ -1,0 +1,21 @@
+name      = "procps-ng"
+version   = "4.0.7"
+release   = 1
+summary   = "ps, top, free and more"
+url       = "https://gitlab.com/procps-ng/procps"
+license   = ["GPL-2.0-or-later", "LGPL-2.0-or-later"]
+deps      = ["ncurses", "systemd"]
+makedeps  = ["pkgconf"]
+checkdeps = ["dejagnu"]
+
+[[source]]
+url    = "https://sourceforge.net/projects/procps-ng/files/Production/procps-ng-{version}.tar.xz"
+sig    = "https://sourceforge.net/projects/procps-ng/files/Production/procps-ng-{version}.tar.xz.asc"
+sha256 = "9d2021f47a4501c667862c9942a92d1953694b21d11bcd1702e83eb594e3d67d"
+
+[options.tests]
+
+[update]
+source = "gitlab"
+repo   = "procps-ng/procps"
+prefix = "v"

@@ -1,0 +1,16 @@
+name     = "markupsafe"
+version  = "3.0.3"
+release  = 1
+summary  = "Escapes text for HTML and XML"
+url      = "https://palletsprojects.com/projects/markupsafe/"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+makedeps = ["setuptools"]
+
+[[source]]
+url    = "https://pypi.org/packages/source/M/MarkupSafe/markupsafe-{version}.tar.gz"
+sha256 = "722695808f4b6457b320fdc131280796bdceb04ab50fe1795cd540799ebe1698"
+
+[update]
+source  = "pypi"
+package = "MarkupSafe"

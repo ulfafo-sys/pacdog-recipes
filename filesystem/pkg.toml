@@ -1,0 +1,21 @@
+# Users and groups are the ones from the LFS book, plus pacdog, which builds packages. Root has no
+# password until you set one with passwd.
+name    = "filesystem"
+version = "13.1"
+release = 1
+summary = "Directories, users and basic settings"
+url     = "https://www.linuxfromscratch.org"
+license = ["MIT"]
+backup  = ["etc/fstab", "etc/group", "etc/gshadow", "etc/hostname", "etc/hosts", "etc/inputrc", "etc/locale.conf", "etc/passwd", "etc/profile", "etc/shadow", "etc/shells", "etc/subgid", "etc/subuid", "etc/vconsole.conf", "var/log/btmp", "var/log/faillog", "var/log/lastlog", "var/log/wtmp"]
+
+[perms]
+"etc/shadow"      = { mode = "0600" }
+"etc/gshadow"     = { mode = "0600" }
+"root"            = { mode = "0750" }
+"tmp"             = { mode = "1777" }
+"var/tmp"         = { mode = "1777" }
+"var/log/btmp"    = { mode = "0600" }
+"var/log/lastlog" = { mode = "0664", group = 13 }
+
+[lint]
+toplevel = ["bin", "boot", "dev", "home", "lib", "lib64", "media", "mnt", "proc", "root", "run", "sbin", "srv", "sys", "tmp"]

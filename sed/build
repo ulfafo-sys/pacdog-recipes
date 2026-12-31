@@ -1,0 +1,6 @@
+#!/bin/bash
+./configure --prefix=/usr
+make
+make html
+make DESTDIR="$PKGDIR" install
+install -Dm644 doc/sed.html -t "$PKGDIR/usr/share/doc/sed-$VERSION"

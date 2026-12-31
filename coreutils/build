@@ -1,0 +1,11 @@
+#!/bin/bash
+patch -Np1 -i "../coreutils-$VERSION-i18n-1.patch"
+autoreconf -fv
+automake -af
+./configure --prefix=/usr
+make
+make DESTDIR="$PKGDIR" install
+mkdir -p "$PKGDIR/usr/sbin" "$PKGDIR/usr/share/man/man8"
+mv "$PKGDIR/usr/bin/chroot" "$PKGDIR/usr/sbin"
+mv "$PKGDIR/usr/share/man/man1/chroot.1" "$PKGDIR/usr/share/man/man8/chroot.8"
+sed -i 's/"1"/"8"/' "$PKGDIR/usr/share/man/man8/chroot.8"

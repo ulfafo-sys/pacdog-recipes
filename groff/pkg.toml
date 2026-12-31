@@ -1,0 +1,19 @@
+name     = "groff"
+version  = "1.24.1"
+release  = 1
+summary  = "Formats manual pages"
+url      = "https://www.gnu.org/software/groff/"
+license  = ["GPL-3.0-or-later"]
+deps     = ["perl"]
+makedeps = ["texinfo"]
+
+[[source]]
+url    = "https://ftpmirror.gnu.org/groff/groff-{version}.tar.gz"
+sig    = "https://ftpmirror.gnu.org/groff/groff-{version}.tar.gz.sig"
+sha256 = "74e2819795b6aff431aeac983d63a9c8968eeaba2a2eba7df8ba4c7b41e7cfd8"
+
+[options.tests]
+
+[update]
+source  = "gnu-ftp"
+package = "groff"

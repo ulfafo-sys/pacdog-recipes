@@ -1,0 +1,18 @@
+name     = "iproute2"
+version  = "7.1.0"
+release  = 1
+summary  = "Configures the network"
+url      = "https://wiki.linuxfoundation.org/networking/iproute2"
+license  = ["GPL-2.0-or-later"]
+deps     = ["libcap", "libelf", "zlib"]
+makedeps = ["bison", "flex", "pkgconf"]
+
+[[source]]
+url    = "https://www.kernel.org/pub/linux/utils/net/iproute2/iproute2-{version}.tar.xz"
+sig    = "https://www.kernel.org/pub/linux/utils/net/iproute2/iproute2-{version}.tar.sign"
+sha256 = "fd9fa1b95809417157ca83dd72957e3261bdbce896353cb936f80af0b33a4b5c"
+
+[update]
+source = "regex"
+url    = "https://www.kernel.org/pub/linux/utils/net/iproute2/"
+regex  = 'iproute2-(\d[\d.]*)\.tar\.xz'

@@ -1,0 +1,19 @@
+# Picks the fastest code for the CPU it is built on. Such a package may not run on an older one.
+name     = "gmp"
+version  = "6.3.0"
+release  = 1
+summary  = "Arithmetic with numbers of any size"
+url      = "https://gmplib.org"
+license  = ["LGPL-3.0-or-later", "GPL-2.0-or-later"]
+makedeps = ["m4", "texinfo"]
+
+[[source]]
+url    = "https://ftpmirror.gnu.org/gmp/gmp-{version}.tar.xz"
+sig    = "https://ftpmirror.gnu.org/gmp/gmp-{version}.tar.xz.sig"
+sha256 = "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+
+[options.tests]
+
+[update]
+source  = "gnu-ftp"
+package = "gmp"

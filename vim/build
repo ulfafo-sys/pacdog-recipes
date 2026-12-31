@@ -1,0 +1,18 @@
+#!/bin/bash
+echo '#define SYS_VIMRC_FILE "/etc/vimrc"' >> src/feature.h
+# Vim takes $SRCDIR for its own source directory.
+unset SRCDIR
+# configure uses every library it can find, so turn off the ones that aren't dependencies.
+./configure --prefix=/usr --enable-gui=no --with-x=no --with-wayland=no \
+    --disable-gpm --disable-canberra --disable-libsodium
+make
+make DESTDIR="$PKGDIR" install
+
+ln -s vim "$PKGDIR/usr/bin/vi"
+for page in "$PKGDIR"/usr/share/man/{,*/}man1/vim.1; do
+    ln -s vim.1 "$(dirname "$page")/vi.1"
+done
+series=${VERSION%.*}
+mkdir -p "$PKGDIR/usr/share/doc"
+ln -s "../vim/vim${series/./}/doc" "$PKGDIR/usr/share/doc/vim-$VERSION"
+install -Dm644 "$RECIPEDIR/vimrc" -t "$PKGDIR/etc"

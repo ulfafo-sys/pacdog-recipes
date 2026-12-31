@@ -1,0 +1,12 @@
+#!/bin/bash
+patch -Np1 -i "../Python-$VERSION-openssl_4-1.patch"
+./configure --prefix=/usr --enable-shared --with-system-expat --enable-optimizations \
+    --without-static-libpython
+# The first build runs some tests to see what to optimize for. This one writes to /usr.
+make PROFILE_TASK="-m test --pgo --timeout=120 --ignore test_unpickle_module_race"
+make DESTDIR="$PKGDIR" ENSUREPIP=no install
+# Python would leave out pip if the system already has it.
+PYTHONPATH=$(echo Lib/ensurepip/_bundled/pip-*.whl) LD_LIBRARY_PATH=$PWD ENSUREPIP_OPTIONS=install \
+    ./python -m pip install --root "$PKGDIR" --ignore-installed --no-index --no-deps \
+    --find-links Lib/ensurepip/_bundled pip
+install -Dm644 "$RECIPEDIR/pip.conf" -t "$PKGDIR/etc"

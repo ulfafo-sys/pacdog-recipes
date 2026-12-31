@@ -1,0 +1,2 @@
+#!/bin/bash
+install -Dm644 "$RECIPEDIR"/{lfs,lsb,os}-release -t "$PKGDIR/etc"

@@ -1,0 +1,3 @@
+description = "Updating the hardware database"
+paths = ["usr/lib/udev/hwdb.d/*"]
+command = ["/usr/bin/systemd-hwdb", "update"]

@@ -1,0 +1,23 @@
+name     = "kbd"
+version  = "2.10.0"
+release  = 1
+summary  = "Keyboard layouts and console fonts"
+url      = "https://kbd-project.org"
+license  = ["GPL-2.0-or-later"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://www.kernel.org/pub/linux/utils/kbd/kbd-{version}.tar.xz"
+sig    = "https://www.kernel.org/pub/linux/utils/kbd/kbd-{version}.tar.sign"
+sha256 = "6e5ca4f8d76ee9e3a8db700b667f13e12aac9933828a64e1aaad93d26be9b479"
+
+[[source]]
+file   = "kbd-2.10.0-backspace-1.patch"
+sha256 = "8be28dcb11420624a500f2ea4fe975f771174bffee50e54ec8cd295a2dec104e"
+
+[options.tests]
+
+[update]
+source = "regex"
+url    = "https://www.kernel.org/pub/linux/utils/kbd/"
+regex  = 'kbd-(\d[\d.]*)\.tar\.xz'

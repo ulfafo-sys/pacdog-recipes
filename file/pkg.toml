@@ -1,0 +1,19 @@
+name    = "file"
+version = "5.48"
+release = 1
+summary = "Tells what kind of file something is"
+url     = "https://www.darwinsys.com/file/"
+license = ["BSD-2-Clause"]
+deps    = ["bzip2", "xz", "zlib", "zstd"]
+
+[[source]]
+url    = "https://astron.com/pub/file/file-{version}.tar.gz"
+sig    = "https://astron.com/pub/file/file-{version}.tar.gz.asc"
+sha256 = "ed14656883b23a364b4057c05595d93252da9bc473d30106519519d0da141283"
+
+[options.tests]
+
+[update]
+source = "regex"
+url    = "https://astron.com/pub/file/"
+regex  = 'file-(\d[\d.]*)\.tar\.gz'

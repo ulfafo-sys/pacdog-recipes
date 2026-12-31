@@ -1,0 +1,21 @@
+name     = "man-db"
+version  = "2.13.1"
+release  = 1
+summary  = "Shows manual pages"
+url      = "https://man-db.nongnu.org"
+license  = ["GPL-2.0-or-later"]
+deps     = ["gdbm", "groff", "less", "libpipeline", "zlib"]
+makedeps = ["pkgconf"]
+backup   = ["etc/man_db.conf"]
+
+[[source]]
+url    = "https://download.savannah.gnu.org/releases/man-db/man-db-{version}.tar.xz"
+sig    = "https://download.savannah.gnu.org/releases/man-db/man-db-{version}.tar.xz.asc"
+sha256 = "8afebb6f7eb6bb8542929458841f5c7e6f240e30c86358c1fbcefbea076c87d9"
+
+[options.tests]
+
+[update]
+source = "regex"
+url    = "https://download.savannah.gnu.org/releases/man-db/"
+regex  = 'man-db-(\d[\d.]*)\.tar\.xz'

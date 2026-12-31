@@ -1,0 +1,18 @@
+name    = "texinfo"
+version = "7.3"
+release = 1
+summary = "Reads and writes info pages"
+url     = "https://www.gnu.org/software/texinfo/"
+license = ["GPL-3.0-or-later"]
+deps    = ["ncurses", "perl"]
+
+[[source]]
+url    = "https://ftpmirror.gnu.org/texinfo/texinfo-{version}.tar.xz"
+sig    = "https://ftpmirror.gnu.org/texinfo/texinfo-{version}.tar.xz.sig"
+sha256 = "51f74eb0f51cfa9873b85264dfdd5d46e8957ec95b88f0fb762f63d9e164c72e"
+
+[options.tests]
+
+[update]
+source  = "gnu-ftp"
+package = "texinfo"

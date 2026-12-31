@@ -1,0 +1,8 @@
+# Only does something in a new system, which has no machine ID yet. Later on, which services are
+# enabled is up to you.
+description = "Setting up systemd, if this is a new system"
+paths = ["usr/lib/systemd/system/*"]
+command = [
+    "/usr/bin/bash", "-c",
+    "[ -s /etc/machine-id ] || { systemd-machine-id-setup && systemctl preset-all; } 2>&1",
+]

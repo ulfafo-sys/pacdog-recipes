@@ -1,0 +1,19 @@
+name     = "mpfr"
+version  = "4.2.2"
+release  = 1
+summary  = "Floating-point arithmetic with any precision"
+url      = "https://www.mpfr.org"
+license  = ["LGPL-3.0-or-later"]
+deps     = ["gmp"]
+makedeps = ["texinfo"]
+
+[[source]]
+url    = "https://ftpmirror.gnu.org/mpfr/mpfr-{version}.tar.xz"
+sig    = "https://ftpmirror.gnu.org/mpfr/mpfr-{version}.tar.xz.sig"
+sha256 = "b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01"
+
+[options.tests]
+
+[update]
+source  = "gnu-ftp"
+package = "mpfr"

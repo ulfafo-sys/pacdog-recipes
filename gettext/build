@@ -1,0 +1,9 @@
+#!/bin/bash
+# configure uses every library it can find, so turn off the ones that aren't dependencies. There is no
+# option for curl, which a small helper program would use.
+sed -i 's/^LIBCURL=?/LIBCURL=/' gettext-tools/configure
+./configure --prefix=/usr --disable-static --with-included-libunistring --with-included-libxml \
+    --docdir="/usr/share/doc/$NAME-$VERSION"
+make
+make DESTDIR="$PKGDIR" install
+chmod 755 "$PKGDIR/usr/lib/preloadable_libintl.so"

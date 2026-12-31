@@ -1,0 +1,3 @@
+description = "Updating the journal message catalog"
+paths = ["usr/lib/systemd/catalog/*"]
+command = ["/usr/bin/journalctl", "--update-catalog"]

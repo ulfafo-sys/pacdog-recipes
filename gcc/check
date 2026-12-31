@@ -1,0 +1,4 @@
+#!/bin/bash
+cd build
+ulimit -s -H unlimited
+make -k check

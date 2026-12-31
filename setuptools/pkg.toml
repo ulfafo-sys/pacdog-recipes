@@ -1,0 +1,16 @@
+name     = "setuptools"
+version  = "84.0.0"
+release  = 1
+summary  = "Builds Python packages"
+url      = "https://setuptools.pypa.io"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["wheel"]
+
+[[source]]
+url    = "https://pypi.org/packages/source/s/setuptools/setuptools-{version}.tar.gz"
+sha256 = "f4695c21257f0d9b537ec2692c941d02ee143b7cc1276941349a546573b2ef73"
+
+[update]
+source  = "pypi"
+package = "setuptools"

@@ -1,0 +1,15 @@
+#!/bin/bash
+mkdir build
+cd build
+# configure uses every library it can find, so turn off the ones that aren't dependencies.
+../configure --prefix=/usr --sysconfdir=/etc --enable-elf-shlibs --disable-libblkid \
+    --disable-libuuid --disable-uuidd --disable-fsck --disable-fuse2fs \
+    --without-libarchive
+make
+make DESTDIR="$PKGDIR" install
+rm "$PKGDIR"/usr/lib/{libcom_err,libe2p,libext2fs,libss}.a
+gunzip "$PKGDIR/usr/share/info/libext2fs.info.gz"
+makeinfo -o doc/com_err.info ../lib/et/com_err.texinfo
+install -m644 doc/com_err.info "$PKGDIR/usr/share/info"
+# GRUB can't read file systems that have this feature.
+sed 's/metadata_csum_seed,//' -i "$PKGDIR/etc/mke2fs.conf"

@@ -1,0 +1,13 @@
+# Goes with glibc. Only upgrade it together with the toolchain.
+name     = "linux-api-headers"
+version  = "7.1.8"
+release  = 1
+summary  = "Kernel headers for programs"
+url      = "https://www.kernel.org"
+license  = ["GPL-2.0-only WITH Linux-syscall-note"]
+makedeps = ["perl"]
+
+[[source]]
+url    = "https://www.kernel.org/pub/linux/kernel/v7.x/linux-{version}.tar.xz"
+sig    = "https://www.kernel.org/pub/linux/kernel/v7.x/linux-{version}.tar.sign"
+sha256 = "ff01dcb449279d5b4cfccdb01fee639cf5ff1803f1749a77844dd33915422c49"

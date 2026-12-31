@@ -1,0 +1,7 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+mv "$PKGDIR/usr/share/doc/pkgconf" "$PKGDIR/usr/share/doc/pkgconf-$VERSION"
+ln -s pkgconf "$PKGDIR/usr/bin/pkg-config"
+ln -s pkgconf.1 "$PKGDIR/usr/share/man/man1/pkg-config.1"
