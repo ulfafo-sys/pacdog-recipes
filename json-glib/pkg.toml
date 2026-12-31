@@ -1,0 +1,18 @@
+name     = "json-glib"
+version  = "1.10.8"
+release  = 1
+summary  = "JSON for programs that use GLib"
+url      = "https://gitlab.gnome.org/GNOME/json-glib"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2"]
+makedeps = ["gettext", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/json-glib/{major_minor}/json-glib-{version}.tar.xz"
+sha256 = "55c5c141a564245b8f8fbe7698663c87a45a7333c2a2c56f06f811ab73b212dd"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/json-glib"
+ignore = ["alpha", "beta", "rc"]
