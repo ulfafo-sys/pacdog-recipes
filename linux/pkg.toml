@@ -2,7 +2,7 @@
 # the kernel that's running, so reboot soon after.
 name     = "linux"
 version  = "7.3.11"
-release  = 1
+release  = 2
 summary  = "The kernel"
 url      = "https://www.kernel.org"
 license  = ["GPL-2.0-only"]

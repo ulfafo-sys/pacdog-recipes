@@ -216,3 +216,7 @@ CONFIG_CRYPTO_SERPENT_AVX2_X86_64=m
 
 CONFIG_DRM_PANIC_SCREEN="kmsg"
 CONFIG_LOCALVERSION="-langhund"
+
+# For virtual machines, and for testing Wi-Fi without a network card.
+CONFIG_DRM_VIRTIO_GPU=m
+CONFIG_MAC80211_HWSIM=m
