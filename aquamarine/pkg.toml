@@ -1,0 +1,17 @@
+name     = "aquamarine"
+version  = "0.16.0"
+release  = 1
+summary  = "Drives screens and input devices for Hyprland"
+url      = "https://hypr.land"
+license  = ["BSD-3-Clause"]
+deps     = ["hyprutils", "libdisplay-info", "libdrm", "libinput", "mesa", "pixman", "seatd", "systemd", "wayland"]
+makedeps = ["cmake", "hwdata", "hyprwayland-scanner", "ninja", "pkgconf", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/hyprwm/aquamarine/archive/v{version}/aquamarine-{version}.tar.gz"
+sha256 = "42339c3096c9de6582c0d71bc86b7e63334a3faf6a2b917d385ad093caf66c3c"
+
+[update]
+source = "github"
+repo   = "hyprwm/aquamarine"
+prefix = "v"
