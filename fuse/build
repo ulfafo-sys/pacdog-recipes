@@ -1,0 +1,6 @@
+#!/bin/bash
+sed -i '/^udev/,$ s/^/#/' util/meson.build
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D examples=false \
+    -D tests=false -D useroot=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

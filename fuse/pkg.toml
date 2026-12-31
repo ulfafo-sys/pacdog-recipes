@@ -1,0 +1,20 @@
+name     = "fuse"
+version  = "3.18.3"
+release  = 1
+summary  = "File systems outside the kernel"
+url      = "https://github.com/libfuse/libfuse"
+license  = ["GPL-2.0-only AND LGPL-2.1-only"]
+makedeps = ["meson", "ninja", "pkgconf", "python", "systemd"]
+backup   = ["etc/fuse.conf"]
+
+[[source]]
+url    = "https://github.com/libfuse/libfuse/releases/download/fuse-{version}/fuse-{version}.tar.gz"
+sha256 = "bcd19582c5e30f7fe45dd86a5540e998590aa01903afc7ebcbeea6c8ac5421ee"
+
+[perms]
+"usr/bin/fusermount3" = { mode = "4755" }
+
+[update]
+source = "github"
+repo   = "libfuse/libfuse"
+prefix = "fuse-"
