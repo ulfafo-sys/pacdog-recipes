@@ -1,0 +1,6 @@
+#!/bin/bash
+# Its helper gvdb comes with it.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nodownload -D bash_completion=false \
+    -D vapi=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

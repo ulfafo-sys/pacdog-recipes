@@ -1,0 +1,18 @@
+name     = "dconf"
+version  = "51.0"
+release  = 1
+summary  = "Stores the settings of GTK programs"
+url      = "https://gitlab.gnome.org/GNOME/dconf"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["dbus", "glib2", "systemd"]
+makedeps = ["docbook", "gettext", "libxslt", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/dconf/51/dconf-{version}.tar.xz"
+sha256 = "e65c1b7867f836faad9f9ee04acf5c5a6cae2bbc784833fe093207e0cb590248"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/dconf"
+ignore = ["alpha", "beta", "rc"]
