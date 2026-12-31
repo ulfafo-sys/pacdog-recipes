@@ -1,0 +1,16 @@
+name     = "pyparsing"
+version  = "3.3.4"
+release  = 1
+summary  = "Writes small parsers in Python"
+url      = "https://github.com/pyparsing/pyparsing"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["flit-core"]
+
+[[source]]
+url    = "https://files.pythonhosted.org/packages/source/p/pyparsing/pyparsing-{version}.tar.gz"
+sha256 = "dc235457bb2f8ec8dd7c902195634c4287a65c7a8cd616570a530538299fc260"
+
+[update]
+source  = "pypi"
+package = "pyparsing"
