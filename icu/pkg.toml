@@ -1,0 +1,23 @@
+# Its libraries get a new name with every major version. pacdog rebuilds what uses them.
+name     = "icu"
+version  = "79.1"
+release  = 1
+summary  = "Languages, dates and sorting"
+url      = "https://icu.unicode.org"
+license  = ["Unicode-3.0"]
+makedeps = ["python"]
+
+[[source]]
+url    = "https://github.com/unicode-org/icu/releases/download/release-{version}/icu4c-{version}-sources.tgz"
+sha256 = "06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99"
+sig    = "https://github.com/unicode-org/icu/releases/download/release-{version}/icu4c-{version}-sources.tgz.asc"
+
+[[source]]
+url    = "https://www.linuxfromscratch.org/patches/blfs/svn/icu4c-{version}-upstream_fix-1.patch"
+sha256 = "fef3bb1149343cccffe0ccd96965b32b9f41ff73e6cfdf14b2637618c67635ab"
+extract = false
+
+[update]
+source = "github"
+repo   = "unicode-org/icu"
+prefix = "release-"

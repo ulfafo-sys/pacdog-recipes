@@ -1,0 +1,6 @@
+#!/bin/bash
+patch -Np2 -i "../icu4c-$VERSION-upstream_fix-1.patch"
+cd source
+./configure --prefix=/usr --disable-samples --disable-static --disable-tests
+make
+make DESTDIR="$PKGDIR" install
