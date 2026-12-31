@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --disable-docs --disable-valgrind \
+    --with-oniguruma=builtin
+make
+make DESTDIR="$PKGDIR" install
