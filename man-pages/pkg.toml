@@ -1,5 +1,5 @@
 name    = "man-pages"
-version = "6.18"
+version = "6.20"
 release = 1
 summary = "Manual pages for the C library and the kernel"
 url     = "https://www.kernel.org/doc/man-pages/"
@@ -8,7 +8,7 @@ license = ["GPL-2.0-or-later", "BSD-3-Clause", "MIT"]
 [[source]]
 url    = "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-{version}.tar.xz"
 sig    = "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-{version}.tar.sign"
-sha256 = "c934fadc8b59748c68227a34f6581d2ddf8282b73cdcd52546c8cd88b74b24d1"
+sha256 = "180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f"
 
 [update]
 source = "regex"
