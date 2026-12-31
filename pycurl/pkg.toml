@@ -1,0 +1,16 @@
+name     = "pycurl"
+version  = "7.49.1"
+release  = 1
+summary  = "curl for Python"
+url      = "http://pycurl.io"
+license  = ["LGPL-2.1-or-later OR MIT"]
+deps     = ["curl", "openssl", "python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://files.pythonhosted.org/packages/source/p/pycurl/pycurl-{version}.tar.gz"
+sha256 = "585a18be40347ac9129efa41dec37e7250fb3f204d88be91cee77284e327a899"
+
+[update]
+source  = "pypi"
+package = "pycurl"
