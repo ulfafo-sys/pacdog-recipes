@@ -1,0 +1,6 @@
+#!/bin/bash
+patch -Np1 -i "../efivar-$VERSION-upstream_fixes-1.patch"
+make -j1 ENABLE_DOCS=0
+make -j1 ENABLE_DOCS=0 LIBDIR=/usr/lib DESTDIR="$PKGDIR" install
+install -Dm644 docs/*.1 -t "$PKGDIR/usr/share/man/man1"
+install -Dm644 docs/*.3 -t "$PKGDIR/usr/share/man/man3"
