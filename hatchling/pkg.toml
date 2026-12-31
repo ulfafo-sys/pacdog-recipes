@@ -1,0 +1,15 @@
+name    = "hatchling"
+version = "1.33.0"
+release = 1
+summary = "Builds Python packages made with Hatch"
+url     = "https://hatch.pypa.io"
+license = ["MIT"]
+deps    = ["packaging", "pathspec", "pluggy", "python", "tomlkit", "trove-classifiers"]
+
+[[source]]
+url    = "https://files.pythonhosted.org/packages/source/h/hatchling/hatchling-{version}.tar.gz"
+sha256 = "4c422bd4d554fcff5de5b73e9596f85e41e9f97f7e553d8f7595ecb31a627bef"
+
+[update]
+source  = "pypi"
+package = "hatchling"
