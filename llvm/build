@@ -1,0 +1,15 @@
+#!/bin/bash
+grep -rl '#!.*python$' | xargs sed -i '1s/python$/python3/'
+cmake -B build -S llvm -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_SKIP_INSTALL_RPATH=ON -D LLVM_ENABLE_FFI=ON -D LLVM_ENABLE_LIBEDIT=OFF \
+    -D LLVM_ENABLE_LIBXML2=OFF -D LLVM_BUILD_LLVM_DYLIB=ON -D LLVM_LINK_LLVM_DYLIB=ON \
+    -D LLVM_ENABLE_RTTI=ON -D LLVM_TARGETS_TO_BUILD="host;AMDGPU" -D LLVM_ENABLE_PROJECTS=clang \
+    -D LLVM_ENABLE_RUNTIMES=compiler-rt -D LLVM_BINUTILS_INCDIR=/usr/include \
+    -D LLVM_INCLUDE_BENCHMARKS=OFF -D LLVM_INCLUDE_TESTS=OFF -D CLANG_DEFAULT_PIE_ON_LINUX=ON \
+    -D CLANG_CONFIG_FILE_SYSTEM_DIR=/etc/clang
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+mkdir -p "$PKGDIR/etc/clang"
+for name in clang clang++; do
+    echo -fstack-protector-strong > "$PKGDIR/etc/clang/$name.cfg"
+done

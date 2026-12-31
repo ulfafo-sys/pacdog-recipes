@@ -1,0 +1,21 @@
+# Mesa and Rust have to be rebuilt for a new major version. pacdog sees to that by itself.
+name     = "llvm"
+version  = "23.1.0"
+release  = 1
+summary  = "Compiler toolkit with clang, for Mesa and Rust"
+url      = "https://llvm.org"
+license  = ["Apache-2.0 WITH LLVM-exception"]
+deps     = ["libffi", "zlib", "zstd"]
+makedeps = ["binutils", "cmake", "ninja", "pkgconf", "python"]
+backup   = ["etc/clang/clang++.cfg", "etc/clang/clang.cfg"]
+
+[[source]]
+url    = "https://github.com/llvm/llvm-project/releases/download/llvmorg-{version}/llvm-project-{version}.src.tar.xz"
+sha256 = "ab1f0e3ec52448c33e8782eaf0422504b87c7b016b22514653ee0d8fcee479ff"
+sig    = "https://github.com/llvm/llvm-project/releases/download/llvmorg-{version}/llvm-project-{version}.src.tar.xz.sig"
+
+[update]
+source = "github"
+repo   = "llvm/llvm-project"
+prefix = "llvmorg-"
+ignore = ["-rc"]
