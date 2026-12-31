@@ -4,7 +4,7 @@ release  = 1
 summary  = "Windows and buttons for Tcl"
 url      = "https://www.tcl-lang.org"
 license  = ["TCL"]
-deps     = ["fontconfig", "libx11", "libxft", "tcl"]
+deps     = ["fontconfig", "libx11", "libxft", "tcl", "zlib"]
 makedeps = ["libxext", "pkgconf"]
 
 [[source]]
