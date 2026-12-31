@@ -1,0 +1,16 @@
+name     = "vulkan-headers"
+version  = "1.4.370.0"
+release  = 1
+summary  = "Headers for Vulkan"
+url      = "https://www.vulkan.org"
+license  = ["Apache-2.0 OR MIT"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/KhronosGroup/Vulkan-Headers/archive/vulkan-sdk-{version}/Vulkan-Headers-vulkan-sdk-{version}.tar.gz"
+sha256 = "e5c30210ffe513138552c12f5e3cc98224c9982df6ed93a4b7c76e7a8524ac1e"
+
+[update]
+source = "github"
+repo   = "KhronosGroup/Vulkan-Headers"
+prefix = "vulkan-sdk-"
