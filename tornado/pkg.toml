@@ -1,0 +1,16 @@
+name     = "tornado"
+version  = "6.6.2"
+release  = 1
+summary  = "Web server and network library for Python"
+url      = "https://www.tornadoweb.org"
+license  = ["Apache-2.0"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://files.pythonhosted.org/packages/source/t/tornado/tornado-{version}.tar.gz"
+sha256 = "1e33a35c0c4add27f741305ba03a8730db5d15d2198c7bb85101843822bd1595"
+
+[update]
+source  = "pypi"
+package = "tornado"
