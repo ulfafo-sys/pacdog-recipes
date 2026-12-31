@@ -1,0 +1,8 @@
+#!/bin/bash
+go build -ldflags="-s -X main.Version=$VERSION" -o glow .
+install -Dm755 glow -t "$PKGDIR/usr/bin"
+for shell in bash:bash-completion/completions/glow fish:fish/vendor_completions.d/glow.fish \
+    zsh:zsh/site-functions/_glow; do
+    ./glow completion "${shell%%:*}" |
+        install -Dm644 /dev/stdin "$PKGDIR/usr/share/${shell#*:}"
+done
