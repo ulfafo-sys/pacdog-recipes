@@ -1,0 +1,16 @@
+name     = "gtest"
+version  = "1.18.0"
+release  = 1
+summary  = "Tests for C++ programs"
+url      = "https://github.com/google/googletest"
+license  = ["BSD-3-Clause"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/google/googletest/archive/v{version}/googletest-{version}.tar.gz"
+sha256 = "6e3191c1455468b3fc35a417fb565c1c5071aee1b7e7f85e30cf48a98d37d8b5"
+
+[update]
+source = "github"
+repo   = "google/googletest"
+prefix = "v"
