@@ -8,6 +8,12 @@ hardly any files of their own and pull in the rest:
 | `base` | all of LFS except the kernel, which is `linux` |
 | `laptop` | firmware, NetworkManager, Bluetooth, power profiles, sudo, SSH, git, btrfs |
 | `hyprland-desktop` | Hyprland with sound, screen sharing, file dialogs, a terminal and a launcher |
+| `illogical-impulse` | what the illogical-impulse configuration needs: Quickshell, Qt, kitty, fish, fonts |
+
+A browser is separate: `firefox`.
+
+**This branch is unfinished:** most of what it adds to `main` has never been built. `main` has only recipes
+that were built and tested.
 
 The tag `lfs-13.1` marks the exact versions from the 13.1 book. After that, versions follow the
 development books of LFS and BLFS, and the kernel follows the newest stable release.
@@ -82,7 +88,9 @@ option. `make` runs in parallel by itself. Libraries go to `/usr/lib`, programs 
 - **New services** are off, unless a system is set up from scratch. The recipe's comment says how to turn
   them on. Sound is different: PipeWire starts with every login.
 - **Some versions go together:** `nss` and `ca-certificates`, `git` and its man pages, the `vulkan-*` and
-  `spirv-*` packages, and everything from Hyprland.
+  `spirv-*` packages, everything from Hyprland, all of `qt6-*`, and the KDE libraries (`kirigami`,
+  `syntax-highlighting`, `breeze-icons`, `extra-cmake-modules`).
+- **Quickshell is built for one version of Qt.** Raise its `release` when `qt6-*` gets a new version.
 - **Two packages are called slang.** `slang` is the S-Lang library, `shader-slang` the shader compiler
   kitty is built with. The second one lives in `/usr/lib/shader-slang`.
 - **Mesa provides OpenGL by itself,** without libglvnd. If a program looks for `libOpenGL` or
