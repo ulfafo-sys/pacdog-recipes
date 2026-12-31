@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --without-avif --without-heif --without-id3 \
+    --without-j2k --without-ps --without-raw --without-y4m
+make
+make DESTDIR="$PKGDIR" install

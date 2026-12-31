@@ -1,0 +1,17 @@
+name     = "imlib2"
+version  = "1.13.0"
+release  = 1
+summary  = "Loads and draws pictures"
+url      = "https://docs.enlightenment.org/api/imlib2/html/"
+license  = ["Imlib2"]
+deps     = ["bzip2", "cairo", "freetype2", "giflib", "glib2", "libjpeg-turbo", "libjxl", "libpng", "librsvg", "libtiff", "libwebp", "libx11", "libxcb", "libxext", "xz", "zlib"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/enlightenment/imlib2-{version}.tar.xz"
+sha256 = "97d06c64f576de8a28b7e1ed78de0f7d11ec24db1823f1a0398b349515ff7216"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/enlightenment/rss"
+regex  = 'imlib2-(\d[\d.]*)\.tar\.xz'
