@@ -1,0 +1,21 @@
+name    = "alsa-lib"
+version = "1.2.16.1"
+release = 1
+summary = "Talks to sound cards"
+url     = "https://www.alsa-project.org"
+license = ["LGPL-2.1-or-later"]
+
+[[source]]
+url    = "https://www.alsa-project.org/files/pub/lib/alsa-lib-{version}.tar.bz2"
+sha256 = "f740db7f488255944ffd4428416ee3390a96742856916433df468c281436480e"
+sig    = "https://www.alsa-project.org/files/pub/lib/alsa-lib-{version}.tar.bz2.sig"
+
+[[source]]
+url    = "https://www.alsa-project.org/files/pub/lib/alsa-ucm-conf-{version}.tar.bz2"
+sha256 = "cf3d1c07e089a83c4ece2c20f05dd6a8aab7fcd108768c38811386880575492b"
+sig    = "https://www.alsa-project.org/files/pub/lib/alsa-ucm-conf-{version}.tar.bz2.sig"
+
+[update]
+source = "regex"
+url    = "https://www.alsa-project.org/files/pub/lib/"
+regex  = 'alsa-lib-(\d[\d.]*)\.tar\.bz2'
