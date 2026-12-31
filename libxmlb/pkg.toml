@@ -1,0 +1,17 @@
+name     = "libxmlb"
+version  = "0.3.30"
+release  = 1
+summary  = "Searches large XML files quickly"
+url      = "https://github.com/hughsie/libxmlb"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "xz", "zstd"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/hughsie/libxmlb/releases/download/{version}/libxmlb-{version}.tar.xz"
+sha256 = "2cb894b873aac5fc9e9b6228d4e795f7236d16e429ed2de8f95179a131be3a68"
+sig    = "https://github.com/hughsie/libxmlb/releases/download/{version}/libxmlb-{version}.tar.xz.asc"
+
+[update]
+source = "github"
+repo   = "hughsie/libxmlb"
