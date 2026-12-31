@@ -1,0 +1,15 @@
+name     = "highway"
+version  = "1.4.0"
+release  = 1
+summary  = "Fast math on every processor"
+url      = "https://github.com/google/highway"
+license  = ["Apache-2.0 OR BSD-3-Clause"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/google/highway/archive/{version}/highway-{version}.tar.gz"
+sha256 = "e72241ac9524bb653ae52ced768b508045d4438726a303f10181a38f764a453c"
+
+[update]
+source = "github"
+repo   = "google/highway"
