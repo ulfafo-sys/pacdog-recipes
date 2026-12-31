@@ -1,0 +1,17 @@
+name     = "libpsl"
+version  = "0.23.3"
+release  = 1
+summary  = "Knows which domains are public suffixes, like co.uk"
+url      = "https://rockdaboot.github.io/libpsl/"
+license  = ["MIT"]
+deps     = ["libidn2", "libunistring"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/rockdaboot/libpsl/releases/download/{version}/libpsl-{version}.tar.gz"
+sha256 = "93941f85a1e7bd593fa94f299233cb5dfc91cd144fd9a78a6ceb75001c5b03be"
+sig    = "https://github.com/rockdaboot/libpsl/releases/download/{version}/libpsl-{version}.tar.gz.sig"
+
+[update]
+source = "github"
+repo   = "rockdaboot/libpsl"
