@@ -1,0 +1,7 @@
+#!/bin/bash
+grep -q "\"yt-dlp-ejs==$(basename ../yt_dlp_ejs-*.whl | cut -d- -f2)\"" pyproject.toml
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps "$PWD"
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps dist/yt_dlp-*.whl ../yt_dlp_ejs-*.whl
+# YouTube needs a JavaScript engine, and yt-dlp only looks for deno by itself.
+install -d "$PKGDIR/etc"
+echo '--js-runtimes quickjs' > "$PKGDIR/etc/yt-dlp.conf"
