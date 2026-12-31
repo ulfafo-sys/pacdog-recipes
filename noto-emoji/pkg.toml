@@ -1,0 +1,14 @@
+# Newer releases have no finished font any more.
+name    = "noto-emoji"
+version = "2.051"
+release = 1
+summary = "Emoji in color"
+url     = "https://github.com/googlefonts/noto-emoji"
+license = ["OFL-1.1"]
+deps    = ["fontconfig"]
+strip   = false
+
+[[source]]
+url    = "https://raw.githubusercontent.com/googlefonts/noto-emoji/v{version}/fonts/NotoColorEmoji.ttf"
+name   = "NotoColorEmoji-{version}.ttf"
+sha256 = "72a635cb3d2f3524c51620cdde406b217204e8a6a06c6a096ff8ed4b5fd6e27b"

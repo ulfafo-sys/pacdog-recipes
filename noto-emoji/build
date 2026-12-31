@@ -1,0 +1,2 @@
+#!/bin/bash
+install -Dm644 "NotoColorEmoji-$VERSION.ttf" "$PKGDIR/usr/share/fonts/noto-emoji/NotoColorEmoji.ttf"
