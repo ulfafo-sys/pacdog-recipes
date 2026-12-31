@@ -1,0 +1,16 @@
+name     = "pluggy"
+version  = "1.7.0"
+release  = 1
+summary  = "Plugins for Python programs"
+url      = "https://github.com/pytest-dev/pluggy"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["setuptools", "setuptools-scm", "wheel"]
+
+[[source]]
+url    = "https://files.pythonhosted.org/packages/source/p/pluggy/pluggy-{version}.tar.gz"
+sha256 = "d1eaa46ebb595891b860ab086b4d09c8588af65ebd4361b8e8f4bb8920b90ba8"
+
+[update]
+source  = "pypi"
+package = "pluggy"
