@@ -1,0 +1,18 @@
+name     = "xcb-util-errors"
+version  = "1.0.1"
+release  = 1
+summary  = "Error messages for libxcb"
+url      = "https://xcb.freedesktop.org"
+license  = ["MIT"]
+deps     = ["libxcb"]
+makedeps = ["m4", "pkgconf", "python", "xcb-proto"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/archive/individual/lib/xcb-util-errors-{version}.tar.xz"
+sha256 = "5628c87b984259ad927bacd8a42958319c36bdf4b065887803c9d820fb80f357"
+sig    = "https://xorg.freedesktop.org/archive/individual/lib/xcb-util-errors-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://xorg.freedesktop.org/archive/individual/lib/"
+regex  = 'xcb-util-errors-(\d[\d.]*)\.tar\.xz'
