@@ -1,0 +1,7 @@
+#!/bin/bash
+./configure --prefix=/usr/lib/musl --exec-prefix=/usr --syslibdir=/usr/lib --enable-wrapper=all
+make
+make DESTDIR="$PKGDIR" install
+# Since version 16, gcc adds this library to every program, and musl-gcc couldn't find it. An empty one
+# is enough, because programs that really need libatomic ask for it themselves.
+ar rcs "$PKGDIR/usr/lib/musl/lib/libatomic_asneeded.a"
