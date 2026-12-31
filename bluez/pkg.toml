@@ -1,0 +1,22 @@
+name     = "bluez"
+version  = "5.88"
+release  = 1
+summary  = "Bluetooth"
+url      = "https://www.bluez.org"
+license  = ["GPL-2.0-or-later"]
+deps     = ["dbus", "glib2", "libical", "readline", "systemd"]
+makedeps = ["docutils", "pkgconf"]
+backup   = ["etc/bluetooth/input.conf", "etc/bluetooth/main.conf", "etc/bluetooth/network.conf"]
+
+[[source]]
+url    = "https://www.kernel.org/pub/linux/bluetooth/bluez-{version}.tar.xz"
+sha256 = "6952c39eb5f8b0ee712cc50ab3bcff03be17c410dd97ca640f4849d9a1653ba3"
+sig    = "https://www.kernel.org/pub/linux/bluetooth/bluez-{version}.tar.sign"
+
+[perms]
+"etc/bluetooth" = { mode = "0555" }
+
+[update]
+source = "regex"
+url    = "https://www.kernel.org/pub/linux/bluetooth/"
+regex  = 'bluez-(\d[\d.]*)\.tar\.xz'
