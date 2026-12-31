@@ -1,5 +1,5 @@
 name     = "coreutils"
-version  = "9.11"
+version  = "9.12"
 release  = 1
 summary  = "cp, ls, mv, sort and about a hundred more"
 url      = "https://www.gnu.org/software/coreutils/"
@@ -10,11 +10,11 @@ makedeps = ["autoconf", "automake", "gettext", "texinfo"]
 [[source]]
 url    = "https://ftpmirror.gnu.org/coreutils/coreutils-{version}.tar.xz"
 sig    = "https://ftpmirror.gnu.org/coreutils/coreutils-{version}.tar.xz.sig"
-sha256 = "394024eda0a5955217ceda9cd1201e65dc8fa3aa29c2951135a49521d57c3cc3"
+sha256 = "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210"
 
 [[source]]
-file   = "coreutils-9.11-i18n-1.patch"
-sha256 = "7c2aecf9ae24b87b019595e382b9f41d2c96de7f95abe95ad8cacc7e2ce1bbcc"
+file   = "coreutils-9.12-i18n-1.patch"
+sha256 = "d82c2de2c43aea2423c4a11941915dc144727015a1821581f89f7a766923a1d0"
 
 [options.tests]
 
