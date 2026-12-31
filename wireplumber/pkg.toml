@@ -1,0 +1,17 @@
+name     = "wireplumber"
+version  = "0.5.21"
+release  = 1
+summary  = "Connects programs to speakers and microphones"
+url      = "https://pipewire.pages.freedesktop.org/wireplumber/"
+license  = ["MIT"]
+deps     = ["glib2", "lua", "pipewire", "systemd"]
+makedeps = ["gettext", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/pipewire/wireplumber/-/archive/{version}/wireplumber-{version}.tar.bz2"
+sha256 = "b5da3bbcd2c4f5cbb2527533718403b4414fd4c3e7a334cc2e4f5f5da3ee97aa"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "pipewire/wireplumber"
