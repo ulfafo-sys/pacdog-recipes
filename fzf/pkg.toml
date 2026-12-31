@@ -1,0 +1,18 @@
+# For its keys (Ctrl+R, Ctrl+T, Alt+C) in fish, put this into config.fish: fzf --fish | source
+name     = "fzf"
+version  = "0.77.0"
+release  = 1
+summary  = "Finds things in lists while you type"
+url      = "https://junegunn.github.io/fzf/"
+license  = ["MIT"]
+makedeps = ["go"]
+modules  = "go.modules"
+
+[[source]]
+url    = "https://github.com/junegunn/fzf/archive/v{version}/fzf-{version}.tar.gz"
+sha256 = "80f2bf5b5f26ce39958de421f7c757a4ec1b42c365de037349b0acc101449f12"
+
+[update]
+source = "github"
+repo   = "junegunn/fzf"
+prefix = "v"

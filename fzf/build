@@ -1,0 +1,6 @@
+#!/bin/bash
+go build -ldflags="-s -X main.version=$VERSION -X main.revision=pacdog" -o fzf .
+install -Dm755 fzf bin/fzf-tmux -t "$PKGDIR/usr/bin"
+install -Dm755 bin/fzf-preview.sh -t "$PKGDIR/usr/share/fzf"
+install -Dm644 man/man1/*.1 -t "$PKGDIR/usr/share/man/man1"
+install -Dm644 plugin/fzf.vim -t "$PKGDIR/usr/share/vim/vimfiles/plugin"
