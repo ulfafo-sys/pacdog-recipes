@@ -1,0 +1,3 @@
+#!/bin/bash
+install -Dm644 regulatory.db{,.p7s} -t "$PKGDIR/usr/lib/firmware"
+install -Dm644 regulatory.db.5 -t "$PKGDIR/usr/share/man/man5"
