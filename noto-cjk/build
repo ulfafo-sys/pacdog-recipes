@@ -1,0 +1,2 @@
+#!/bin/bash
+install -Dm644 NotoSansCJK-VF.otf.ttc -t "$PKGDIR/usr/share/fonts/noto-cjk"

@@ -1,0 +1,12 @@
+name    = "noto-cjk"
+version = "2.004"
+release = 1
+summary = "Chinese, Japanese and Korean letters"
+url     = "https://github.com/notofonts/noto-cjk"
+license = ["OFL-1.1"]
+deps    = ["fontconfig"]
+strip   = false
+
+[[source]]
+url    = "https://raw.githubusercontent.com/notofonts/noto-cjk/165c01b46ea533872e002e0785ff17e44f6d97d8/Sans/Variable/OTC/NotoSansCJK-VF.otf.ttc"
+sha256 = "d3d8256cdec8dbcb3552284bc6b20c734dd60c2ee9df83b5758e34807c4bac32"
