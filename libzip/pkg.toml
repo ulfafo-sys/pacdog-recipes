@@ -1,0 +1,17 @@
+name     = "libzip"
+version  = "1.12.1"
+release  = 1
+summary  = "Reads and writes zip files"
+url      = "https://libzip.org"
+license  = ["BSD-3-Clause"]
+deps     = ["bzip2", "openssl", "xz", "zlib", "zstd"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://libzip.org/download/libzip-{version}.tar.xz"
+sha256 = "c40062022a1963c80573d48f6070792297cecd7c6bffe3aefcac0d8b9bee8913"
+
+[update]
+source = "regex"
+url    = "https://libzip.org/download/"
+regex  = 'libzip-(\d[\d.]*)\.tar\.xz'
