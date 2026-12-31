@@ -1,0 +1,2 @@
+#!/bin/bash
+install -Dm755 hyprshot -t "$PKGDIR/usr/bin"
