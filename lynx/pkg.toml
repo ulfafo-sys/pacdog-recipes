@@ -1,0 +1,19 @@
+name     = "lynx"
+version  = "2.9.3"
+release  = 1
+summary  = "Web browser for the terminal"
+url      = "https://lynx.invisible-island.net"
+license  = ["GPL-2.0-only"]
+deps     = ["brotli", "bzip2", "libidn2", "ncurses", "openssl", "zlib"]
+makedeps = ["gettext", "pkgconf"]
+backup   = ["etc/lynx/lynx.cfg"]
+
+[[source]]
+url    = "https://invisible-mirror.net/archives/lynx/tarballs/lynx{version}.tar.bz2"
+sha256 = "174b7f2866a60f3247ba75f5c7dbb10b124aede4a1359312de15f3bfebd2050f"
+sig    = "https://invisible-mirror.net/archives/lynx/tarballs/lynx{version}.tar.bz2.asc"
+
+[update]
+source = "regex"
+url    = "https://invisible-mirror.net/archives/lynx/tarballs/"
+regex  = 'lynx(\d[\d.]*)\.tar\.bz2'

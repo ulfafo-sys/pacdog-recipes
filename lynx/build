@@ -1,0 +1,7 @@
+#!/bin/bash
+./configure --prefix=/usr --sysconfdir=/etc/lynx --with-brotli --with-bzlib \
+    --with-screen=ncursesw --with-ssl --with-zlib --without-zstd --enable-ipv6 \
+    --enable-locale-charset --enable-nls --datadir=/usr/share/doc/lynx
+make
+make DESTDIR="$PKGDIR" install
+sed -i '/^#LOCALE_CHARSET/a LOCALE_CHARSET:TRUE' "$PKGDIR/etc/lynx/lynx.cfg"
