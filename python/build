@@ -1,5 +1,4 @@
 #!/bin/bash
-patch -Np1 -i "../Python-$VERSION-openssl_4-1.patch"
 ./configure --prefix=/usr --enable-shared --with-system-expat --enable-optimizations \
     --without-static-libpython
 # The first build runs some tests to see what to optimize for. This one writes to /usr.
