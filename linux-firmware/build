@@ -1,0 +1,19 @@
+#!/bin/bash
+./copy-firmware.sh --zstd ../all
+mkdir -p "$PKGDIR/usr/lib/firmware" "$PKGDIR/boot"
+if [ "$PACDOG_OPT_ALL" = 1 ]; then
+    cp -a ../all/. "$PKGDIR/usr/lib/firmware"
+else
+    for name in $(grep -v '^#' "$RECIPEDIR/firmware"); do
+        cp -a "../all/$name" "$PKGDIR/usr/lib/firmware"
+    done
+fi
+mkdir -p "$PKGDIR/usr/share/licenses/linux-firmware"
+cp -r WHENCE LICENSES "$PKGDIR/usr/share/licenses/linux-firmware"
+
+# Updates for AMD processors have to be there before everything else. grub-mkconfig finds this file
+# and has GRUB load it with the kernel.
+mkdir -p ../cpio/kernel/x86/microcode
+cat amd-ucode/microcode_amd*.bin > ../cpio/kernel/x86/microcode/AuthenticAMD.bin
+cd ../cpio
+find . | sort | cpio -o -H newc -R 0:0 --reproducible > "$PKGDIR/boot/amd-ucode.img"

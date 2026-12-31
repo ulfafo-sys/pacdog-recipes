@@ -1,0 +1,10 @@
+# Firmware for the laptop and for common USB network adapters. The option all installs the rest too.
+# The names are the directories in linux-firmware.
+amdgpu
+amdnpu
+amdtee
+amd
+mediatek
+realtek
+rtl_nic
+rtw89
