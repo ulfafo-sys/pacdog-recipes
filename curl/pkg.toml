@@ -1,10 +1,10 @@
 name    = "curl"
 version = "8.24.0"
-release = 1
+release = 2
 summary = "Transfers data with URLs"
 url     = "https://curl.se"
 license = ["curl"]
-deps    = ["openssl", "zlib", "zstd"]
+deps    = ["ca-certificates", "libidn2", "libpsl", "nghttp2", "openssl", "zlib", "zstd"]
 
 [[source]]
 url    = "https://curl.se/download/curl-{version}.tar.xz"

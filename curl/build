@@ -1,10 +1,10 @@
 #!/bin/bash
 # configure uses every library it can find, so turn off the ones that aren't dependencies.
 ./configure --prefix=/usr --disable-static \
-    --with-openssl --with-zlib --with-zstd \
+    --with-openssl --with-zlib --with-zstd --with-libidn2 --with-libpsl --with-nghttp2 \
     --with-ca-path=/etc/ssl/certs \
-    --without-brotli --without-libidn2 --without-libpsl --without-libssh2 \
-    --without-nghttp2 --without-ngtcp2 --without-nghttp3 --without-gssapi \
+    --without-brotli --without-libssh2 \
+    --without-ngtcp2 --without-nghttp3 --without-gssapi \
     --disable-ldap
 make
 make DESTDIR="$PKGDIR" install
