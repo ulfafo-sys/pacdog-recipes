@@ -1,0 +1,17 @@
+name     = "svt-av1"
+version  = "4.3.0"
+release  = 1
+summary  = "Writes AV1 video"
+url      = "https://gitlab.com/AOMediaCodec/SVT-AV1"
+license  = ["BSD-3-Clause-Clear"]
+makedeps = ["cmake", "nasm", "ninja"]
+
+[[source]]
+url    = "https://gitlab.com/AOMediaCodec/SVT-AV1/-/archive/v{version}/SVT-AV1-v{version}.tar.gz"
+sha256 = "95ce8fc2381ba707e65ac8b9b2e165915bfbe9cd4d2f7b0f58d64ce31bd98f6d"
+
+[update]
+source = "gitlab"
+host   = "gitlab.com"
+repo   = "AOMediaCodec/SVT-AV1"
+prefix = "v"
