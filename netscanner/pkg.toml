@@ -1,0 +1,19 @@
+# It has to run as root.
+name     = "netscanner"
+version  = "0.7.4"
+release  = 1
+summary  = "Shows devices, ports and Wi-Fi networks nearby"
+url      = "https://github.com/Chleba/netscanner"
+license  = ["MIT"]
+deps     = ["iw"]
+makedeps = ["rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/Chleba/netscanner/archive/v{version}/netscanner-{version}.tar.gz"
+sha256 = "6ced94f5b68dce49330105e95e0a3404767c4a682822b1359db164f2db36152d"
+
+[update]
+source = "github"
+repo   = "Chleba/netscanner"
+prefix = "v"
