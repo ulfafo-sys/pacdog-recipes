@@ -1,0 +1,23 @@
+name     = "docbook"
+version  = "1.79.2"
+release  = 1
+summary  = "DocBook 4 and its stylesheets, for building man pages"
+url      = "https://docbook.org"
+license  = ["MIT"]
+deps     = ["libxml2"]
+makedeps = ["python"]
+backup   = ["etc/xml/catalog"]
+
+[[source]]
+url    = "https://github.com/docbook/xslt10-stylesheets/releases/download/release/{version}/docbook-xsl-nons-{version}.tar.bz2"
+sha256 = "ee8b9eca0b7a8f89075832a2da7534bce8c5478fc8fc2676f512d5d87d832102"
+
+[[source]]
+url    = "https://www.linuxfromscratch.org/patches/blfs/svn/docbook-xsl-nons-{version}-stack_fix-1.patch"
+sha256 = "a92c39715c54949ba9369add1809527b8f155b7e2a2b2e30cb4b39ee715f2e30"
+extract = false
+
+[[source]]
+url    = "https://archive.docbook.org/xml/4.5/docbook-xml-4.5.zip"
+sha256 = "4e4e037a2b83c98c6c94818390d4bdd3f6e10f6ec62dd79188594e26190dc7b4"
+extract = false

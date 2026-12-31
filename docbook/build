@@ -1,0 +1,36 @@
+#!/bin/bash
+patch -Np1 -i "../docbook-xsl-nons-$VERSION-stack_fix-1.patch"
+xsl=/usr/share/xml/docbook/xsl-stylesheets-nons-$VERSION
+mkdir -p "$PKGDIR$xsl" "$PKGDIR/etc/xml"
+cp -R VERSION assembly common eclipse epub epub3 extensions fo highlighting html htmlhelp images \
+    javahelp lib manpages params profiling roundtrip slides template tests tools webhelp website \
+    xhtml xhtml-1_1 xhtml5 "$PKGDIR$xsl"
+ln -s VERSION "$PKGDIR$xsl/VERSION.xsl"
+
+dtd=/usr/share/xml/docbook/xml-dtd-4.5
+mkdir -p "$PKGDIR$dtd" ../dtd
+cd ../dtd
+python3 -m zipfile -e ../docbook-xml-4.5.zip .
+cp -r catalog.xml docbook.cat *.dtd ent *.mod "$PKGDIR$dtd"
+
+# The catalogs tell programs where the files are, so that they don't look on the internet.
+# Older versions of DocBook 4 are close enough to use 4.5 for them.
+add() { xmlcatalog --noout --add "$1" "$2" "$3" "$catalog"; }
+catalog=$PKGDIR$dtd/catalog.xml
+for old in 4.1.2 4.2 4.3 4.4 4.5; do
+    url=http://www.oasis-open.org/docbook/xml/$old
+    [ "$old" = 4.5 ] || add public "-//OASIS//DTD DocBook XML V$old//EN" "$url/docbookx.dtd"
+    add rewriteSystem "$url" "file://$dtd"
+    add rewriteURI "$url" "file://$dtd"
+done
+catalog=$PKGDIR/etc/xml/catalog
+xmlcatalog --noout --create "$catalog"
+add delegatePublic "-//OASIS//ENTITIES DocBook XML" "file://$dtd/catalog.xml"
+add delegatePublic "-//OASIS//DTD DocBook XML" "file://$dtd/catalog.xml"
+add delegateSystem http://www.oasis-open.org/docbook/ "file://$dtd/catalog.xml"
+add delegateURI http://www.oasis-open.org/docbook/ "file://$dtd/catalog.xml"
+for url in http{,s}://cdn.docbook.org/release/xsl-nons/{"$VERSION",current} \
+        http://docbook.sourceforge.net/release/xsl/current; do
+    add rewriteSystem "$url" "$xsl"
+    add rewriteURI "$url" "$xsl"
+done
