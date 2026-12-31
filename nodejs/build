@@ -1,0 +1,6 @@
+#!/bin/bash
+# c-ares and simdutf are the included ones.
+./configure --prefix=/usr --ninja --shared-brotli --shared-libuv --shared-nghttp2 --shared-openssl \
+    --shared-zlib --shared-zstd --with-intl=system-icu
+make JOBS="$JOBS"
+make DESTDIR="$PKGDIR" install
