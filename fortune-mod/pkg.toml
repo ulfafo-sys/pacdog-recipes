@@ -1,0 +1,17 @@
+name     = "fortune-mod"
+version  = "3.26.1"
+release  = 1
+summary  = "Tells a random fortune"
+url      = "https://www.shlomifish.org/open-source/projects/fortune-mod/"
+license  = ["BSD-4-Clause-UC"]
+deps     = ["recode"]
+makedeps = ["cmake", "perl"]
+
+[[source]]
+url    = "https://www.shlomifish.org/open-source/projects/fortune-mod/arcs/fortune-mod-{version}.tar.xz"
+sha256 = "a1e94be9b5a449d6192ae6c9b273ebbec09b8d9d48ce9984839230e115b20cc1"
+
+[update]
+source = "github"
+repo   = "shlomif/fortune-mod"
+prefix = "fortune-mod-"

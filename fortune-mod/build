@@ -1,0 +1,10 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# The manual pages are already there. make keeps them, but ninja would want to make them again.
+cmake -B build -S . -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D COOKIEDIR=/usr/share/fortune -D LOCALDIR=/usr/share/fortune -D NO_OFFENSIVE=ON
+make -C build
+make -C build DESTDIR="$PKGDIR" install
+rm -f "$PKGDIR"/usr/share/fortune/*.u8
