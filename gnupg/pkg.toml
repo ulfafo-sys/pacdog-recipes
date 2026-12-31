@@ -1,0 +1,18 @@
+# pacdog uses gpgv from this package to check the signatures of sources.
+name    = "gnupg"
+version = "2.5.25"
+release = 1
+summary = "Signs, checks and encrypts files"
+url     = "https://www.gnupg.org"
+license = ["GPL-3.0-or-later"]
+deps    = ["bzip2", "gnutls", "libassuan", "libgcrypt", "libgpg-error", "libksba", "npth", "pinentry", "readline", "sqlite", "zlib"]
+
+[[source]]
+url    = "https://www.gnupg.org/ftp/gcrypt/gnupg/gnupg-{version}.tar.bz2"
+sha256 = "cb92f9dd4815d2206682a0eb93e9dec884cf9bcead374ae6a7ca91df9f250091"
+sig    = "https://www.gnupg.org/ftp/gcrypt/gnupg/gnupg-{version}.tar.bz2.sig"
+
+[update]
+source = "regex"
+url    = "https://www.gnupg.org/ftp/gcrypt/gnupg/"
+regex  = 'gnupg-(\d[\d.]*)\.tar\.bz2'
