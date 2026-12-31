@@ -1,0 +1,16 @@
+name     = "setuptools-scm"
+version  = "10.3.4"
+release  = 1
+summary  = "Version numbers from git, for Python packages"
+url      = "https://github.com/pypa/setuptools-scm"
+license  = ["MIT"]
+deps     = ["packaging", "python", "setuptools", "vcs-versioning"]
+makedeps = ["wheel"]
+
+[[source]]
+url    = "https://files.pythonhosted.org/packages/source/s/setuptools-scm/setuptools_scm-{version}.tar.gz"
+sha256 = "a69f28bfc245608781205e912faae437c2b2165773afa4e7b979d77447a69dd2"
+
+[update]
+source  = "pypi"
+package = "setuptools-scm"
