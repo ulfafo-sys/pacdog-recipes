@@ -1,0 +1,17 @@
+name     = "boost"
+version  = "1.93.0"
+release  = 1
+summary  = "Large collection of C++ libraries"
+url      = "https://www.boost.org"
+license  = ["BSL-1.0"]
+deps     = ["bzip2", "icu", "openssl", "xz", "zlib", "zstd"]
+makedeps = ["python"]
+
+[[source]]
+url    = "https://github.com/boostorg/boost/releases/download/boost-{version}/boost-{version}-b2-nodocs.tar.xz"
+sha256 = "1baff5ff15cf3a36b09711761b2487bab4ad8a32b752419e60ea0c99ee04320f"
+
+[update]
+source = "github"
+repo   = "boostorg/boost"
+prefix = "boost-"

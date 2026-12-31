@@ -1,0 +1,5 @@
+#!/bin/bash
+# Without the Python library, which has to match the Python version.
+./bootstrap.sh --prefix=/usr --with-icu --without-libraries=python
+./b2 install --prefix="$PKGDIR/usr" -j"$JOBS" threading=multi link=shared runtime-link=shared \
+    variant=release debug-symbols=off
