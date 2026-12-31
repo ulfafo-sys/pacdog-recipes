@@ -1,0 +1,18 @@
+# For fish, put this into config.fish: zoxide init fish | source
+name     = "zoxide"
+version  = "0.11.0"
+release  = 1
+summary  = "cd that remembers where you go"
+url      = "https://github.com/ajeetdsouza/zoxide"
+license  = ["MIT"]
+makedeps = ["rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/ajeetdsouza/zoxide/archive/v{version}/zoxide-{version}.tar.gz"
+sha256 = "86f29b85c02341f05d41407357bb061934ad0e9cb4c620cb14be39bf45a36508"
+
+[update]
+source = "github"
+repo   = "ajeetdsouza/zoxide"
+prefix = "v"
