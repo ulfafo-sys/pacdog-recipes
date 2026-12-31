@@ -1,0 +1,4 @@
+#!/bin/bash
+options="NO_ARLIB=1 LIBDIR=/usr/lib USRLIBDIR=/usr/lib BINDIR=/usr/bin SBINDIR=/usr/sbin"
+make $options CFLAGS="$CFLAGS"
+make $options DESTDIR="$PKGDIR" install
