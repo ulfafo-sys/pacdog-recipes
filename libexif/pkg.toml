@@ -1,0 +1,17 @@
+name     = "libexif"
+version  = "0.6.26"
+release  = 1
+summary  = "Reads the details that cameras store in pictures"
+url      = "https://libexif.github.io"
+license  = ["LGPL-2.1-or-later"]
+makedeps = ["gettext"]
+
+[[source]]
+url    = "https://github.com/libexif/libexif/releases/download/v{version}/libexif-{version}.tar.bz2"
+sha256 = "0830ed253fceeb60444fb309598bc8a9491d3007dc054aad3a50a347c5597c57"
+sig    = "https://github.com/libexif/libexif/releases/download/v{version}/libexif-{version}.tar.bz2.asc"
+
+[update]
+source = "github"
+repo   = "libexif/libexif"
+prefix = "v"
