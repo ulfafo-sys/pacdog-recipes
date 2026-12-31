@@ -1,0 +1,17 @@
+name     = "lame"
+version  = "4.1"
+release  = 1
+summary  = "Writes MP3"
+url      = "https://lame.sourceforge.io"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["mpg123"]
+makedeps = ["nasm", "pkgconf"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/lame/lame-{version}.tar.gz"
+sha256 = "9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/lame/rss"
+regex  = 'lame-(\d[\d.]*)\.tar\.gz'

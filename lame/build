@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --enable-mp3rtp
+make
+make DESTDIR="$PKGDIR" install
