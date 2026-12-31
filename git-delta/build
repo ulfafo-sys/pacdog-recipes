@@ -1,0 +1,6 @@
+#!/bin/bash
+cargo build --release --locked
+install -Dm755 target/release/delta -t "$PKGDIR/usr/bin"
+install -Dm644 etc/completion/completion.bash "$PKGDIR/usr/share/bash-completion/completions/delta"
+install -Dm644 etc/completion/completion.fish "$PKGDIR/usr/share/fish/vendor_completions.d/delta.fish"
+install -Dm644 etc/completion/completion.zsh "$PKGDIR/usr/share/zsh/site-functions/_delta"

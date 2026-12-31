@@ -1,0 +1,18 @@
+# To use it: git config --global core.pager delta
+name     = "git-delta"
+version  = "0.26.3"
+release  = 1
+summary  = "Makes the output of git diff easier to read"
+url      = "https://github.com/dandavison/delta"
+license  = ["MIT"]
+deps     = ["git"]
+makedeps = ["rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/dandavison/delta/archive/{version}/delta-{version}.tar.gz"
+sha256 = "a0b441d967d0bd1e67bad6ee392ada33d33a9d51ec28fda843e5db83a06e665a"
+
+[update]
+source = "github"
+repo   = "dandavison/delta"
