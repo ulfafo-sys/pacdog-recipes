@@ -5,7 +5,7 @@ release  = 1
 summary  = "Converts video and sound"
 url      = "https://ffmpeg.org"
 license  = ["GPL-3.0-or-later"]
-deps     = ["alsa-lib", "bzip2", "dav1d", "fontconfig", "freetype2", "fribidi", "harfbuzz", "lame", "libass", "libdrm", "libva", "libvorbis", "libvpx", "libwebp", "openssl", "opus", "svt-av1", "x264", "x265", "xz", "zlib"]
+deps     = ["alsa-lib", "bzip2", "curl", "dav1d", "fontconfig", "freetype2", "fribidi", "harfbuzz", "lame", "libass", "libdrm", "libva", "libvorbis", "libvpx", "libwebp", "openssl", "opus", "svt-av1", "x264", "x265", "xz", "zlib"]
 makedeps = ["nasm", "perl", "pkgconf"]
 
 [[source]]
