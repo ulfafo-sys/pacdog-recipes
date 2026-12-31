@@ -1,0 +1,17 @@
+name     = "hyprwayland-scanner"
+version  = "0.4.6"
+release  = 1
+summary  = "Makes C++ code from Wayland protocols"
+url      = "https://hypr.land"
+license  = ["BSD-3-Clause"]
+deps     = ["pugixml"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/hyprwm/hyprwayland-scanner/archive/v{version}/hyprwayland-scanner-{version}.tar.gz"
+sha256 = "05f55fd1a20d8ca81b5030980fdb7c87147749230145bdb3745af2741d617f5c"
+
+[update]
+source = "github"
+repo   = "hyprwm/hyprwayland-scanner"
+prefix = "v"
