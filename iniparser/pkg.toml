@@ -1,0 +1,16 @@
+name     = "iniparser"
+version  = "4.3.2"
+release  = 1
+summary  = "Reads ini files"
+url      = "https://github.com/ndevilla/iniparser"
+license  = ["MIT"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/ndevilla/iniparser/archive/v{version}/iniparser-{version}.tar.gz"
+sha256 = "e9eb6be555c30fbef87e5a07333fcff6ef8c5bbbdc5710321bbad7ebae0612a7"
+
+[update]
+source = "github"
+repo   = "ndevilla/iniparser"
+prefix = "v"
