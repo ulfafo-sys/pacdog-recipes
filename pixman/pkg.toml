@@ -1,0 +1,16 @@
+name     = "pixman"
+version  = "0.46.4"
+release  = 1
+summary  = "Puts pictures together"
+url      = "https://www.pixman.org"
+license  = ["MIT"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://www.cairographics.org/releases/pixman-{version}.tar.gz"
+sha256 = "d09c44ebc3bd5bee7021c79f922fe8fb2fb57f7320f55e97ff9914d2346a591c"
+
+[update]
+source = "regex"
+url    = "https://www.cairographics.org/releases/"
+regex  = 'pixman-(\d[\d.]*)\.tar\.gz'
