@@ -1,0 +1,19 @@
+# btop uses it to show the graphics card.
+name     = "rocm-smi-lib"
+version  = "10.2"
+release  = 1
+summary  = "Reads load and temperature of AMD graphics cards"
+url      = "https://github.com/ROCm/rocm-systems"
+license  = ["MIT"]
+deps     = ["libdrm", "python"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/ROCm/rocm-systems/releases/download/therock-{version}/rocm-smi-lib.tar.gz"
+name   = "rocm-smi-lib-{version}.tar.gz"
+sha256 = "86fdd9d4c115d865cd859cc7b8cfd343bc15f5a63930d7ed12b40bec700ccb01"
+
+[update]
+source = "github"
+repo   = "ROCm/rocm-systems"
+prefix = "therock-"
