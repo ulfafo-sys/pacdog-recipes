@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-xxhash --without-included-popt --without-included-zlib
+make
+make DESTDIR="$PKGDIR" install
