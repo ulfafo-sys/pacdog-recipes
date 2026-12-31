@@ -5,7 +5,7 @@ release  = 1
 summary  = "Makes the output of git diff easier to read"
 url      = "https://github.com/dandavison/delta"
 license  = ["MIT"]
-deps     = ["git"]
+deps     = ["git", "zlib"]
 makedeps = ["rust"]
 crates   = "Cargo.lock"
 
