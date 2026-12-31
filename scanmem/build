@@ -1,0 +1,7 @@
+#!/bin/bash
+# Only the window, which isn't built, uses intltool and has translations.
+sed -i -e '/^IT_PROG_INTLTOOL/d' -e 's,po/Makefile.in,,' configure.ac
+autoreconf -fi
+./configure --prefix=/usr --disable-static --disable-gui
+make
+make DESTDIR="$PKGDIR" install
