@@ -1,0 +1,17 @@
+name     = "ruby"
+version  = "4.1.0"
+release  = 1
+summary  = "Programming language"
+url      = "https://www.ruby-lang.org"
+license  = ["Ruby OR BSD-2-Clause"]
+deps     = ["libffi", "libxcrypt", "libyaml", "openssl", "zlib"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://cache.ruby-lang.org/pub/ruby/{major_minor}/ruby-{version}.tar.xz"
+sha256 = "8376efd7f7bc01d7ab3af91da06f84eac2116092a06f1d01123eef4c0aba0236"
+
+[update]
+source = "regex"
+url    = "https://cache.ruby-lang.org/pub/ruby/4.1/"
+regex  = 'ruby-(\d[\d.]*)\.tar\.xz'

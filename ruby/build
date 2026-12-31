@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --enable-shared --disable-install-doc --disable-rpath \
+    --without-baseruby --without-gmp --without-valgrind ac_cv_func_qsort_r=no
+make
+make DESTDIR="$PKGDIR" install
