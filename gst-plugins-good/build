@@ -1,0 +1,11 @@
+#!/bin/bash
+# Plugins that need no other library are all on. Of the others, only these are, because the rest would
+# need libraries that aren't dependencies.
+simple=$(sed -n "/plugins without external deps/,/^$/s/^option('\([a-z0-9_-]*\)'.*'feature'.*/-D \1=enabled/p" meson.options)
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback $simple \
+    -D auto_features=disabled -D adaptivedemux2=enabled -D bz2=enabled -D cairo=enabled \
+    -D flac=enabled -D gdk-pixbuf=enabled -D gtk3=enabled -D jpeg=enabled -D lame=enabled \
+    -D mpg123=enabled -D png=enabled -D soup=enabled -D v4l2=enabled -D v4l2-gudev=enabled \
+    -D vpx=enabled -D hls-crypto=nettle
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

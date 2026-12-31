@@ -1,0 +1,17 @@
+name     = "gst-plugins-good"
+version  = "1.28.10"
+release  = 1
+summary  = "More formats and devices for GStreamer"
+url      = "https://gstreamer.freedesktop.org"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["bzip2", "cairo", "flac", "gdk-pixbuf", "glib2", "gst-plugins-base", "gstreamer", "gtk3", "lame", "libgudev", "libjpeg-turbo", "libpng", "libsoup3", "libvpx", "libxml2", "mpg123", "nettle", "zlib"]
+makedeps = ["gettext", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://gstreamer.freedesktop.org/src/gst-plugins-good/gst-plugins-good-{version}.tar.xz"
+sha256 = "1d5b4eadb355abebc73007431040802697331f50800b301369dcdbe1435ecd80"
+
+[update]
+source = "regex"
+url    = "https://gstreamer.freedesktop.org/src/gst-plugins-good/"
+regex  = 'gst-plugins-good-(\d[\d.]*)\.tar\.xz'
