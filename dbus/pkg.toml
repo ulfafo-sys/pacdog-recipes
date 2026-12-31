@@ -1,5 +1,5 @@
 name     = "dbus"
-version  = "1.16.2"
+version  = "1.16.6"
 release  = 1
 summary  = "Lets programs talk to each other"
 url      = "https://www.freedesktop.org/wiki/Software/dbus/"
@@ -10,7 +10,7 @@ makedeps = ["meson", "ninja", "pkgconf"]
 [[source]]
 url    = "https://dbus.freedesktop.org/releases/dbus/dbus-{version}.tar.xz"
 sig    = "https://dbus.freedesktop.org/releases/dbus/dbus-{version}.tar.xz.asc"
-sha256 = "0ba2a1a4b16afe7bceb2c07e9ce99a8c2c3508e5dec290dbb643384bd6beb7e2"
+sha256 = "b22886548ec21a2a8347b47f32f0b97ec911c4cac86c421dc1e9ac52ed4d354a"
 
 [options.tests]
 
