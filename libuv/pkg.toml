@@ -1,0 +1,17 @@
+name     = "libuv"
+version  = "1.53.0"
+release  = 1
+summary  = "Asynchronous input and output"
+url      = "https://libuv.org"
+license  = ["MIT"]
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://dist.libuv.org/dist/v{version}/libuv-v{version}.tar.gz"
+sha256 = "cb0d6dd2128d5a95bd242c6cc982a24fe608fa93da57b6b4ec763b0018c53e64"
+sig    = "https://dist.libuv.org/dist/v{version}/libuv-v{version}.tar.gz.sign"
+
+[update]
+source = "github"
+repo   = "libuv/libuv"
+prefix = "v"
