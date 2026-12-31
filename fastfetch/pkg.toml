@@ -1,0 +1,18 @@
+# It opens most libraries only when it runs, and shows less if they are missing. So they are needed for
+# building, but not listed as dependencies.
+name     = "fastfetch"
+version  = "2.74.0"
+release  = 1
+summary  = "Shows the system and its logo"
+url      = "https://github.com/fastfetch-cli/fastfetch"
+license  = ["MIT"]
+deps     = ["hwdata", "yyjson"]
+makedeps = ["cmake", "dbus", "dconf", "glib2", "imagemagick", "libdrm", "libelf", "libva", "libx11", "libxcb", "libxrandr", "mesa", "ninja", "pkgconf", "sqlite", "vulkan-headers", "vulkan-loader", "wayland", "zlib"]
+
+[[source]]
+url    = "https://github.com/fastfetch-cli/fastfetch/archive/{version}/fastfetch-{version}.tar.gz"
+sha256 = "a76d0c15d394115c313d00bc42a3ff4bb30dd3a8752230e348fd8b276c4263a0"
+
+[update]
+source = "github"
+repo   = "fastfetch-cli/fastfetch"
