@@ -1,0 +1,18 @@
+name     = "usbutils"
+version  = "020"
+release  = 1
+summary  = "lsusb: lists USB devices"
+url      = "https://github.com/gregkh/usbutils"
+license  = ["GPL-2.0-or-later"]
+deps     = ["hwdata", "libusb", "systemd"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://kernel.org/pub/linux/utils/usb/usbutils/usbutils-{version}.tar.xz"
+sha256 = "20287d68fcd9ebb50a05ba0645a4af7583bd8dfc7307215ba121e4bc6d057aa1"
+sig    = "https://kernel.org/pub/linux/utils/usb/usbutils/usbutils-{version}.tar.sign"
+
+[update]
+source = "regex"
+url    = "https://kernel.org/pub/linux/utils/usb/usbutils/"
+regex  = 'usbutils-(\d[\d.]*)\.tar\.xz'
