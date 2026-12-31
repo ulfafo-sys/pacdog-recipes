@@ -1,0 +1,13 @@
+# gtkmm 3 needs version 1.14.
+name     = "cairomm"
+version  = "1.14.6"
+release  = 1
+summary  = "Cairo for C++ programs"
+url      = "https://www.cairographics.org/cairomm/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["cairo", "libsigc++"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://www.cairographics.org/releases/cairomm-{version}.tar.xz"
+sha256 = "7e0d5c7f29175d573a03ab5c45aef63f48dd91a5caf335a404cd763e4b7cea4a"
