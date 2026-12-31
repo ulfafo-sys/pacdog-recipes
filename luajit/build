@@ -1,0 +1,4 @@
+#!/bin/bash
+make PREFIX=/usr amalg
+make PREFIX=/usr DESTDIR="$PKGDIR" install
+rm -f "$PKGDIR/usr/lib/libluajit-5.1.a"
