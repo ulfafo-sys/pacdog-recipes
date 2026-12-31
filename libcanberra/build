@@ -1,0 +1,7 @@
+#!/bin/bash
+# configure uses every library it can find, so turn off the ones that aren't dependencies.
+patch -Np1 -i "../libcanberra-$VERSION-wayland-1.patch"
+./configure --prefix=/usr --disable-static --disable-oss --disable-gstreamer --disable-gtk \
+    --disable-gtk3 --disable-pulse --disable-tdb --disable-lynx
+make
+make DESTDIR="$PKGDIR" install
