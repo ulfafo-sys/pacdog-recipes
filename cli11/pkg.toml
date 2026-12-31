@@ -1,0 +1,17 @@
+name     = "cli11"
+version  = "2.7.2"
+release  = 1
+summary  = "Reads command lines in C++ programs"
+url      = "https://github.com/CLIUtils/CLI11"
+license  = ["BSD-3-Clause"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/CLIUtils/CLI11/archive/v{version}/CLI11-{version}.tar.gz"
+name   = "cli11-{version}.tar.gz"
+sha256 = "46eef3101da70852ec7af026e09d485ccee81813331c8c6052d39344443b83da"
+
+[update]
+source = "github"
+repo   = "CLIUtils/CLI11"
+prefix = "v"
