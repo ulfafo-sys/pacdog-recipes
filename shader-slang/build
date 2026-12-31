@@ -1,0 +1,20 @@
+#!/bin/bash
+# In its own folder: S-Lang (the slang package) also has a slang.h and a libslang.so.
+# DXIL, Dawn and Tint would be downloaded during the build. They are for DirectX and WebGPU.
+for part in cmark:swift-cmark fast_float:fast_float lua:lua miniz:miniz \
+    spirv-headers:SPIRV-Headers unordered_dense:unordered_dense; do
+    rmdir "external/${part%:*}"
+    mv ../"${part#*:}"-* "external/${part%:*}"
+done
+cmake -B build -S . -G Ninja -D CMAKE_INSTALL_PREFIX=/usr/lib/shader-slang -D CMAKE_BUILD_TYPE=Release \
+    -D SLANG_ENABLE_DXIL=OFF -D SLANG_ENABLE_EXAMPLES=OFF -D SLANG_ENABLE_GFX=OFF -D SLANG_ENABLE_REPLAYER=OFF \
+    -D SLANG_ENABLE_SLANG_RHI=OFF -D SLANG_ENABLE_SLANGD=OFF \
+    -D SLANG_ENABLE_TESTS=OFF -D SLANG_EXCLUDE_DAWN=ON -D SLANG_EXCLUDE_TINT=ON \
+    -D SLANG_INSTALL_USER_SKILLS=OFF -D SLANG_SLANG_LLVM_FLAVOR=DISABLE -D SLANG_USE_SYSTEM_GLSLANG=ON \
+    -D SLANG_USE_SYSTEM_LZ4=ON -D SLANG_USE_SYSTEM_SPIRV_TOOLS=ON \
+    -D SLANG_USE_SYSTEM_VULKAN_HEADERS=ON -D SLANG_VERSION_FULL="v$VERSION" \
+    -D SLANG_VERSION_NUMERIC="$VERSION"
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+mkdir -p "$PKGDIR/usr/bin"
+ln -s ../lib/shader-slang/bin/slangc "$PKGDIR/usr/bin"
