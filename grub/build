@@ -1,6 +1,5 @@
 #!/bin/bash
 unset {C,CPP,CXX,LD}FLAGS
-sed 's/--image-base/--nonexist-linker-option/' -i configure
 
 # configure uses every library it can find, so turn off the ones that aren't dependencies.
 build() {
