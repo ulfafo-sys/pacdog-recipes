@@ -1,0 +1,5 @@
+#!/bin/bash
+patch -Np1 -i "../libssh2-$VERSION-security_fixes-1.patch"
+./configure --prefix=/usr --disable-static --disable-docker-tests --disable-sshd-tests
+make
+make DESTDIR="$PKGDIR" install
