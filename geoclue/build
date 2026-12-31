@@ -1,0 +1,13 @@
+#!/bin/bash
+# The book runs it as root. It gets a user of its own here.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D 3g-source=false \
+    -D cdma-source=false -D dbus-srv-user=geoclue -D gtk-doc=false -D introspection=false \
+    -D modem-gps-source=false -D nmea-source=false -D vapi=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm644 /dev/stdin "$PKGDIR/usr/lib/sysusers.d/geoclue.conf" << EOF
+u geoclue - "Location service" /var/lib/geoclue
+EOF
+install -Dm644 /dev/stdin "$PKGDIR/usr/lib/tmpfiles.d/geoclue.conf" << EOF
+d /var/lib/geoclue 0755 geoclue geoclue
+EOF

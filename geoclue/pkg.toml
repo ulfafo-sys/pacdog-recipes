@@ -1,0 +1,20 @@
+# It asks beacondb.net where the nearby Wi-Fi networks are. Which programs may ask is in
+# /etc/geoclue/geoclue.conf.
+name     = "geoclue"
+version  = "2.8.2"
+release  = 1
+summary  = "Tells programs where you are"
+url      = "https://gitlab.freedesktop.org/geoclue/geoclue/-/wikis/home"
+license  = ["GPL-2.0-or-later"]
+deps     = ["glib2", "json-glib", "libnotify", "libsoup3", "systemd"]
+makedeps = ["gettext", "meson", "ninja", "pkgconf", "python"]
+backup   = ["etc/geoclue/geoclue.conf"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/geoclue/geoclue/-/archive/{version}/geoclue-{version}.tar.bz2"
+sha256 = "5435f7d48105fe89a4259f807658281e854881267254bcd4eeac6e26c222055b"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "geoclue/geoclue"
