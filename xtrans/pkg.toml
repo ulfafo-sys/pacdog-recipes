@@ -1,0 +1,17 @@
+name     = "xtrans"
+version  = "1.6.0"
+release  = 1
+summary  = "Connections for X libraries"
+url      = "https://www.x.org"
+license  = ["MIT"]
+makedeps = ["pkgconf", "util-macros", "xorgproto"]
+
+[[source]]
+url    = "https://www.x.org/pub/individual/lib/xtrans-{version}.tar.xz"
+sha256 = "faafea166bf2451a173d9d593352940ec6404145c5d1da5c213423ce4d359e92"
+sig    = "https://www.x.org/pub/individual/lib/xtrans-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://www.x.org/pub/individual/lib/"
+regex  = 'xtrans-(\d[\d.]*)\.tar\.xz'
