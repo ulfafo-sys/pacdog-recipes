@@ -1,0 +1,26 @@
+name     = "libplacebo"
+version  = "7.387.0"
+release  = 1
+summary  = "Shows video well, with the graphics card"
+url      = "https://libplacebo.org"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glslang", "lcms2", "vulkan-loader"]
+makedeps = ["jinja2", "markupsafe", "meson", "ninja", "pkgconf", "python", "vulkan-headers"]
+
+[[source]]
+url    = "https://code.videolan.org/videolan/libplacebo/-/archive/v{version}/libplacebo-v{version}.tar.gz"
+sha256 = "3bf5d72786682c194387c33d563872f6bfe202a9816f9dde6535a31a9b2e0d74"
+
+[[source]]
+url    = "https://files.pythonhosted.org/packages/source/g/glad2/glad2-2.0.8.tar.gz"
+sha256 = "b84079b9fa404f37171b961bdd1d8da21370e6c818defb8481c5b3fe3d6436da"
+
+[[source]]
+url    = "https://github.com/fastfloat/fast_float/archive/v8.1.0/fast_float-8.1.0.tar.gz"
+sha256 = "4bfabb5979716995090ce68dce83f88f99629bc17ae280eae79311c5340143e1"
+
+[update]
+source = "gitlab"
+host   = "code.videolan.org"
+repo   = "videolan/libplacebo"
+prefix = "v"

@@ -1,0 +1,10 @@
+#!/bin/bash
+# Two parts that upstream takes from git.
+rm -rf 3rdparty/{glad,fast_float}
+cp -r ../glad2-*/ 3rdparty/glad
+cp -r ../fast_float-*/ 3rdparty/fast_float
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D demos=false \
+    -D libdovi=disabled -D lcms=enabled -D opengl=enabled -D shaderc=disabled -D glslang=enabled \
+    -D tests=false -D unwind=disabled -D vulkan=enabled -D xxhash=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
