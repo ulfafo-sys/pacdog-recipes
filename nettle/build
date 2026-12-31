@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static
+make
+make DESTDIR="$PKGDIR" install
+chmod 755 "$PKGDIR"/usr/lib/lib{hogweed,nettle}.so.*.*
