@@ -1,0 +1,18 @@
+name     = "libgudev"
+version  = "238"
+release  = 1
+summary  = "Finds devices, for programs that use GLib"
+url      = "https://gitlab.gnome.org/GNOME/libgudev"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "systemd"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/libgudev/{version}/libgudev-{version}.tar.xz"
+sha256 = "61266ab1afc9d73dbc60a8b2af73e99d2fdff47d99544d085760e4fa667b5dd1"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/libgudev"
+ignore = ["alpha", "beta", "rc"]
