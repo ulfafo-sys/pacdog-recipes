@@ -1,0 +1,26 @@
+# Members of the group wheel may use it.
+name    = "sudo"
+version = "1.9.17p2"
+release = 1
+summary = "Runs commands as another user, usually root"
+url     = "https://www.sudo.ws"
+license = ["ISC"]
+deps    = ["linux-pam", "zlib"]
+backup  = ["etc/pam.d/sudo", "etc/sudo.conf", "etc/sudo_logsrvd.conf", "etc/sudoers", "etc/sudoers.d/00-sudo"]
+
+[[source]]
+url    = "https://www.sudo.ws/dist/sudo-{version}.tar.gz"
+sha256 = "4a38a1ab3adb1199257edc2a7c4a2bd714665eb605b04368843b06dada2cfcfb"
+sig    = "https://www.sudo.ws/dist/sudo-{version}.tar.gz.sig"
+
+[perms]
+"etc/sudoers"           = { mode = "0440" }
+"etc/sudoers.d"         = { mode = "0750" }
+"etc/sudoers.d/00-sudo" = { mode = "0440" }
+"usr/bin/sudo"          = { mode = "4755" }
+"var/lib/sudo"          = { mode = "0711" }
+
+[update]
+source = "regex"
+url    = "https://www.sudo.ws/dist/"
+regex  = 'sudo-(\d[\d.]*(?:p\d+)?)\.tar\.gz'

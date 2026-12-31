@@ -1,0 +1,11 @@
+#!/bin/bash
+./configure --prefix=/usr --libexecdir=/usr/lib --with-secure-path=/usr/sbin:/usr/bin --with-env-editor \
+    --with-rundir=/run/sudo --with-vardir=/var/lib/sudo --docdir="/usr/share/doc/sudo-$VERSION" \
+    --with-passprompt="[sudo] password for %p: " --without-sendmail \
+    --disable-openssl --disable-log-client --disable-log-server --disable-python
+make
+# Only root can give files to root. The packages do that by themselves.
+make DESTDIR="$PKGDIR" INSTALL_OWNER= install
+rm -r "$PKGDIR/run"
+install -Dm440 "$RECIPEDIR/00-sudo" -t "$PKGDIR/etc/sudoers.d"
+install -Dm644 "$RECIPEDIR/pam" "$PKGDIR/etc/pam.d/sudo"
