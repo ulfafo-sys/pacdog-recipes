@@ -1,0 +1,17 @@
+name     = "hyprlang"
+version  = "0.6.8"
+release  = 1
+summary  = "Reads the configuration of Hyprland programs"
+url      = "https://hypr.land"
+license  = ["LGPL-3.0-only"]
+deps     = ["hyprutils"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/hyprwm/hyprlang/archive/v{version}/hyprlang-{version}.tar.gz"
+sha256 = "d10a0778b646e04d83e8b90cc0f764fb96958c01a15c3c0678d95a40fc647ed5"
+
+[update]
+source = "github"
+repo   = "hyprwm/hyprlang"
+prefix = "v"
