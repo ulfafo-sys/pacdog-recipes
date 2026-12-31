@@ -1,0 +1,17 @@
+name     = "hyprtoolkit"
+version  = "0.9.0"
+release  = 1
+summary  = "Windows and buttons for Hyprland programs"
+url      = "https://hypr.land"
+license  = ["BSD-3-Clause"]
+deps     = ["abseil-cpp", "aquamarine", "cairo", "glib2", "harfbuzz", "hyprgraphics", "hyprlang", "hyprutils", "iniparser", "libdrm", "libxkbcommon", "mesa", "pango", "pixman", "wayland"]
+makedeps = ["cmake", "hyprwayland-scanner", "ninja", "pkgconf", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/hyprwm/hyprtoolkit/archive/v{version}/hyprtoolkit-{version}.tar.gz"
+sha256 = "130da93d136266e3c09fb682883bb401028e8a9482d08adcaaae3ad0ca51d13b"
+
+[update]
+source = "github"
+repo   = "hyprwm/hyprtoolkit"
+prefix = "v"

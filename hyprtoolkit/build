@@ -1,0 +1,6 @@
+#!/bin/bash
+# OpenGL::OpenGL only exists with libglvnd. OpenGL::GL is the same in Mesa.
+sed -i 's/OpenGL::OpenGL/OpenGL::GL/' CMakeLists.txt
+cmake -B build -S . -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
