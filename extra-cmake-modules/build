@@ -1,0 +1,9 @@
+#!/bin/bash
+sed -i '/"lib64"/s/64//' kde-modules/KDEInstallDirsCommon.cmake
+sed -e '/PACKAGE_INIT/i set(SAVE_PACKAGE_PREFIX_DIR "${PACKAGE_PREFIX_DIR}")' \
+    -e '/^include/a set(PACKAGE_PREFIX_DIR "${SAVE_PACKAGE_PREFIX_DIR}")' \
+    -i ECMConfig.cmake.in
+cmake -B build -S . -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_HTML_DOCS=OFF -D BUILD_MAN_DOCS=OFF -D BUILD_TESTING=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
