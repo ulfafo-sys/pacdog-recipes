@@ -1,0 +1,17 @@
+name     = "libsndfile"
+version  = "1.2.2"
+release  = 1
+summary  = "Reads and writes sound files"
+url      = "https://libsndfile.github.io/libsndfile/"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["flac", "libogg", "libvorbis", "opus"]
+makedeps = ["pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/libsndfile/libsndfile/releases/download/{version}/libsndfile-{version}.tar.xz"
+sha256 = "3799ca9924d3125038880367bf1468e53a1b7e3686a934f098b7e1d286cdb80e"
+sig    = "https://github.com/libsndfile/libsndfile/releases/download/{version}/libsndfile-{version}.tar.xz.asc"
+
+[update]
+source = "github"
+repo   = "libsndfile/libsndfile"

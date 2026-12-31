@@ -1,0 +1,6 @@
+#!/bin/bash
+# configure uses every library it can find, so turn off the ones that aren't dependencies.
+sed -i '/typedef enum/,/bool ;/d' src/ALAC/alac_{en,de}coder.c
+./configure --prefix=/usr --disable-static --disable-alsa --disable-mpeg --disable-sqlite
+make
+make DESTDIR="$PKGDIR" install
