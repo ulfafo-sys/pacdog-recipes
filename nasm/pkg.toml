@@ -1,0 +1,17 @@
+name    = "nasm"
+version = "3.02"
+release = 1
+summary = "Assembler"
+url     = "https://www.nasm.us"
+license = ["BSD-2-Clause"]
+deps    = ["zlib"]
+
+[[source]]
+url    = "https://www.nasm.us/pub/nasm/releasebuilds/{version}/nasm-{version}.tar.xz"
+sha256 = "87336eba53b4acfe917424ab5d500d2b0054d9f5148d35c2273ccf2cfb712f0d"
+
+[update]
+source = "github"
+repo   = "netwide-assembler/nasm"
+prefix = "nasm-"
+ignore = ["rc"]
