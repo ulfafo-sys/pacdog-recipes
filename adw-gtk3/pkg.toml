@@ -1,0 +1,16 @@
+name    = "adw-gtk3"
+version = "6.5"
+release = 1
+summary = "Makes GTK 3 programs look like new ones"
+url     = "https://github.com/lassekongo83/adw-gtk3"
+license = ["LGPL-2.1-or-later"]
+strip   = false
+
+[[source]]
+url    = "https://github.com/lassekongo83/adw-gtk3/releases/download/v{version}/adw-gtk3v{version}.tar.xz"
+sha256 = "a81780fadfc432be0fc3d89c4ebb41aa28e4f032d42c36f9789c57dd10cfa41c"
+
+[update]
+source = "github"
+repo   = "lassekongo83/adw-gtk3"
+prefix = "v"

@@ -1,0 +1,3 @@
+#!/bin/bash
+mkdir -p "$PKGDIR/usr/share/themes"
+cp -r adw-gtk3 adw-gtk3-dark "$PKGDIR/usr/share/themes"
