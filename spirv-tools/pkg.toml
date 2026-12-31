@@ -1,0 +1,16 @@
+name     = "spirv-tools"
+version  = "1.4.370.0"
+release  = 1
+summary  = "Checks and optimizes SPIR-V"
+url      = "https://github.com/KhronosGroup/SPIRV-Tools"
+license  = ["Apache-2.0"]
+makedeps = ["cmake", "ninja", "pkgconf", "python", "spirv-headers"]
+
+[[source]]
+url    = "https://github.com/KhronosGroup/SPIRV-Tools/archive/vulkan-sdk-{version}/SPIRV-Tools-vulkan-sdk-{version}.tar.gz"
+sha256 = "0be17a836252c1337b9a9a77a77d3d9fcc7bf6f6c9b13b8c5106639b96a838a7"
+
+[update]
+source = "github"
+repo   = "KhronosGroup/SPIRV-Tools"
+prefix = "vulkan-sdk-"
