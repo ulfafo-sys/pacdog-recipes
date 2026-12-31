@@ -1,0 +1,17 @@
+#!/bin/bash
+# meson uses every library it can find, so turn off the ones that aren't dependencies.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D session-managers=[] \
+    -D avahi=disabled -D bluez5-codec-aptx=disabled -D bluez5-codec-g722=disabled \
+    -D bluez5-codec-lc3=disabled -D bluez5-codec-lc3plus=disabled -D bluez5-codec-ldac=disabled \
+    -D bluez5-codec-ldac-dec=disabled -D bluez5-plc-spandsp=disabled -D ebur128=disabled \
+    -D echo-cancel-webrtc=disabled -D examples=disabled -D fftw=disabled -D gstreamer=disabled \
+    -D gstreamer-device-provider=disabled -D jack=disabled -D libcamera=disabled \
+    -D libcanberra=disabled -D libffado=disabled -D libmysofa=disabled -D libpulse=disabled \
+    -D libusb=disabled -D lv2=disabled -D onnxruntime=disabled -D roc=disabled -D sdl2=disabled \
+    -D selinux=disabled -D snap=disabled -D tests=disabled -D x11=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# Start it for every user who logs in.
+wants=$PKGDIR/usr/lib/systemd/user/sockets.target.wants
+mkdir -p "$wants"
+ln -s ../pipewire.socket ../pipewire-pulse.socket "$wants"
