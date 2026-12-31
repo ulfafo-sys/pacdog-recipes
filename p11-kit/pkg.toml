@@ -1,0 +1,17 @@
+name     = "p11-kit"
+version  = "0.26.6"
+release  = 1
+summary  = "Shares certificates between programs"
+url      = "https://p11-glue.github.io/p11-glue/p11-kit.html"
+license  = ["BSD-3-Clause"]
+deps     = ["libffi", "libtasn1"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/p11-glue/p11-kit/releases/download/{version}/p11-kit-{version}.tar.xz"
+sha256 = "5fda95dc89964af32dbd8e01b139c166717cf96c4fee3d601bcd60bdb23d23c6"
+sig    = "https://github.com/p11-glue/p11-kit/releases/download/{version}/p11-kit-{version}.tar.xz.sig"
+
+[update]
+source = "github"
+repo   = "p11-glue/p11-kit"

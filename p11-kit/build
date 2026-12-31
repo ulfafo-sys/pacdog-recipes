@@ -1,0 +1,17 @@
+#!/bin/bash
+# update-ca-certificates runs make-ca, which is in ca-certificates.
+sed '20,$ d' -i trust/trust-extract-compat
+cat >> trust/trust-extract-compat << "EOF"
+# Copy existing anchor modifications to /etc/ssl/local
+/usr/libexec/make-ca/copy-trust-modifications
+
+# Update trust stores
+/usr/sbin/make-ca -r
+EOF
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback \
+    -D trust_paths=/etc/pki/anchors -D systemd=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+ln -s ../libexec/p11-kit/trust-extract-compat "$PKGDIR/usr/bin/update-ca-certificates"
+# NSS loads this one to get its list of trusted certificates.
+ln -s pkcs11/p11-kit-trust.so "$PKGDIR/usr/lib/libnssckbi.so"
