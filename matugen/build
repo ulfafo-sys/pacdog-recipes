@@ -1,0 +1,3 @@
+#!/bin/bash
+cargo build --release --locked
+install -Dm755 target/release/matugen -t "$PKGDIR/usr/bin"

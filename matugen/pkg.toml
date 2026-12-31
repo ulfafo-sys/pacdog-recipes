@@ -1,0 +1,17 @@
+name     = "matugen"
+version  = "4.2.0"
+release  = 1
+summary  = "Makes color schemes from pictures"
+url      = "https://github.com/InioX/matugen"
+license  = ["GPL-2.0-only"]
+makedeps = ["rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/InioX/matugen/archive/v{version}/matugen-{version}.tar.gz"
+sha256 = "82044ab8ac3e793b2b94f8f75917b348b4038585133a77c07f5de59c88d65244"
+
+[update]
+source = "github"
+repo   = "InioX/matugen"
+prefix = "v"
