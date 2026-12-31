@@ -5,7 +5,7 @@ release  = 1
 summary  = "Shows frame rate and temperatures in games"
 url      = "https://github.com/flightlessmango/MangoHud"
 license  = ["MIT"]
-deps     = ["dbus", "libx11", "libxkbcommon", "spdlog", "wayland"]
+deps     = ["dbus", "fmt", "libx11", "libxkbcommon", "spdlog", "wayland"]
 makedeps = ["glslang", "mako", "mesa", "meson", "ninja", "nlohmann-json", "pkgconf", "python"]
 
 [[source]]
