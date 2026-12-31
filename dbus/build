@@ -1,6 +1,7 @@
 #!/bin/bash
 meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback \
-    -D apparmor=disabled -D libaudit=disabled -D selinux=disabled -D x11_autolaunch=disabled
+    -D apparmor=disabled -D doxygen_docs=disabled -D ducktype_docs=disabled -D libaudit=disabled \
+    -D qt_help=disabled -D selinux=disabled -D x11_autolaunch=disabled -D xml_docs=disabled
 ninja -C build
 DESTDIR="$PKGDIR" ninja -C build install
 # systemd creates it on every boot.
