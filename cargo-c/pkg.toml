@@ -1,0 +1,22 @@
+name     = "cargo-c"
+version  = "0.10.28"
+release  = 1
+summary  = "Builds C libraries from Rust"
+url      = "https://github.com/lu-zero/cargo-c"
+license  = ["MIT"]
+deps     = ["curl", "libssh2", "openssl", "rust", "sqlite", "zlib"]
+makedeps = ["pkgconf"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/lu-zero/cargo-c/archive/v{version}/cargo-c-{version}.tar.gz"
+sha256 = "1069764333ff3ef36b8822be6a058d5241b4d12884ac003e7d66695a8a1238e9"
+
+[[source]]
+url    = "https://github.com/lu-zero/cargo-c/releases/download/v{version}/Cargo.lock"
+sha256 = "7272f5fdbaa92f4e29750286b6c9f3fde299c306ab21734be879f3b82159c12e"
+
+[update]
+source = "github"
+repo   = "lu-zero/cargo-c"
+prefix = "v"
