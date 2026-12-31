@@ -1,0 +1,19 @@
+# Start it with start-hyprland, after logging in on a text console.
+name     = "hyprland"
+version  = "0.57.2"
+release  = 1
+summary  = "Wayland compositor that arranges windows by itself"
+url      = "https://hypr.land"
+license  = ["BSD-3-Clause"]
+deps     = ["abseil-cpp", "aquamarine", "cairo", "glib2", "glslang", "harfbuzz", "hyprcursor", "hyprgraphics", "hyprland-guiutils", "hyprlang", "hyprutils", "hyprwire", "lcms2", "libcanberra", "libdrm", "libei", "libinput", "libxcb", "libxcursor", "libxkbcommon", "lua", "mesa", "muparser", "pango", "pixman", "re2", "readline", "sdbus-cpp", "spirv-tools", "tomlplusplus", "util-linux", "wayland", "xcb-util-errors", "xcb-util-wm", "xwayland"]
+makedeps = ["cmake", "glaze", "hyprland-protocols", "hyprwayland-scanner", "ninja", "pkgconf", "python", "spirv-headers", "wayland-protocols", "xorgproto"]
+
+[[source]]
+url    = "https://github.com/hyprwm/Hyprland/releases/download/v{version}/source-v{version}.tar.gz"
+name   = "hyprland-{version}.tar.gz"
+sha256 = "34dbec0738ab88c8228caf89385662688ab1601ea58fbe5c60a6b6ab383db46d"
+
+[update]
+source = "github"
+repo   = "hyprwm/Hyprland"
+prefix = "v"

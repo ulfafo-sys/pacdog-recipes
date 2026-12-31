@@ -1,0 +1,7 @@
+#!/bin/bash
+# It asks for an older version of glaze, but works with this one.
+sed -i '/find_package.glaze/s/7[^ ]* //' CMakeLists.txt start/CMakeLists.txt
+cmake -B build -S . -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_SKIP_RPATH=ON -D NO_HYPRPM=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
