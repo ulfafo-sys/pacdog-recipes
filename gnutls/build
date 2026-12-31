@@ -1,0 +1,6 @@
+#!/bin/bash
+# configure uses every library it can find, so turn off the ones that aren't dependencies.
+./configure --prefix=/usr --disable-static --with-default-trust-store-pkcs11="pkcs11:" \
+    --disable-guile --without-brotli --without-zlib --without-zstd --without-tpm --without-tpm2
+make
+make DESTDIR="$PKGDIR" install

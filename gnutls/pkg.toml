@@ -1,0 +1,17 @@
+name    = "gnutls"
+version = "3.8.14"
+release = 1
+summary = "TLS library"
+url     = "https://www.gnutls.org"
+license = ["LGPL-2.1-or-later"]
+deps    = ["gmp", "libidn2", "libtasn1", "libunistring", "nettle", "p11-kit"]
+
+[[source]]
+url    = "https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/gnutls-{version}.tar.xz"
+sha256 = "7e2d258071f5db9620aa7ff34259331d004f7beafa3eb18560cfaf60acfbf02a"
+sig    = "https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/gnutls-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/"
+regex  = 'gnutls-(\d[\d.]*)\.tar\.xz'
