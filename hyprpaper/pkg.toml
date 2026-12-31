@@ -1,0 +1,17 @@
+name     = "hyprpaper"
+version  = "0.8.5"
+release  = 1
+summary  = "Shows a wallpaper"
+url      = "https://hypr.land"
+license  = ["BSD-3-Clause"]
+deps     = ["aquamarine", "cairo", "file", "glib2", "harfbuzz", "hyprgraphics", "hyprlang", "hyprtoolkit", "hyprutils", "hyprwire", "libdrm", "mesa", "pango", "pixman", "wayland"]
+makedeps = ["cmake", "hyprwayland-scanner", "ninja", "pkgconf", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/hyprwm/hyprpaper/archive/v{version}/hyprpaper-{version}.tar.gz"
+sha256 = "d5868931dc485fd2e798717ce885bc62abd1e00796ff921f31e1903147bff3bf"
+
+[update]
+source = "github"
+repo   = "hyprwm/hyprpaper"
+prefix = "v"
