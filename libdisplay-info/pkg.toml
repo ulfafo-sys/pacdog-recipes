@@ -1,0 +1,17 @@
+name     = "libdisplay-info"
+version  = "0.4.0"
+release  = 1
+summary  = "Reads what a monitor can do"
+url      = "https://gitlab.freedesktop.org/emersion/libdisplay-info"
+license  = ["MIT"]
+makedeps = ["hwdata", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/emersion/libdisplay-info/-/releases/{version}/downloads/libdisplay-info-{version}.tar.xz"
+sha256 = "43b180baa143e2035654759d84e2b2f5ee77d5fe817c423838c7fe59c0d68459"
+sig    = "https://gitlab.freedesktop.org/emersion/libdisplay-info/-/releases/{version}/downloads/libdisplay-info-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "emersion/libdisplay-info"
