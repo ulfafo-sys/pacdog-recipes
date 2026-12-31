@@ -1,0 +1,8 @@
+#!/bin/bash
+cmake -B build -S . -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_POLICY_VERSION_MINIMUM=3.5
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm644 /dev/stdin "$PKGDIR/usr/lib/udev/rules.d/80-uinput.rules" << EOF
+KERNEL=="uinput", GROUP="input", MODE="0660", OPTIONS+="static_node=uinput"
+EOF
