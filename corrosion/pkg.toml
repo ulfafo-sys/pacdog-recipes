@@ -1,0 +1,17 @@
+name     = "corrosion"
+version  = "0.6.1"
+release  = 1
+summary  = "Rust code in CMake projects"
+url      = "https://github.com/corrosion-rs/corrosion"
+license  = ["MIT"]
+deps     = ["cmake", "rust"]
+makedeps = ["ninja"]
+
+[[source]]
+url    = "https://github.com/corrosion-rs/corrosion/archive/v{version}/corrosion-{version}.tar.gz"
+sha256 = "e9e95b1ee2bad52681f347993fb1a5af5cce458c5ce8a2636c9e476e4babf8e3"
+
+[update]
+source = "github"
+repo   = "corrosion-rs/corrosion"
+prefix = "v"
