@@ -1,5 +1,5 @@
 name      = "procps-ng"
-version   = "4.0.7"
+version   = "4.0.8"
 release   = 1
 summary   = "ps, top, free and more"
 url       = "https://gitlab.com/procps-ng/procps"
@@ -11,7 +11,7 @@ checkdeps = ["dejagnu"]
 [[source]]
 url    = "https://sourceforge.net/projects/procps-ng/files/Production/procps-ng-{version}.tar.xz"
 sig    = "https://sourceforge.net/projects/procps-ng/files/Production/procps-ng-{version}.tar.xz.asc"
-sha256 = "9d2021f47a4501c667862c9942a92d1953694b21d11bcd1702e83eb594e3d67d"
+sha256 = "a809a371a568a35d7d827ab585061e0cea344b2967c3af864cfd3d3ba3c2d0b3"
 
 [options.tests]
 
