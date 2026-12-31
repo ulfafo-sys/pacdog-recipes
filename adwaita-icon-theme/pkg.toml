@@ -1,0 +1,19 @@
+name     = "adwaita-icon-theme"
+version  = "51.0"
+release  = 1
+summary  = "Icons and mouse pointers of GNOME"
+url      = "https://gitlab.gnome.org/GNOME/adwaita-icon-theme"
+license  = ["LGPL-3.0-only OR CC-BY-SA-3.0"]
+deps     = ["hicolor-icon-theme"]
+makedeps = ["gtk3", "meson", "ninja", "pkgconf", "python"]
+strip = false
+
+[[source]]
+url    = "https://download.gnome.org/sources/adwaita-icon-theme/51/adwaita-icon-theme-{version}.tar.xz"
+sha256 = "ba561cf3c96305a47179fa5605856ad695c9238ea07f7093aebd9ba80c4e323b"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/adwaita-icon-theme"
+ignore = ["alpha", "beta", "rc"]
