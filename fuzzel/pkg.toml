@@ -1,0 +1,19 @@
+name     = "fuzzel"
+version  = "1.15.1"
+release  = 1
+summary  = "Starts programs"
+url      = "https://codeberg.org/dnkl/fuzzel"
+license  = ["MIT"]
+deps     = ["cairo", "fcft", "fontconfig", "libpng", "libxkbcommon", "pixman", "wayland"]
+makedeps = ["meson", "ninja", "pkgconf", "python", "scdoc", "tllist", "wayland-protocols"]
+backup   = ["etc/xdg/fuzzel/fuzzel.ini"]
+
+[[source]]
+url    = "https://codeberg.org/dnkl/fuzzel/releases/download/{version}/fuzzel-{version}.tar.gz"
+sha256 = "4e2099d53c9944f0eb2565d61caee028fac4e2e79c049a822d4e2cd67998e912"
+sig    = "https://codeberg.org/dnkl/fuzzel/releases/download/{version}/fuzzel-{version}.tar.gz.sig"
+
+[update]
+source = "regex"
+url    = "https://codeberg.org/dnkl/fuzzel/releases/download/1.15.1/"
+regex  = 'fuzzel-(\d[\d.]*)\.tar\.gz'
