@@ -1,5 +1,5 @@
 name    = "tzdata"
-version = "2026c"
+version = "2026f"
 release = 1
 summary = "Time zones"
 url     = "https://www.iana.org/time-zones"
@@ -8,7 +8,7 @@ license = ["LicenseRef-Public-Domain"]
 [[source]]
 url    = "https://www.iana.org/time-zones/repository/releases/tzdata{version}.tar.gz"
 sig    = "https://www.iana.org/time-zones/repository/releases/tzdata{version}.tar.gz.asc"
-sha256 = "e4a178a4477f3d0ea77cc31828ff72aa38feff8d61aa13e7e99e142e9d902be4"
+sha256 = "01b4a91cec5167ed48c11e8ab78f2048cead78ce94b0cafcad0ae8c5a3044d3d"
 
 [update]
 source = "regex"
