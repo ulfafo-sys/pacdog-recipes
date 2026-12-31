@@ -1,0 +1,19 @@
+# KVM needs access to /dev/kvm: usermod -aG kvm NAME
+name     = "qemu"
+version  = "11.2.0"
+release  = 1
+summary  = "Virtual machines"
+url      = "https://www.qemu.org"
+license  = ["GPL-2.0-only"]
+deps     = ["alsa-lib", "bzip2", "cairo", "curl", "gdk-pixbuf", "glib2", "gnutls", "gtk3", "libepoxy", "libpng", "libseccomp", "libslirp", "liburing", "libusb", "libx11", "libxkbcommon", "mesa", "ncurses", "pipewire", "pixman", "systemd", "zlib", "zstd"]
+makedeps = ["bison", "flex", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://download.qemu.org/qemu-{version}.tar.xz"
+sha256 = "baae6eac4a6dbeffaff194e23f0fe7f72514480071bb2d0f0e9b70c3b4aaded5"
+sig    = "https://download.qemu.org/qemu-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.qemu.org/"
+regex  = 'qemu-(\d[\d.]*)\.tar\.xz'

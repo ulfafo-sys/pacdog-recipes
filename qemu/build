@@ -1,0 +1,21 @@
+#!/bin/bash
+# Only virtual x86_64 computers. Everything that isn't named here stays off.
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --libexecdir=/usr/lib/qemu \
+    --target-list=x86_64-softmmu --disable-download --without-default-features --enable-system \
+    --enable-tools --enable-kvm --enable-tcg --enable-pie --enable-stack-protector --enable-alsa \
+    --enable-attr --enable-bzip2 --enable-curl --enable-curses --enable-dmg --enable-gnutls \
+    --enable-gtk --enable-iconv --enable-libudev --enable-libusb --enable-linux-io-uring \
+    --enable-opengl --enable-pipewire --enable-pixman --enable-png --enable-qcow1 --enable-seccomp \
+    --enable-slirp --enable-vdi --enable-vhdx --enable-vhost-kernel --enable-vhost-net \
+    --enable-vhost-user --enable-virtfs --enable-vmdk --enable-vnc --enable-vpc --enable-xkbcommon \
+    --enable-zstd
+make
+make DESTDIR="$PKGDIR" install
+
+# Only keep the firmware for x86. The rest is large, and strip can't handle it. The release has no
+# edk2-i386-vars.fd, so UEFI works, but without that file it forgets its settings.
+find "$PKGDIR/usr/share/qemu" -type f ! -path '*/keymaps/*' ! -name '*x86_64*' ! -name 'edk2-i386*' \
+    ! -name edk2-licenses.txt ! -name 'bios*.bin' ! -name 'vgabios*.bin' ! -name 'efi-*.rom' \
+    ! -name 'pxe-*.rom' ! -name qboot.rom ! -name kvmvapic.bin ! -name 'linuxboot*' \
+    ! -name 'multiboot*' ! -name pvh.bin ! -name trace-events-all -delete
+find "$PKGDIR/usr/share/qemu" -type d -empty -delete
