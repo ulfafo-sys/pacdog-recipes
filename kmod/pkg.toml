@@ -1,5 +1,5 @@
 name     = "kmod"
-version  = "34.2"
+version  = "34.4"
 release  = 1
 summary  = "Loads kernel modules"
 url      = "https://github.com/kmod-project/kmod"
@@ -10,7 +10,7 @@ makedeps = ["meson", "ninja", "pkgconf"]
 [[source]]
 url    = "https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-{version}.tar.xz"
 sig    = "https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-{version}.tar.sign"
-sha256 = "5a5d5073070cc7e0c7a7a3c6ec2a0e1780850c8b47b3e3892226b93ffcb9cb54"
+sha256 = "4c7942dda4793d08f975270322db582c9701438afd4d76ed9e6e7cf4094cb967"
 
 [update]
 source = "regex"
