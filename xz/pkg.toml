@@ -1,5 +1,5 @@
 name    = "xz"
-version = "5.8.3"
+version = "5.8.5"
 release = 1
 summary = "Programs and library for .xz and .lzma files"
 url     = "https://tukaani.org/xz/"
@@ -7,7 +7,7 @@ license = ["0BSD", "GPL-2.0-or-later", "LGPL-2.1-or-later"]
 
 [[source]]
 url    = "https://github.com/tukaani-project/xz/releases/download/v{version}/xz-{version}.tar.xz"
-sha256 = "fff1ffcf2b0da84d308a14de513a1aa23d4e9aa3464d17e64b9714bfdd0bbfb6"
+sha256 = "753b33d20371fc0765e202763ef7771000b255fcb0b73951cf8c2baa86be47d2"
 sig    = "https://github.com/tukaani-project/xz/releases/download/v{version}/xz-{version}.tar.xz.sig"
 
 [options.tests]
