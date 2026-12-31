@@ -1,0 +1,18 @@
+name     = "gst-plugins-base"
+version  = "1.28.10"
+release  = 1
+summary  = "The most important parts of GStreamer"
+url      = "https://gstreamer.freedesktop.org"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["alsa-lib", "glib2", "gstreamer", "libdrm", "libogg", "libvorbis", "opus", "zlib"]
+makedeps = ["gettext", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://gstreamer.freedesktop.org/src/gst-plugins-base/gst-plugins-base-{version}.tar.xz"
+sha256 = "b8794b37bf24ab961444a32e4584d80718ef46f6172b5894a1cff472703520ab"
+sig    = "https://gstreamer.freedesktop.org/src/gst-plugins-base/gst-plugins-base-{version}.tar.xz.asc"
+
+[update]
+source = "regex"
+url    = "https://gstreamer.freedesktop.org/src/gst-plugins-base/"
+regex  = 'gst-plugins-base-(\d+\.\d*[02468]\.\d+)\.tar\.xz'
