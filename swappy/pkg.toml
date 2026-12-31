@@ -1,0 +1,18 @@
+name     = "swappy"
+version  = "1.9.0"
+release  = 1
+summary  = "Draws on screenshots"
+url      = "https://github.com/jtheoof/swappy"
+license  = ["MIT"]
+deps     = ["cairo", "gdk-pixbuf", "glib2", "gtk3", "pango"]
+makedeps = ["gettext", "meson", "ninja", "pkgconf", "python", "scdoc"]
+
+[[source]]
+url    = "https://github.com/jtheoof/swappy/releases/download/v{version}/swappy-{version}.tar.gz"
+sha256 = "8eca4215e4d0caa2a77509990f6b9322cb11c500ed195c1ca9afcb830c23cf40"
+sig    = "https://github.com/jtheoof/swappy/releases/download/v{version}/swappy-{version}.tar.gz.sig"
+
+[update]
+source = "github"
+repo   = "jtheoof/swappy"
+prefix = "v"
