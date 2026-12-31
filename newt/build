@@ -1,0 +1,9 @@
+#!/bin/bash
+# Without the static library.
+sed -e '/install -m 644 $(LIBNEWT)/ s/^/#/' \
+    -e '/$(LIBNEWT):/,/rv/ s/^/#/' \
+    -e 's/$(LIBNEWT)/$(LIBNEWTSH)/g' \
+    -i Makefile.in
+./configure --prefix=/usr --without-gpm-support --without-python --without-tcl
+make
+make DESTDIR="$PKGDIR" install
