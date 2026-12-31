@@ -1,0 +1,17 @@
+name     = "hyprutils"
+version  = "0.14.5"
+release  = 1
+summary  = "Helpers for Hyprland programs"
+url      = "https://hypr.land"
+license  = ["BSD-3-Clause"]
+deps     = ["pixman"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/hyprwm/hyprutils/archive/v{version}/hyprutils-{version}.tar.gz"
+sha256 = "99003c2402a7be3a1bc0895e2b19cd9d177a5d995e42f649343245a4c49373cb"
+
+[update]
+source = "github"
+repo   = "hyprwm/hyprutils"
+prefix = "v"
