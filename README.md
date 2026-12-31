@@ -1,7 +1,8 @@
 # Recipes for pacdog
 
-Linux From Scratch 13.1 (systemd), one recipe per package, plus curl. `base` pulls in all of LFS
-except the kernel, which is `linux`. The tag `lfs-13.1` marks the exact versions from the book.
+Linux From Scratch (systemd), one recipe per package, plus curl. `base` pulls in all of LFS except the
+kernel, which is `linux`. The tag `lfs-13.1` marks the exact versions from the 13.1 book. After that,
+versions follow LFS's development book, and the kernel follows the newest stable release.
 
 One directory per package:
 
@@ -60,4 +61,8 @@ option. `make` runs in parallel by itself. Libraries go to `/usr/lib`, programs 
 - **Differences from the book** have a comment in `build`. The notable ones: `/lib64` is a symlink to
   `usr/lib`, time zones are their own package (`tzdata`), and `filesystem` has the files from chapters 7
   and 9.
-- **The kernel's configuration** is `linux/config`: only what differs from the defaults.
+- **Tcl and Expect go together.** Expect needs a patch that is made for one version of Tcl.
+- **A new Python version** (3.15 to 3.16) needs a higher `release` for every Python module whose own
+  version stays the same. Modules are installed for one version of Python only.
+- **The kernel's configuration** is `linux/config`: only what differs from the defaults. The kernel is
+  always `/boot/vmlinuz-linux`, so the boot loader's menu stays valid after an upgrade.
