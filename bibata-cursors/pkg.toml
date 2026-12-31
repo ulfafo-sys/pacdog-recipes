@@ -1,0 +1,17 @@
+name    = "bibata-cursors"
+version = "2.0.7"
+release = 1
+summary = "Mouse pointers"
+url     = "https://github.com/ful1e5/Bibata_Cursor"
+license = ["GPL-3.0-only"]
+strip   = false
+
+[[source]]
+url    = "https://github.com/ful1e5/Bibata_Cursor/releases/download/v{version}/Bibata-Modern-Classic.tar.xz"
+name   = "Bibata-Modern-Classic-{version}.tar.xz"
+sha256 = "7d3495864e5bbef02f5e77de760b2905903b63c71495a78ef6306d19a3b556d8"
+
+[update]
+source = "github"
+repo   = "ful1e5/Bibata_Cursor"
+prefix = "v"

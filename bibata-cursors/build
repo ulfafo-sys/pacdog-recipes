@@ -1,0 +1,3 @@
+#!/bin/bash
+mkdir -p "$PKGDIR/usr/share/icons/Bibata-Modern-Classic"
+cp -r . "$PKGDIR/usr/share/icons/Bibata-Modern-Classic"
