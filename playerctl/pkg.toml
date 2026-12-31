@@ -1,0 +1,17 @@
+name     = "playerctl"
+version  = "2.4.1"
+release  = 1
+summary  = "Controls music players"
+url      = "https://github.com/altdesktop/playerctl"
+license  = ["LGPL-3.0-or-later"]
+deps     = ["glib2"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/altdesktop/playerctl/archive/v{version}/playerctl-{version}.tar.gz"
+sha256 = "75957ad5071956f563542c7557af16a57e40b4a7f66bc9b6373d022ec5eef548"
+
+[update]
+source = "github"
+repo   = "altdesktop/playerctl"
+prefix = "v"
