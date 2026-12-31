@@ -1,13 +1,21 @@
 #!/bin/bash
 sed -e 's/GROUP="render"/GROUP="video"/' -e 's/GROUP="sgx", //' \
     -i rules.d/50-udev-default.rules.in
-meson setup build --prefix=/usr --buildtype=release \
+# It uses every library it can find, so turn off the ones that aren't dependencies.
+off=()
+for feature in apparmor audit bpf-framework elfutils gcrypt glib gnutls importd libarchive libcryptsetup \
+        libcurl libfido2 libidn2 microhttpd p11kit passwdqc pwquality qrencode remote seccomp selinux \
+        tpm2 xenctrl xkbcommon; do
+    off+=(-D "$feature=disabled")
+done
+meson setup build "${off[@]}" --prefix=/usr --buildtype=release \
     -D default-dnssec=no -D firstboot=false -D install-tests=false -D ldconfig=false \
-    -D sysusers=false -D rpmmacrosdir=no -D homed=disabled -D man=disabled -D mode=release \
-    -D pamconfdir=no -D dev-kvm-mode=0660 -D nobody-group=nogroup -D sysupdate=disabled \
+    -D rpmmacrosdir=no -D homed=disabled -D man=disabled -D mode=release \
+    -D pam=enabled -D pamconfdir=/etc/pam.d -D dev-kvm-mode=0660 -D nobody-group=nogroup -D sysupdate=disabled \
     -D ukify=disabled -D docdir="/usr/share/doc/systemd-$VERSION"
 ninja -C build
 DESTDIR="$PKGDIR" ninja -C build install
 mkdir -p "$PKGDIR/usr/share/man"
 cp -r "../systemd-man-pages-$VERSION"/* "$PKGDIR/usr/share/man"
-install -Dm644 "$RECIPEDIR"/{hwdb,catalog,setup}.toml -t "$PKGDIR/etc/pacdog/hooks"
+install -Dm644 "$RECIPEDIR"/{hwdb,catalog,setup,sysusers}.toml -t "$PKGDIR/etc/pacdog/hooks"
+install -Dm644 "$RECIPEDIR/systemd-user" -t "$PKGDIR/etc/pam.d"

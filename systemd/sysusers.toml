@@ -1,0 +1,4 @@
+# Packages that need a user or group of their own describe it in a file there.
+description = "Creating system users and groups"
+paths = ["usr/lib/sysusers.d/*.conf"]
+command = ["/usr/bin/systemd-sysusers"]
