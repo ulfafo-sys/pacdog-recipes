@@ -1,0 +1,23 @@
+# It knows Flathub already, for example: flatpak install flathub org.mozilla.firefox
+# Log out and in again after installing, so that new programs show up in the launcher.
+name     = "flatpak"
+version  = "1.18.6"
+release  = 1
+summary  = "Installs programs that bring their own libraries"
+url      = "https://flatpak.org"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["appstream", "bubblewrap", "curl", "dconf", "fuse", "gdk-pixbuf", "glib2", "gpgme", "json-glib", "libarchive", "libcap", "libseccomp", "libxau", "libxml2", "ostree", "polkit", "systemd", "wayland", "xdg-dbus-proxy", "xdg-desktop-portal", "zstd"]
+makedeps = ["bison", "docbook", "gettext", "libxslt", "meson", "ninja", "pkgconf", "pyparsing", "python", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/flatpak/flatpak/releases/download/{version}/flatpak-{version}.tar.xz"
+sha256 = "a822afacfc3a36196dbf7fa567f8d366114779564146903fceef0805b5147a14"
+
+[[source]]
+url    = "https://dl.flathub.org/repo/flathub.flatpakrepo"
+sha256 = "3371dd250e61d9e1633630073fefda153cd4426f72f4afa0c3373ae2e8fea03a"
+extract = false
+
+[update]
+source = "github"
+repo   = "flatpak/flatpak"

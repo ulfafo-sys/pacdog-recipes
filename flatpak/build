@@ -1,0 +1,8 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D docbook_docs=disabled \
+    -D gir=disabled -D gtkdoc=disabled -D installed_tests=false -D malcontent=disabled \
+    -D selinux_module=disabled -D system_bubblewrap=bwrap -D system_dbus_proxy=xdg-dbus-proxy \
+    -D system_fusermount=fusermount3 -D tests=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm644 ../flathub.flatpakrepo -t "$PKGDIR/usr/share/flatpak/remotes.d"
