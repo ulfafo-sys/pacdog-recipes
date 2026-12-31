@@ -1,0 +1,16 @@
+name     = "libblockdev"
+version  = "3.6.0"
+release  = 1
+summary  = "Works with disks and file systems"
+url      = "https://github.com/storaged-project/libblockdev"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["cryptsetup", "device-mapper", "e2fsprogs", "glib2", "keyutils", "kmod", "libatasmart", "libbytesize", "libnvme", "systemd", "util-linux"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/storaged-project/libblockdev/releases/download/{version}/libblockdev-{version}.tar.gz"
+sha256 = "9c21338257746cd00c25fcf5975716d016b6d43bfde20ee21f254cbf7d0d2742"
+
+[update]
+source = "github"
+repo   = "storaged-project/libblockdev"
