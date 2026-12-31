@@ -1,0 +1,17 @@
+name     = "libjcat"
+version  = "0.2.6"
+release  = 1
+summary  = "Checks signatures of firmware"
+url      = "https://github.com/hughsie/libjcat"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "gnutls", "gpgme", "json-glib", "libgpg-error"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/hughsie/libjcat/releases/download/{version}/libjcat-{version}.tar.xz"
+sha256 = "d54ad936ceb654e99f59b0227e4d1974b858970d250d98c6484abcfdc8334722"
+sig    = "https://github.com/hughsie/libjcat/releases/download/{version}/libjcat-{version}.tar.xz.asc"
+
+[update]
+source = "github"
+repo   = "hughsie/libjcat"
