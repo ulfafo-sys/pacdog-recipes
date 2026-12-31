@@ -1,0 +1,4 @@
+#!/bin/bash
+make prefix=/usr DESTDIR="$PKGDIR" install
+# Only an empty directory for more cows.
+rm -rf "$PKGDIR/usr/etc"
