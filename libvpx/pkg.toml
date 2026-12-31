@@ -1,0 +1,16 @@
+name     = "libvpx"
+version  = "1.17.0"
+release  = 1
+summary  = "VP8 and VP9 video"
+url      = "https://www.webmproject.org"
+license  = ["BSD-3-Clause"]
+makedeps = ["nasm", "perl"]
+
+[[source]]
+url    = "https://github.com/webmproject/libvpx/archive/v{version}/libvpx-{version}.tar.gz"
+sha256 = "1020f184046187baa2985dbde38e0691f49c44088bca7a1842b0236c6081dc0a"
+
+[update]
+source = "github"
+repo   = "webmproject/libvpx"
+prefix = "v"
