@@ -1,0 +1,17 @@
+name     = "hyprland-guiutils"
+version  = "0.2.2"
+release  = 1
+summary  = "Dialogs of Hyprland"
+url      = "https://hypr.land"
+license  = ["BSD-3-Clause"]
+deps     = ["aquamarine", "cairo", "glib2", "harfbuzz", "hyprgraphics", "hyprlang", "hyprtoolkit", "hyprutils", "libdrm", "libxkbcommon", "mesa", "pango", "pixman"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/hyprwm/hyprland-guiutils/archive/v{version}/hyprland-guiutils-{version}.tar.gz"
+sha256 = "16f92a6c5a22ac58e1fc313f6b202c188da45e804e1f21ff57dfd0da5c1a01b7"
+
+[update]
+source = "github"
+repo   = "hyprwm/hyprland-guiutils"
+prefix = "v"
