@@ -1,0 +1,15 @@
+#!/bin/bash
+# The warnings of newer compilers shouldn't stop the build.
+sed -i 's/-Werror //g' CPP/7zip/7zip_gcc.mak
+for part in Bundles/{Alone,Alone7z,Format7zF,SFXCon} UI/Console; do
+    make -C "CPP/7zip/$part" -f ../../cmpl_gcc.mak
+done
+cd CPP/7zip
+install -Dm755 Bundles/Alone/b/g/7za Bundles/Alone7z/b/g/7zr Bundles/Format7zF/b/g/7z.so \
+    UI/Console/b/g/7z -t "$PKGDIR/usr/lib/7zip"
+install -Dm755 Bundles/SFXCon/b/g/7zCon "$PKGDIR/usr/lib/7zip/7zCon.sfx"
+# 7z looks for 7z.so next to itself.
+for program in 7z 7za 7zr; do
+    printf '#!/bin/sh\nexec /usr/lib/7zip/%s "$@"\n' "$program" |
+        install -Dm755 /dev/stdin "$PKGDIR/usr/bin/$program"
+done

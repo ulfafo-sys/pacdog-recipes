@@ -1,0 +1,14 @@
+name    = "7zip"
+version = "26.07"
+release = 1
+summary = "Packs and unpacks 7z, zip and many other archives"
+url     = "https://7-zip.org"
+license = ["LGPL-2.1-or-later"]
+
+[[source]]
+url    = "https://github.com/ip7z/7zip/releases/download/{version}/7z2607-src.tar.xz"
+sha256 = "f1ed25ecc098873afa6de38ebc19c796920f43b28521cd93019a4141da9bebe7"
+
+[update]
+source = "github"
+repo   = "ip7z/7zip"
