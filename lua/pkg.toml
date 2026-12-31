@@ -1,0 +1,20 @@
+name    = "lua"
+version = "5.5.1"
+release = 1
+summary = "Small programming language"
+url     = "https://www.lua.org"
+license = ["MIT"]
+
+[[source]]
+url    = "https://www.lua.org/ftp/lua-{version}.tar.gz"
+sha256 = "1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce"
+
+[[source]]
+url    = "https://www.linuxfromscratch.org/patches/blfs/svn/lua-{version}-shared_library-1.patch"
+sha256 = "1f5e21f35653f78f8ddc00d75de39a46048cd09e6e96eb07fb82de4b65eecba5"
+extract = false
+
+[update]
+source = "regex"
+url    = "https://www.lua.org/ftp/"
+regex  = 'lua-(\d[\d.]*)\.tar\.gz'
