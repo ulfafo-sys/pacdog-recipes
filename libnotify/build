@@ -1,0 +1,6 @@
+#!/bin/bash
+# The man page needs another version of the DocBook stylesheets.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D docbook_docs=disabled \
+    -D gtk_doc=false -D introspection=disabled -D man=false -D tests=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
