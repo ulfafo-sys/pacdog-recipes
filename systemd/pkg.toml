@@ -1,5 +1,5 @@
 name     = "systemd"
-version  = "261.2"
+version  = "262.2"
 release  = 1
 summary  = "Starts and manages everything else"
 url      = "https://systemd.io"
@@ -7,13 +7,17 @@ license  = ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
 deps     = ["acl", "kmod", "libxcrypt", "lz4", "openssl", "pcre2", "util-linux", "xz", "zlib", "zstd"]
 makedeps = ["gperf", "jinja2", "libcap", "meson", "ninja", "pkgconf", "python"]
 
+[perms]
+# Group systemd-journal, as in systemd's own tmpfiles.d/systemd.conf.
+"var/log/journal" = { mode = "2755", group = 23 }
+
 [[source]]
 url    = "https://github.com/systemd/systemd/archive/v{version}/systemd-{version}.tar.gz"
-sha256 = "ed1059ff964f5df35b6056434cc17cc83f86dc913f10489948a0b19b6081c5ec"
+sha256 = "116432ee9dce9bfef4c7da7963c6de41899ab44197f2876ee99545707a5c7c1f"
 
 [[source]]
 url    = "https://anduin.linuxfromscratch.org/LFS/systemd-man-pages-{version}.tar.xz"
-sha256 = "9be13865c9c7f9fecba7b86fc5185aecef00164c87ed68b4f6884283aefebe50"
+sha256 = "24e499dd653c4ca1d9d1b9742587eb3d7bbb82f5d73c3ae4533086e76745594b"
 
 [update]
 source = "github"
