@@ -1,6 +1,6 @@
 name    = "expect"
 version = "5.45.4"
-release = 1
+release = 2
 summary = "Automates programs that ask questions"
 url     = "https://core.tcl-lang.org/expect/"
 license = ["LicenseRef-Public-Domain"]
@@ -11,7 +11,7 @@ url    = "https://prdownloads.sourceforge.net/expect/expect{version}.tar.gz"
 sha256 = "49a7da83b0bdd9f46d04a04deec19c7767bb9a323e40c4781f89caf760b92c34"
 
 [[source]]
-file   = "expect-5.45.4-gcc15-1.patch"
-sha256 = "ab5fc0af9e2e0f80d7623c1a3a3dbeb1da3d8c9134276792199df401f9eb2cec"
+file   = "expect-5.45.4-tcl9-1.patch"
+sha256 = "33787d250dc5ae242146342dbd757a3f00573147eb5a541ff86b6f10153849d6"
 
 [options.tests]

@@ -1,0 +1,1980 @@
+Submitted By:            Bruce Dubbs <bdubbs@linuxfromscratch.org>
+Date:                    2026-12-12
+Initial Package Version: 5.45.4
+Upstream Status:         Not submitted (upstream is inactive)
+Origin:                  Self, Debian (expect 5.45.4-10), 
+                         expect-5.45.4-gcc15-1.patch (Xi Ruoyao), and
+                         Claude
+Description:             Allows Expect to build and work with Tcl-9.0
+                         (it also still builds with Tcl-8.6).  This patch
+                         supersedes expect-5.45.4-gcc15-1.patch, whose
+                         changes are included.
+
+                         From Debian: the Tcl 9 port (Tcl_Size, const
+                         correctness, Tcl_EvalTokensStandard, a version 5
+                         channel type with close2Proc, stubs version) and
+                         the fixes from their patches 07 (close-on-exec of
+                         the saved stderr fd), 09 (refuse to trap SIGSEGV,
+                         SIGBUS, SIGILL and SIGFPE), 11, 12, 13 (implicit
+                         declarations), 16 (log files are created with mode
+                         0666 instead of 0777), 24 (format strings), 35
+                         (crash on an empty match) and 41 (uninitialized
+                         variables).  The Debian libtcl9expect library name
+                         is not used, so the library is still named
+                         libexpect5.45.4.so.
+
+                         New fixes:
+                         - Fix a crash in the Tcl 9 epoll notifier.  Expect
+                           closed a spawn id's fd while the fd was still
+                           registered with the notifier, e.g. after an
+                           expect timeout on a "spawn -leaveopen" channel
+                           as used by DejaGnu's local_exec.  The file
+                           handler is now removed before the fd is closed.
+                         - Tcl 9 channels default to "-profile strict" and
+                           raise an error on invalid byte sequences.  Spawn
+                           ids and log files now use "-profile tcl8".  The
+                           expect program (but not "package require Expect")
+                           also sets "-profile tcl8" on stdin, stdout,
+                           stderr and on channels created by open, so
+                           scripts written for Tcl 8 such as DejaGnu keep
+                           working.
+                         - Do not set TCL_LIBRARY from TCL_SRC_DIR for
+                           "make test".
+                         - "wait -i -1" no longer returns an uninitialized
+                           spawn id.
+
+diff -Naur expect5.45.4.orig/Dbg.c expect5.45.4/Dbg.c
+--- expect5.45.4.orig/Dbg.c	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/Dbg.c	2026-12-12 11:24:30.000000000 -0600
+@@ -30,6 +30,7 @@
+ /*				objects to including varargs.h twice, just */
+ /*				omit this one. */
+ /*#include "string.h"		tclInt.h drags this in, too! */
++#include "expect.h"
+ #include "tcldbg.h"
+ 
+ #ifndef TRUE
+@@ -250,24 +251,29 @@
+     result = 1;
+     if (*string == '#') {
+ 	if (Tcl_GetInt(interp, string+1, &level) != TCL_OK) {
+-	    return TCL_ERROR;
++	    return -1;
+ 	}
+ 	if (level < 0) {
+ 	    levelError:
+ 	    Tcl_AppendResult(interp, "bad level \"", string, "\"",
+ 		    (char *) NULL);
+-	    return TCL_ERROR;
++	    return -1;
+ 	}
+ 	framePtr = origFramePtr; /* start search here */
+ 	
+-    } else if (isdigit(*string)) {
+-	if (Tcl_GetInt(interp, string, &level) != TCL_OK) {
+-	    return TCL_ERROR;
+-	}
++    } else {
++        if (isdigit(*string)) {
++	    if (Tcl_GetInt(interp, string, &level) != TCL_OK) {
++	        return -1;
++	    }
++        } else {
++	    level = 1;
++	    result = 0;
++        }
+ 	if (dir == up) {
+ 		if (curFramePtr == 0) {
+ 			Tcl_SetResult(interp,already_at_top_level,TCL_STATIC);
+-			return TCL_ERROR;
++			return -1;
+ 		}
+ 		level = curFramePtr->level - level;
+ 		framePtr = curFramePtr; /* start search here */
+@@ -277,9 +283,6 @@
+ 		}
+ 		framePtr = origFramePtr; /* start search here */
+ 	}
+-    } else {
+-	level = curFramePtr->level - 1;
+-	result = 0;
+     }
+ 
+     /*
+@@ -398,7 +401,7 @@
+ #if TCL_MAJOR_VERSION >= 8
+ 					      -1,
+ #endif
+-				&elementPtr,&nextPtr,(int *)0,(int *)0);
++				&elementPtr,&nextPtr,(Tcl_Size *)0,(int *)0);
+ 			if (*elementPtr == '\0') wrap = TRUE;
+ 			else if (*nextPtr == '\0') wrap = FALSE;
+ 			else wrap = TRUE;
+@@ -443,7 +446,7 @@
+ {
+     char **argv;
+     int argc;
+-    int len;
++    Tcl_Size len;
+     argv = (char **)ckalloc(objc+1 * sizeof(char *));
+     for (argc=0 ; argc<objc ; argc++) {
+ 	argv[argc] = Tcl_GetStringFromObj(objv[argc],&len);
+@@ -1344,7 +1347,7 @@
+ 		switch (rc) {
+ 		case TCL_OK:
+ 	    {
+-		char* res = Tcl_GetStringResult (interp);
++		const char* res = Tcl_GetStringResult (interp);
+ 		if (*res != 0)
+ 		    print(interp,"%s\n",res);
+ 	    }
+diff -Naur expect5.45.4.orig/Makefile.in expect5.45.4/Makefile.in
+--- expect5.45.4.orig/Makefile.in	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/Makefile.in	2026-12-12 11:24:30.000000000 -0600
+@@ -165,7 +165,7 @@
+ #========================================================================
+ 
+ EXTRA_PATH	= $(top_builddir):$(TCL_BIN_DIR)
+-TCLSH_ENV	= TCL_LIBRARY=`@CYGPATH@ $(TCL_SRC_DIR)/library` \
++TCLSH_ENV	= \
+ 		  @LD_LIBRARY_PATH_VAR@="$(EXTRA_PATH):$(@LD_LIBRARY_PATH_VAR@)" \
+ 		  PATH="$(EXTRA_PATH):$(PATH)" \
+ 		  TCLLIBPATH="$(top_builddir)"
+diff -Naur expect5.45.4.orig/configure expect5.45.4/configure
+--- expect5.45.4.orig/configure	2018-02-04 04:43:58.000000000 -0600
++++ expect5.45.4/configure	2026-12-12 11:24:30.000000000 -0600
+@@ -7994,7 +7994,6 @@
+ {
+ extern long timezone;
+ 	    timezone += 1;
+-	    exit (0);
+   ;
+   return 0;
+ }
+@@ -8030,7 +8029,6 @@
+ {
+ extern time_t timezone;
+ 		timezone += 1;
+-		exit (0);
+   ;
+   return 0;
+ }
+@@ -8791,7 +8789,7 @@
+ $as_echo_n "checking for memcpy... " >&6; }
+ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
+-
++#include <string.h>
+ int
+ main ()
+ {
+@@ -8831,7 +8829,7 @@
+ /* end confdefs.h.  */
+ 
+ #include <sys/wait.h>
+-main() {
++int main() {
+ #ifndef WNOHANG
+ 	return 0;
+ #else
+@@ -8867,7 +8865,7 @@
+ 
+ #include <stdio.h>
+ #include <sys/wait.h>
+-main() {
++int main() {
+ #ifdef WNOHANG
+ 	FILE *fp = fopen("wnohang","w");
+ 	fprintf(fp,"%d",WNOHANG);
+@@ -8935,7 +8933,9 @@
+ /* end confdefs.h.  */
+ 
+ #include <signal.h>
+-#define RETSIGTYPE $retsigtype
++#include <stdlib.h>
++#include <unistd.h>
++#include <sys/wait.h>
+ 
+ int signal_rearms = 0;
+ 
+@@ -8952,7 +8952,7 @@
+ signal_rearms++;
+ }
+ 
+-main()
++int main()
+ {
+ 	signal(SIGINT,parent_sigint_handler);
+ 
+@@ -9234,10 +9234,9 @@
+ /* end confdefs.h.  */
+ 
+ #include <sgtty.h>
+-main()
++int main()
+ {
+   struct sgttyb tmp;
+-  exit(0);
+ }
+ _ACEOF
+ if ac_fn_c_try_run "$LINENO"; then :
+@@ -9274,10 +9273,9 @@
+   cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
+ #include <termio.h>
+-  main()
++  int main()
+   {
+     struct termio tmp;
+-    exit(0);
+   }
+ _ACEOF
+ if ac_fn_c_try_run "$LINENO"; then :
+@@ -9312,10 +9310,9 @@
+ #  include <inttypes.h>
+ #  endif
+ #  include <termios.h>
+-  main()
++  int main()
+   {
+     struct termios tmp;
+-    exit(0);
+   }
+ _ACEOF
+ if ac_fn_c_try_run "$LINENO"; then :
+@@ -9350,7 +9347,7 @@
+ #include <inttypes.h>
+ #endif
+ #include <termios.h>
+-main() {
++int main() {
+ #if defined(TCGETS) || defined(TCGETA)
+ 	return 0;
+ #else
+@@ -9388,7 +9385,7 @@
+ #include <inttypes.h>
+ #endif
+ #include <termios.h>
+-main() {
++int main() {
+ #ifdef TIOCGWINSZ
+ 	return 0;
+ #else
+@@ -9423,7 +9420,7 @@
+   cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
+ 
+-main(){
++int main(){
+ #ifdef CRAY
+ 	return 0;
+ #else
+@@ -9565,12 +9562,10 @@
+ 
+ extern char *tzname[2];
+ extern int daylight;
+-main()
++int main()
+ {
+   int *x = &daylight;
+   char **y = tzname;
+-
+-  exit(0);
+ }
+ _ACEOF
+ if ac_fn_c_try_run "$LINENO"; then :
+@@ -9858,7 +9853,7 @@
+ 
+ 
+ 
+-    PKG_CFLAGS="$PKG_CFLAGS -DTCL_DEBUGGER -DUSE_NON_CONST"
++    PKG_CFLAGS="$PKG_CFLAGS -DTCL_DEBUGGER"
+ 
+ 
+ 
+diff -Naur expect5.45.4.orig/configure.in expect5.45.4/configure.in
+--- expect5.45.4.orig/configure.in	2018-02-04 04:43:58.000000000 -0600
++++ expect5.45.4/configure.in	2026-12-12 11:24:30.000000000 -0600
+@@ -1021,7 +1021,7 @@
+ TEA_ADD_INCLUDES([-I\"`\${CYGPATH} \${srcdir}`\"])
+ 
+ TEA_ADD_LIBS([])
+-TEA_ADD_CFLAGS([-DTCL_DEBUGGER -DUSE_NON_CONST])
++TEA_ADD_CFLAGS([-DTCL_DEBUGGER])
+ TEA_ADD_CFLAGS([-DSCRIPTDIR=\\\"\${DESTDIR}\${prefix}/lib/\${PKG_DIR}\\\"])
+ TEA_ADD_CFLAGS([-DEXECSCRIPTDIR=\\\"\${DESTDIR}\${pkglibdir}\\\"])
+ TEA_ADD_CFLAGS([-DSTTY_BIN=\\\"${STTY_BIN}\\\"])
+diff -Naur expect5.45.4.orig/example/gethostbyaddr expect5.45.4/example/gethostbyaddr
+--- expect5.45.4.orig/example/gethostbyaddr	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/example/gethostbyaddr	2026-12-12 11:24:30.000000000 -0600
+@@ -51,7 +51,7 @@
+ 	exit
+ }
+ 
+-if {[file readable ~/.gethostbyaddr]} {source ~/.gethostbyaddr}
++if {[file readable $env(HOME)/.gethostbyaddr]} {source $env(HOME)/.gethostbyaddr}
+ 
+ while {[llength $argv]>0} {
+ 	set flag [lindex $argv 0]
+diff -Naur expect5.45.4.orig/example/multixterm expect5.45.4/example/multixterm
+--- expect5.45.4.orig/example/multixterm	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/example/multixterm	2026-12-12 11:24:30.000000000 -0600
+@@ -174,7 +174,7 @@
+ #	    set yPos 0
+ #	    set xPos 0
+ #
+-#	    trace variable xtermArgs r traceArgs
++#	    trace add variable xtermArgs {read} traceArgs
+ #
+ #	    proc traceArgs {args} {
+ #	        global xPos yPos
+diff -Naur expect5.45.4.orig/example/multixterm.man expect5.45.4/example/multixterm.man
+--- expect5.45.4.orig/example/multixterm.man	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/example/multixterm.man	2026-12-12 11:24:30.000000000 -0600
+@@ -174,7 +174,7 @@
+     set yPos 0
+     set xPos 0
+ 
+-    trace variable xtermArgs r traceArgs
++    trace add variable xtermArgs {read} traceArgs
+ 
+     proc traceArgs {args} {
+         global xPos yPos
+diff -Naur expect5.45.4.orig/example/rftp expect5.45.4/example/rftp
+--- expect5.45.4.orig/example/rftp	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/example/rftp	2026-12-12 11:24:30.000000000 -0600
+@@ -307,7 +307,7 @@
+     send_user "ftp> "
+ }
+ 
+-if {[file readable ~/.rftprc]} {source ~/.rftprc}
++if {[file readable $env(HOME)/.rftprc]} {source $env(HOME)/.rftprc}
+ set first_time 1
+ 
+ if {$argc>1} {
+diff -Naur expect5.45.4.orig/exp_chan.c expect5.45.4/exp_chan.c
+--- expect5.45.4.orig/exp_chan.c	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/exp_chan.c	2026-12-12 11:24:30.000000000 -0600
+@@ -31,9 +31,11 @@
+ 
+ #include "string.h"
+ 
++#include "expect.h"
+ #include "exp_rename.h"
+ #include "exp_prog.h"
+ #include "exp_command.h"
++#include "exp_event.h"
+ #include "exp_log.h"
+ #include "tcldbg.h" /* Dbg_StdinMode */
+ 
+@@ -42,15 +44,19 @@
+ 			    int mode));
+ static int		ExpCloseProc _ANSI_ARGS_((ClientData instanceData,
+ 			    Tcl_Interp *interp));
++static int		ExpClose2Proc _ANSI_ARGS_((ClientData instanceData,
++			    Tcl_Interp *interp, int flags));
+ static int		ExpInputProc _ANSI_ARGS_((ClientData instanceData,
+ 		            char *buf, int toRead, int *errorCode));
+ static int		ExpOutputProc _ANSI_ARGS_((
+-			    ClientData instanceData, char *buf, int toWrite,
++			    ClientData instanceData, const char *buf, int toWrite,
+                             int *errorCode));
+ static void		ExpWatchProc _ANSI_ARGS_((ClientData instanceData,
+ 		            int mask));
+ static int		ExpGetHandleProc _ANSI_ARGS_((ClientData instanceData,
+ 		            int direction, ClientData *handlePtr));
++void			exp_background_channelhandler _ANSI_ARGS_((ClientData,
++		            int));
+ 
+ /*
+  * This structure describes the channel type structure for Expect-based IO:
+@@ -58,8 +64,8 @@
+ 
+ Tcl_ChannelType expChannelType = {
+     "exp",				/* Type name. */
+-    ExpBlockModeProc,			/* Set blocking/nonblocking mode.*/
+-    ExpCloseProc,			/* Close proc. */
++    TCL_CHANNEL_VERSION_5,
++    ExpCloseProc,			/* Close proc (unused by Tcl 9). */
+     ExpInputProc,			/* Input proc. */
+     ExpOutputProc,			/* Output proc. */
+     NULL,				/* Seek proc. */
+@@ -67,7 +73,13 @@
+     NULL,				/* Get option proc. */
+     ExpWatchProc,			/* Initialize notifier. */
+     ExpGetHandleProc,			/* Get OS handles out of channel. */
+-    NULL,				/* Close2 proc */
++    ExpClose2Proc,			/* Close2 proc */
++    ExpBlockModeProc,			/* Set blocking/nonblocking mode.*/
++    NULL,				/* Flush proc */
++    NULL,				/* Handler proc */
++    NULL,				/* WideSeek proc */
++    NULL,				/* ThreadAction proc */
++    NULL				/* Truncate proc */
+ };
+ 
+ typedef struct ThreadSpecificData {
+@@ -258,7 +270,7 @@
+ static int
+ ExpOutputProc(instanceData, buf, toWrite, errorCodePtr)
+     ClientData instanceData;		/* Exp state. */
+-    char *buf;				/* The data buffer. */
++    const char *buf;				/* The data buffer. */
+     int toWrite;			/* How many bytes to write? */
+     int *errorCodePtr;			/* Where to store error code. */
+ {
+@@ -364,6 +376,17 @@
+     }
+     return 0;
+ }
++
++static int ExpClose2Proc(
++    ClientData instanceData,
++    Tcl_Interp *interp,
++    int flags)
++{
++    if ((flags & (TCL_CLOSE_READ | TCL_CLOSE_WRITE)) == 0) {
++        return ExpCloseProc(instanceData, interp);
++    }
++    return EINVAL;
++}
+ 
+ /*
+  *----------------------------------------------------------------------
+@@ -397,6 +420,9 @@
+      * Tcl_CreateExpHandler with the channel pointer as the client data.
+      */
+ 
++    /* fds of a closed spawn id are gone (and may have been reused) */
++    if (!esPtr->open) return;
++
+     mask &= esPtr->validMask;
+     if (mask) {
+ 	/*printf("  CreateFileHandler: %d (mask = %d)\r\n",esPtr->fdin,mask);*/
+@@ -702,6 +728,9 @@
+     esPtr->validMask = mask | TCL_EXCEPTION;
+     esPtr->fdin = fdin;
+     esPtr->fdout = fdout;
++    /* must be set before the channel is created: ExpWatchProc checks it */
++    esPtr->open = TRUE;
++    esPtr->fg_armed = FALSE;
+ 
+     /* set close-on-exec for everything but std channels */
+     /* (system and stty commands need access to std channels) */
+@@ -718,6 +747,14 @@
+     Tcl_SetChannelOption(interp,esPtr->channel,"-buffering","none");
+     Tcl_SetChannelOption(interp,esPtr->channel,"-blocking","0");
+     Tcl_SetChannelOption(interp,esPtr->channel,"-translation","lf");
++#if TCL_MAJOR_VERSION > 8
++    /*
++     * Tcl 9 channels default to "-profile strict", which raises an error on
++     * invalid or incomplete byte sequences.  Spawned programs may emit
++     * arbitrary bytes, so keep the Tcl 8 behavior for spawn ids.
++     */
++    Tcl_SetChannelOption(NULL,esPtr->channel,"-profile","tcl8");
++#endif
+ 
+     esPtr->pid = pid;
+ 
+diff -Naur expect5.45.4.orig/exp_clib.c expect5.45.4/exp_clib.c
+--- expect5.45.4.orig/exp_clib.c	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/exp_clib.c	2026-12-12 11:24:30.000000000 -0600
+@@ -7,6 +7,9 @@
+ would appreciate credit if this program or parts of it are used.
+ */
+ 
++#include <unistd.h>
++#include <sys/wait.h>
++
+ #include "expect_cf.h"
+ #include <stdio.h>
+ #include <setjmp.h>
+@@ -37,6 +40,14 @@
+ # endif
+ #endif
+ 
++#ifdef HAVE_UNISTD_H
++# include <unistd.h>
++#endif
++
++//#ifdef HAVE_SYS_WAIT_H
++# include <sys/wait.h>
++//#endif
++
+ #ifdef HAVE_SYS_FCNTL_H
+ #  include <sys/fcntl.h>
+ #else
+@@ -1476,8 +1487,8 @@
+      char *str;
+ {
+   if (exp_is_debugging) {
+-    fprintf(stderr,str);
+-    if (exp_logfile) fprintf(exp_logfile,str);
++    fprintf(stderr,"%s",str);
++    if (exp_logfile) fprintf(exp_logfile,"%s",str);
+   }
+ }
+ 
+@@ -1727,13 +1738,14 @@
+ int exp_loguser = TRUE;		/* if TRUE, user sees interactions on stdout */
+ 
+ 
+-char *exp_printify();
++char *exp_printify(char *);
+ int exp_getptymaster();
+-int exp_getptyslave();
++int exp_getptyslave(int, int, CONST char *);
+ 
+ #define sysreturn(x)	return(errno = x, -1)
+ 
+ void exp_init_pty();
++void exp_init_tty();
+ 
+ /*
+    The following functions are linked from the Tcl library.  They
+@@ -2040,6 +2052,7 @@
+ 
+ 	/* save error fd while we're setting up new one */
+ 	errorfd = fcntl(2,F_DUPFD,3);
++	fcntl(3, F_SETFD, FD_CLOEXEC);
+ 	/* and here is the macro to restore it */
+ #define restore_error_fd {close(2);fcntl(errorfd,F_DUPFD,2);}
+ 
+@@ -2253,6 +2266,7 @@
+ 		argv[i] = va_arg(args,char *);
+ 		if (!argv[i]) break;
+ 	}
++	va_end(args);
+ 	i = exp_spawnv(argv[0],argv+1);
+ 	free((char *)argv);
+ 	return(i);
+@@ -2441,7 +2455,7 @@
+ 	int remtime;		/* remaining time in timeout */
+ 
+ 	struct f *f;
+-	int return_val;
++	int return_val = 0;
+ 	int sys_error = 0;
+ #define return_normally(x)	{return_val = x; goto cleanup;}
+ #define return_errno(x)	{sys_error = x; goto cleanup;}
+@@ -2726,6 +2740,7 @@
+ 		/* Ultrix 4.2 compiler refuses enumerations comparison!? */
+ 		if ((int)type < 0 || (int)type >= (int)exp_bogus) {
+ 			fprintf(stderr,"bad type (set %d) in exp_expectl\n",i);
++			va_end(args);
+ 			sysreturn(EINVAL);
+ 		}
+ 
+@@ -2791,6 +2806,7 @@
+ 		/* Ultrix 4.2 compiler refuses enumerations comparison!? */
+ 		if ((int)type < 0 || (int)type >= (int)exp_bogus) {
+ 			fprintf(stderr,"bad type (set %d) in exp_expectl\n",i);
++			va_end(args);
+ 			sysreturn(EINVAL);
+ 		}
+ 
+diff -Naur expect5.45.4.orig/exp_command.c expect5.45.4/exp_command.c
+--- expect5.45.4.orig/exp_command.c	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/exp_command.c	2026-12-12 11:24:30.000000000 -0600
+@@ -315,7 +315,15 @@
+ 	fcntl(x,F_DUPFD,esPtr->fdin);
+ 	close(x);
+     }
+-    expCloseOnExec(esPtr->fdin);
++    if (esPtr->fdout != EXP_NOFD &&
++	esPtr->fdout != esPtr->fdin) {
++	fcntl(esPtr->fdin,F_DUPFD,esPtr->fdout);
++    }
++    if (esPtr->fdin > 2)
++	expCloseOnExec(esPtr->fdin);
++    if (esPtr->fdout != EXP_NOFD &&
++	esPtr->fdout > 2)
++	expCloseOnExec(esPtr->fdout);
+     esPtr->fdBusy = TRUE;
+ }
+ 
+@@ -343,6 +351,19 @@
+      * mean anything anyway as far as I know.  
+      */
+ 
++    /*
++     * Remove any notifier registration before closing the fd.  With the
++     * epoll notifier in Tcl 9, closing an fd that is still registered
++     * (e.g. after an expect timeout, or a dup()ed fd from spawn -open
++     * whose open file description is still held by a Tcl channel) leaves
++     * a stale epoll entry pointing to freed memory, causing a crash, and
++     * a later Tcl_DeleteFileHandler() may hit an unrelated reused fd.
++     */
++    if (esPtr->fg_armed) {
++	exp_event_disarm_fg(esPtr);
++    }
++    Tcl_DeleteFileHandler(esPtr->fdin);
++
+     close(esPtr->fdin);
+     if (esPtr->fd_slave != EXP_NOFD) close(esPtr->fd_slave);
+     if (esPtr->fdin != esPtr->fdout) close(esPtr->fdout);
+@@ -357,7 +378,7 @@
+ 	     */
+ 
+ 	    ThreadSpecificData* tsdPtr = TCL_TSD_INIT(&dataKey);
+-	    char*               cName  = Tcl_GetChannelName(esPtr->chan_orig->channel_orig);
++	    const char*         cName  = Tcl_GetChannelName(esPtr->chan_orig->channel_orig);
+ 	    Tcl_HashEntry*      entry  = Tcl_FindHashEntry(&tsdPtr->origins,cName);
+ 	    ExpOrigin*          orig   = (ExpOrigin*) Tcl_GetHashValue(entry);
+ 
+@@ -885,7 +906,7 @@
+ 	/*
+ 	 * process "-open $channel"
+ 	 */
+-	int mode, rfd, wfd;
++	int mode, rfd = -1, wfd = -1;
+ 	ClientData rfdc, wfdc;
+ 
+ 	if (echo) {
+@@ -987,7 +1008,7 @@
+ 
+ 	    exp_slave_control(master,1);
+ 
+-	    sprintf(value,"%d",esPtr->fd_slave);
++	    sprintf(value,"%ld",esPtr->fd_slave);
+ 	    Tcl_SetVar2(interp,SPAWN_OUT,"slave,fd",value,0);
+ 	}
+ 	Tcl_SetObjResult (interp, Tcl_NewIntObj (EXP_NOPID));
+@@ -1051,7 +1072,7 @@
+ 	}
+ 	if (rc == -1) {
+ 	    expErrorLogU("parent: sync byte read: ");
+-	    expErrorLogU(Tcl_ErrnoMsg(errno));
++	    expErrorLogU((char *) Tcl_ErrnoMsg(errno));
+ 	    expErrorLogU("\r\n");
+ 	    exit(-1);
+ 	}
+@@ -1162,6 +1183,7 @@
+ 
+     /* save error fd while we're setting up new one */
+     errorfd = fcntl(2,F_DUPFD,3);
++    fcntl(3, F_SETFD, FD_CLOEXEC);
+     /* and here is the macro to restore it */
+ #define restore_error_fd {close(2);fcntl(errorfd,F_DUPFD,2);}
+ 
+@@ -1499,7 +1521,7 @@
+ 
+     while (rembytes > 0) {
+ 	int i, bytelen, charlen;
+-	char *p;
++	const char *p;
+ 
+ 	p = buffer;
+ 	charlen = (arg->size<rembytes?arg->size:rembytes);
+@@ -1837,14 +1859,14 @@
+ {
+     struct ExpState *esPtr;
+     char *p = i->value;
+-    int argc;
+-    char **argv;
++    Tcl_Size argc;
++    const char **argv;
+     int j;
+ 
+     if (Tcl_SplitList(NULL, p, &argc, &argv) != TCL_OK) goto error;
+ 
+     for (j = 0; j < argc; j++) {
+-        esPtr = expStateFromChannelName(interp,argv[j],1,0,1,"");
++        esPtr = expStateFromChannelName(interp,(char *)argv[j],1,0,1,"");
+ 	if (!esPtr) goto error;
+ 	exp_i_add_state(i,esPtr);
+     }
+@@ -1852,7 +1874,7 @@
+     return TCL_OK;
+     error:
+     expDiagLogU("exp_i_parse_states: ");
+-    expDiagLogU(Tcl_GetStringResult(interp));
++    expDiagLogU((char *) Tcl_GetStringResult(interp));
+     return TCL_ERROR;
+ }
+ 
+@@ -1864,7 +1886,7 @@
+     Tcl_Interp *interp,
+     struct exp_i *i)
+ {
+-    char *p;	/* string representation of list of spawn ids */
++    const char *p;	/* string representation of list of spawn ids */
+ 
+     if (i->direct == EXP_INDIRECT) {
+ 	p = Tcl_GetVar(interp,i->variable,TCL_GLOBAL_ONLY);
+@@ -1976,8 +1998,9 @@
+ #define SEND_STYLE_BREAK	0x20
+     int send_style = SEND_STYLE_PLAIN;
+     int want_cooked = TRUE;
+-    char *string;		/* string to send */
+-    int len = -1;		/* length of string to send */
++    char *string = "";		/* string to send */
++    Tcl_Size len = -1;		/* length of string to send */
++    int clen;
+     int zeros;		/* count of how many ascii zeros to send */
+ 
+     char *chanName = 0;
+@@ -2101,6 +2124,7 @@
+ 	expLogDiagU(string);
+     }
+ 
++    clen = len;
+     for (state_list=i->state_list;state_list;state_list=state_list->next) {
+ 	esPtr = state_list->esPtr;
+ 
+@@ -2113,14 +2137,14 @@
+ 	    rc = TCL_ERROR;
+ 	    goto finish;
+ 	}
+-	if (want_cooked) string = exp_cook(string,&len);
++	if (want_cooked) string = exp_cook(string,&clen);
+ 
+ 	switch (send_style) {
+ 	    case SEND_STYLE_PLAIN:
+-		rc = expWriteChars(esPtr,string,len);
++		rc = expWriteChars(esPtr,string,clen);
+ 		break;
+ 	    case SEND_STYLE_SLOW:
+-		rc = slow_write(interp,esPtr,string,len,&slow_args);
++		rc = slow_write(interp,esPtr,string,clen,&slow_args);
+ 		break;
+ 	    case SEND_STYLE_HUMAN:
+ 		rc = human_write(interp,esPtr,string,&human_args);
+@@ -2486,7 +2510,7 @@
+ 	    objc--;
+ 	    objv++;
+ 	    if (objc) {
+-		int len;
++		Tcl_Size len;
+ 		char* act = Tcl_GetStringFromObj (objv[0], &len);
+ 
+ 		if (exp_onexit_action)
+@@ -2970,7 +2994,9 @@
+ 	int waited_on_forked_process = 0;
+ 
+ 	esPtr = expWaitOnAny();
+-	if (!esPtr) {
++	if (esPtr) {
++	    strcpy(spawn_id,esPtr->name);
++	} else {
+ 	    /* if it's not a spawned process, maybe its a forked process */
+ 	    for (fp=forked_proc_base;fp;fp=fp->next) {
+ 		if (fp->link_status == not_in_use) continue;
+diff -Naur expect5.45.4.orig/exp_command.h expect5.45.4/exp_command.h
+--- expect5.45.4.orig/exp_command.h	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/exp_command.h	2026-12-12 11:24:30.000000000 -0600
+@@ -7,6 +7,9 @@
+ would appreciate credit if this program or parts of it are used.
+ */
+ 
++#ifndef __EXP_COMMAND_H
++#define __EXP_COMMAND_H
++
+ #ifdef HAVE_SYS_WAIT_H
+   /* ISC doesn't def WNOHANG unless _POSIX_SOURCE is def'ed */
+ # ifdef WNOHANG_REQUIRES_POSIX_SOURCE
+@@ -100,11 +103,11 @@
+     char name[EXP_CHANNELNAMELEN+1]; /* expect and interact set variables
+ 				   to channel name, so for efficiency
+ 				   cache it here */
+-    int fdin;		/* input fd */
+-    int fdout;		/* output fd - usually the same as fdin, although
++    long fdin;		/* input fd - may be used for storing ClientData, a pointer */
++    long fdout;	/* output fd - usually the same as fdin, although
+ 			   may be different if channel opened by tcl::open */
+     ExpOrigin* chan_orig;   /* If opened by someone else, i.e. tcl::open */
+-    int fd_slave;	/* slave fd if "spawn -pty" used */
++    long fd_slave;	/* slave fd if "spawn -pty" used */
+ 
+     /* this may go away if we find it is not needed */
+     /* it might be needed by inherited channels */
+@@ -222,8 +225,8 @@
+ 
+ EXTERN void		exp_strftime(char *format, const struct tm *timeptr,Tcl_DString *dstring);
+ 
+-#define exp_deleteProc (void (*)())0
+-#define exp_deleteObjProc (void (*)())0
++#define exp_deleteProc NULL
++#define exp_deleteObjProc NULL
+ 
+ EXTERN int expect_key;
+ EXTERN int exp_configure_count;	/* # of times descriptors have been closed */
+@@ -242,6 +245,7 @@
+ EXTERN void		exp_init_send _ANSI_ARGS_((void));
+ EXTERN void		exp_init_unit_random _ANSI_ARGS_((void));
+ EXTERN void		exp_init_sig _ANSI_ARGS_((void));
++EXTERN void		exp_ecmd_remove_state_direct_and_indirect _ANSI_ARGS_((Tcl_Interp *interp,ExpState *esPtr));
+ EXTERN void		expChannelInit _ANSI_ARGS_((void));
+ EXTERN int		expChannelCountGet _ANSI_ARGS_((void));
+ EXTERN int              expChannelStillAlive _ANSI_ARGS_((ExpState *, char *));
+@@ -321,7 +325,7 @@
+ EXTERN void		exp_init_most_cmds _ANSI_ARGS_((Tcl_Interp *));
+ EXTERN void		exp_init_trap_cmds _ANSI_ARGS_((Tcl_Interp *));
+ EXTERN void		exp_init_interact_cmds _ANSI_ARGS_((Tcl_Interp *));
+-EXTERN void		exp_init_tty_cmds();
++EXTERN void		exp_init_tty_cmds _ANSI_ARGS_((Tcl_Interp *));
+ 
+ EXTERN ExpState *	expStateCheck _ANSI_ARGS_((Tcl_Interp *,ExpState *,int,int,char *));
+ EXTERN ExpState *       expStateCurrent _ANSI_ARGS_((Tcl_Interp *,int,int,int));
+@@ -338,6 +342,8 @@
+ EXTERN ExpState *	expStdinoutGet _ANSI_ARGS_((void));
+ EXTERN ExpState *	expDevttyGet _ANSI_ARGS_((void));
+ 
++EXTERN int		Exp_StringCaseMatch _ANSI_ARGS_((Tcl_UniChar *string, int strlen, Tcl_UniChar *pattern, int plen, int nocase, int *offset));
++
+ /* generic functions that really should be provided by Tcl */
+ #if 0 /* Redefined as macros. */
+ EXTERN int		expSizeGet _ANSI_ARGS_((ExpState *));
+@@ -349,6 +355,8 @@
+ 
+ #define EXP_CMDINFO_CLOSE  "expect/cmdinfo/close"
+ #define EXP_CMDINFO_RETURN "expect/cmdinfo/return"
++
++#endif /* __EXP_COMMAND_H */
+ 
+ /*
+  * Local Variables:
+diff -Naur expect5.45.4.orig/exp_console.c expect5.45.4/exp_console.c
+--- expect5.45.4.orig/exp_console.c	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/exp_console.c	2026-12-12 11:24:30.000000000 -0600
+@@ -32,6 +32,7 @@
+ #endif
+ 
+ #include "tcl.h"
++#include "expect.h"
+ #include "exp_rename.h"
+ #include "exp_prog.h"
+ #include "exp_command.h"
+diff -Naur expect5.45.4.orig/exp_event.c expect5.45.4/exp_event.c
+--- expect5.45.4.orig/exp_event.c	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/exp_event.c	2026-12-12 11:24:30.000000000 -0600
+@@ -21,6 +21,7 @@
+ #endif
+ 
+ #include "tcl.h"
++#include "expect.h"
+ #include "exp_prog.h"
+ #include "exp_command.h"	/* for ExpState defs */
+ #include "exp_event.h"
+diff -Naur expect5.45.4.orig/exp_glob.c expect5.45.4/exp_glob.c
+--- expect5.45.4.orig/exp_glob.c	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/exp_glob.c	2026-12-12 11:24:30.000000000 -0600
+@@ -13,6 +13,7 @@
+ 
+ #include "expect_cf.h"
+ #include "tcl.h"
++#include "expect.h"
+ #include "exp_int.h"
+ 
+ /* Proper forward declaration of internal function */
+diff -Naur expect5.45.4.orig/exp_int.h expect5.45.4/exp_int.h
+--- expect5.45.4.orig/exp_int.h	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/exp_int.h	2026-12-12 11:24:30.000000000 -0600
+@@ -27,7 +27,7 @@
+ void	expDiagLogPtrX      _ANSI_ARGS_((char *,int));
+ void	expDiagLogPtrStr    _ANSI_ARGS_((char *,char *));
+ void	expDiagLogPtrStrStr _ANSI_ARGS_((char *,char *,char *));
+-void	expErrnoMsgSet      _ANSI_ARGS_((char * (*) _ANSI_ARGS_((int))));
++void	expErrnoMsgSet      _ANSI_ARGS_((const char * (*) _ANSI_ARGS_((int))));
+ char * expErrnoMsg    _ANSI_ARGS_((int));
+ 
+ #ifdef NO_STDLIB_H
+diff -Naur expect5.45.4.orig/exp_inter.c expect5.45.4/exp_inter.c
+--- expect5.45.4.orig/exp_inter.c	2018-02-04 04:12:26.000000000 -0600
++++ expect5.45.4/exp_inter.c	2026-12-12 11:24:30.000000000 -0600
+@@ -412,16 +412,18 @@
+     if (skipBytes >= seenBytes) {
+ 	echoBytes = matchBytes;
+ 	offsetBytes = skipBytes;
+-    } else if ((matchBytes + skipBytes - seenBytes) > 0) {
++    } else {
+ 	echoBytes = matchBytes + skipBytes - seenBytes;
+ 	offsetBytes = seenBytes;
+     }
+ 
+-    (void) expWriteCharsUni(esPtr,
+-			    esPtr->input.buffer + offsetBytes,
+-		   echoBytes);
++    if (echoBytes > 0) {
++        (void) expWriteCharsUni(esPtr,
++			        esPtr->input.buffer + offsetBytes,
++		                echoBytes);
+ 
+-    esPtr->echoed = matchBytes + skipBytes - esPtr->printed;
++        esPtr->echoed = matchBytes + skipBytes - esPtr->printed;
++    }
+ }
+ 
+ /*
+@@ -696,8 +698,8 @@
+ inter_updateproc(
+     ClientData clientData,
+     Tcl_Interp *interp,	/* Interpreter containing variable. */
+-    char *name1,	/* Name of variable. */
+-    char *name2,	/* Second part of variable name. */
++    const char *name1,	/* Name of variable. */
++    const char *name2,	/* Second part of variable name. */
+     int flags)		/* Information about what happened. */
+ {
+ 	exp_configure_count++;
+@@ -714,7 +716,7 @@
+ Exp_InteractObjCmd(
+     ClientData clientData,
+     Tcl_Interp *interp,
+-    int objc,
++    int oobjc,
+     Tcl_Obj *CONST initial_objv[])		/* Argument objects. */
+ {
+     ThreadSpecificData *tsdPtr = TCL_TSD_INIT(&dataKey);
+@@ -722,6 +724,7 @@
+     Tcl_Obj *CONST *objv_copy;	/* original, for error messages */
+     Tcl_Obj **objv = (Tcl_Obj **) initial_objv;
+     char *string;
++    Tcl_Size objc = oobjc;
+     Tcl_UniChar *ustring;
+ 
+ #ifdef SIMPLE_EVENT
+@@ -1344,7 +1347,7 @@
+ 	int rc;	/* return code from ready.  This is further refined by matcher. */
+ 	int cc;			/* # of chars from read() */
+ 	struct action *action = 0;
+-	time_t previous_time;
++	time_t previous_time = 0; /* initialize to silence warning */
+ 	time_t current_time;
+ 	int matchLen;	/* # of chars matched */
+ 	int skip;		/* # of chars not involved in match */
+@@ -1352,7 +1355,7 @@
+ 	int oldprinted;		/* old version of u->printed */
+ 	int change;		/* if action requires cooked mode */
+ 	int attempt_match = TRUE;
+-	struct input *soonest_input;
++	struct input *soonest_input = NULL;
+ 	int timeout;	/* current as opposed to default_timeout */
+ 	Tcl_Time temp_time;
+ 
+@@ -1361,9 +1364,10 @@
+ 	if (timeout_simple) {
+ 	    timeout = default_timeout;
+ 	} else {
+-	    timeout = arbitrary_timeout;
++	    soonest_input = input_base;
++	    timeout = input_base->timeout_remaining;
+ 
+-	    for (inp=input_base;inp;inp=inp->next) {
++	    for (inp=input_base->next;inp;inp=inp->next) {
+ 		if ((inp->timeout_remaining != EXP_TIME_INFINITY) &&
+ 			(inp->timeout_remaining <= timeout)) {
+ 		    soonest_input = inp;
+@@ -1636,7 +1640,7 @@
+ 		int matchLen, skip;
+ 		int change;	/* if action requires cooked mode */
+ 		int attempt_match = TRUE;
+-		struct input *soonest_input;
++		struct input *soonest_input = NULL;
+ 		int print;		/* # of chars to print */
+ 		int oldprinted;		/* old version of u->printed */
+ 
+@@ -1669,9 +1673,10 @@
+ 		if (timeout_simple) {
+ 			timeout = default_timeout;
+ 		} else {
+-			timeout = arbitrary_timeout;
++			soonest_input = input_base;
++			timeout = input_base->timeout_remaining;
+ 
+-			for (inp=input_base;inp;inp=inp->next) {
++			for (inp=input_base->next;inp;inp=inp->next) {
+ 				if ((inp->timeout_remaining != EXP_TIME_INFINITY) &&
+ 				    (inp->timeout_remaining < timeout))
+ 					soonest_input = inp;
+@@ -1899,9 +1904,10 @@
+ 		if (timeout_simple) {
+ 			timeout = default_timeout;
+ 		} else {
+-			timeout = arbitrary_timeout;
++			soonest_input = input_base;
++			timeout = input_base->timeout_remaining;
+ 
+-			for (inp=input_base;inp;inp=inp->next) {
++			for (inp=input_base->next;inp;inp=inp->next) {
+ 				if ((inp->timeout_remaining != EXP_TIME_INFINITY) &&
+ 				    (inp->timeout_remaining < timeout))
+ 					soonest_input = inp;
+diff -Naur expect5.45.4.orig/exp_log.c expect5.45.4/exp_log.c
+--- expect5.45.4.orig/exp_log.c	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/exp_log.c	2026-12-12 11:24:30.000000000 -0600
+@@ -16,6 +16,7 @@
+ #endif
+ #include <ctype.h>
+ 
++#include "expect.h"
+ #include "expect_comm.h"
+ #include "exp_int.h"
+ #include "exp_rename.h"
+@@ -76,7 +77,7 @@
+  *
+  * Output to channel (and log if channel is stdout or devtty)
+  *
+- * Returns: TCL_OK or TCL_ERROR;
++ * Returns: 0 if succeeded or -1 in case of errors;
+  */
+ 
+ int
+@@ -90,6 +91,9 @@
+ 
+     if (esPtr->valid)
+ 	wc = expWriteCharsUni(esPtr,buf,lenChars);
++    else
++        wc = 0; /* Silence compiler warning on unitialized variable:
++                 * esPtr->valid is always TRUE, it is set to FALSE only when the ExpState is being destroyed */
+ 
+     if (tsdPtr->logChannel && ((esPtr->fdout == 1) || expDevttyIs(esPtr))) {
+       Tcl_DString ds;
+@@ -174,7 +178,10 @@
+     force_stdout = TCL_VARARGS_START(int,arg1,args);
+     fmt = va_arg(args,char *);
+ 
+-    if ((!tsdPtr->logUser) && (!force_stdout) && (!tsdPtr->logAll)) return;
++    if ((!tsdPtr->logUser) && (!force_stdout) && (!tsdPtr->logAll)) {
++	va_end(args);
++	return;
++    }
+ 
+     (void) vsprintf(bigbuf,fmt,args);
+     expDiagWriteBytes(bigbuf,-1);
+@@ -381,6 +388,9 @@
+     }
+     Tcl_RegisterChannel(interp,tsdPtr->diagChannel);
+     Tcl_SetChannelOption(interp,tsdPtr->diagChannel,"-buffering","none");
++#if TCL_MAJOR_VERSION > 8
++    Tcl_SetChannelOption(NULL,tsdPtr->diagChannel,"-profile","tcl8");
++#endif
+     return TCL_OK;
+ }
+ 
+@@ -499,13 +509,16 @@
+ 	Tcl_DStringAppend(&tsdPtr->logFilename,filename,-1);
+     }
+ 
+-    tsdPtr->logChannel = Tcl_OpenFileChannel(interp,newfilename,mode,0777);
++    tsdPtr->logChannel = Tcl_OpenFileChannel(interp,newfilename,mode,0666);
+     if (!tsdPtr->logChannel) {
+ 	Tcl_DStringFree(&tsdPtr->logFilename);
+ 	return TCL_ERROR;
+     }
+     Tcl_RegisterChannel(interp,tsdPtr->logChannel);
+     Tcl_SetChannelOption(interp,tsdPtr->logChannel,"-buffering","none");
++#if TCL_MAJOR_VERSION > 8
++    Tcl_SetChannelOption(NULL,tsdPtr->logChannel,"-profile","tcl8");
++#endif
+     expLogAppendSet(append);
+     return TCL_OK;
+ }
+diff -Naur expect5.45.4.orig/exp_main_exp.c expect5.45.4/exp_main_exp.c
+--- expect5.45.4.orig/exp_main_exp.c	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/exp_main_exp.c	2026-12-12 11:24:30.000000000 -0600
+@@ -13,6 +13,7 @@
+ #include "expect_cf.h"
+ #include <stdio.h>
+ #include "tcl.h"
++#include "expect.h"
+ #include "expect_tcl.h"
+ #include <stdlib.h>
+ 
+@@ -37,6 +38,30 @@
+ 	    (void) exit(1);
+ 	}
+ 
++#if TCL_MAJOR_VERSION > 8
++	/*
++	 * Tcl 9 channels default to "-profile strict", so reading data that
++	 * is not valid in the channel encoding raises an error.  Existing
++	 * Expect scripts (e.g. DejaGnu) were written for Tcl 8, which
++	 * silently accepted such data.  Restore that behavior in the expect
++	 * program for the standard channels and for channels created by open.
++	 */
++	if (Tcl_Eval(interp,
++	    "foreach ::tcl::exp_ch {stdin stdout stderr} {\n"
++	    "    catch {fconfigure $::tcl::exp_ch -profile tcl8}\n"
++	    "}\n"
++	    "unset ::tcl::exp_ch\n"
++	    "rename ::open ::tcl::exp_open\n"
++	    "proc ::open {args} {\n"
++	    "    set chan [::tcl::exp_open {*}$args]\n"
++	    "    catch {fconfigure $chan -profile tcl8}\n"
++	    "    return $chan\n"
++	    "}\n") == TCL_ERROR) {
++	    fprintf(stderr,"Expect: setting tcl8 profile failed: %s\n",
++		    Tcl_GetStringResult(interp));
++	}
++#endif
++
+ 	exp_parse_argv(interp,argc,argv);
+ 
+ 	/* become interactive if requested or "nothing to do" */
+diff -Naur expect5.45.4.orig/exp_main_sub.c expect5.45.4/exp_main_sub.c
+--- expect5.45.4.orig/exp_main_sub.c	2018-02-04 04:43:58.000000000 -0600
++++ expect5.45.4/exp_main_sub.c	2026-12-12 11:24:30.000000000 -0600
+@@ -2,6 +2,7 @@
+ 
+ #include "expect_cf.h"
+ #include <stdio.h>
++#include <getopt.h>
+ #include <errno.h>
+ #ifdef HAVE_INTTYPES_H
+ #  include <inttypes.h>
+@@ -18,6 +19,7 @@
+ 
+ #include "tcl.h"
+ #include "tclInt.h"
++#include "expect.h"
+ #include "exp_rename.h"
+ #include "exp_prog.h"
+ #include "exp_command.h"
+@@ -49,14 +51,15 @@
+ #define NEED_TCL_MINOR		5
+ 
+ char *exp_argv0 = "this program";	/* default program name */
+-void (*exp_app_exit)() = 0;
+-void (*exp_event_exit)() = 0;
++void (*exp_app_exit) _ANSI_ARGS_((Tcl_Interp *)) = 0;
++void (*exp_event_exit) _ANSI_ARGS_((Tcl_Interp *)) = 0;
+ FILE *exp_cmdfile = 0;
+ char *exp_cmdfilename = 0;
+ int exp_cmdlinecmds = FALSE;
+ int exp_interactive =  FALSE;
+ int exp_buffer_command_input = FALSE;/* read in entire cmdfile at once */
+ int exp_fgets();
++int exp_tty_cooked_echo(Tcl_Interp *interp, exp_tty *tty_old, int *was_raw, int *was_echo);
+ 
+ Tcl_Interp *exp_interp;	/* for use by signal handlers who can't figure out */
+ 			/* the interpreter directly */
+@@ -226,7 +229,7 @@
+ Tcl_Interp *interp;
+ int check_for_nostack;
+ {
+-	char *msg;
++	const char *msg;
+ 
+ 	/* if errorInfo has something, print it */
+     /* else use what's in the interp result */
+@@ -252,7 +255,7 @@
+ 	/* no \n at end, since ccmd will already have one. */
+ 	/* Actually, this is not true if command is last in */
+ 	/* file and has no newline after it, oh well */
+-	expErrorLogU(exp_cook(msg,(int *)0));
++	expErrorLogU(exp_cook((char *)msg,(int *)0));
+ 	expErrorLogU("\r\n");
+ }
+ 
+@@ -308,13 +311,13 @@
+ 	if (!gotPartial) {
+ 	    code = Tcl_Eval(interp,prompt1);
+ 	    if (code == TCL_OK) {
+-		expStdoutLogU(Tcl_GetStringResult(interp),1);
++		expStdoutLogU((char *) Tcl_GetStringResult(interp),1);
+ 	    }
+ 	    else expStdoutLog(1,prompt1_default,iPtr->numLevels,history_nextid(interp));
+ 	} else {
+ 	    code = Tcl_Eval(interp,prompt2);
+ 	    if (code == TCL_OK) {
+-		expStdoutLogU(Tcl_GetStringResult(interp),1);
++		expStdoutLogU((char *) Tcl_GetStringResult(interp),1);
+ 	    }
+ 	    else expStdoutLogU(prompt2_default,1);
+ 	}
+@@ -388,12 +391,12 @@
+ 	commandPtr = Tcl_NewObj();
+ 	Tcl_IncrRefCount(commandPtr);
+ 	switch (code) {
+-	    char *str;
++	    const char *str;
+ 
+ 	    case TCL_OK:
+ 	        str = Tcl_GetStringResult(interp);
+ 		if (*str != 0) {
+-		    expStdoutLogU(exp_cook(str,(int *)0),1);
++		    expStdoutLogU(exp_cook((char *)str,(int *)0),1);
+ 		    expStdoutLogU("\r\n",1);
+ 		}
+ 		continue;
+@@ -542,7 +545,7 @@
+       return TCL_ERROR;
+     }
+ #else
+-    if (Tcl_InitStubs(interp, "8.1", 0) == NULL) {
++    if (Tcl_InitStubs(interp, STRINGIFY(TCL_MAJOR_VERSION), 0) == NULL) {
+       return TCL_ERROR;
+     }
+ #endif
+@@ -712,7 +715,7 @@
+ 			exp_cmdlinecmds = TRUE;
+ 			rc = Tcl_Eval(interp,optarg);
+ 			if (rc != TCL_OK) {
+-			    expErrorLogU(exp_cook(Tcl_GetVar(interp,"errorInfo",TCL_GLOBAL_ONLY),(int *)0));
++			    expErrorLogU(exp_cook((char *)Tcl_GetVar(interp,"errorInfo",TCL_GLOBAL_ONLY),(int *)0));
+ 			    expErrorLogU("\r\n");
+ 			}
+ 			break;
+@@ -860,7 +863,7 @@
+ 		expDiagLog("set argv0 \"%s\"\r\n",exp_argv0);
+ 	}
+ 
+-	args = Tcl_Merge(argc-optind,argv+optind);
++	args = Tcl_Merge(argc-optind,(const char **)(argv+optind));
+ 	expDiagLogU("set argv \"");
+ 	expDiagLogU(args);
+ 	expDiagLogU("\"\r\n");
+@@ -874,9 +877,9 @@
+ print_result (interp)
+      Tcl_Interp* interp;
+ {
+-    char* msg = Tcl_GetStringResult (interp);
++    const char* msg = Tcl_GetStringResult (interp);
+     if (msg[0] != 0) {
+-	expErrorLogU(msg);
++	expErrorLogU((char *)msg);
+ 	expErrorLogU("\r\n");
+     }
+ }
+@@ -920,7 +923,6 @@
+ 	    char file[200];
+ 	    char *home;
+ 	    int fd;
+-	    char *getenv();
+ 
+ 	    if ((NULL != (home = getenv("DOTDIR"))) ||
+ 		(NULL != (home = getenv("HOME")))) {
+diff -Naur expect5.45.4.orig/exp_pty.c expect5.45.4/exp_pty.c
+--- expect5.45.4.orig/exp_pty.c	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/exp_pty.c	2026-12-12 11:24:30.000000000 -0600
+@@ -35,6 +35,7 @@
+ #include <setjmp.h>
+ #include <sys/file.h>
+ #include "tcl.h"
++#include "expect.h"
+ #include "exp_int.h"
+ #include "expect_comm.h"
+ #include "exp_rename.h"
+@@ -134,8 +135,8 @@
+ 	return(cc);
+ }
+ 
+-static RETSIGTYPE (*oldAlarmHandler)();
+-static RETSIGTYPE (*oldHupHandler)();
++static RETSIGTYPE (*oldAlarmHandler)(int);
++static RETSIGTYPE (*oldHupHandler)(int);
+ static time_t current_time;	/* time when testing began */
+ 
+ /* if TRUE, begin testing, else end testing */
+@@ -362,7 +363,7 @@
+ 
+ void
+ expErrnoMsgSet(fn)
+-     char * (*fn) _ANSI_ARGS_((int));
++     const char * (*fn) _ANSI_ARGS_((int));
+ {
+-  expErrnoMsgVal = fn;
++  expErrnoMsgVal = (char * (*)(int)) fn;
+ }
+diff -Naur expect5.45.4.orig/exp_trap.c expect5.45.4/exp_trap.c
+--- expect5.45.4.orig/exp_trap.c	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/exp_trap.c	2026-12-12 11:24:30.000000000 -0600
+@@ -27,6 +27,7 @@
+ 
+ #include "tcl.h"
+ 
++#include "expect.h"
+ #include "exp_rename.h"
+ #include "exp_prog.h"
+ #include "exp_command.h"
+@@ -53,7 +54,8 @@
+ 
+ int sigchld_count = 0;	/* # of sigchlds caught but not yet processed */
+ 
+-static int eval_trap_action();
++static int
++eval_trap_action(Tcl_Interp *, int, struct trap *, int);
+ 
+ static int got_sig;		/* this records the last signal received */
+ 				/* it is only a hint and can be wiped out */
+@@ -264,6 +266,18 @@
+ #if defined(SIGSTOP)
+ 	traps[SIGSTOP].reserved = TRUE;
+ #endif
++#if defined(SIGSEGV)
++	traps[SIGSEGV].reserved = TRUE;
++#endif
++#if defined(SIGBUS)
++	traps[SIGBUS].reserved = TRUE;
++#endif
++#if defined(SIGILL)
++	traps[SIGILL].reserved = TRUE;
++#endif
++#if defined(SIGFPE)
++	traps[SIGFPE].reserved = TRUE;
++#endif
+ 
+ 	async_handler = Tcl_AsyncCreate(tophalf,(ClientData)0);
+ 
+@@ -304,11 +318,11 @@
+ Tcl_Obj *CONST objv[];
+ {
+ 	char *action = 0;
+-	int n;		/* number of signals in list */
++	Tcl_Size n;		/* number of signals in list */
+ 	Tcl_Obj **list;	/* list of signals */
+ 	char *arg;
+ 	int len;	/* length of action */
+-	int i;
++	Tcl_Size i;
+ 	int show_name = FALSE;	/* if user asked for current sig by name */
+ 	int show_number = FALSE;/* if user asked for current sig by number */
+ 	int show_max = FALSE;	/* if user asked for NSIG-1 */
+@@ -509,7 +523,7 @@
+ 
+ 		if (eip) {
+ 		  /* odd that Tcl doesn't have a call that does all this at once */
+-		  int len;
++		  Tcl_Size len;
+ 		  char *s = Tcl_GetStringFromObj(eip,&len);
+ 		  Tcl_AddObjErrorInfo(interp,s,len);
+ 		  Tcl_DecrRefCount(eip);
+diff -Naur expect5.45.4.orig/exp_tty.c expect5.45.4/exp_tty.c
+--- expect5.45.4.orig/exp_tty.c	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/exp_tty.c	2026-12-12 11:24:30.000000000 -0600
+@@ -31,6 +31,7 @@
+ #endif
+ 
+ #include "tcl.h"
++#include "expect.h"
+ #include "exp_prog.h"
+ #include "exp_rename.h"
+ #include "exp_tty_in.h"
+@@ -316,7 +317,7 @@
+ exec_stty(
+     Tcl_Interp *interp,
+     int argc,
+-    char **argv,
++    const char **argv,
+     int devtty)		/* if true, redirect to /dev/tty */
+ {
+ 	int i;
+@@ -370,7 +371,7 @@
+     ClientData clientData,
+     Tcl_Interp *interp,
+     int argc,
+-    char **argv)
++    const char **argv)
+ {
+ 	/* redirection symbol is not counted as a stty arg in terms */
+ 	/* of recognition. */
+@@ -383,14 +384,14 @@
+ 	int was_raw, was_echo;
+ 
+ 	char **redirect;	/* location of "<" */
+-	char *infile = 0;
++	const char *infile = 0;
+ 	int fd;			/* (slave) fd of infile */
+ 	int master = -1;	/* master fd of infile */
+-	char **argv0 = argv;
++	const char **argv0 = argv;
+ 
+ 	for (argv=argv0+1;*argv;argv++) {
+ 		if (argv[0][0] == '<') {
+-			redirect = argv;
++			redirect = (char **)argv;
+ 			infile = *(argv+1);
+ 			if (!infile) {
+ 				expErrorLog("usage: < ttyname");
+@@ -402,7 +403,7 @@
+ 				*(argv+1) = 0;
+ 				argc -= 2;
+ 			} else {
+-				master = exp_trap_off(infile);
++				master = exp_trap_off((char *)infile);
+ 				if (-1 == (fd = open(infile,2))) {
+ 					expErrorLog("couldn't open %s: %s",
+ 					 infile,Tcl_PosixError(interp));
+@@ -443,7 +444,7 @@
+ 				exp_ioctled_devtty = TRUE;
+ 			} else if (streq(*argv,"rows")) {
+ 				if (*(argv+1)) {
+-					exp_win_rows_set(*(argv+1));
++					exp_win_rows_set((char *) (*(argv+1)));
+ 					argv++;
+ 					no_args = FALSE;
+ 					exp_ioctled_devtty = TRUE;
+@@ -453,7 +454,7 @@
+ 				}
+ 			} else if (streq(*argv,"columns")) {
+ 				if (*(argv+1)) {
+-					exp_win_columns_set(*(argv+1));
++					exp_win_columns_set((char *) (*(argv+1)));
+ 					argv++;
+ 					no_args = FALSE;
+ 					exp_ioctled_devtty = TRUE;
+@@ -513,7 +514,7 @@
+ 		for (argv=argv0+1;*argv;argv++) {
+ 			if (streq(*argv,"rows")) {
+ 				if (*(argv+1)) {
+-					exp_win2_rows_set(fd,*(argv+1));
++					exp_win2_rows_set(fd,(char *) *(argv+1));
+ 					argv++;
+ 					no_args = FALSE;
+ 				} else {
+@@ -522,7 +523,7 @@
+ 				}
+ 			} else if (streq(*argv,"columns")) {
+ 				if (*(argv+1)) {
+-					exp_win2_columns_set(fd,*(argv+1));
++					exp_win2_columns_set(fd,(char *) *(argv+1));
+ 					argv++;
+ 					no_args = FALSE;
+ 				} else {
+@@ -569,10 +570,10 @@
+     ClientData clientData,
+     Tcl_Interp *interp,
+     int argc,
+-    char **argv)
++    const char **argv)
+ {
+ 	int result = TCL_OK;
+-	RETSIGTYPE (*old)();	/* save old sigalarm handler */
++	RETSIGTYPE (*old)(int);	/* save old sigalarm handler */
+ #define MAX_ARGLIST 10240
+ 	int i;
+ 
+@@ -797,7 +798,7 @@
+ {0}};
+ 
+ void
+-exp_init_tty_cmds(struct Tcl_Interp *interp)
++exp_init_tty_cmds(Tcl_Interp *interp)
+ {
+ 	exp_create_commands(interp,cmd_data);
+ }
+diff -Naur expect5.45.4.orig/exp_tty.h expect5.45.4/exp_tty.h
+--- expect5.45.4.orig/exp_tty.h	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/exp_tty.h	2026-12-12 11:24:30.000000000 -0600
+@@ -21,6 +21,7 @@
+ int exp_tty_raw_noecho(Tcl_Interp *interp, exp_tty *tty_old, int *was_raw, int *was_echo);
+ int exp_israw(void);
+ int exp_isecho(void);
++EXTERN int exp_tty_cooked_echo _ANSI_ARGS_((Tcl_Interp *interp, exp_tty *tty_old, int *was_raw, int *was_echo));
+ 
+ void exp_tty_set(Tcl_Interp *interp, exp_tty *tty, int raw, int echo);
+ int exp_tty_set_simple(exp_tty *tty);
+diff -Naur expect5.45.4.orig/exp_tty_in.h expect5.45.4/exp_tty_in.h
+--- expect5.45.4.orig/exp_tty_in.h	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/exp_tty_in.h	2026-12-12 11:24:30.000000000 -0600
+@@ -11,6 +11,8 @@
+ #define __EXP_TTY_IN_H__
+ 
+ #include "expect_cf.h"
++#include "expect.h"
++#include <tcl.h>
+ 
+ #ifdef __MACHTEN__
+ #include "sys/types.h"
+diff -Naur expect5.45.4.orig/exp_win.c expect5.45.4/exp_win.c
+--- expect5.45.4.orig/exp_win.c	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/exp_win.c	2026-12-12 11:24:30.000000000 -0600
+@@ -51,6 +51,7 @@
+ #   include <sys/ptem.h>
+ #endif /* HAVE_SYS_PTEM_H */
+ 
++#include "expect.h"
+ #include "exp_tty_in.h"
+ #include "exp_win.h"
+ 
+@@ -87,6 +88,7 @@
+ #if defined(TIOCSSIZE) && !defined(TIOCSWINSZ)
+ 	ioctl(fd,TIOCSSIZE,&winsize);
+ #endif
++	return 0;
+ }
+ 
+ int exp_window_size_get(fd)
+@@ -102,6 +104,7 @@
+ 	winsize.rows = 0;
+ 	winsize.columns = 0;
+ #endif
++	return 0;
+ }
+ 
+ void
+@@ -151,6 +154,7 @@
+ #if defined(TIOCSSIZE) && !defined(TIOCSWINSZ)
+ 			ioctl(fd,TIOCSSIZE,&win2size);
+ #endif
++	return 0;
+ }
+ 
+ int exp_win2_size_get(fd)
+@@ -162,6 +166,7 @@
+ #if defined(TIOCGSIZE) && !defined(TIOCGWINSZ)
+ 	ioctl(fd,TIOCGSIZE,&win2size);
+ #endif
++	return 0;
+ }
+ 
+ void
+diff -Naur expect5.45.4.orig/exp_win.h expect5.45.4/exp_win.h
+--- expect5.45.4.orig/exp_win.h	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/exp_win.h	2026-12-12 11:24:30.000000000 -0600
+@@ -1,3 +1,5 @@
++#ifndef __EXP_WIN_H
++#define __EXP_WIN_H
+ /* exp_win.h - window support
+ 
+ Written by: Don Libes, NIST, 10/25/93
+@@ -8,8 +10,8 @@
+ 
+ #include <tcl.h> /* For _ANSI_ARGS_ */
+ 
+-int exp_window_size_set();
+-int exp_window_size_get();
++int exp_window_size_set _ANSI_ARGS_ ((int));
++int exp_window_size_get _ANSI_ARGS_ ((int));
+ 
+ void  exp_win_rows_set    _ANSI_ARGS_ ((char* rows));
+ char* exp_win_rows_get    _ANSI_ARGS_ ((void));
+@@ -20,3 +22,5 @@
+ char* exp_win2_rows_get    _ANSI_ARGS_ ((int fd));
+ void  exp_win2_columns_set _ANSI_ARGS_ ((int fd, char* columns));
+ char* exp_win2_columns_get _ANSI_ARGS_ ((int fd));
++
++#endif /* __EXP_WIN_H */
+diff -Naur expect5.45.4.orig/expect.c expect5.45.4/expect.c
+--- expect5.45.4.orig/expect.c	2018-02-04 03:58:22.000000000 -0600
++++ expect5.45.4/expect.c	2026-12-12 11:24:30.000000000 -0600
+@@ -29,6 +29,7 @@
+ 
+ #include "string.h"
+ 
++#include "expect.h"
+ #include "exp_rename.h"
+ #include "exp_prog.h"
+ #include "exp_command.h"
+@@ -163,8 +164,8 @@
+ static char *exp_indirect_update2( /* 2-part Tcl variable names */
+     ClientData clientData,
+     Tcl_Interp *interp,	/* Interpreter containing variable. */
+-    char *name1,	/* Name of variable. */
+-    char *name2,	/* Second part of variable name. */
++    const char *name1,	/* Name of variable. */
++    const char *name2,	/* Second part of variable name. */
+     int flags);		/* Information about what happened. */
+ 
+ #ifdef SIMPLE_EVENT
+@@ -285,7 +286,7 @@
+     CONST char *p;
+     CONST char *next;
+     int rc;
+-    int bytesLeft, numWords;
++    Tcl_Size bytesLeft, numWords;
+     Tcl_Parse parse;
+ 
+     /*
+@@ -325,15 +326,15 @@
+ 		 numWords--, tokenPtr += (tokenPtr->numComponents + 1)) {
+ 		/* FUTURE: Save token information, do substitution later */
+ 
+-		Tcl_Obj* w = Tcl_EvalTokens(interp, tokenPtr+1,
+-			tokenPtr->numComponents);
+-		/* w has refCount 1 here, if not NULL */
+-		if (w == NULL) {
++                if (Tcl_EvalTokensStandard(interp, tokenPtr+1,
++			tokenPtr->numComponents) != TCL_OK) {
+ 		    Tcl_DecrRefCount (res);
+ 		    res = NULL;
+-		    goto done;
+-
+-		}
++                    goto done;
++                }
++                Tcl_Obj* w = Tcl_GetObjResult (interp);
++                Tcl_IncrRefCount (w);
++                Tcl_ResetResult (interp);
+ 		Tcl_ListObjAppendElement (interp, res, w);
+ 		Tcl_DecrRefCount (w); /* Local reference goes away */
+ 	    }
+@@ -490,7 +491,7 @@
+ 		{
+ 		    Tcl_Obj* g;
+ 		    Tcl_UniChar* str;
+-		    int strlen;
++		    Tcl_Size strlen;
+ 
+ 		    str = Tcl_GetUnicodeFromObj (objv[i], &strlen);
+ 		    g = exp_retoglob (str, strlen);
+@@ -852,7 +853,7 @@
+ 	expDiagLog("\"? ");
+ 
+ 	if (e->gate) {
+-	    int plen;
++	    Tcl_Size plen;
+ 	    Tcl_UniChar* pat = Tcl_GetUnicodeFromObj(e->gate,&plen);
+ 
+ 	    expDiagLog("Gate \"");
+@@ -915,7 +916,7 @@
+ 	expDiagLogU(expPrintify(Tcl_GetString(e->pat)));
+ 	expDiagLog("\"? ");
+ 	if (str) {
+-	    int plen;
++	    Tcl_Size plen;
+ 	    Tcl_UniChar* pat = Tcl_GetUnicodeFromObj(e->pat,&plen);
+ 
+ 	    match = Exp_StringCaseMatch(str,numchars, pat, plen,
+@@ -932,7 +933,7 @@
+ 	}
+ 	expDiagLogU(no);
+     } else if (e->use == PAT_EXACT) {
+-	int patLength;
++	Tcl_Size patLength;
+ 	char *pat = Tcl_GetStringFromObj(e->pat, &patLength);
+ 	Tcl_UniChar *p;
+ 
+@@ -1384,7 +1385,7 @@
+ Exp_ExpectGlobalObjCmd(
+     ClientData clientData,
+     Tcl_Interp *interp,
+-    int objc,
++    int oobjc,
+     Tcl_Obj *CONST objv[])		/* Argument objects. */
+ {
+     int result = TCL_OK;
+@@ -1392,6 +1393,7 @@
+     struct exp_state_list *slPtr;   /* temp for interating over state_list */
+     struct exp_cmd_descriptor eg;
+     int count;
++    Tcl_Size objc = oobjc;
+     Tcl_Obj* new_cmd = NULL;
+ 
+     struct exp_cmd_descriptor *ecmd = (struct exp_cmd_descriptor *) clientData;
+@@ -2049,9 +2051,9 @@
+ {
+     char *val;
+ 
+-    if (NULL != (val = Tcl_GetVar(interp,var,0 /* local */)))
++    if (NULL != (val = (char *) Tcl_GetVar(interp,var,0 /* local */)))
+ 	return(val);
+-    return(Tcl_GetVar(interp,var,TCL_GLOBAL_ONLY));
++    return((char *) Tcl_GetVar(interp,var,TCL_GLOBAL_ONLY));
+ }
+ 
+ static int
+@@ -2121,8 +2123,8 @@
+ exp_indirect_update2(
+     ClientData clientData,
+     Tcl_Interp *interp,	/* Interpreter containing variable. */
+-    char *name1,	/* Name of variable. */
+-    char *name2,	/* Second part of variable name. */
++    const char *name1,	/* Name of variable. */
++    const char *name2,	/* Second part of variable name. */
+     int flags)		/* Information about what happened. */
+ {
+ 	char *msg;
+@@ -2304,7 +2306,10 @@
+ 
+ 				/* string itself */
+ 		sprintf(name,"%d,string",i);
+-		val = Tcl_GetRange(buf, start, end);
++                if (end >= start)
++                    val = Tcl_GetRange(buf, start, end);
++                else
++                    val = Tcl_NewStringObj("", 0);
+ 		expDiagLog("%s: set %s(%s) \"",detail,EXPECT_OUT,name);
+ 		expDiagLogU(expPrintifyObj(val));
+ 		expDiagLogU("\"\r\n");
+@@ -2525,7 +2530,7 @@
+ Exp_ExpectObjCmd(
+     ClientData clientData,
+     Tcl_Interp *interp,
+-    int objc,
++    int oobjc,
+     Tcl_Obj *CONST objv[])		/* Argument objects. */
+ {
+     int cc;			/* number of chars returned in a single read */
+@@ -2560,6 +2565,7 @@
+     int remtime;		/* remaining time in timeout */
+     int reset_timer;		/* should timer be reset after continue? */
+     Tcl_Time temp_time;
++    Tcl_Size objc = oobjc;
+     Tcl_Obj* new_cmd = NULL;
+ 
+     if ((objc == 2) && exp_one_arg_braced(objv[1])) {
+@@ -2948,6 +2954,8 @@
+ 	    esPtr = expStateFromChannelName(interp,chan,0,0,0,(char*)cmd);
+ 	}
+ 	if (!esPtr) return(TCL_ERROR);
++    } else {
++        esPtr = NULL; /* if def is TRUE then esPtr never dereferences */
+     }
+ 
+     *at = i;
+diff -Naur expect5.45.4.orig/expect.h expect5.45.4/expect.h
+--- expect5.45.4.orig/expect.h	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/expect.h	2026-12-12 11:24:30.000000000 -0600
+@@ -123,36 +123,6 @@
+ #endif
+ 
+ /*
+- * Definitions that allow Tcl functions with variable numbers of
+- * arguments to be used with either varargs.h or stdarg.h.  TCL_VARARGS
+- * is used in procedure prototypes.  TCL_VARARGS_DEF is used to declare
+- * the arguments in a function definiton: it takes the type and name of
+- * the first argument and supplies the appropriate argument declaration
+- * string for use in the function definition.  TCL_VARARGS_START
+- * initializes the va_list data structure and returns the first argument.
+- */
+-
+-#if defined(__STDC__) || defined(HAS_STDARG)
+-#   include <stdarg.h>
+-
+-#   define TCL_VARARGS(type, name) (type name, ...)
+-#   define TCL_VARARGS_DEF(type, name) (type name, ...)
+-#   define TCL_VARARGS_START(type, name, list) (va_start(list, name), name)
+-#else
+-#   include <varargs.h>
+-
+-#   ifdef __cplusplus
+-#	define TCL_VARARGS(type, name) (type name, ...)
+-#	define TCL_VARARGS_DEF(type, name) (type va_alist, ...)
+-#   else
+-#	define TCL_VARARGS(type, name) ()
+-#	define TCL_VARARGS_DEF(type, name) (va_alist)
+-#   endif
+-#   define TCL_VARARGS_START(type, name, list) \
+-	(va_start(list), va_arg(list, type))
+-#endif
+-
+-/*
+  * Macros used to declare a function to be exported by a DLL.
+  * Used by Windows, maps to no-op declarations on non-Windows systems.
+  * The default build on windows is for a DLL, which causes the DLLIMPORT
+@@ -276,9 +246,76 @@
+ #endif /* _TCL */
+ 
+ /*
++ * Definitions that allow Tcl functions with variable numbers of
++ * arguments to be used with either varargs.h or stdarg.h.  TCL_VARARGS
++ * is used in procedure prototypes.  TCL_VARARGS_DEF is used to declare
++ * the arguments in a function definiton: it takes the type and name of
++ * the first argument and supplies the appropriate argument declaration
++ * string for use in the function definition.  TCL_VARARGS_START
++ * initializes the va_list data structure and returns the first argument.
++ */
++
++#ifndef TCL_VARARGS
++#if defined(__STDC__) || defined(HAS_STDARG)
++#   include <stdarg.h>
++
++#   define TCL_VARARGS(type, name) (type name, ...)
++#   define TCL_VARARGS_DEF(type, name) (type name, ...)
++#   define TCL_VARARGS_START(type, name, list) (va_start(list, name), name)
++#else
++#   include <varargs.h>
++
++#   ifdef __cplusplus
++#	define TCL_VARARGS(type, name) (type name, ...)
++#	define TCL_VARARGS_DEF(type, name) (type va_alist, ...)
++#   else
++#	define TCL_VARARGS(type, name) ()
++#	define TCL_VARARGS_DEF(type, name) (va_alist)
++#   endif
++#   define TCL_VARARGS_START(type, name, list) \
++	(va_start(list), va_arg(list, type))
++#endif
++#endif
++
++#ifndef STRINGIFY
++# define STRINGIFY(x) STRINGIFY1(x)
++# define STRINGIFY1(x) #x
++#endif
++
++/*
+  * end of tcl.h definitions
+  */
+ 
++/* Check, if Tcl version supports Tcl_Size,
++   which was introduced in Tcl 8.7 and 9.
++*/
++#ifndef TCL_SIZE_MAX
++    #include <limits.h>
++    #define TCL_SIZE_MAX INT_MAX
++
++    #ifndef Tcl_Size
++        typedef int Tcl_Size;
++    #endif
++
++    #define TCL_SIZE_MODIFIER ""
++    #define Tcl_GetSizeIntFromObj Tcl_GetIntFromObj
++#else
++#ifndef _ANSI_ARGS_
++#define _ANSI_ARGS_(x) x
++#endif
++
++#ifndef CONST84
++#define CONST84 const
++#endif
++
++#ifndef CONST
++#define CONST const
++#endif
++
++#ifndef VOID
++#define VOID void
++#endif
++#endif
+ 
+ /*
+  * regexp definitions - from tcl8.0/tclRegexp.h
+diff -Naur expect5.45.4.orig/pty_termios.c expect5.45.4/pty_termios.c
+--- expect5.45.4.orig/pty_termios.c	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/pty_termios.c	2026-12-12 11:24:30.000000000 -0600
+@@ -9,12 +9,19 @@
+ 
+ #include <stdio.h>
+ #include <signal.h>
++#include <string.h>
++#include <pty.h>
++#include <utmp.h>
+ 
+ #if defined(SIGCLD) && !defined(SIGCHLD)
+ #define SIGCHLD SIGCLD
+ #endif
+ 
+ #include "expect_cf.h"
++#include <tcl.h>
++#include "expect.h"
++#include "exp_tty_in.h"
++#include "exp_int.h"  /* expErrnoMsg() prototype */
+ 
+ /*
+    The following functions are linked from the Tcl library.  They
+@@ -99,12 +106,10 @@
+ 
+ #include "exp_win.h"
+ 
+-#include "exp_tty_in.h"
+ #include "exp_rename.h"
+ #include "exp_pty.h"
+ 
+-void expDiagLog();
+-void expDiagLogPtr();
++char *expErrnoMsg(int errorNo);
+ 
+ #include <errno.h>
+ /*extern char *sys_errlist[];*/
+@@ -189,6 +194,7 @@
+ #endif /* HAVE_SCO_CLIST_PTYS */
+ 
+ #ifdef HAVE_OPENPTY
++#include <pty.h>
+ static char master_name[64];
+ static char slave_name[64];
+ #endif
+@@ -204,7 +210,7 @@
+ {
+ #define MAX_ARGLIST 10240
+ 	char buf[MAX_ARGLIST];	/* overkill is easier */
+-	RETSIGTYPE (*old)();	/* save old sigalarm handler */
++	RETSIGTYPE (*old)(int);	/* save old sigalarm handler */
+ 	int pid;
+ 	
+ 	old = signal(SIGCHLD, SIG_DFL);
+@@ -264,7 +270,7 @@
+ {
+ #define MAX_ARGLIST 10240
+ 	char buf[MAX_ARGLIST];	/* overkill is easier */
+-	RETSIGTYPE (*old)();	/* save old sigalarm handler */
++	RETSIGTYPE (*old)(int);	/* save old sigalarm handler */
+ 
+ #ifdef STTY_READS_STDOUT
+ 	sprintf(buf,"%s %s > %s",STTY_BIN,s,name);
+@@ -369,6 +375,17 @@
+ #define W_OK 02
+ #endif
+ 
++static char * ttyname_checked(int fd) {
++	char *result;
++	result= ttyname(fd);
++	if (!result) {
++		perror("expect: pty_termios: system configuration problem:"
++		       " ttyname() failed");
++		exit(-1);
++	}
++	return result;
++}
++
+ int
+ exp_getptymaster()
+ {
+@@ -454,7 +471,7 @@
+ 	master = open("/dev/ptc",O_RDWR);
+ 	if (master >= 0) {
+ 		/* never fails */
+-		slave_name = ttyname(master);
++		slave_name = ttyname_checked(master);
+ 	}
+ 	exp_pty_slave_name = slave_name;
+ 	return(master);
+@@ -475,7 +492,7 @@
+ 		close(slave);
+ 		return -1;
+ 	}
+-	strcpy(slave_name, ttyname(slave));
++	strcpy(slave_name, ttyname_checked(slave));
+ 	exp_pty_slave_name = slave_name;
+ 	close(slave);
+ 	return master;
+diff -Naur expect5.45.4.orig/retoglob.c expect5.45.4/retoglob.c
+--- expect5.45.4.orig/retoglob.c	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/retoglob.c	2026-12-12 11:24:30.000000000 -0600
+@@ -100,7 +100,7 @@
+ #define CHOPC(c) {while (*str != (c) && strlen) CHOP(1) ;}
+ #define EMIT(c)  {lastsz = 1; *nexto++ = (c);}
+ #define EMITX(c) {lastsz++;   *nexto++ = (c);}
+-#define MATCH(lit) ((strlen >= (sizeof (lit)/sizeof (Tcl_UniChar))) && (0 == Tcl_UniCharNcmp (str,(lit),sizeof(lit)/sizeof (Tcl_UniChar))))
++#define MATCH(lit) ((strlen >= (sizeof (lit)/sizeof (Tcl_UniChar))) && (0 == memcmp (str,(lit),sizeof(lit))))
+ #define MATCHC(c) (strlen && (*str == (c)))
+ #define PUSHPAREN {*nextp++ = nexto;}
+ #define UNEMIT {nexto -= lastsz; lastsz = -1;}
+diff -Naur expect5.45.4.orig/tests/expect.test expect5.45.4/tests/expect.test
+--- expect5.45.4.orig/tests/expect.test	2018-02-02 13:15:52.000000000 -0600
++++ expect5.45.4/tests/expect.test	2026-12-12 11:24:30.000000000 -0600
+@@ -153,6 +153,32 @@
+     set x
+ } {1}
+ 
++test expect-1.14 {re pattern, sub matches} {
++    expect "*"
++    exp_send "abc\r"
++
++    set timeout 10
++    set x 0
++    expect -indices -re "^(a?)(a)(bc)" {
++        incr x
++        if { $expect_out(0,string) eq "abc" } { incr x }
++        if { $expect_out(0,start) == 0 } { incr x }
++        if { $expect_out(0,end) == 2 } { incr x }
++
++        if { $expect_out(1,string) eq "" } { incr x }
++        if { $expect_out(1,start) == 0 } { incr x }
++        if { $expect_out(1,end) == -1 } { incr x }
++
++        if { $expect_out(2,string) eq "a" } { incr x }
++        if { $expect_out(2,start) == 0 } { incr x }
++        if { $expect_out(2,end) == 0 } { incr x }
++
++        if { $expect_out(3,string) eq "bc" } { incr x }
++        if { $expect_out(3,start) == 1 } { incr x }
++        if { $expect_out(3,end) == 2 } { incr x }
++    }
++    set x
++} {13}
+ 
+ close
+ wait
