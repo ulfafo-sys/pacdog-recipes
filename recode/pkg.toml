@@ -1,0 +1,16 @@
+name     = "recode"
+version  = "3.7.15"
+release  = 1
+summary  = "Changes the encoding of text"
+url      = "https://github.com/rrthomas/recode"
+license  = ["GPL-3.0-or-later"]
+makedeps = ["python"]
+
+[[source]]
+url    = "https://github.com/rrthomas/recode/releases/download/v{version}/recode-{version}.tar.gz"
+sha256 = "f590407fc51badb351973fc1333ee33111f05ec83a8f954fd8cf0c5e30439806"
+
+[update]
+source = "github"
+repo   = "rrthomas/recode"
+prefix = "v"
