@@ -1,0 +1,3 @@
+#!/bin/bash
+install -Dm644 JetBrainsMonoNerdFont-*.ttf -t "$PKGDIR/usr/share/fonts/jetbrains-mono-nerd"
+install -Dm644 OFL.txt -t "$PKGDIR/usr/share/licenses/$NAME"

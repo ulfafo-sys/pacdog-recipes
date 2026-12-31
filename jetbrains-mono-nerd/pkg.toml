@@ -1,0 +1,18 @@
+name    = "jetbrains-mono-nerd"
+version = "3.5.1"
+release = 1
+summary = "Font for terminals, with symbols"
+url     = "https://www.nerdfonts.com"
+license = ["OFL-1.1"]
+deps    = ["fontconfig"]
+strip   = false
+
+[[source]]
+url    = "https://github.com/ryanoasis/nerd-fonts/releases/download/v{version}/JetBrainsMono.tar.xz"
+name   = "JetBrainsMono-{version}.tar.xz"
+sha256 = "04d5e8f903693f9dd13e16f867e994834e681eb3c72c0d337a770dcda09010cf"
+
+[update]
+source = "github"
+repo   = "ryanoasis/nerd-fonts"
+prefix = "v"
