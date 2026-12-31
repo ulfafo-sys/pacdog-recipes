@@ -10,7 +10,7 @@ makedeps = ["gettext", "meson", "ninja", "pkgconf", "python"]
 
 [[source]]
 url    = "https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/{version}/pipewire-{version}.tar.bz2"
-sha256 = "21f8e48f8cd0eaf9ade514c5088c267317d2e99c947277841a8480e721147e23"
+sha256 = "73dd5d5c7e67993d33de0930df5189bd5cb8883d8e3c81ab7866b1370f029eb3"
 
 [update]
 source = "gitlab"

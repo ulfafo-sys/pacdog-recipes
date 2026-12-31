@@ -10,7 +10,7 @@ makedeps = ["meson", "ninja", "pkgconf", "python", "vim"]
 [[source]]
 url    = "https://gitlab.freedesktop.org/pipewire/rtkit/-/archive/v{version}/rtkit-v{version}.tar.gz"
 name   = "rtkit-{version}.tar.gz"
-sha256 = "b896741902847f3b4934bf0c75536ace5b07364402adcc9b20568578e5bb45b3"
+sha256 = "55dd379b11f52b81655e2dc676de9d602d050cb0beb18ef01f0f65569f0a5e59"
 
 [update]
 source = "gitlab"
