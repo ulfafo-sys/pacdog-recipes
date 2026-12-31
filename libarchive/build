@@ -1,0 +1,8 @@
+#!/bin/bash
+# configure uses every library it can find, so turn off the ones that aren't dependencies.
+./configure --prefix=/usr --disable-static --with-xml2 --without-expat --without-lzo2 \
+    --without-nettle --without-mbedtls
+make
+make DESTDIR="$PKGDIR" install
+# It takes the options that matter from the original unzip, which nobody maintains.
+ln -s bsdunzip "$PKGDIR/usr/bin/unzip"
