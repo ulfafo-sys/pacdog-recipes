@@ -1,0 +1,17 @@
+name     = "hyprsunset"
+version  = "0.4.0"
+release  = 1
+summary  = "Makes the screen warmer in the evening"
+url      = "https://hypr.land"
+license  = ["BSD-3-Clause"]
+deps     = ["hyprlang", "hyprutils", "wayland"]
+makedeps = ["cmake", "hyprland-protocols", "hyprwayland-scanner", "ninja", "pkgconf", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/hyprwm/hyprsunset/archive/v{version}/hyprsunset-{version}.tar.gz"
+sha256 = "5980e65ec650010e36c52e5f5acc0df9fd2d20051c63b89305bdc13276f237a6"
+
+[update]
+source = "github"
+repo   = "hyprwm/hyprsunset"
+prefix = "v"
