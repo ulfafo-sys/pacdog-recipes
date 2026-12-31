@@ -1,0 +1,9 @@
+#!/bin/bash
+go build -trimpath -o arduino-cli \
+    -ldflags="-s -X github.com/arduino/arduino-cli/internal/version.versionString=$VERSION" .
+install -Dm755 arduino-cli -t "$PKGDIR/usr/bin"
+for shell in bash:bash-completion/completions/arduino-cli fish:fish/vendor_completions.d/arduino-cli.fish \
+    zsh:zsh/site-functions/_arduino-cli; do
+    ./arduino-cli completion "${shell%%:*}" |
+        install -Dm644 /dev/stdin "$PKGDIR/usr/share/${shell#*:}"
+done

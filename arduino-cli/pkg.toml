@@ -1,0 +1,17 @@
+name     = "arduino-cli"
+version  = "1.6.1"
+release  = 1
+summary  = "Programs Arduino boards from the command line"
+url      = "https://github.com/arduino/arduino-cli"
+license  = ["GPL-3.0-or-later"]
+makedeps = ["go"]
+modules  = "go.modules"
+
+[[source]]
+url    = "https://github.com/arduino/arduino-cli/archive/v{version}/arduino-cli-{version}.tar.gz"
+sha256 = "4f4ed5e6a8f9fbdb4e87f9c437bb73a728e8382fff6d077106ca30c6363079e5"
+
+[update]
+source = "github"
+repo   = "arduino/arduino-cli"
+prefix = "v"
