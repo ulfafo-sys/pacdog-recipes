@@ -1,0 +1,18 @@
+# pacdog-bump uses it.
+name     = "nvchecker"
+version  = "2.22"
+release  = 1
+summary  = "Looks for new versions of programs"
+url      = "https://github.com/lilydjwg/nvchecker"
+license  = ["MIT"]
+deps     = ["packaging", "platformdirs", "pycurl", "python", "structlog", "tornado"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/lilydjwg/nvchecker/archive/v{version}/nvchecker-{version}.tar.gz"
+sha256 = "7f304f80cd383462225855fe7f735123117d9f8811d22c0bd8be8984f2c35e1a"
+
+[update]
+source = "github"
+repo   = "lilydjwg/nvchecker"
+prefix = "v"
