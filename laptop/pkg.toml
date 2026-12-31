@@ -1,0 +1,7 @@
+name    = "laptop"
+version = "1"
+release = 1
+summary = "What a laptop needs besides base: firmware, Wi-Fi, Bluetooth, power and disks"
+url     = "https://www.linuxfromscratch.org/blfs/"
+license = ["MIT"]
+deps    = ["base", "bluez", "btrfs-progs", "ca-certificates", "curl", "dosfstools", "efibootmgr", "git", "gnupg", "linux", "linux-firmware", "networkmanager", "openssh", "pciutils", "power-profiles-daemon", "rsync", "sudo", "upower", "usbutils", "wget", "which", "wireless-regdb"]
