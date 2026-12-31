@@ -1,0 +1,6 @@
+#!/bin/bash
+cmake -B build -S source -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release -D ENABLE_LIBNUMA=OFF \
+    -D GIT_ARCHETYPE=1
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+rm -f "$PKGDIR/usr/lib/libx265.a"

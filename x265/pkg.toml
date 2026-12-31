@@ -1,0 +1,15 @@
+name     = "x265"
+version  = "4.4"
+release  = 1
+summary  = "Writes H.265 video"
+url      = "https://www.x265.org"
+license  = ["GPL-2.0-or-later"]
+makedeps = ["cmake", "nasm", "ninja"]
+
+[[source]]
+url    = "https://github.com/Multicorewareinc/x265/releases/download/{version}/x265_{version}.tar.gz"
+sha256 = "b33b181351b004994cc02a92b4d24f389c2d666caf5edb8a96a43422e0989aee"
+
+[update]
+source = "github"
+repo   = "Multicorewareinc/x265"
