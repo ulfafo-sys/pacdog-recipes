@@ -1,0 +1,8 @@
+#!/bin/bash
+# Only the library and its tools. PipeWire is the server.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D client=true \
+    -D daemon=false -D dbus=enabled -D doxygen=false -D glib=enabled -D man=false -D tests=false \
+    -D asyncns=disabled -D fftw=disabled -D oss-output=disabled -D tcpwrap=disabled \
+    -D valgrind=disabled -D x11=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

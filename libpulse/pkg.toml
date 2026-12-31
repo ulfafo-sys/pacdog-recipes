@@ -1,0 +1,17 @@
+name     = "libpulse"
+version  = "17.0"
+release  = 1
+summary  = "Lets programs that expect PulseAudio play sound"
+url      = "https://www.freedesktop.org/wiki/Software/PulseAudio/"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["dbus", "glib2", "libsndfile", "systemd"]
+makedeps = ["gettext", "m4", "meson", "ninja", "perl", "pkgconf", "python"]
+
+[[source]]
+url    = "https://www.freedesktop.org/software/pulseaudio/releases/pulseaudio-{version}.tar.xz"
+sha256 = "053794d6671a3e397d849e478a80b82a63cb9d8ca296bd35b73317bb5ceb87b5"
+
+[update]
+source = "regex"
+url    = "https://www.freedesktop.org/software/pulseaudio/releases/"
+regex  = 'pulseaudio-(\d[\d.]*)\.tar\.xz'
