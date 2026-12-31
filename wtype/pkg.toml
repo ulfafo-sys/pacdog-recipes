@@ -1,0 +1,17 @@
+name     = "wtype"
+version  = "0.4"
+release  = 1
+summary  = "Types text into Wayland windows"
+url      = "https://github.com/atx/wtype"
+license  = ["MIT"]
+deps     = ["libxkbcommon", "wayland"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/atx/wtype/archive/v{version}/wtype-{version}.tar.gz"
+sha256 = "da91786d828b6a6e29b884bc510473939eda052658ebef87d7bdeafa6a8746f9"
+
+[update]
+source = "github"
+repo   = "atx/wtype"
+prefix = "v"
