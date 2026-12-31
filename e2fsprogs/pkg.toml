@@ -1,12 +1,12 @@
 name     = "e2fsprogs"
 version  = "1.47.4"
-release  = 1
+release  = 2
 summary  = "Creates and checks ext2, ext3 and ext4"
 url      = "https://e2fsprogs.sourceforge.net"
 license  = ["GPL-2.0-only", "LGPL-2.0-only"]
 deps     = ["util-linux"]
 makedeps = ["pkgconf", "texinfo"]
-backup   = ["etc/mke2fs.conf"]
+backup   = ["etc/e2scrub.conf", "etc/mke2fs.conf"]
 
 [[source]]
 url    = "https://downloads.sourceforge.net/project/e2fsprogs/e2fsprogs/v{version}/e2fsprogs-{version}.tar.gz"
