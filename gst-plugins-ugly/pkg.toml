@@ -1,0 +1,17 @@
+name     = "gst-plugins-ugly"
+version  = "1.28.10"
+release  = 1
+summary  = "H.264 and older formats for GStreamer"
+url      = "https://gstreamer.freedesktop.org"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["glib2", "gst-plugins-base", "gstreamer", "x264"]
+makedeps = ["gettext", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://gstreamer.freedesktop.org/src/gst-plugins-ugly/gst-plugins-ugly-{version}.tar.xz"
+sha256 = "4805392d6f87d745642ffab4ff65cfbb8fb2b99f973400e3ecea4efb3642f3b0"
+
+[update]
+source = "regex"
+url    = "https://gstreamer.freedesktop.org/src/gst-plugins-ugly/"
+regex  = 'gst-plugins-ugly-(\d[\d.]*)\.tar\.xz'
