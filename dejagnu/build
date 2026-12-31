@@ -1,4 +1,6 @@
 #!/bin/bash
+# Tcl 9 has no encoding called binary.
+sed -i 's/-encoding binary/-encoding iso8859-1/' lib/utils.exp
 mkdir build
 cd build
 ../configure --prefix=/usr

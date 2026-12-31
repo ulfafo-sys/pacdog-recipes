@@ -1,6 +1,6 @@
 name     = "dejagnu"
 version  = "1.6.3"
-release  = 1
+release  = 2
 summary  = "Framework for test suites"
 url      = "https://www.gnu.org/software/dejagnu/"
 license  = ["GPL-3.0-or-later"]
