@@ -7,7 +7,7 @@ hardly any files of their own and pull in the rest:
 |---|---|
 | `base` | all of LFS except the kernel, which is `linux` |
 | `laptop` | firmware, NetworkManager, Bluetooth, power profiles, sudo, SSH, git, btrfs |
-| `hyprland-desktop` | Hyprland with sound, screen sharing, a terminal and a launcher |
+| `hyprland-desktop` | Hyprland with sound, screen sharing, file dialogs, a terminal and a launcher |
 
 The tag `lfs-13.1` marks the exact versions from the 13.1 book. After that, versions follow the
 development books of LFS and BLFS, and the kernel follows the newest stable release.
@@ -53,6 +53,9 @@ Programs written in Rust name upstream's `Cargo.lock`, with a copy of it in the 
 `crates = "Cargo.lock"`. pacdog downloads the crates it lists, and cargo finds them by itself.
 pacdog-bump replaces the copy.
 
+Programs written in Go do the same with `modules = "go.modules"`, a list of checksums. The first one
+comes from upstream's `go.sum`: `pacdog-bump --go-modules go.sum > go.modules`.
+
 ## build
 
 It starts in the unpacked source, in a sandbox without network where only the build directory is
@@ -80,6 +83,8 @@ option. `make` runs in parallel by itself. Libraries go to `/usr/lib`, programs 
   them on. Sound is different: PipeWire starts with every login.
 - **Some versions go together:** `nss` and `ca-certificates`, `git` and its man pages, the `vulkan-*` and
   `spirv-*` packages, and everything from Hyprland.
+- **Two packages are called slang.** `slang` is the S-Lang library, `shader-slang` the shader compiler
+  kitty is built with. The second one lives in `/usr/lib/shader-slang`.
 - **Mesa provides OpenGL by itself,** without libglvnd. If a program looks for `libOpenGL` or
   `OpenGL::OpenGL`, make it use `libGL` or `OpenGL::GL`.
 - **A list that is made from the running system** is wrong in a package. `ca-certificates` shows how to
