@@ -1,0 +1,17 @@
+name     = "volk"
+version  = "1.4.370.0"
+release  = 1
+summary  = "Loads Vulkan for programs that use it"
+url      = "https://github.com/zeux/volk"
+license  = ["MIT"]
+deps     = ["vulkan-headers"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/zeux/volk/archive/vulkan-sdk-{version}/volk-vulkan-sdk-{version}.tar.gz"
+sha256 = "95a1baa6c87a59da748f16a8aa96e44e6b2a5ae37d5e4969d6a00f39a0024292"
+
+[update]
+source = "github"
+repo   = "zeux/volk"
+prefix = "vulkan-sdk-"
