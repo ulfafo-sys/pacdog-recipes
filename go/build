@@ -1,0 +1,12 @@
+#!/bin/bash
+mkdir ../bootstrap
+tar -xf "../go$VERSION.linux-amd64.tar.gz" -C ../bootstrap --strip-components=1
+(
+    cd src
+    GOROOT_BOOTSTRAP=$SRCDIR/bootstrap GOTOOLCHAIN=local ./make.bash
+)
+rm -rf pkg/{bootstrap,obj}
+strip bin/* pkg/tool/*/*
+mkdir -p "$PKGDIR"/usr/{bin,lib/go}
+cp -a VERSION go.env api bin lib misc pkg src test "$PKGDIR/usr/lib/go"
+ln -s ../lib/go/bin/{go,gofmt} "$PKGDIR/usr/bin"

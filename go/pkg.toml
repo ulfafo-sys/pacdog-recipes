@@ -1,0 +1,26 @@
+# Go is needed to build Go, so this downloads the finished one and builds itself with it.
+name     = "go"
+version  = "1.27.5"
+release  = 1
+summary  = "Compiler for Go"
+url      = "https://go.dev"
+license  = ["BSD-3-Clause"]
+makedeps = ["perl"]
+# Some of its tests come with programs that shouldn't change.
+strip    = false
+
+[[source]]
+url    = "https://go.dev/dl/go{version}.src.tar.gz"
+sha256 = "72b8bac669666b1a72706f0703babf8936f316183afd4cdc479adb2a59b34779"
+sig    = "https://go.dev/dl/go{version}.src.tar.gz.asc"
+
+[[source]]
+url    = "https://go.dev/dl/go{version}.linux-amd64.tar.gz"
+sha256 = "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91"
+sig    = "https://go.dev/dl/go{version}.linux-amd64.tar.gz.asc"
+extract = false
+
+[update]
+source = "regex"
+url    = "https://go.dev/dl/?mode=json"
+regex  = 'go(\d+\.\d+(?:\.\d+)?)\.src\.tar\.gz'
