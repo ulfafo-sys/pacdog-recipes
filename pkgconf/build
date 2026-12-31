@@ -1,4 +1,6 @@
 #!/bin/bash
+# From the LFS book: leave out a test that doesn't build.
+sed '/^test_api_util_exe/,/^test(.*test_api_util_exe)/d' -i meson.build
 meson setup build --prefix=/usr --buildtype=release
 ninja -C build
 DESTDIR="$PKGDIR" ninja -C build install
