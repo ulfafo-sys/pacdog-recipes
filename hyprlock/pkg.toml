@@ -1,0 +1,18 @@
+name     = "hyprlock"
+version  = "0.9.8"
+release  = 1
+summary  = "Locks the screen"
+url      = "https://hypr.land"
+license  = ["BSD-3-Clause"]
+deps     = ["cairo", "glib2", "harfbuzz", "hyprgraphics", "hyprlang", "hyprutils", "libdrm", "libxkbcommon", "linux-pam", "mesa", "pango", "sdbus-cpp", "systemd", "wayland"]
+makedeps = ["cmake", "hyprwayland-scanner", "ninja", "pkgconf", "wayland-protocols"]
+backup   = ["etc/pam.d/hyprlock"]
+
+[[source]]
+url    = "https://github.com/hyprwm/hyprlock/archive/v{version}/hyprlock-{version}.tar.gz"
+sha256 = "5b6be889bf4ee1ef4f2fd61d798ae3f40c01a220a92e3abbef8fa4f520ecfc23"
+
+[update]
+source = "github"
+repo   = "hyprwm/hyprlock"
+prefix = "v"
