@@ -1,0 +1,16 @@
+name     = "libical"
+version  = "4.0.9"
+release  = 1
+summary  = "Calendar files"
+url      = "https://libical.github.io/libical/"
+license  = ["LGPL-2.1-only OR MPL-2.0"]
+makedeps = ["cmake", "ninja", "perl", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/libical/libical/releases/download/v{version}/libical-{version}.tar.gz"
+sha256 = "7f3769bc420694630b81bd0a49a7031efabaca78d6b797afd276ab8f045b1e58"
+
+[update]
+source = "github"
+repo   = "libical/libical"
+prefix = "v"
