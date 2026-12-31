@@ -1,0 +1,17 @@
+name    = "libksba"
+version = "1.9.3"
+release = 1
+summary = "X.509 certificates for GnuPG"
+url     = "https://www.gnupg.org/software/libksba/"
+license = ["LGPL-3.0-or-later OR GPL-2.0-or-later"]
+deps    = ["libgpg-error"]
+
+[[source]]
+url    = "https://www.gnupg.org/ftp/gcrypt/libksba/libksba-{version}.tar.bz2"
+sha256 = "56738cd7b2cf8f614dd3e6da5d54108b94c554d902054426ed479b92986c7217"
+sig    = "https://www.gnupg.org/ftp/gcrypt/libksba/libksba-{version}.tar.bz2.sig"
+
+[update]
+source = "regex"
+url    = "https://www.gnupg.org/ftp/gcrypt/libksba/"
+regex  = 'libksba-(\d[\d.]*)\.tar\.bz2'
