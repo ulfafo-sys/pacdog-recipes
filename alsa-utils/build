@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-alsaconf --disable-bat --disable-xmlto --disable-rst2man --with-curses=ncursesw
+make
+make DESTDIR="$PKGDIR" install

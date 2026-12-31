@@ -1,0 +1,17 @@
+name    = "alsa-utils"
+version = "1.2.16"
+release = 1
+summary = "alsamixer and other sound tools"
+url     = "https://www.alsa-project.org"
+license = ["GPL-2.0-or-later"]
+deps    = ["alsa-lib", "ncurses"]
+
+[[source]]
+url    = "https://www.alsa-project.org/files/pub/utils/alsa-utils-{version}.tar.bz2"
+sha256 = "092399d5e8749a1d5e188e393157521cec4b75693b60ebb79bbce728cff2232c"
+sig    = "https://www.alsa-project.org/files/pub/utils/alsa-utils-{version}.tar.bz2.sig"
+
+[update]
+source = "regex"
+url    = "https://www.alsa-project.org/files/pub/utils/"
+regex  = 'alsa-utils-(\d[\d.]*)\.tar\.bz2'
