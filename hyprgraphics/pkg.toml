@@ -1,0 +1,17 @@
+name     = "hyprgraphics"
+version  = "0.9.0"
+release  = 1
+summary  = "Loads pictures for Hyprland programs"
+url      = "https://hypr.land"
+license  = ["BSD-3-Clause"]
+deps     = ["cairo", "file", "giflib", "glib2", "harfbuzz", "hyprutils", "libdrm", "libjpeg-turbo", "libjxl", "libpng", "librsvg", "libwebp", "mesa", "pango", "pixman"]
+makedeps = ["cmake", "hyprwayland-scanner", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/hyprwm/hyprgraphics/archive/v{version}/hyprgraphics-{version}.tar.gz"
+sha256 = "3767a6679f36b4c2ae5dacf42cf1f4d0cf9ba43752990ea15729461d141b9641"
+
+[update]
+source = "github"
+repo   = "hyprwm/hyprgraphics"
+prefix = "v"
