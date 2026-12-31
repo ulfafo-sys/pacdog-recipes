@@ -1,0 +1,16 @@
+name     = "libinih"
+version  = "62"
+release  = 1
+summary  = "Library that reads ini files"
+url      = "https://github.com/benhoyt/inih"
+license  = ["BSD-3-Clause"]
+makedeps = ["meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/benhoyt/inih/archive/r{version}/inih-r{version}.tar.gz"
+sha256 = "9c15fa751bb8093d042dae1b9f125eb45198c32c6704cd5481ccde460d4f8151"
+
+[update]
+source = "github"
+repo   = "benhoyt/inih"
+prefix = "r"
