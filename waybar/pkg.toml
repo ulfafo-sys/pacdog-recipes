@@ -1,0 +1,17 @@
+# Without a tray, and without the pulseaudio module. Use the wireplumber module for the volume.
+name     = "waybar"
+version  = "0.16.0"
+release  = 1
+summary  = "Bar for Hyprland and others"
+url      = "https://github.com/Alexays/Waybar"
+license  = ["MIT"]
+deps     = ["fmt", "glib2", "glibmm", "gtk-layer-shell", "gtk3", "gtkmm3", "jsoncpp", "libevdev", "libinput", "libnl", "libsigc++", "libxkbcommon", "playerctl", "spdlog", "systemd", "upower", "wayland", "wireplumber"]
+makedeps = ["cmake", "meson", "ninja", "pkgconf", "python", "scdoc", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/Alexays/Waybar/archive/{version}/Waybar-{version}.tar.gz"
+sha256 = "ce74962053002c35e80f569298baebd6887088c80454d0ce9a2c9ca5e21e97c7"
+
+[update]
+source = "github"
+repo   = "Alexays/Waybar"
