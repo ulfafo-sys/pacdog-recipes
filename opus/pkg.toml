@@ -1,0 +1,16 @@
+name     = "opus"
+version  = "1.6.1"
+release  = 1
+summary  = "Opus sound"
+url      = "https://opus-codec.org"
+license  = ["BSD-3-Clause"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://downloads.xiph.org/releases/opus/opus-{version}.tar.gz"
+sha256 = "6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1"
+
+[update]
+source = "regex"
+url    = "https://downloads.xiph.org/releases/opus/"
+regex  = 'opus-(\d[\d.]*)\.tar\.gz'
