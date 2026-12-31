@@ -4,7 +4,7 @@ release  = 1
 summary  = "adb and fastboot, for Android phones"
 url      = "https://github.com/nmeum/android-tools"
 license  = ["Apache-2.0 AND MIT"]
-deps     = ["abseil-cpp", "brotli", "fmt", "libusb", "lz4", "pcre2", "protobuf", "zstd"]
+deps     = ["abseil-cpp", "brotli", "fmt", "libusb", "lz4", "pcre2", "protobuf", "zlib", "zstd"]
 makedeps = ["cmake", "corrosion", "go", "gtest", "ninja", "perl", "pkgconf", "rust"]
 crates   = "Cargo.lock"
 
