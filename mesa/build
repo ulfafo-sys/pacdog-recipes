@@ -1,0 +1,8 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D platforms=x11,wayland \
+    -D gallium-drivers=radeonsi,llvmpipe,virgl,zink -D vulkan-drivers=amd,swrast \
+    -D video-codecs=all -D gbm=enabled -D egl=enabled -D glx=dri -D glvnd=disabled -D llvm=enabled \
+    -D gallium-va=enabled -D display-info=enabled -D libunwind=disabled -D lmsensors=disabled \
+    -D valgrind=disabled -D tools= -D build-tests=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

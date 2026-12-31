@@ -1,0 +1,20 @@
+# For AMD graphics, and for virtual machines. Other cards need their names in gallium-drivers and
+# vulkan-drivers.
+name     = "mesa"
+version  = "26.2.7"
+release  = 1
+summary  = "OpenGL and Vulkan drivers"
+url      = "https://www.mesa3d.org"
+license  = ["MIT"]
+deps     = ["expat", "libdisplay-info", "libdrm", "libelf", "libva", "libx11", "libxcb", "libxext", "libxfixes", "libxrandr", "libxshmfence", "libxxf86vm", "llvm", "spirv-tools", "systemd", "wayland", "xcb-util-keysyms", "zlib", "zstd"]
+makedeps = ["bison", "flex", "glslang", "mako", "meson", "ninja", "packaging", "pkgconf", "python", "pyyaml", "wayland-protocols", "xorgproto"]
+
+[[source]]
+url    = "https://mesa.freedesktop.org/archive/mesa-{version}.tar.xz"
+sha256 = "04294f75d22e9f61cd1e050206bc48b3d39366e788f1803a3368e3d5a872ce18"
+sig    = "https://mesa.freedesktop.org/archive/mesa-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://mesa.freedesktop.org/archive/"
+regex  = 'mesa-(\d[\d.]*)\.tar\.xz'
