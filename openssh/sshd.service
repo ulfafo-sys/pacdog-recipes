@@ -1,0 +1,14 @@
+[Unit]
+Description=OpenSSH server
+After=network.target
+
+[Service]
+# Makes the keys that identify this computer, unless they exist.
+ExecStartPre=/usr/bin/ssh-keygen -A
+ExecStart=/usr/sbin/sshd -D
+ExecReload=/bin/kill -HUP $MAINPID
+KillMode=process
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

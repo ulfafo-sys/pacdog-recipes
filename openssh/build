@@ -1,0 +1,21 @@
+#!/bin/bash
+./configure --prefix=/usr --sysconfdir=/etc/ssh --with-privsep-path=/var/lib/sshd \
+    --with-default-path=/usr/bin --with-superuser-path=/usr/sbin:/usr/bin --with-pid-dir=/run \
+    --with-pam --without-libedit --without-kerberos5
+make
+# Without making keys: every computer needs its own.
+make DESTDIR="$PKGDIR" install-nokeys
+# Only needs to be setuid for logins that trust a whole computer, which are off by default.
+chmod u-s "$PKGDIR/usr/libexec/ssh-keysign"
+install -m755 contrib/ssh-copy-id "$PKGDIR/usr/bin"
+install -m644 contrib/ssh-copy-id.1 "$PKGDIR/usr/share/man/man1"
+cat >> "$PKGDIR/etc/ssh/sshd_config" << "EOF"
+
+PermitRootLogin no
+KbdInteractiveAuthentication no
+UsePAM yes
+EOF
+install -Dm644 "$RECIPEDIR/pam" "$PKGDIR/etc/pam.d/sshd"
+install -Dm644 "$RECIPEDIR/sshd.service" -t "$PKGDIR/usr/lib/systemd/system"
+install -Dm644 "$RECIPEDIR/sshd.preset" "$PKGDIR/usr/lib/systemd/system-preset/70-sshd.preset"
+install -Dm644 "$RECIPEDIR/sysusers.conf" "$PKGDIR/usr/lib/sysusers.d/sshd.conf"
