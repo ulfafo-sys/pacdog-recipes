@@ -8,7 +8,11 @@ make
 release=$(make -s kernelrelease)
 make INSTALL_MOD_PATH="$PKGDIR/usr" modules_install
 rm -f "$PKGDIR/usr/lib/modules/$release/build"
+# Without the version in the names, the boot loader still finds the kernel after an upgrade.
 mkdir -p "$PKGDIR/boot"
-cp arch/x86/boot/bzImage "$PKGDIR/boot/vmlinuz-$release"
-cp System.map "$PKGDIR/boot/System.map-$release"
-cp .config "$PKGDIR/boot/config-$release"
+cp arch/x86/boot/bzImage "$PKGDIR/boot/vmlinuz-linux"
+cp System.map "$PKGDIR/boot/System.map-linux"
+cp .config "$PKGDIR/boot/config-linux"
+
+# From the LFS book: the defaults are too low for programs that watch many files.
+install -Dm644 "$RECIPEDIR/inotify.conf" -t "$PKGDIR/usr/lib/sysctl.d"
