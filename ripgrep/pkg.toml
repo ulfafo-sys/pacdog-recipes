@@ -1,0 +1,16 @@
+name     = "ripgrep"
+version  = "16.0.0"
+release  = 1
+summary  = "Searches in files, quickly"
+url      = "https://github.com/BurntSushi/ripgrep"
+license  = ["MIT OR Unlicense"]
+makedeps = ["rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/BurntSushi/ripgrep/archive/{version}/ripgrep-{version}.tar.gz"
+sha256 = "17e7a1a0db80ed9618a0963c7ae4aecb8fce25c70cf7ebed514daf2b38a0d153"
+
+[update]
+source = "github"
+repo   = "BurntSushi/ripgrep"

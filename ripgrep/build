@@ -1,0 +1,8 @@
+#!/bin/bash
+cargo build --release --locked
+install -Dm755 target/release/rg -t "$PKGDIR/usr/bin"
+for file in man:man/man1/rg.1 complete-bash:bash-completion/completions/rg \
+    complete-fish:fish/vendor_completions.d/rg.fish complete-zsh:zsh/site-functions/_rg; do
+    target/release/rg --generate "${file%%:*}" |
+        install -Dm644 /dev/stdin "$PKGDIR/usr/share/${file#*:}"
+done
