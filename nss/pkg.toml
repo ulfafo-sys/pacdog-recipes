@@ -1,0 +1,25 @@
+# Bump it together with ca-certificates.
+name     = "nss"
+version  = "3.135"
+release  = 1
+summary  = "Encryption library for Mozilla software"
+url      = "https://firefox-source-docs.mozilla.org/security/nss/"
+license  = ["MPL-2.0"]
+deps     = ["nspr", "p11-kit", "sqlite", "zlib"]
+makedeps = ["perl"]
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/security/nss/releases/NSS_3_135_RTM/src/nss-{version}.tar.gz"
+sha256 = "47d7eee0f01d71180545ab3f20b55bbfafca7420ae764b2e0ef3cf5fbf93f819"
+
+[[source]]
+url    = "https://www.linuxfromscratch.org/patches/blfs/svn/nss-standalone-1.patch"
+sha256 = "87bb1af0b11fd41311b9899187f6e4b3fca9940651123c7bc836ec7497d2da84"
+extract = false
+
+[update]
+source       = "github"
+repo         = "nss-dev/nss"
+prefix       = "NSS_"
+from_pattern = '(\d+)_(\d+)(?:_(\d+))?_RTM'
+to_pattern   = '\1.\2'

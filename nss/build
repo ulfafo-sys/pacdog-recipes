@@ -1,0 +1,14 @@
+#!/bin/bash
+patch -Np1 -i ../nss-standalone-1.patch
+cd nss
+make BUILD_OPT=1 NSPR_INCLUDE_DIR=/usr/include/nspr USE_SYSTEM_ZLIB=1 ZLIB_LIBS=-lz \
+    NSS_ENABLE_WERROR=0 NSS_USE_SYSTEM_SQLITE=1 USE_64=1
+cd ../dist
+install -d "$PKGDIR"/usr/{bin,include/nss,lib/pkgconfig}
+install -m755 Linux*/lib/*.so "$PKGDIR/usr/lib"
+install -m644 Linux*/lib/*.chk "$PKGDIR/usr/lib"
+cp -RL {public,private}/nss/* "$PKGDIR/usr/include/nss"
+install -m755 Linux*/bin/{certutil,nss-config,pk12util} "$PKGDIR/usr/bin"
+install -m644 Linux*/lib/pkgconfig/nss.pc "$PKGDIR/usr/lib/pkgconfig"
+# p11-kit has a replacement that uses the system's certificates.
+rm "$PKGDIR/usr/lib/libnssckbi.so"
