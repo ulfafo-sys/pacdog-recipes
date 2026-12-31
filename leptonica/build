@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --disable-programs --without-libopenjpeg
+make
+make DESTDIR="$PKGDIR" install
