@@ -1,0 +1,7 @@
+#!/bin/bash
+# configure uses every library it can find, so turn off the ones that aren't dependencies.
+./configure --prefix=/usr --disable-static --enable-pinentry-curses --enable-pinentry-tty \
+    --disable-pinentry-gnome3 --disable-pinentry-gtk2 --disable-pinentry-qt --disable-pinentry-qt5 \
+    --disable-pinentry-fltk --disable-pinentry-efl --disable-libsecret
+make
+make DESTDIR="$PKGDIR" install
