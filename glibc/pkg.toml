@@ -1,6 +1,6 @@
 name     = "glibc"
 version  = "2.44"
-release  = 2
+release  = 3
 summary  = "The C library"
 url      = "https://www.gnu.org/software/libc/"
 license  = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
