@@ -160,6 +160,7 @@ kxmlgui5
 layer-shell-qt
 lbzip2
 libabw
+libaccounts-glib
 libadwaita
 libatomic_ops
 libavc1394

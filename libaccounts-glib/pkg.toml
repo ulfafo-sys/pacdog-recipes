@@ -1,0 +1,17 @@
+name     = "libaccounts-glib"
+version  = "1.27"
+release  = 1
+summary  = "GLib library for the database of online accounts"
+url      = "https://gitlab.com/accounts-sso/libaccounts-glib"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "libxml2", "sqlite"]
+makedeps = ["gobject-introspection", "meson", "vala"]
+
+[[source]]
+url    = "https://gitlab.com/accounts-sso/libaccounts-glib/-/archive/VERSION_{version}/libaccounts-glib-VERSION_{version}.tar.gz"
+sha256 = "a8407a5897a2e425ea1aa955ecf88485dd2fd417919de275b27c781a5d0637a5"
+
+[update]
+source       = "gitlab"
+repo         = "accounts-sso/libaccounts-glib"
+prefix = "VERSION_"

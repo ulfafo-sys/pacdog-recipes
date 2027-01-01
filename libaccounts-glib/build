@@ -1,0 +1,7 @@
+#!/bin/bash
+# The reference manual needs gtk-doc and the tests need check.
+sed -i -e "/^subdir(.docs.)/d" -e "/^subdir(.tests.)/d" meson.build
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D install-py-overrides=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
