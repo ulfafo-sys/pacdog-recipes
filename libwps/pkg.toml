@@ -1,0 +1,16 @@
+name     = "libwps"
+version  = "0.4.15"
+release  = 1
+summary  = "Reads Microsoft Works documents"
+url      = "https://sourceforge.net/projects/libwps/"
+license  = ["LGPL-2.1-or-later OR MPL-2.0"]
+deps     = ["librevenge"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/project/libwps/libwps/libwps-{version}/libwps-{version}.tar.xz"
+sha256 = "5b29f1ccd5a0f0737d0f8ff49a1f1c01f5988833c028e7882525136c40674ccc"
+
+[update]
+source = "git"
+url    = "https://git.code.sf.net/p/libwps/code"
