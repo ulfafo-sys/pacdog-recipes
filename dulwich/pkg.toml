@@ -1,0 +1,19 @@
+name     = "dulwich"
+version  = "1.2.14"
+release  = 1
+summary  = "Git repositories and protocols in Python, without needing git"
+url      = "https://www.dulwich.io"
+license  = ["Apache-2.0 OR GPL-2.0-or-later"]
+deps     = ["python", "urllib3"]
+makedeps = ["rust", "setuptools", "setuptools-rust", "wheel"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/jelmer/dulwich/archive/dulwich-{version}/dulwich-dulwich-{version}.tar.gz"
+sha256 = "9cfd412dae85a1a5ac1d918e6fdeb472489067eab23addeabe2a996eef941229"
+
+[update]
+source = "github"
+repo   = "jelmer/dulwich"
+prefix = "dulwich-"
+ignore = ["upstream", "ForStaSH"]
