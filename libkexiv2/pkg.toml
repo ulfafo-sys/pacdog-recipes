@@ -1,0 +1,18 @@
+name     = "libkexiv2"
+version  = "26.12.0"
+release  = 1
+summary  = "Reading and writing picture metadata in KDE programs"
+url      = "https://www.kde.org/"
+license  = ["GPL-2.0-or-later", "LGPL-2.0-or-later"]
+deps     = ["exiv2", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/release-service/{version}/src/libkexiv2-{version}.tar.xz"
+sha256 = "538b1c48faa05aa0c2d5775c95e39399963f7f76e4109396302aa49ef9414b95"
+sig    = "https://download.kde.org/stable/release-service/{version}/src/libkexiv2-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.kde.org/stable/release-service/"
+regex  = 'href="(\d\d\.\d\d\.\d)/"'
