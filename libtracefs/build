@@ -1,0 +1,12 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+options=(prefix=/usr libdir_relative=lib pkgconfig_dir=/usr/lib/pkgconfig)
+make "${options[@]}" -j1
+make "${options[@]}" sqlhist -j1
+make "${options[@]}" DESTDIR="$PKGDIR/" install
+make -C Documentation prefix=/usr man -j1
+make -C Documentation prefix=/usr DESTDIR="$PKGDIR/" install-man -j1
+install -Dm755 bin/sqlhist -t "$PKGDIR/usr/bin"
+rm -f "${PKGDIR:?}/usr/lib/libtracefs.a"

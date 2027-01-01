@@ -379,6 +379,7 @@ libtiger
 libtommath
 libtorrent-rasterbar
 libtraceevent
+libtracefs
 libunwind
 libupnp
 liburcu

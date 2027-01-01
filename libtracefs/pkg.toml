@@ -1,0 +1,17 @@
+name     = "libtracefs"
+version  = "1.8.4"
+release  = 1
+summary  = "Uses the kernel's tracing file system from C, with the sqlhist tool"
+url      = "https://git.kernel.org/pub/scm/libs/libtrace/libtracefs.git/about/"
+license  = ["GPL-2.0-only", "LGPL-2.1-only"]
+deps     = ["libtraceevent"]
+makedeps = ["asciidoc", "bison", "flex", "pkgconf", "xmlto"]
+
+[[source]]
+url    = "https://git.kernel.org/pub/scm/libs/libtrace/libtracefs.git/snapshot/libtracefs-{version}.tar.gz"
+sha256 = "75187bad93e622c94c4a691173e45f08948d38b9a28e9b855b54a3e956d289a6"
+
+[update]
+source = "git"
+url    = "https://git.kernel.org/pub/scm/libs/libtrace/libtracefs.git"
+prefix = "libtracefs-"
