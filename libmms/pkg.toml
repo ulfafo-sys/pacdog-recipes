@@ -1,0 +1,17 @@
+name    = "libmms"
+version = "0.6.4"
+release = 1
+summary = "Library for playing streams over the Microsoft MMS protocol"
+url     = "https://sourceforge.net/projects/libmms/"
+license = ["LGPL-2.1-or-later"]
+deps    = []
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://download.sourceforge.net/libmms/libmms-{version}.tar.gz"
+sha256 = "3c05e05aebcbfcc044d9e8c2d4646cd8359be39a3f0ba8ce4e72a9094bee704f"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/libmms/rss?path=/libmms"
+regex  = 'libmms-([\d\.]*).tar.gz'
