@@ -1,0 +1,15 @@
+name    = "argon2"
+version = "20190702"
+release = 1
+summary = "Password hashing function that won the Password Hashing Competition"
+url     = "https://github.com/P-H-C/phc-winner-argon2"
+license = ["Apache-2.0 OR CC0-1.0"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/P-H-C/phc-winner-argon2/archive/{version}/argon2-{version}.tar.gz"
+sha256 = "daf972a89577f8772602bf2eb38b6a3dd3d922bf5724d45e7f9589b5e830442c"
+
+[update]
+source = "github"
+repo   = "P-H-C/phc-winner-argon2"

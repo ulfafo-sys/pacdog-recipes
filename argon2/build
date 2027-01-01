@@ -1,0 +1,7 @@
+#!/bin/bash
+# OPTTARGET=none builds the portable code instead of code for the builder's CPU.
+args=(ARGON2_VERSION="$VERSION" OPTTARGET=none LIBRARY_REL=lib)
+make "${args[@]}"
+make "${args[@]}" DESTDIR="$PKGDIR" install
+rm "${PKGDIR:?}/usr/lib/libargon2.a"
+install -Dm644 man/argon2.1 -t "$PKGDIR/usr/share/man/man1"
