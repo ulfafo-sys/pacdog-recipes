@@ -1,0 +1,16 @@
+name    = "perl-http-cookiejar"
+version = "0.014"
+release = 1
+summary = "Small Perl cookie jar for HTTP clients"
+url     = "https://metacpan.org/release/HTTP-CookieJar"
+license = ["Apache-2.0"]
+deps    = ["perl", "perl-http-date"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/D/DA/DAGOLDEN/HTTP-CookieJar-{version}.tar.gz"
+sha256 = "7094ea5c91f536d263b85e83ab4e9a963e11c4408ce08ecae553fa9c0cc47e73"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/HTTP-CookieJar"
+regex  = '"archive"\s*:\s*"HTTP-CookieJar-v?([\d.]+)\.t'
