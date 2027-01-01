@@ -83,6 +83,7 @@ deno
 dkms
 dmidecode
 dnsmasq
+dnspython
 dnssec-anchors
 dolphin
 dotconf

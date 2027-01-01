@@ -1,0 +1,16 @@
+name     = "dnspython"
+version  = "2.9.2"
+release  = 1
+summary  = "Look up and work with DNS records from Python"
+url      = "https://www.dnspython.org"
+license  = ["ISC"]
+deps     = ["python"]
+makedeps = ["uv", "wheel"]
+
+[[source]]
+url    = "https://github.com/rthalley/dnspython/archive/v{version}/dnspython-{version}.tar.gz"
+sha256 = "6b187bdd3e4838ea0920a7c6580040f707004cdb94a500c76bfaa471bd91b78f"
+
+[update]
+source  = "pypi"
+package = "dnspython"
