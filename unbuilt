@@ -1166,6 +1166,7 @@ unzip
 urllib3
 usbmuxd
 usbredir
+userpath
 utf8cpp
 uv
 v4l-utils

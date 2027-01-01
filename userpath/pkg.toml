@@ -1,0 +1,18 @@
+name     = "userpath"
+version  = "1.9.2"
+release  = 1
+summary  = "Add folders to the PATH of a user without root rights"
+url      = "https://github.com/ofek/userpath"
+license  = ["MIT"]
+deps     = ["click", "python"]
+makedeps = ["hatchling", "wheel"]
+
+[[source]]
+url    = "https://github.com/ofek/userpath/archive/v{version}.tar.gz"
+name   = "python-userpath-{version}.tar.gz"
+sha256 = "c5e0019949f432afe28a7809ddb2197fe027e909cde78744400e77986f3eb99d"
+
+[update]
+source = "github"
+repo   = "ofek/userpath"
+prefix = "v"
