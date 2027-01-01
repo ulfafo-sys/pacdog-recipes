@@ -48,3 +48,8 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **plymouth:** the splash starts after the root disk is there, because there is no initramfs. Needs `quiet splash` on the kernel's command line.
 - **prismlauncher:** one extra source is a fixed commit, to be changed by hand with each update.
 - **qt6-webengine:** 6.140.1 is newer than Qt's separate fix for CVE-2026-124750, so it should include it. Check that before relying on it.
+- **jack2:** comes with a newer waf from its own project, because the included one is too old for Python 3.15. Its Berkeley DB flags are untested.
+- **Extra sources with checksums from the agent's own download only:** jack2 (waf), fluidsynth (gcem), libbluray (libudfread), libdc1394.
+- **live-media:** its server only keeps the newest version, so the URL breaks at each release.
+- **lirc:** its Python part may not build with Python 3.15.
+- **libgoom2:** C code from 2004, may need more flags.
