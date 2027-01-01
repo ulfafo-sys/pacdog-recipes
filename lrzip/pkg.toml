@@ -1,0 +1,18 @@
+name    = "lrzip"
+version = "0.7.4"
+release = 1
+summary = "Compresses large files well, using long-range redundancy"
+url     = "https://github.com/ckolivas/lrzip"
+license = ["GPL-2.0-or-later"]
+deps    = ["bash", "bzip2", "lz4", "lzo", "zlib"]
+makedeps = ["autoconf", "automake", "libtool", "perl"]
+
+[[source]]
+url    = "https://github.com/ckolivas/lrzip/archive/v{version}/lrzip-{version}.tar.gz"
+sha256 = "b0f670df08dace08773a4b9506dd92fb215f3d923652870d6c9e5d6e3f7fd8bf"
+
+# A regex, because old tags such as v0.660 would sort above the current versions.
+[update]
+source = "regex"
+url    = "https://github.com/ckolivas/lrzip/tags"
+regex  = 'tags/v(\d+\.\d+\.\d+)\.tar'
