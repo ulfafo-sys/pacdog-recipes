@@ -1,0 +1,17 @@
+name     = "importlib-metadata"
+version  = "10.2.0"
+release  = 1
+summary  = "Read the metadata of installed Python packages"
+url      = "https://importlib-metadata.readthedocs.io"
+license  = ["Apache-2.0"]
+deps     = ["python", "zipp"]
+makedeps = ["setuptools", "setuptools-scm"]
+
+[[source]]
+url    = "https://github.com/python/importlib_metadata/archive/v{version}/importlib_metadata-{version}.tar.gz"
+sha256 = "7544d9fc2adc1a46086914fc175debf5990028ec3fb9bca5f070441da321def4"
+
+[update]
+source = "github"
+repo   = "python/importlib_metadata"
+prefix = "v"

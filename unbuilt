@@ -199,6 +199,7 @@ idna
 iio-sensor-proxy
 ijs
 imath
+importlib-metadata
 intel-gmmlib
 intel-media-driver
 intel-media-sdk
