@@ -1,0 +1,24 @@
+#!/bin/bash
+# Use the system's libraries. FreeType and Brotli stay the copies that come with the sources.
+rm -r tesseract leptonica cups/libs ijs jbig2dec jpeg lcms2mt libpng openjpeg tiff zlib gpdl
+# The character maps come from poppler-data.
+rm -r Resource/CMap
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+
+# https://bugs.ghostscript.com/show_bug.cgi?id=708608
+export CFLAGS="$CFLAGS -std=gnu17"
+# Without --disable-compile-inits it does not link with the system's zlib.
+./configure --prefix=/usr --with-ijs --with-jbig2dec --with-libidn --with-libpaper --with-x \
+    --with-system-libtiff --with-drivers=ALL --with-fontpath=/usr/share/fonts/gsfonts \
+    --without-versioned-path --without-tesseract --enable-cups --enable-fontconfig \
+    --enable-freetype --enable-openjpeg --disable-gtk --disable-dbus --disable-compile-inits
+make so
+make -j1 DESTDIR="$PKGDIR" soinstall
+
+mv "$PKGDIR"/usr/bin/{gsc,gs}
+ln -s gs "$PKGDIR/usr/bin/ghostscript"
+ln -s gs.1 "$PKGDIR/usr/share/man/man1/ghostscript.1"
+rm -f "${PKGDIR:?}"/usr/bin/{lprsetup.sh,unix-lpr.sh}
+ln -s /usr/share/poppler/cMap "$PKGDIR/usr/share/ghostscript/Resource/CMap"

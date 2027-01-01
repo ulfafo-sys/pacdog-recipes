@@ -1,0 +1,18 @@
+name     = "ghostscript"
+version  = "10.08.1"
+release  = 1
+summary  = "Interpreter for PostScript and PDF, used for printing and conversion"
+url      = "https://www.ghostscript.com/"
+license  = ["AGPL-3.0-or-later"]
+deps     = ["bash", "cups", "expat", "fontconfig", "ijs", "jbig2dec", "lcms2", "libidn", "libjpeg-turbo", "libpaper", "libpng", "libtiff", "libx11", "libxext", "libxt", "openjpeg2", "poppler-data", "zlib"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/ghostscript-{version}.tar.xz"
+sha256 = "d0fd005b1c4bdefdc7f4810c944854475579cd0d64dfdb4aca45203d8744eca8"
+
+[update]
+source = "github"
+repo   = "ArtifexSoftware/ghostpdl"
+prefix = "ghostpdl-"
+ignore = ["rc", "test"]
