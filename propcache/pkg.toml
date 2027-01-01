@@ -1,0 +1,16 @@
+name     = "propcache"
+version  = "0.5.4"
+release  = 1
+summary  = "Caches the values of Python properties quickly"
+url      = "https://github.com/aio-libs/propcache"
+license  = ["Apache-2.0"]
+deps     = ["python"]
+makedeps = ["cython", "expandvars", "setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/aio-libs/propcache/archive/v{version}/propcache-{version}.tar.gz"
+sha256 = "e1ec6ac819f38710cf99cad543e857366622e370cbd3eef1e636cff48fa53391"
+
+[update]
+source  = "pypi"
+package = "propcache"
