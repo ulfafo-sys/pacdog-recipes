@@ -1,0 +1,17 @@
+name     = "qcoro"
+version  = "0.13.0"
+release  = 1
+summary  = "Lets Qt programs use C++ coroutines"
+url      = "https://github.com/danvratil/qcoro"
+license  = ["MIT"]
+deps     = ["qt6-base", "qt6-declarative", "qt6-websockets"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/danvratil/qcoro/archive/v{version}/qcoro-{version}.tar.gz"
+sha256 = "4bff7513c5c8e301b66308df05795043b1792ed16381a484e5c990171b8ff19e"
+
+[update]
+source = "github"
+repo   = "danvratil/qcoro"
+prefix = "v"
