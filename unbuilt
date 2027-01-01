@@ -939,6 +939,7 @@ samba
 sane
 sassc
 scikit-build-core
+scons
 screen
 sddm
 sdl12-compat

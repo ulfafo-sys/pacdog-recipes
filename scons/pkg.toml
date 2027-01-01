@@ -1,0 +1,16 @@
+name     = "scons"
+version  = "4.11.1"
+release  = 1
+summary  = "Extensible Python-based build utility"
+url      = "https://scons.org"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/project/scons/scons/{version}/SCons-{version}.tar.gz"
+sha256 = "4210d1a80a62e986029208117991b6347ccaaaab37b67463a3ff31ee065dc487"
+
+[update]
+source  = "pypi"
+package = "scons"
