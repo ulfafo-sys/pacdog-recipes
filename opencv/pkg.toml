@@ -1,0 +1,21 @@
+name     = "opencv"
+version  = "5.1.0"
+release  = 1
+summary  = "Computer vision library for images and video, with Python bindings"
+url      = "https://opencv.org/"
+license  = ["Apache-2.0"]
+deps     = ["abseil-cpp", "ffmpeg", "freetype2", "glib2", "gst-plugins-base", "gstreamer", "harfbuzz", "libdc1394", "libjpeg-turbo", "libjxl", "libpng", "libtiff", "libwebp", "mesa", "numpy", "onetbb", "openblas", "openexr", "openjpeg2", "protobuf", "python", "qt6-5compat", "qt6-base", "zlib"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/opencv/opencv/archive/{version}/opencv-{version}.tar.gz"
+sha256 = "638c1dae7e37e45afea21aa217dc667ad7cf57acc66cdf652c074f1e0e5ad6d2"
+
+[[source]]
+url    = "https://github.com/opencv/opencv_contrib/archive/{version}/opencv_contrib-{version}.tar.gz"
+sha256 = "6aee68285f0e7b7bf77d3656bc6568820c6f15704860fc0922def357d40ebeff"
+
+[update]
+source = "github"
+repo   = "opencv/opencv"
+ignore = ["alpha", "beta", "rc"]

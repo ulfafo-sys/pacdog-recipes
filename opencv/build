@@ -1,0 +1,24 @@
+#!/bin/bash
+# No CUDA, VTK (the viz module) or Java. G-API would download ADE, and xfeatures2d its Boost and VGG
+# descriptor data, so the first is left out and the second comes without those two descriptors.
+# HarfBuzz is off in the core because it breaks the linking of the freetype module.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D OPENCV_EXTRA_MODULES_PATH="$SRCDIR/opencv_contrib-$VERSION/modules" \
+    -D BUILD_TESTS=OFF -D BUILD_PERF_TESTS=OFF -D BUILD_EXAMPLES=OFF -D BUILD_JAVA=OFF \
+    -D INSTALL_C_EXAMPLES=OFF -D INSTALL_PYTHON_EXAMPLES=OFF \
+    -D BUILD_opencv_gapi=OFF -D BUILD_opencv_hdf=OFF -D BUILD_opencv_ovis=OFF -D BUILD_opencv_sfm=OFF \
+    -D BUILD_opencv_alphamat=OFF -D OPENCV_SKIP_FEATURES2D_DOWNLOADING=ON -D OPENCV_ENABLE_NONFREE=ON \
+    -D CPU_BASELINE_DISABLE=SSE3 -D CPU_BASELINE_REQUIRE=SSE2 \
+    -D WITH_CUDA=OFF -D WITH_VTK=OFF -D WITH_EIGEN=OFF -D WITH_IPP=OFF -D WITH_TESSERACT=OFF \
+    -D WITH_AVIF=OFF -D WITH_JASPER=OFF -D WITH_GTK=OFF -D WITH_VA=OFF -D WITH_VA_INTEL=OFF \
+    -D WITH_OBSENSOR=OFF -D WITH_GPHOTO2=OFF -D WITH_HARFBUZZ=OFF -D WITH_VULKAN=ON \
+    -D WITH_OPENCL=ON -D WITH_OPENGL=ON -D OpenGL_GL_PREFERENCE=LEGACY -D WITH_QT=ON -D WITH_TBB=ON \
+    -D WITH_FFMPEG=ON -D WITH_GSTREAMER=ON -D WITH_1394=ON -D WITH_V4L=ON -D WITH_JPEGXL=ON \
+    -D WITH_OPENEXR=ON -D WITH_OPENJPEG=ON -D WITH_WEBP=ON -D WITH_LAPACK=ON \
+    -D LAPACK_LIBRARIES=/usr/lib/libopenblas.so \
+    -D LAPACK_CBLAS_H=/usr/include/openblas/cblas.h -D LAPACK_LAPACKE_H=/usr/include/openblas/lapacke.h \
+    -D BUILD_PROTOBUF=OFF -D PROTOBUF_UPDATE_FILES=ON -D protobuf_MODULE_COMPATIBLE=ON \
+    -D OPENCV_GENERATE_PKGCONFIG=ON -D OPENCV_GENERATE_SETUPVARS=OFF -D OPENCV_SKIP_PYTHON_LOADER=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+rm -rf "${PKGDIR:?}"/usr/share/licen*
