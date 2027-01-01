@@ -1,0 +1,15 @@
+#!/bin/bash
+cp "$RECIPEDIR/mozconfig" .
+export MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=none MOZBUILD_STATE_PATH=$SRCDIR/mozbuild MOZ_NOSPAM=1
+# Firefox sets its own flags.
+unset CFLAGS CXXFLAGS LDFLAGS
+./mach build --priority normal
+DESTDIR="$PKGDIR" ./mach install
+app=$PKGDIR/usr/lib/firefox
+install -Dm644 "$RECIPEDIR/vendor.js" -t "$app/browser/defaults/preferences"
+for size in 16 32 48 64 128; do
+    icon=$PKGDIR/usr/share/icons/hicolor/${size}x$size/apps
+    mkdir -p "$icon"
+    ln -s "../../../../../lib/firefox/browser/chrome/icons/default/default$size.png" "$icon/firefox.png"
+done
+install -Dm644 "$RECIPEDIR/firefox.desktop" -t "$PKGDIR/usr/share/applications"
