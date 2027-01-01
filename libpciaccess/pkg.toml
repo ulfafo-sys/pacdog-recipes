@@ -1,0 +1,19 @@
+name     = "libpciaccess"
+version  = "0.19.1"
+release  = 1
+summary  = "Lets programs list and access PCI devices"
+url      = "https://gitlab.freedesktop.org/xorg/lib/libpciaccess"
+license  = ["LicenseRef-libpciaccess"]
+deps     = ["hwdata", "zlib"]
+makedeps = ["meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/releases/individual/lib/libpciaccess-{version}.tar.xz"
+sha256 = "4fe577ca49bc019a6a7d2250ce17c1b9be50d8e3035959dd51f8c2cf900ebe49"
+sig    = "https://xorg.freedesktop.org/releases/individual/lib/libpciaccess-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/lib/libpciaccess"
+host   = "gitlab.freedesktop.org"
+prefix = "libpciaccess-"
