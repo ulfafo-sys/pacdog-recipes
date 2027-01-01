@@ -1,0 +1,18 @@
+name     = "luit"
+version  = "20260907"
+release  = 1
+summary  = "Lets programs of other character sets run in a UTF-8 terminal"
+url      = "https://invisible-island.net/luit/luit.html"
+license  = ["MIT"]
+deps     = ["libfontenc"]
+makedeps = ["libx11"]
+
+[[source]]
+url    = "https://invisible-mirror.net/archives/luit/luit-{version}.tgz"
+sha256 = "97bd13da3e3aa59785d64504d37389612a327953bb7581508c5fea5182f9f561"
+sig    = "https://invisible-mirror.net/archives/luit/luit-{version}.tgz.asc"
+
+[update]
+source = "regex"
+url    = "https://invisible-island.net/archives/luit/"
+regex  = 'luit-(\d+)\.tgz'
