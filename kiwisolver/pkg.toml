@@ -1,0 +1,16 @@
+name     = "kiwisolver"
+version  = "1.5.1"
+release  = 1
+summary  = "Solves layout constraints with the Cassowary algorithm, from Python"
+url      = "https://github.com/nucleic/kiwi"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+makedeps = ["cppy", "setuptools", "setuptools-scm", "wheel"]
+
+[[source]]
+url    = "https://github.com/nucleic/kiwi/archive/{version}/kiwi-{version}.tar.gz"
+sha256 = "dffda5b3207852201ab66f82364ec6cf06c3285eb13cf688ae90b12a99445d9d"
+
+[update]
+source = "github"
+repo   = "nucleic/kiwi"
