@@ -1,0 +1,20 @@
+name     = "kdbusaddons"
+version  = "6.33.0"
+release  = 1
+summary  = "Helpers on top of QtDBus, such as keeping a program to one instance"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kdbusaddons-{version}.tar.xz"
+sha256 = "6676bfec56e74b0136dd13a1c9f2fc14bfdf22292c3cf02ab59678e4e71a1660"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kdbusaddons-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kdbusaddons"
+prefix = "v"
+ignore = ["rc", "beta"]

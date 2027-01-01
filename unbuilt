@@ -16,6 +16,7 @@ gptfdisk
 kconfig
 kcoreaddons
 kcrash
+kdbusaddons
 kirigami
 krb5
 lbzip2
