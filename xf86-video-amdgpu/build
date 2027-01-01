@@ -1,0 +1,8 @@
+#!/bin/bash
+# The X server loads the driver with symbols that are only found later, so it must not bind them all at once.
+export CFLAGS=${CFLAGS/-fno-plt}
+export LDFLAGS=${LDFLAGS/-Wl,-z,now}
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D glamor=enabled -D udev=enabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

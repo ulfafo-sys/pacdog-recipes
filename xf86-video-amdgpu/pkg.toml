@@ -1,0 +1,19 @@
+name     = "xf86-video-amdgpu"
+version  = "25.0.0"
+release  = 1
+summary  = "X server driver for AMD graphics cards"
+url      = "https://xorg.freedesktop.org/"
+license  = ["MIT"]
+deps     = ["libdrm", "mesa", "systemd", "xorg-server"]
+makedeps = ["meson", "ninja", "pkgconf", "xorgproto"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org//releases/individual/driver/xf86-video-amdgpu-{version}.tar.xz"
+sha256 = "7653cead024a6820ed1139958503278d78b4b3f80befcacf54ce87a5199b0ce2"
+sig    = "https://xorg.freedesktop.org//releases/individual/driver/xf86-video-amdgpu-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/driver/xf86-video-amdgpu"
+host   = "gitlab.freedesktop.org"
+prefix = "xf86-video-amdgpu-"
