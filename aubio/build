@@ -1,0 +1,17 @@
+#!/bin/bash
+# The Python module is left out, as it needs numpy.
+# Upstream commits for ffmpeg 5 and later, then Arch's patch for ffmpeg 7.
+for p in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$p"
+done
+sed -i 's#AV_INPUT_BUFFER_MIN_SIZE#16384#' src/io/source_avcodec.c
+
+# The waf that comes with the sources does not run with a current Python.
+rm -rf waf waflib
+export LINKFLAGS="${LDFLAGS:-}"
+waf configure --prefix=/usr --libdir=/usr/lib --disable-tests --enable-fftw3 \
+    --enable-sndfile --enable-samplerate --enable-jack --enable-avcodec
+waf build -j "$JOBS"
+waf --destdir="$PKGDIR" install
+# the static library, and API documentation that is only built if doxygen is there
+rm -rf "${PKGDIR:?}/usr/lib/libaubio.a" "${PKGDIR:?}/usr/share/doc"

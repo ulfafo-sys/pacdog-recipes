@@ -1,0 +1,16 @@
+name     = "aubio"
+version  = "0.4.9"
+release  = 1
+summary  = "Library and tools that find onsets, beats and pitch in audio"
+url      = "https://aubio.org/"
+license  = ["GPL-3.0-or-later"]
+deps     = ["ffmpeg", "fftw", "jack2", "libsamplerate", "libsndfile"]
+makedeps = ["python", "txt2man", "waf"]
+
+[[source]]
+url    = "https://aubio.org/pub/aubio-{version}.tar.bz2"
+sha256 = "d48282ae4dab83b3dc94c16cf011bcb63835c1c02b515490e1883049c3d1f3da"
+
+[update]
+source = "github"
+repo   = "aubio/aubio"
