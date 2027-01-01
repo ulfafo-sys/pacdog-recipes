@@ -681,6 +681,7 @@ tree-sitter-vim
 tree-sitter-vimdoc
 tslib
 twolame
+uchardet
 unifdef
 union
 unixodbc
