@@ -942,6 +942,7 @@ pyqt6-webengine
 pyserial
 pyside6
 pysocks
+pystring
 pytest
 python-discovery
 python-systemd

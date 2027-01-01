@@ -1,0 +1,18 @@
+name    = "pystring"
+version = "1.2.0"
+release = 1
+summary = "Python's string methods for C++ std::string"
+url     = "https://github.com/imageworks/pystring"
+license = ["BSD-3-Clause"]
+deps    = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/imageworks/pystring/archive/v{version}.tar.gz"
+name   = "pystring-{version}.tar.gz"
+sha256 = "020a603a757ba1e429f4b1ea6feb3afbe0fb34bcafa355032e1f1b8a0019d198"
+
+[update]
+source = "github"
+repo   = "imageworks/pystring"
+prefix = "v"
