@@ -104,3 +104,9 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **inkscape:** its submodules are pinned by commit, so update them together with the version.
 - **discord:** a finished program from its maker. It downloads the real client when first started.
 - **ibus:** its build starts `dbus-launch`. If it fails, look there first.
+- **Programs that use GTK from Python or JavaScript** (`virt-manager`, `meld`, `foliate`, GIMP's and Inkscape's
+  plug-ins, `blueprint-compiler`) need the introspection data of `gtk3`, `gtk4`, `pango`, `gdk-pixbuf`, `harfbuzz`,
+  `at-spi2-core` and `glib2`. All of those except `gtk4` are built without it, and so are about 30 more libraries:
+  look for `introspection` in their `build`. Turn it on there first, with `gobject-introspection` in the makedeps.
+- **netifaces:** old and unmaintained, may not compile.
+- **scipy:** built without Fortran. Wants an older Cython than ours.
