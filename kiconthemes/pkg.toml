@@ -1,0 +1,20 @@
+name     = "kiconthemes"
+version  = "6.33.0"
+release  = 1
+summary  = "Loading and choosing icons from icon themes"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["breeze-icons", "karchive", "kcolorscheme", "kconfig", "ki18n", "kwidgetsaddons", "qt6-base", "qt6-declarative", "qt6-svg"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kiconthemes-{version}.tar.xz"
+sha256 = "02a08e602b9107030af9343a7e9d55e977d977e10952cde8ec6767ff44126484"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kiconthemes-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kiconthemes"
+prefix = "v"
+ignore = ["rc", "beta"]
