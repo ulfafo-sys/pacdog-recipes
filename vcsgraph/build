@@ -1,0 +1,6 @@
+#!/bin/bash
+# The extension is declared in both files.
+sed -i 's|^path = "crates/graph-py/Cargo.toml"$|&\nargs = ["--locked"]|' pyproject.toml
+sed -i 's|binding=Binding.PyO3|&, args=["--locked"]|' setup.py
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps "$PWD"
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps --find-links dist vcsgraph

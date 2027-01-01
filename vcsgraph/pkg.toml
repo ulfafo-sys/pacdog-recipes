@@ -1,0 +1,18 @@
+name     = "vcsgraph"
+version  = "0.4.0"
+release  = 1
+summary  = "Graph algorithms for the history of version control systems"
+url      = "https://github.com/breezy-team/vcsgraph"
+license  = ["GPL-2.0-or-later"]
+deps     = ["python"]
+makedeps = ["rust", "setuptools", "setuptools-rust", "wheel"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/breezy-team/vcsgraph/archive/v{version}/vcsgraph-{version}.tar.gz"
+sha256 = "31690eb996f053623adc6043f92d291b2a7996b32522421d54de698ae02889ab"
+
+[update]
+source = "github"
+repo   = "breezy-team/vcsgraph"
+prefix = "v"
