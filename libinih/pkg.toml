@@ -1,5 +1,5 @@
 name     = "libinih"
-version  = "62"
+version  = "63"
 release  = 1
 summary  = "Library that reads ini files"
 url      = "https://github.com/benhoyt/inih"
@@ -8,7 +8,7 @@ makedeps = ["meson", "ninja", "pkgconf"]
 
 [[source]]
 url    = "https://github.com/benhoyt/inih/archive/r{version}/inih-r{version}.tar.gz"
-sha256 = "9c15fa751bb8093d042dae1b9f125eb45198c32c6704cd5481ccde460d4f8151"
+sha256 = "5d7967de62c5bfdc4f9f5ab06ce44c9e498bae021c7dac5792c0696e76aa9963"
 
 [update]
 source = "github"
