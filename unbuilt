@@ -107,6 +107,7 @@ hack-fonts
 help2man
 hidapi
 hunspell
+hwloc
 hyphen
 iio-sensor-proxy
 iso-codes

@@ -1,0 +1,21 @@
+#!/bin/bash
+./configure \
+    --prefix=/usr \
+    --sysconfdir=/etc \
+    --disable-static \
+    --disable-doxygen \
+    --disable-readme \
+    --enable-plugins \
+    --enable-cairo \
+    --enable-libxml2 \
+    --enable-pci \
+    --enable-libudev \
+    --with-x \
+    --disable-opencl \
+    --disable-cuda \
+    --disable-nvml \
+    --disable-rsmi \
+    --disable-levelzero \
+    --disable-gl
+make
+make DESTDIR="$PKGDIR" install
