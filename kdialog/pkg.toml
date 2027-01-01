@@ -1,0 +1,18 @@
+name     = "kdialog"
+version  = "26.12.0"
+release  = 1
+summary  = "Shows dialog boxes from shell scripts"
+url      = "https://kde.org/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["kconfig", "kcoreaddons", "kdbusaddons", "kguiaddons", "ki18n", "kiconthemes", "kio", "ktextwidgets", "kwidgetsaddons", "kwindowsystem", "libx11", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/release-service/{version}/src/kdialog-{version}.tar.xz"
+sha256 = "07ceb3310b5d1e17ca712c4e36a26d0a83f2d486b53f559d7491404cef7a3659"
+sig    = "https://download.kde.org/stable/release-service/{version}/src/kdialog-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.kde.org/stable/release-service/"
+regex  = 'href="(\d\d\.\d\d\.\d)/"'
