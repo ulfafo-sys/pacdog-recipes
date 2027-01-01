@@ -1,0 +1,17 @@
+name     = "libetonyek"
+version  = "0.1.15"
+release  = 1
+summary  = "Reads Apple Keynote, Pages and Numbers documents"
+url      = "https://wiki.documentfoundation.org/DLP/Libraries/libetonyek"
+license  = ["MPL-2.0"]
+deps     = ["liblangtag", "librevenge", "libxml2", "zlib"]
+makedeps = ["boost", "glm", "gperf", "mdds", "pkgconf"]
+
+[[source]]
+url    = "https://dev-www.libreoffice.org/src/libetonyek/libetonyek-{version}.tar.xz"
+sha256 = "ba81a37e1be25dcaf73035c4a3cc4787a1e053b3272b2383ed3dec899c6a884f"
+
+[update]
+source = "git"
+url    = "https://git.libreoffice.org/libetonyek"
+prefix = "libetonyek-"
