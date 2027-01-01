@@ -1,0 +1,5 @@
+#!/bin/bash
+cp -a "$SRCDIR"/typeshed-*/. jedi/third_party/typeshed/
+cp -a "$SRCDIR"/django-stubs-*/. jedi/third_party/django-stubs/
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps "$PWD"
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps --find-links dist jedi
