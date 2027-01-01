@@ -1,0 +1,17 @@
+name     = "c-ares"
+version  = "1.34.9"
+release  = 1
+summary  = "Library for asynchronous DNS requests"
+url      = "https://c-ares.org/"
+license  = ["MIT"]
+deps     = []
+makedeps = ["cmake"]
+
+[[source]]
+url    = "https://github.com/c-ares/c-ares/archive/v{version}/c-ares-{version}.tar.gz"
+sha256 = "453bab9eb8c2bd4343b527dd97dbd77e1fab6608781dda2dbbfde7e480882c97"
+
+[update]
+source = "github"
+repo   = "c-ares/c-ares"
+prefix = "v"
