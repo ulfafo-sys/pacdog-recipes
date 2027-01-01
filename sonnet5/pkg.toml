@@ -1,0 +1,20 @@
+name     = "sonnet5"
+version  = "5.116.0"
+release  = 1
+summary  = "Spell checking for Qt 5 and KDE Frameworks 5 programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["hunspell", "qt5-base", "qt5-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt5-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/sonnet-{version}.tar.xz"
+sha256 = "98417080e742829794584a794995c4a08900d22e11b879cb8cc240323b1f4a4a"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/sonnet-{version}.tar.xz.sig"
+
+[update]
+source = "git"
+url    = "https://invent.kde.org/frameworks/sonnet.git"
+prefix = "v"
+# Only version 5: the repository also has the tags of version 6, and 5.240 to 5.249 were its test versions.
+ignore = ["rc", "beta", "v6.", "v5.24"]

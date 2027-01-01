@@ -1,0 +1,8 @@
+#!/bin/bash
+# Hunspell is the only spell checker it uses. The dictionaries are Hunspell's.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib \
+    -D CMAKE_DISABLE_FIND_PACKAGE_ASPELL=ON -D CMAKE_DISABLE_FIND_PACKAGE_HSPELL=ON \
+    -D CMAKE_DISABLE_FIND_PACKAGE_VOIKKO=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
