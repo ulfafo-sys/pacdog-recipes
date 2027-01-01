@@ -1,0 +1,9 @@
+#!/bin/bash
+cmake -B build -S projects/rocm-core -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/opt/rocm \
+    -D BUILD_SHARED_LIBS=ON -D ROCM_VERSION="$VERSION"
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+rm -rf "${PKGDIR:?}/opt/rocm/share/doc"
+install -Dm644 "$RECIPEDIR/rocm-ld.conf" "$PKGDIR/etc/ld.so.conf.d/rocm.conf"
+install -Dm644 "$RECIPEDIR/rocm-profile.sh" "$PKGDIR/etc/profile.d/rocm.sh"
+install -Dm644 "$RECIPEDIR/rocm.fish" -t "$PKGDIR/usr/share/fish/vendor_conf.d"
