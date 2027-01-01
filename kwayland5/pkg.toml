@@ -1,0 +1,25 @@
+name     = "kwayland5"
+version  = "5.116.0"
+release  = 1
+summary  = "Wayland protocols of the Plasma desktop as Qt 5 classes"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["libxkbcommon", "mesa", "qt5-base", "qt5-wayland", "wayland"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "plasma-wayland-protocols", "wayland-protocols"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kwayland-{version}.tar.xz"
+sha256 = "88b5970c2d6f6d5f46e6ffac66233bf23f2fcf016dea39fffbd9f47b1fc0aed8"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kwayland-{version}.tar.xz.sig"
+
+[[source]]
+url    = "https://invent.kde.org/plasma/kwayland/-/commit/0954a179.patch"
+sha256 = "a93b5cd3dd212b7c8de497516446212c55efd143a14566875594be510a2cd5bc"
+extract = false
+
+[update]
+source = "git"
+url    = "https://invent.kde.org/plasma/kwayland.git"
+prefix = "v"
+# Only version 5: the repository also has the tags of Plasma 6, and 5.240 to 5.249 were its test versions.
+ignore = ["rc", "beta", "v6.", "v5.24"]
