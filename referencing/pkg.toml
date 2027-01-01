@@ -1,0 +1,17 @@
+name     = "referencing"
+version  = "0.37.0"
+release  = 1
+summary  = "Resolve JSON references and JSON Schema $ref in Python"
+url      = "https://referencing.readthedocs.io"
+license  = ["MIT"]
+deps     = ["attrs", "python", "rpds-py"]
+makedeps = ["hatch-vcs", "hatchling"]
+
+[[source]]
+url    = "https://github.com/python-jsonschema/referencing/archive/v{version}/referencing-{version}.tar.gz"
+sha256 = "83541258d7e1c5b7e4507319b9c7e92b6aa7d538711f071fa02315de9a56e971"
+
+[update]
+source = "github"
+repo   = "python-jsonschema/referencing"
+prefix = "v"
