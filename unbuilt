@@ -493,6 +493,7 @@ perl-dbd-mariadb
 perl-dbi
 perl-encode-locale
 perl-error
+perl-http-date
 perl-term-readkey
 perl-timedate
 pigz

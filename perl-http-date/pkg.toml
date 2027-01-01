@@ -1,0 +1,16 @@
+name    = "perl-http-date"
+version = "6.08"
+release = 1
+summary = "Perl module that converts the date formats used by HTTP"
+url     = "https://metacpan.org/release/HTTP-Date"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl-timedate"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTTP-Date-{version}.tar.gz"
+sha256 = "b57d80ca6d821c6949ca48b27467d45aba7a9c77346562306facca781a003e44"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/HTTP-Date"
+regex  = '"archive"\s*:\s*"HTTP-Date-v?([\d.]+)\.t'
