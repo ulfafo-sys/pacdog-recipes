@@ -82,6 +82,7 @@ libpcap
 libplist
 libppd
 libproxy
+libqrtr-glib
 librice
 libsasl
 libsodium

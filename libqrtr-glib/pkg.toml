@@ -1,0 +1,20 @@
+name     = "libqrtr-glib"
+version  = "1.4.0"
+release  = 1
+summary  = "Library for the Qualcomm IPC router protocol, used with some modems"
+url      = "https://gitlab.freedesktop.org/mobile-broadband/libqrtr-glib"
+license  = ["GPL-2.0-or-later"]
+deps     = ["glib2"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/mobile-broadband/libqrtr-glib/-/archive/{version}/libqrtr-glib-{version}.tar.gz"
+sha256 = "9e5f988c6005af347f6d0ac95c872e473c9c10c3ec3714ee0b73d896db7d5766"
+
+[update]
+source       = "gitlab"
+host         = "gitlab.freedesktop.org"
+repo         = "mobile-broadband/libqrtr-glib"
+from_pattern = "-([a-z])"
+to_pattern   = '\1'
+ignore       = ["alpha", "beta", "rc", "dev", "1.1.", "1.3.", "1.5.", "1.7.", "1.9.", "1.11."]
