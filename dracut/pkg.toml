@@ -1,0 +1,17 @@
+name     = "dracut"
+version  = "112"
+release  = 1
+summary  = "Builds the initramfs that the kernel starts from"
+url      = "https://github.com/dracut-ng/dracut-ng"
+license  = ["GPL-2.0-or-later"]
+deps     = ["bash", "coreutils", "cpio", "filesystem", "findutils", "gawk", "grep", "kmod", "pkgconf", "procps-ng", "sed", "systemd", "util-linux"]
+makedeps = ["asciidoctor", "pkgconf", "rust"]
+backup   = ["etc/dracut.conf"]
+
+[[source]]
+url    = "https://github.com/dracut-ng/dracut-ng/archive/{version}/dracut-ng-{version}.tar.gz"
+sha256 = "839d21eb4bd27bb0ee40d74c9da46df088c2e1425fcd8c3ea62b7e3a3dd28a91"
+
+[update]
+source = "github"
+repo   = "dracut-ng/dracut-ng"

@@ -31,6 +31,7 @@ curl-impersonate
 cxx-rust-cssparser
 dbus-python
 ddcutil
+dracut
 drbl
 ebook-tools
 ecryptfs-utils

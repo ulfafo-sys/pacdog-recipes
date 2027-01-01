@@ -1,0 +1,7 @@
+#!/bin/bash
+# Nothing rebuilds the initramfs when a kernel is installed. To make one by hand:
+# dracut --force /boot/initramfs.img --kver VERSION
+./configure --prefix=/usr --sysconfdir=/etc --libdir=/usr/lib --systemdsystemunitdir=/usr/lib/systemd/system \
+    --bashcompletiondir=/usr/share/bash-completion/completions --enable-dracut-cpio
+make
+make DESTDIR="$PKGDIR" install
