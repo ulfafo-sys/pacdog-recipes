@@ -1,0 +1,17 @@
+name     = "virt-manager"
+version  = "5.1.0"
+release  = 1
+summary  = "Make and manage virtual machines with libvirt, in a window or a terminal"
+url      = "https://virt-manager.org/"
+license  = ["GPL-2.0-only"]
+deps     = ["cpio", "gtk-vnc", "gtk3", "gtksourceview4", "libisoburn", "libosinfo", "libvirt-glib", "libvirt-python", "libxml2-python", "pycairo", "pygobject", "python", "requests", "spice-gtk", "vte3"]
+makedeps = ["docutils", "gettext", "meson", "ninja"]
+
+[[source]]
+url    = "https://github.com/virt-manager/virt-manager/archive/v{version}/virt-manager-{version}.tar.gz"
+sha256 = "faa8e4cb594d4a205a12b221eba4e9c9c324eb4df152f8393f6f744279a90638"
+
+[update]
+source = "github"
+repo   = "virt-manager/virt-manager"
+prefix = "v"

@@ -1,0 +1,11 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# The tray icon uses libappindicator, if that is installed.
+sed -i 's/AyatanaAppIndicator3/AppIndicator3/' virtManager/systray.py
+
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D default-hvs=qemu,lxc -D compile-schemas=false -D update-icon-cache=false -D tests=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
