@@ -1,0 +1,18 @@
+name     = "libgweather-4"
+version  = "4.6.0"
+release  = 1
+summary  = "Library for places, time zones and weather reports"
+url      = "https://gitlab.gnome.org/GNOME/libgweather"
+license  = ["GPL-2.0-or-later"]
+deps     = ["dconf", "geocode-glib", "glib2", "gweather-locations", "json-glib", "libsoup3", "libxml2"]
+makedeps = ["gettext", "gobject-introspection", "meson", "ninja", "pkgconf", "python", "vala"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/libgweather/{major_minor}/libgweather-{version}.tar.xz"
+sha256 = "7f5d0e8c9685ef2ff46c2f3a57cae48d7bf3540b2d83921f889ef28e6a876788"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/libgweather"
+ignore = ["alpha", "beta", "rc", "4.1.", "4.3.", "4.5.", "4.7.", "40."]
