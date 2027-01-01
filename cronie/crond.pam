@@ -1,0 +1,5 @@
+# Only the jobs of users whose account is valid run. Limits come from the session rules.
+auth      include   system-auth
+account   include   system-account
+session   required  pam_loginuid.so
+session   include   system-session

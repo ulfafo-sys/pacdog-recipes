@@ -1,0 +1,19 @@
+#!/bin/bash
+autoreconf -fi
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --enable-anacron --with-inotify --with-pam \
+    --without-selinux --without-audit
+make
+make DESTDIR="$PKGDIR" install
+chmod u+s "$PKGDIR/usr/bin/crontab"
+install -d "$PKGDIR"/var/spool/{ana,}cron
+install -d "$PKGDIR"/etc/cron.{d,hourly,daily,weekly,monthly}
+install -Dm644 "$RECIPEDIR/cron-deny" "$PKGDIR/etc/cron.deny"
+install -Dm644 "$RECIPEDIR/crontab" "$PKGDIR/etc/crontab"
+install -Dm644 "$RECIPEDIR/default-anacron" "$PKGDIR/etc/default/anacron"
+install -Dm644 contrib/anacrontab "$PKGDIR/etc/anacrontab"
+install -Dm644 contrib/0hourly "$PKGDIR/etc/cron.d/0hourly"
+install -Dm755 contrib/0anacron "$PKGDIR/etc/cron.hourly/0anacron"
+install -Dm644 crond.sysconfig "$PKGDIR/etc/sysconfig/crond"
+install -Dm644 "$RECIPEDIR/crond.pam" "$PKGDIR/etc/pam.d/crond"
+# The service stays off. Turn it on with: systemctl enable --now cronie
+install -Dm644 contrib/cronie.systemd "$PKGDIR/usr/lib/systemd/system/cronie.service"

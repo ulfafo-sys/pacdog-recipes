@@ -1,0 +1,17 @@
+name    = "cronie"
+version = "1.8.0"
+release = 1
+summary = "Daemon that runs specified programs at scheduled times and related tools"
+url     = "https://github.com/cronie-crond/cronie/"
+license = ["ISC AND BSD-3-Clause AND GPL-2.0-or-later"]
+deps    = ["bash", "linux-pam", "run-parts"]
+backup  = ["etc/anacrontab", "etc/cron.d/0hourly", "etc/cron.deny", "etc/crontab", "etc/default/anacron", "etc/pam.d/crond", "etc/sysconfig/crond"]
+
+[[source]]
+url    = "https://github.com/cronie-crond/cronie/archive/cronie-{version}/cronie-cronie-{version}.tar.gz"
+sha256 = "be987024bbe1be6923dc137b53d0bbb94ce0474e525beaa9e59b3f54f63bb9ac"
+
+[update]
+source = "github"
+repo   = "cronie-crond/cronie"
+prefix = "cronie-"
