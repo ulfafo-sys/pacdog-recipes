@@ -1,0 +1,17 @@
+name     = "liblouis"
+version  = "3.40.0"
+release  = 1
+summary  = "Translates text to Braille and back"
+url      = "https://liblouis.io/"
+license  = ["GPL-3.0-or-later", "LGPL-2.1-or-later"]
+deps     = ["libyaml", "python"]
+makedeps = ["autoconf", "automake", "help2man", "libtool", "pkgconf", "setuptools", "texinfo", "wheel"]
+
+[[source]]
+url    = "https://github.com/liblouis/liblouis/archive/v{version}/liblouis-{version}.tar.gz"
+sha256 = "0bd9cef2f492fbe99cfe25da63c59b35ac3fe827793bbdd983bddf10d8cd64b3"
+
+[update]
+source = "github"
+repo   = "liblouis/liblouis"
+prefix = "v"
