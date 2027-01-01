@@ -366,6 +366,7 @@ qt6-5compat
 qt6-canvaspainter
 qt6-charts
 qt6-connectivity
+qt6-datavis3d
 qt6-declarative
 qt6-imageformats
 qt6-location
