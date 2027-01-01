@@ -694,6 +694,7 @@ purpose
 pybind11
 pycairo
 pycparser
+pydantic-core
 pygments
 pyproject-hooks
 pyproject-metadata
