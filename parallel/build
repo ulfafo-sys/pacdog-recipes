@@ -1,0 +1,8 @@
+#!/bin/bash
+# Arch's patch: drops the request to cite, as other distributions do.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+./configure --prefix=/usr
+make
+make DESTDIR="$PKGDIR" install
