@@ -1,0 +1,14 @@
+#!/bin/bash
+# The release is a finished program with its own Electron. Building it needs npm.
+app="$PKGDIR/usr/lib/upscayl"
+mkdir -p "$app"
+bsdtar -xf "$SRCDIR/upscayl-$VERSION-linux.zip" -C "$app"
+chmod 755 "$app/upscayl" "$app/chrome_crashpad_handler" "$app/resources/bin/upscayl-bin"
+# Not wanted: the setuid sandbox helper (user namespaces do it) and the updater's settings.
+rm "${PKGDIR:?}/usr/lib/upscayl/chrome-sandbox" "${PKGDIR:?}/usr/lib/upscayl/resources/app-update.yml" \
+    "${PKGDIR:?}/usr/lib/upscayl/LICENSE.electron.txt" "${PKGDIR:?}/usr/lib/upscayl/LICENSES.chromium.html"
+mkdir -p "$PKGDIR/usr/bin"
+ln -s ../lib/upscayl/upscayl "$PKGDIR/usr/bin/upscayl"
+ln -s ../lib/upscayl/resources/bin/upscayl-bin "$PKGDIR/usr/bin/upscayl-ncnn"
+install -Dm644 "$RECIPEDIR/org.upscayl.Upscayl.desktop" -t "$PKGDIR/usr/share/applications"
+install -Dm644 "$app/resources/512x512.png" "$PKGDIR/usr/share/icons/hicolor/512x512/apps/org.upscayl.Upscayl.png"

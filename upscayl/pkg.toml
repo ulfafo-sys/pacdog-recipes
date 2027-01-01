@@ -1,0 +1,18 @@
+name    = "upscayl"
+version = "2.15.0"
+release = 1
+summary = "Enlarges pictures with AI models, on the graphics card"
+url     = "https://github.com/upscayl/upscayl"
+license = ["AGPL-3.0-only"]
+deps    = ["alsa-lib", "at-spi2-core", "cairo", "cups", "dbus", "expat", "glib2", "gtk3", "hicolor-icon-theme", "libdrm", "libx11", "libxcb", "libxcomposite", "libxdamage", "libxext", "libxfixes", "libxkbcommon", "libxrandr", "mesa", "nspr", "nss", "pango", "vulkan-loader"]
+makedeps = ["libarchive"]
+strip   = false
+
+[[source]]
+url    = "https://github.com/upscayl/upscayl/releases/download/v{version}/upscayl-{version}-linux.zip"
+sha256 = "3a43bfa80ba10a5ec1dcbbec9e6620b465f6aa541b7280b6bbabf8e306b67053"
+
+[update]
+source = "github"
+repo   = "upscayl/upscayl"
+prefix = "v"
