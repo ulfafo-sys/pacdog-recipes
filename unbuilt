@@ -31,6 +31,7 @@ libutempter
 libverto
 lmdb
 lrzip
+lzop
 md4c
 nilfs-utils
 ntfs-3g

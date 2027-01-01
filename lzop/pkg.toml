@@ -1,0 +1,16 @@
+name    = "lzop"
+version = "1.04"
+release = 1
+summary = "Fast file compressor using LZO"
+url     = "https://www.lzop.org/"
+license = ["GPL-2.0-or-later"]
+deps    = ["lzo"]
+
+[[source]]
+url    = "https://www.lzop.org/download/lzop-{version}.tar.gz"
+sha256 = "7e72b62a8a60aff5200a047eea0773a8fb205caf7acbe1774d95147f305a2f41"
+
+[update]
+source = "regex"
+url    = "https://www.lzop.org/"
+regex  = 'lzop-([\d.]+).tar'
