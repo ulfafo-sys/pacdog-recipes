@@ -1,0 +1,10 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static \
+    --enable-individual-cups-filters --disable-universal-cups-filter --enable-poppler \
+    --enable-ghostscript --with-gs-path=/usr/bin/gs --disable-mutool \
+    --enable-imagefilters --enable-foomatic --enable-driverless
+make
+make DESTDIR="$PKGDIR" install

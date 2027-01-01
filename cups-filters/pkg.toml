@@ -1,0 +1,17 @@
+name     = "cups-filters"
+version  = "2.0.1"
+release  = 1
+summary  = "Filters and backends that turn print jobs into what printers understand"
+url      = "https://wiki.linuxfoundation.org/openprinting/cups-filters"
+license  = ["Apache-2.0 WITH LLVM-exception"]
+deps     = ["bash", "cups", "ghostscript", "libcupsfilters", "libppd", "poppler"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/OpenPrinting/cups-filters/releases/download/{version}/cups-filters-{version}.tar.xz"
+sha256 = "39e71de3ce06762b342749f1dc7cba6817738f7bf4d322c1bb9ab10b8569ab80"
+
+[update]
+source = "github"
+repo   = "OpenPrinting/cups-filters"
+prefix = "v"
