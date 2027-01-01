@@ -669,6 +669,7 @@ source-highlight
 spandsp
 speech-dispatcher
 speex
+spice-protocol
 sratom
 srt
 sshfs
