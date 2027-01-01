@@ -333,6 +333,7 @@ libatomic_ops
 libavc1394
 libavif
 libavtp
+libayatana-appindicator
 libb2
 libbluray
 libbpf

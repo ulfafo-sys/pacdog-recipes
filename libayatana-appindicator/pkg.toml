@@ -1,0 +1,16 @@
+name     = "libayatana-appindicator"
+version  = "0.6.1"
+release  = 1
+summary  = "Tray icons and their menus for GTK 3 programs"
+url      = "https://github.com/AyatanaIndicators/libayatana-appindicator"
+license  = ["GPL-3.0-only", "LGPL-2.1-only", "LGPL-3.0-only"]
+deps     = ["glib2", "gtk3", "libdbusmenu"]
+makedeps = ["cmake", "gobject-introspection", "ninja", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://github.com/AyatanaIndicators/libayatana-appindicator/archive/{version}/libayatana-appindicator-{version}.tar.gz"
+sha256 = "56c0b938ffaa3e17b10c38d3e54c16d316f41f0da61949eda028adbf19ee767f"
+
+[update]
+source = "github"
+repo   = "AyatanaIndicators/libayatana-appindicator"

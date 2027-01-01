@@ -1,0 +1,5 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D ENABLE_BINDINGS_MONO=OFF -D ENABLE_BINDINGS_VALA=ON -D ENABLE_GTKDOC=OFF -D ENABLE_TESTS=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
