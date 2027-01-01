@@ -1,0 +1,17 @@
+name     = "libsrtp"
+version  = "2.8.3"
+release  = 1
+summary  = "Encrypts and checks real-time audio and video streams (SRTP)"
+url      = "https://github.com/cisco/libsrtp"
+license  = ["BSD-3-Clause"]
+deps     = ["nspr", "nss"]
+makedeps = ["meson"]
+
+[[source]]
+url    = "https://github.com/cisco/libsrtp/archive/v{version}/libsrtp-{version}.tar.gz"
+sha256 = "dd658603493bfca0c66acee174c9655083a267f56f69d92a9d931300eb21b059"
+
+[update]
+source = "github"
+repo   = "cisco/libsrtp"
+prefix = "v"
