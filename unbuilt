@@ -200,6 +200,7 @@ gsl
 gsm
 gspell
 gssdp
+gssproxy
 gtk-vnc
 gtk4
 gtkmm-4.0

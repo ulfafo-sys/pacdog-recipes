@@ -1,0 +1,18 @@
+name     = "gssproxy"
+version  = "0.9.3"
+release  = 1
+summary  = "Keeps Kerberos keys apart from the services that use them, such as NFS"
+url      = "https://github.com/gssapi/gssproxy"
+license  = ["MIT"]
+deps     = ["ding-libs", "krb5", "libcap", "libverto", "popt", "systemd"]
+makedeps = ["docbook", "libxml2", "libxslt", "pkgconf"]
+backup   = ["etc/gss/mech.d/proxymech.conf", "etc/gssproxy/24-nfs-server.conf", "etc/gssproxy/80-httpd.conf", "etc/gssproxy/99-network-fs-clients.conf", "etc/gssproxy/gssproxy.conf"]
+
+[[source]]
+url    = "https://github.com/gssapi/gssproxy/releases/download/v{version}/gssproxy-{version}.tar.gz"
+sha256 = "cf64544796ae14faeb223eb16479d96c9b8ef9fc563cca4040906cf30dc1659b"
+
+[update]
+source = "github"
+repo   = "gssapi/gssproxy"
+prefix = "v"

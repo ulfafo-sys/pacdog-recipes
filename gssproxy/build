@@ -1,0 +1,17 @@
+#!/bin/bash
+# It is off after installing: systemctl enable --now gssproxy.service
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static \
+    --with-pubconf-path=/etc/gssproxy --without-selinux \
+    --with-initscript=systemd --with-gpp-default-behavior=REMOTE_FIRST DOXYGEN=false PO4A=no
+make
+make DESTDIR="$PKGDIR" install
+rm -rf "${PKGDIR:?}/usr/include" "${PKGDIR:?}/usr/share/doc"
+for f in gssproxy 24-nfs-server 80-httpd 99-network-fs-clients; do
+    install -Dm644 "examples/$f.conf" "$PKGDIR/etc/gssproxy/$f.conf"
+done
+install -d -m700 "$PKGDIR/var/lib/gssproxy/rcache"
+# https://github.com/gssapi/gssproxy/commit/56f7580bce36600e7ccc2213623cd6f5ba8df1e4
+install -Dm644 "$RECIPEDIR/ReadWritePaths.conf" "$PKGDIR/usr/lib/systemd/system/gssproxy.service.d/ReadWritePaths.conf"
