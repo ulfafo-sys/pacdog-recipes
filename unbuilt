@@ -2,13 +2,8 @@ adobe-source-han-sans-fonts
 breeze-icons
 btrfs-assistant
 cava
-cli11
 ddcutil
-double-conversion
 extra-cmake-modules
-fftw
-jansson
-jemalloc
 kirigami
 krb5
 libsasl
@@ -18,12 +13,9 @@ lmdb
 openldap
 openssl-3
 qt6-5compat
-qt6-base
 qt6-declarative
 qt6-imageformats
 qt6-positioning
-qt6-shadertools
-qt6-svg
 qt6-wayland
 quickshell
 syntax-highlighting
