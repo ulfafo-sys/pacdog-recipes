@@ -1,0 +1,17 @@
+name    = "libsonic"
+version = "0.2.0"
+release = 1
+summary = "Speeds speech up or slows it down"
+url     = "https://github.com/waywardgeek/sonic"
+license = ["Apache-2.0"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/waywardgeek/sonic/archive/refs/tags/release-{version}.tar.gz"
+name   = "libsonic-{version}.tar.gz"
+sha256 = "c7827ce576838467590ffa1f935fbe1049e896dfed6c515cf569ad3779c24085"
+
+[update]
+source = "github"
+repo   = "waywardgeek/sonic"
+prefix = "release-"
