@@ -1,0 +1,16 @@
+name     = "nvtop"
+version  = "4.1.0"
+release  = 1
+summary  = "Shows what AMD and Intel graphics cards are doing, like htop"
+url      = "https://github.com/Syllo/nvtop"
+license  = ["GPL-3.0-or-later"]
+deps     = ["libdrm", "ncurses", "systemd"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/Syllo/nvtop/archive/{version}/nvtop-{version}.tar.gz"
+sha256 = "22e935192aefc14bac6ddd7ab618fa0a91e99bb7d87071a55983d417cf977a14"
+
+[update]
+source = "github"
+repo   = "Syllo/nvtop"
