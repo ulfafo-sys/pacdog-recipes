@@ -1,0 +1,5 @@
+#!/bin/bash
+NOCONFIGURE=1 ./autogen.sh
+./configure --prefix=/usr --disable-static --enable-proxy --without-doxygen
+make
+make DESTDIR="$PKGDIR" install

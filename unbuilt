@@ -460,4 +460,5 @@ xmltoman
 xorg-server
 xrdb
 zint
+zvbi
 zxing-cpp

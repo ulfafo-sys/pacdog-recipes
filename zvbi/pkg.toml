@@ -1,0 +1,17 @@
+name    = "zvbi"
+version = "0.2.46"
+release = 1
+summary = "Reads teletext, subtitles and other data from analog TV signals"
+url     = "http://zapping.sourceforge.net/cgi-bin/view/ZVBI/WebHome"
+license = ["GPL-2.0-or-later", "GPL-2.0-only", "LGPL-2.1-or-later", "MIT"]
+deps    = ["libpng", "libx11"]
+makedeps = ["autoconf", "automake", "gettext", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/zapping-vbi/zvbi/archive/v{version}/zvbi-{version}.tar.gz"
+sha256 = "817a26118e2654155ee761cd39414885986a4315fdb6617af5314090ddfffd10"
+
+[update]
+source = "github"
+repo   = "zapping-vbi/zvbi"
+prefix = "v"
