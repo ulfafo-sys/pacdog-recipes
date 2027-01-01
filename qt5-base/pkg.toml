@@ -1,0 +1,20 @@
+name     = "qt5-base"
+version  = "5.15.19+kde+r97"
+release  = 1
+summary  = "Version 5 of the Qt toolkit for graphical programs"
+url      = "https://www.qt.io"
+license  = ["LGPL-3.0-only", "GPL-3.0-only"]
+deps     = ["cups", "dbus", "double-conversion", "fontconfig", "freetype2", "glib2", "harfbuzz", "icu", "libdrm", "libice", "libinput", "libjpeg-turbo", "libpng", "libproxy", "libsm", "libx11", "libxcb", "libxi", "libxkbcommon", "libxrender", "md4c", "mesa", "openssl", "pcre2", "shared-mime-info", "sqlite", "systemd", "tslib", "xcb-util-image", "xcb-util-keysyms", "xcb-util-renderutil", "xcb-util-wm", "xdg-utils", "zlib", "zstd"]
+makedeps = ["at-spi2-core", "perl", "pkgconf", "vulkan-headers"]
+
+# qt5-translations is not a dependency: it needs qt5-base to be built.
+[[source]]
+url    = "https://invent.kde.org/qt/qt/qtbase/-/archive/46aa5835798404f6608c9c3b881819ee10c5d351/qtbase-46aa5835798404f6608c9c3b881819ee10c5d351.tar.gz"
+sha256 = "2b142f627bcf49b530a0c4f92480de7e9e72c94821b1a687c1d6244cbd2eb88e"
+
+[update]
+source       = "git"
+url          = "git://code.qt.io/qt/qtbase.git"
+from_pattern = 'v(\d.+)-lts-lgpl'
+to_pattern   = '\1'
+ignore       = ["v6.", "6.", "-alpha", "-beta", "-rc"]

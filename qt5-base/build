@@ -1,0 +1,31 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# Without this folder Qt takes the sources for a release and doesn't generate the headers.
+mkdir .git
+./configure -confirm-license -opensource -v \
+    -prefix /usr -docdir /usr/share/doc/qt -headerdir /usr/include/qt \
+    -archdatadir /usr/lib/qt -datadir /usr/share/qt -sysconfdir /etc/xdg \
+    -examplesdir /usr/share/doc/qt/examples -nomake examples -nomake tests \
+    -plugin-sql-sqlite -system-sqlite -no-sql-db2 -no-sql-ibase -no-sql-mysql -no-sql-oci \
+    -no-sql-odbc -no-sql-psql -no-sql-sqlite2 -no-sql-tds \
+    -system-zlib -system-libpng -system-libjpeg -system-freetype -system-harfbuzz \
+    -system-pcre -system-doubleconversion -system-libmd4c \
+    -fontconfig -glib -icu -zstd -cups -libproxy -openssl-linked -dbus-linked -journald \
+    -libudev -libinput -evdev -tslib -no-mtdev -no-gtk -no-directfb -no-sctp -no-feature-gssapi \
+    -opengl desktop -egl -eglfs -kms -gbm -vulkan -xcb -xcb-xlib -xkbcommon -sm \
+    -no-rpath -no-mimetype-database -no-use-gold-linker -no-reduce-relocations -no-strip -ltcg
+# Configure has no option for static libraries that work with and without LTO.
+bin/qmake CONFIG+=fat-static-lto -- -redo
+make
+make INSTALL_ROOT="$PKGDIR" install
+find "$PKGDIR/usr/lib" -type f -name '*.prl' -exec sed -i '/^QMAKE_PRL_BUILD_DIR/d' {} +
+# The build folder ends up in this file.
+sed -i "s|$PWD|/usr|" "$PKGDIR/usr/lib/qt/mkspecs/modules/qt_lib_bootstrap_private.pri"
+for b in "$PKGDIR"/usr/bin/*; do
+    ln -s "${b##*/}" "$b-qt5"
+done
+# Private headers of the xcb plugin, which some programs need.
+mkdir -p "$PKGDIR/usr/include/qtxcb-private"
+cp src/plugins/platforms/xcb/*.h "$PKGDIR/usr/include/qtxcb-private/"
