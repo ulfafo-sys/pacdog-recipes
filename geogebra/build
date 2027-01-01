@@ -1,0 +1,15 @@
+#!/bin/bash
+# GeoGebra's portable download is a finished program with its own Electron.
+bsdtar -xf "$SRCDIR/GeoGebra-Linux64-Portable-6-0-804-0.zip" -C "$SRCDIR"
+app="$PKGDIR/usr/lib/geogebra"
+mkdir -p "$app"
+cp -a "$SRCDIR/GeoGebra-linux-x64/." "$app/"
+chmod 755 "$app/GeoGebra" "$app/chrome_crashpad_handler"
+# Electron's sandbox uses user namespaces and doesn't need the setuid helper.
+rm "${PKGDIR:?}/usr/lib/geogebra/chrome-sandbox" "${PKGDIR:?}/usr/lib/geogebra/LICENSE" \
+    "${PKGDIR:?}/usr/lib/geogebra/LICENSES.chromium.html"
+mkdir -p "$PKGDIR/usr/bin"
+ln -s ../lib/geogebra/GeoGebra "$PKGDIR/usr/bin/geogebra"
+install -Dm644 "$RECIPEDIR/geogebra.desktop" -t "$PKGDIR/usr/share/applications"
+install -Dm644 "$RECIPEDIR/geogebra.svg" -t "$PKGDIR/usr/share/icons/hicolor/scalable/apps"
+install -Dm644 "$RECIPEDIR/geogebra-mime.xml" "$PKGDIR/usr/share/mime/packages/geogebra.xml"

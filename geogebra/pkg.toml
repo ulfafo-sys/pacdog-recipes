@@ -1,0 +1,15 @@
+name    = "geogebra"
+version = "6.0.804.0"
+release = 1
+summary = "Maths program with graphs, geometry, algebra and spreadsheets"
+url     = "https://www.geogebra.org/"
+license = ["LicenseRef-GeoGebra"]
+deps    = ["alsa-lib", "at-spi2-core", "cairo", "cups", "dbus", "expat", "glib2", "gtk3", "hicolor-icon-theme", "libdrm", "libx11", "libxcb", "libxcomposite", "libxdamage", "libxext", "libxfixes", "libxkbcommon", "libxrandr", "mesa", "nspr", "nss", "pango"]
+makedeps = ["libarchive"]
+strip   = false
+
+# No [update]: 6.0.804.0 is the last Linux download, and GeoGebra has no list of the Linux
+# versions. Its version.txt is about Windows. The file name has the version with dashes.
+[[source]]
+url    = "https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-6-0-804-0.zip"
+sha256 = "114e537fad9322e1ae8ebdf8aa734e473b3c66a9f1d98c5a1ec5fa55d6ea9bd7"
