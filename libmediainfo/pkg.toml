@@ -1,0 +1,18 @@
+name    = "libmediainfo"
+version = "26.12"
+release = 1
+summary = "Reads the technical details and tags of video and sound files"
+url     = "https://mediaarea.net"
+license = ["BSD-2-Clause"]
+deps    = ["curl", "libzen", "zlib"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://mediaarea.net/download/source/libmediainfo/{version}/libmediainfo_{version}.tar.xz"
+name   = "libmediainfo-{version}.tar.xz"
+sha256 = "9d240c8b55fa5581eab8ef7422dfa60d380c55f2503c793fb453bb6b2a88413a"
+
+[update]
+source = "github"
+repo   = "MediaArea/MediaInfoLib"
+prefix = "v"

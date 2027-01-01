@@ -1,0 +1,9 @@
+#!/bin/bash
+cd Project/GNU/Library
+./autogen.sh
+./configure --prefix=/usr --enable-shared --disable-static --with-libcurl \
+    --with-graphviz=no --with-libmms=no --without-brotli
+make
+make DESTDIR="$PKGDIR" install
+# make install leaves out the pkg-config file.
+install -Dm644 libmediainfo.pc "$PKGDIR/usr/lib/pkgconfig/libmediainfo.pc"
