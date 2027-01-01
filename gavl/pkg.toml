@@ -1,0 +1,17 @@
+name     = "gavl"
+version  = "2.0.1"
+release  = 1
+summary  = "Library for converting video and audio formats, used by gmerlin"
+url      = "https://github.com/bplaum/gavl"
+license  = ["GPL-2.0-or-later"]
+deps     = ["gnutls", "libdrm", "libva", "mesa", "nettle"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/bplaum/gavl/archive/v{version}/gavl-{version}.tar.gz"
+sha256 = "5006f2dbe9f2bf5774b427b4e719475a6b2b0c1e22eb3c25b3315888d12abd70"
+
+[update]
+source = "github"
+repo   = "bplaum/gavl"
+prefix = "v"

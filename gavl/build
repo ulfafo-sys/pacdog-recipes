@@ -1,0 +1,9 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+autoreconf -fi
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static \
+    --with-cpuflags=none --without-doxygen --disable-libpng
+make
+make DESTDIR="$PKGDIR" install
