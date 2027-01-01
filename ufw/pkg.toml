@@ -1,0 +1,17 @@
+name     = "ufw"
+version  = "0.36.2"
+release  = 1
+summary  = "Uncomplicated and easy to use CLI tool for managing a netfilter firewall"
+url      = "https://launchpad.net/ufw"
+license  = ["GPL3"]
+deps     = ["iptables", "python"]
+makedeps = ["setuptools"]
+backup   = ["etc/default/ufw", "etc/ufw/after.rules", "etc/ufw/after6.rules", "etc/ufw/before.rules", "etc/ufw/before6.rules", "etc/ufw/sysctl.conf", "etc/ufw/ufw.conf", "etc/ufw/user.rules", "etc/ufw/user6.rules"]
+
+[[source]]
+url    = "https://launchpad.net/ufw/0.36/{version}/+download/ufw-{version}.tar.gz"
+sha256 = "2a57a99eecef6b44db3537ed2520b30bae3759f8465456e22e404cd643838bf5"
+
+[update]
+source = "git"
+url    = "https://git.launchpad.net/ufw"

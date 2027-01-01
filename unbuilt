@@ -1029,6 +1029,7 @@ typeguard
 typing-inspection
 typing_extensions
 uchardet
+ufw
 unibilium
 unifdef
 union

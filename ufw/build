@@ -1,0 +1,11 @@
+#!/bin/bash
+# The firewall stays off. To use it: "ufw enable", and "systemctl enable ufw" to have it at boot.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# Upstream puts its helper scripts in /lib/ufw.
+sed -i "s|os.path.join('/lib', 'ufw')|os.path.join('/usr/lib', 'ufw')|" setup.py
+python3 setup.py install --root="$PKGDIR"
+install -Dm644 shell-completion/bash "$PKGDIR/usr/share/bash-completion/completions/ufw"
+install -Dm644 "$RECIPEDIR/ufw.service" "$PKGDIR/usr/lib/systemd/system/ufw.service"
+rm -rf "${PKGDIR:?}/usr/share/ufw/messages"
