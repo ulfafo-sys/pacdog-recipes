@@ -1,0 +1,20 @@
+name     = "lm_sensors"
+version  = "3.6.2"
+release  = 1
+summary  = "Reads temperatures, voltages and fan speeds, and controls fans"
+url      = "https://github.com/hramrach/lm-sensors"
+license  = ["GPL-2.0-only OR LGPL-2.1-only"]
+deps     = ["bash", "perl"]
+makedeps = ["bison", "flex"]
+backup   = ["etc/sensors3.conf"]
+
+[[source]]
+url    = "https://github.com/hramrach/lm-sensors/archive/refs/tags/V3-6-2.tar.gz"
+name   = "lm_sensors-{version}.tar.gz"
+sha256 = "c6a0587e565778a40d88891928bf8943f27d353f382d5b745a997d635978a8f0"
+
+[update]
+source       = "github"
+repo         = "hramrach/lm-sensors"
+from_pattern = 'V(\d+)-(\d+)-(\d+)'
+to_pattern   = '\1.\2.\3'

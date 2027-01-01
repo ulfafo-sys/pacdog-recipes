@@ -1,0 +1,9 @@
+#!/bin/bash
+sed -i 's|/etc/sysconfig|/etc/conf.d|' prog/detect/sensors-detect prog/init/lm_sensors.service
+sed -i 's/EnvironmentFile=/EnvironmentFile=-/' prog/init/lm_sensors.service
+# sensord is left out, as it needs rrdtool.
+make PREFIX=/usr MANDIR=/usr/share/man BUILD_STATIC_LIB=0
+make PREFIX=/usr MANDIR=/usr/share/man BUILD_STATIC_LIB=0 DESTDIR="$PKGDIR" install
+# To turn them on: run sensors-detect, then systemctl enable --now lm_sensors.
+# fancontrol needs pwmconfig to be run first.
+install -D -m644 -t "$PKGDIR/usr/lib/systemd/system" prog/init/lm_sensors.service prog/init/fancontrol.service
