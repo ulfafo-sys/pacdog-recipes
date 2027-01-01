@@ -1,0 +1,16 @@
+name     = "jaraco.text"
+version  = "4.0.0"
+release  = 1
+summary  = "Text handling helpers for Python"
+url      = "https://github.com/jaraco/jaraco.text"
+license  = ["MIT"]
+deps     = ["autocommand", "jaraco.context", "jaraco.functools", "more-itertools", "python"]
+makedeps = ["setuptools", "setuptools-scm"]
+
+[[source]]
+url    = "https://github.com/jaraco/jaraco.text/archive/v{version}/jaraco.text-{version}.tar.gz"
+sha256 = "d84969c483a49d8d0a6f44991307f91951a9349c277b64a13f065bd357430831"
+
+[update]
+source  = "pypi"
+package = "jaraco.text"

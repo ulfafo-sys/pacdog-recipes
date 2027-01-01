@@ -138,6 +138,7 @@ iso-codes
 jack2
 jaraco.context
 jaraco.functools
+jaraco.text
 jasper
 java-openjdk
 jbigkit
