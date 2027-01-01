@@ -1,0 +1,17 @@
+name     = "libdwarf"
+version  = "2.3.4"
+release  = 1
+summary  = "Reads DWARF debugging information, with the dwarfdump program"
+url      = "https://www.prevanders.net/dwarf.html"
+license  = ["LGPL-2.1-only", "GPL-2.0-only", "BSD-2-Clause", "BSD-3-Clause", "LicenseRef-libdwarf-public-domain"]
+deps     = ["zlib", "zstd"]
+makedeps = ["meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/davea42/libdwarf-code/archive/libdwarf-{version}/libdwarf-code-libdwarf-{version}.tar.gz"
+sha256 = "f9c90d1b3ef5851bdf8f1b00bab5383606b0eda82275173dc6170fafc225922b"
+
+[update]
+source = "github"
+repo   = "davea42/libdwarf-code"
+prefix = "libdwarf-"

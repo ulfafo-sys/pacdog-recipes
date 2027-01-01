@@ -224,6 +224,7 @@ libdmtx
 libdvbpsi
 libdvdnav
 libdvdread
+libdwarf
 libe-book
 libebml
 libepubgen
