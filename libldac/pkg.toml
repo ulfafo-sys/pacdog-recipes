@@ -1,0 +1,19 @@
+name     = "libldac"
+version  = "2.0.2.6"
+release  = 1
+summary  = "LDAC Bluetooth encoder library"
+url      = "https://github.com/EHfive/ldacBT"
+license  = ["Apache-2.0"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+# The release file holds the libldac submodule, which GitHub's tag archive leaves out.
+[[source]]
+url    = "https://github.com/EHfive/ldacBT/releases/download/v{version}/ldacBT-{version}.tar.gz"
+name   = "ldacBT-{version}-release.tar.gz"
+sha256 = "fee05740e86ee66f4540486d92683ee8e8071119907b57ca762c7e5d943ecef0"
+
+[update]
+source = "github"
+repo   = "EHfive/ldacBT"
+prefix = "v"
