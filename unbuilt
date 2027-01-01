@@ -176,6 +176,7 @@ qt5-translations
 qt6-5compat
 qt6-declarative
 qt6-imageformats
+qt6-multimedia
 qt6-positioning
 qt6-tools
 qt6-wayland

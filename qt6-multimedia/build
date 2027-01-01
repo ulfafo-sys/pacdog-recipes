@@ -1,0 +1,8 @@
+#!/bin/bash
+# FFmpeg is the default backend. The GStreamer one would need more GStreamer plugins.
+cmake -B build -S . -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D QT_GENERATE_SBOM=OFF -D FEATURE_ffmpeg=ON -D FEATURE_pipewire=ON -D FEATURE_pulseaudio=ON \
+    -D FEATURE_vaapi=ON -D FEATURE_gstreamer=OFF -D FEATURE_spatialaudio_quick3d=OFF \
+    -D CMAKE_DISABLE_FIND_PACKAGE_Qt6Quick3D=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
