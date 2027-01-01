@@ -1,0 +1,20 @@
+name     = "libksysguard"
+version  = "6.8.4"
+release  = 1
+summary  = "Reading processes, sensors and hardware load, for Plasma"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["kauth", "kconfig", "kcoreaddons", "kdeclarative", "ki18n", "kirigami", "kitemmodels", "knewstuff", "kpackage", "kquickcharts", "kservice", "libcap", "libdrm", "libnl", "libpcap", "lm_sensors", "qt6-5compat", "qt6-base", "qt6-declarative", "solid", "systemd", "zlib"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/libksysguard-{version}.tar.xz"
+sha256 = "3e74b305d1b6a649ccd1184d6c9222cc7f4365c1d01b0369114573b9b761fbea"
+sig    = "https://download.kde.org/stable/plasma/{version}/libksysguard-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/libksysguard"
+prefix = "v"
+ignore = ["rc", "beta"]

@@ -1,0 +1,3 @@
+description = "Allowing the network monitor to watch traffic"
+paths = ["usr/lib/ksysguard/ksgrd_network_helper"]
+command = ["/usr/sbin/setcap", "cap_net_raw+ep", "/usr/lib/ksysguard/ksgrd_network_helper"]
