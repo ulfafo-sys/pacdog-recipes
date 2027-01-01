@@ -1,0 +1,18 @@
+name     = "htmlq"
+version  = "0.4.0"
+release  = 1
+summary  = "Like jq, but for HTML"
+url      = "https://github.com/mgdm/htmlq"
+license  = ["MIT"]
+deps     = []
+makedeps = ["rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/mgdm/htmlq/archive/v{version}/htmlq-{version}.tar.gz"
+sha256 = "c2954c0fcb3ada664b14834646aa0a2c4268683cc51fd60d47a71a9f7e77d4b9"
+
+[update]
+source = "github"
+repo   = "mgdm/htmlq"
+prefix = "v"

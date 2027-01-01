@@ -1,0 +1,3 @@
+#!/bin/bash
+cargo build --release --locked
+install -Dm755 -t "$PKGDIR/usr/bin" target/release/htmlq
