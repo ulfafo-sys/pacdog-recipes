@@ -1,0 +1,20 @@
+name     = "plasma-disks"
+version  = "6.8.4"
+release  = 1
+summary  = "Warns when a disk is likely to fail, in the Plasma info centre"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["kauth", "kcmutils", "kconfig", "kcoreaddons", "kdbusaddons", "kdeclarative", "ki18n", "kinfocenter", "kio", "kirigami", "knotifications", "kservice", "qt6-base", "qt6-declarative", "smartmontools", "solid"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/plasma-disks-{version}.tar.xz"
+sha256 = "634b8ab72798f95b0bf406cdf00e069dcfb18d6ae7bd0b6a01468ca54eecdd8d"
+sig    = "https://download.kde.org/stable/plasma/{version}/plasma-disks-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/plasma-disks"
+prefix = "v"
+ignore = ["rc", "beta"]
