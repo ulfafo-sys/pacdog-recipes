@@ -1,0 +1,4 @@
+#!/bin/bash
+# Only makes a few symlinks.
+make
+make DESTDIR="$PKGDIR" install

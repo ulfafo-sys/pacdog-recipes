@@ -1,0 +1,17 @@
+name    = "clonezilla"
+version = "5.21.14"
+release = 1
+summary = "Image and clone disks and partitions from text menus"
+url     = "https://clonezilla.org"
+license = ["GPL-2.0-only"]
+deps    = ["bzip2", "cifs-utils", "dosfstools", "drbl", "ecryptfs-utils", "gptfdisk", "gzip", "jq", "lbzip2", "libtorrent-rasterbar", "lrzip", "lzop", "net-tools", "ntfs-3g", "partclone", "parted", "partimage", "pbzip2", "perl", "pigz", "pixz", "python", "screen", "sshfs", "which", "xz"]
+backup  = ["etc/drbl/drbl-ocs.conf"]
+
+[[source]]
+url    = "https://github.com/stevenshiau/clonezilla/archive/v{version}/clonezilla-{version}.tar.gz"
+sha256 = "b0824a29b664479fa805b07206269e824a5d69fa8aaa95f46a41687f8c631305"
+
+[update]
+source = "github"
+repo   = "stevenshiau/clonezilla"
+prefix = "v"
