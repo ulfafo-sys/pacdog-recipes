@@ -1,0 +1,20 @@
+name     = "kcrash"
+version  = "6.33.0"
+release  = 1
+summary  = "Catches crashes of programs, to restart them or report the bug"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kcoreaddons", "libx11", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kcrash-{version}.tar.xz"
+sha256 = "4ce5e146185f01044cc31b3b06ad7b1c3e089e06f06cdd2de2ee79264c769559"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kcrash-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kcrash"
+prefix = "v"
+ignore = ["rc", "beta"]
