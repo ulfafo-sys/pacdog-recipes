@@ -6,6 +6,7 @@ cli11
 ddcutil
 double-conversion
 extra-cmake-modules
+fftw
 krb5
 libsasl
 libsodium
