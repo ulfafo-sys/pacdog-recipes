@@ -1,0 +1,17 @@
+name     = "cantarell-fonts"
+version  = "0.303.1"
+release  = 1
+summary  = "Humanist sans serif font"
+url      = "https://gitlab.gnome.org/GNOME/cantarell-fonts"
+license  = ["OFL-1.1"]
+deps     = []
+makedeps = ["gettext", "meson", "ninja"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/cantarell-fonts/{major_minor}/cantarell-fonts-{version}.tar.xz"
+sha256 = "f9463a0659c63e57e381fdd753cf1929225395c5b49135989424761830530411"
+
+[update]
+source = "regex"
+url    = "https://download.gnome.org/sources/cantarell-fonts/cache.json"
+regex  = 'cantarell-fonts-([0-9.]+)\.tar\.xz'
