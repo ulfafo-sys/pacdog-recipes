@@ -1,0 +1,9 @@
+#!/bin/bash
+# The patch makes cmake install the programs along with the shared libraries.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_POLICY_VERSION_MINIMUM=3.5
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

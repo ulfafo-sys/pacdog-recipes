@@ -1,0 +1,17 @@
+name     = "woff2"
+version  = "1.0.3"
+release  = 1
+summary  = "Compresses and unpacks web fonts in the WOFF2 format"
+url      = "https://github.com/google/woff2"
+license  = ["MIT"]
+deps     = ["brotli"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/google/woff2/archive/v{version}/woff2-{version}.tar.gz"
+sha256 = "d57762026a77a83f85f6fac7b73fbf431e3258305cdfd8497447bad5b36f36c3"
+
+[update]
+source = "github"
+repo   = "google/woff2"
+prefix = "v"
