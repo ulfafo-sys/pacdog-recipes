@@ -1,0 +1,30 @@
+#!/bin/bash
+# It stays off, as PipeWire is the sound server. To use it instead:
+#   systemctl --user mask pipewire-pulse.socket pipewire-pulse.service
+#   systemctl --user enable --now pulseaudio.socket
+# X11 is off because the libpulse package is built without it.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D udevrulesdir=/usr/lib/udev/rules.d -D stream-restore-clear-old-devices=true -D database=tdb \
+    -D asyncns=disabled -D bluez5-gstreamer=disabled -D consolekit=disabled -D doxygen=disabled \
+    -D elogind=disabled -D fftw=disabled -D gsettings=disabled -D gstreamer=disabled -D gtk=disabled \
+    -D lirc=disabled -D samplerate=disabled -D tcpwrap=disabled -D tests=disabled \
+    -D valgrind=disabled -D x11=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+
+# What the libpulse package has.
+usr=${PKGDIR:?}/usr
+rm "${PKGDIR:?}/etc/pulse/client.conf"
+rm "$usr"/bin/{pacat,pamon,paplay,parec,parecord,pactl,padsp,pa-info}
+rm "$usr"/lib/libpulse{,-simple,-mainloop-glib}.so*
+rm "$usr"/lib/pulseaudio/{libpulsecommon-*,libpulsedsp}.so
+rm "$usr"/share/bash-completion/completions/{pactl,pacat,padsp,paplay,parec,parecord}
+rm "$usr/share/zsh/site-functions/_pulseaudio"
+rm -r "${PKGDIR:?}"/usr/{include,lib/cmake,lib/pkgconfig,share/vala,share/locale}
+
+# Programs must not start it behind PipeWire's back.
+mkdir -p "$PKGDIR/etc/pulse/client.conf.d"
+echo 'autospawn = no' >"$PKGDIR/etc/pulse/client.conf.d/00-no-autospawn.conf"

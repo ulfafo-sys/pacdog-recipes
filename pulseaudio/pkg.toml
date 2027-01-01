@@ -1,0 +1,19 @@
+name     = "pulseaudio"
+version  = "17.0"
+release  = 1
+summary  = "The PulseAudio sound server, for those who want it instead of PipeWire"
+url      = "https://www.freedesktop.org/wiki/Software/PulseAudio/"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["alsa-lib", "avahi", "bluez", "dbus", "glib2", "jack2", "libcap", "libpulse", "libsndfile", "libsoxr", "libtool", "openssl", "orc", "sbc", "speexdsp", "systemd", "tdb", "webrtc-audio-processing-1"]
+makedeps = ["gettext", "m4", "meson", "ninja", "perl", "perl-xml-parser", "pkgconf", "python"]
+backup   = ["etc/pulse/daemon.conf", "etc/pulse/default.pa", "etc/pulse/system.pa"]
+
+# The version has to be the one of libpulse.
+[[source]]
+url    = "https://www.freedesktop.org/software/pulseaudio/releases/pulseaudio-{version}.tar.xz"
+sha256 = "053794d6671a3e397d849e478a80b82a63cb9d8ca296bd35b73317bb5ceb87b5"
+
+[update]
+source = "regex"
+url    = "https://www.freedesktop.org/software/pulseaudio/releases/"
+regex  = 'pulseaudio-(\d[\d.]*)\.tar\.xz'
