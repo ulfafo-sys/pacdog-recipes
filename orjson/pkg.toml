@@ -1,0 +1,17 @@
+name     = "orjson"
+version  = "3.13.0"
+release  = 1
+summary  = "Fast JSON library for Python, written in Rust"
+url      = "https://github.com/ijl/orjson"
+license  = ["MPL-2.0 AND (Apache-2.0 OR MIT)"]
+deps     = ["python"]
+makedeps = ["maturin", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/ijl/orjson/archive/{version}/orjson-{version}.tar.gz"
+sha256 = "f2f65003c330507d8ade0fbfffbb30767833a7c9394ab6386eab4aac80bbaba0"
+
+[update]
+source  = "pypi"
+package = "orjson"
