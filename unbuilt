@@ -411,6 +411,7 @@ lm_sensors
 lmdb
 lpsolve
 lrzip
+lsb-release
 lua51
 lua52
 lua53

@@ -1,0 +1,8 @@
+#!/bin/bash
+# /etc/lsb-release and /etc/os-release are not part of this package, LangHund has its own.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+make -C lsb_release/src
+install -D -m 755 lsb_release/src/lsb_release -t "$PKGDIR/usr/bin"
+install -D -m 644 lsb_release/src/lsb_release.1.gz -t "$PKGDIR/usr/share/man/man1"

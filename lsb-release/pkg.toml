@@ -1,0 +1,14 @@
+name    = "lsb-release"
+version = "2.0.r55.a25a4fc"
+release = 1
+summary = "Prints which Linux distribution this is (lsb_release)"
+url     = "https://refspecs.linuxfoundation.org/lsb.shtml"
+license = ["GPL-2.0-or-later"]
+deps    = ["bash", "util-linux"]
+makedeps = ["perl"]
+
+[[source]]
+url    = "https://github.com/LinuxStandardBase/lsb-samples/archive/a25a4fcd73c79bd5af0dd8d948a7c96dcbfd2d07/lsb-samples-a25a4fcd73c79bd5af0dd8d948a7c96dcbfd2d07.tar.gz"
+sha256 = "bf4c04080f3670ca5051206c6f9e0a9b8a45f989b7633edbb3c220cea9a180ac"
+
+# No [update]: upstream has no releases or tags, and the version is a commit. Nothing changed since 2023.
