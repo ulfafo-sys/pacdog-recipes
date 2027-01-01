@@ -1,0 +1,10 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# The pkg-config file, which upstream does not have. One of the patches installs it.
+cp "$RECIPEDIR/snappy.pc.in" .
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release -D CMAKE_CXX_STANDARD=23 \
+    -D BUILD_SHARED_LIBS=ON -D SNAPPY_BUILD_TESTS=OFF -D SNAPPY_BUILD_BENCHMARKS=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
