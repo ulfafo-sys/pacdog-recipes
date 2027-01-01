@@ -257,6 +257,7 @@ pycairo
 qca
 qqc2-desktop-style
 qt5-base
+qt5-declarative
 qt5-translations
 qt6-5compat
 qt6-connectivity

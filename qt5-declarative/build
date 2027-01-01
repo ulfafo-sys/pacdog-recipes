@@ -1,0 +1,12 @@
+#!/bin/bash
+# Without this folder Qt takes the sources for a release and doesn't generate the headers.
+mkdir .git build
+cd build
+# The static library that Qt ships here has to work with and without LTO.
+qmake .. CONFIG+=fat-static-lto
+make
+make INSTALL_ROOT="$PKGDIR" install
+find "$PKGDIR/usr/lib" -type f -name '*.prl' -exec sed -i '/^QMAKE_PRL_BUILD_DIR/d' {} +
+for b in "$PKGDIR"/usr/bin/*; do
+    ln -s "${b##*/}" "$b-qt5"
+done
