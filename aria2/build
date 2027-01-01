@@ -1,0 +1,12 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+./configure --prefix=/usr --disable-static --enable-libaria2 \
+    --with-ca-bundle=/etc/pki/tls/certs/ca-bundle.crt \
+    --with-bashcompletiondir=/usr/share/bash-completion/completions \
+    --with-gnutls --without-openssl --with-libnettle --with-libgmp --without-libgcrypt \
+    --with-libssh2 --with-libcares --with-libxml2 --without-libexpat --with-libz --with-sqlite3 \
+    --without-libuv --without-tcmalloc --without-jemalloc
+make
+make DESTDIR="$PKGDIR" install
