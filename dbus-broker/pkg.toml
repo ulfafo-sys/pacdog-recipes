@@ -1,0 +1,18 @@
+name     = "dbus-broker"
+version  = "37"
+release  = 1
+summary  = "Faster replacement for the D-Bus message bus daemon"
+url      = "https://github.com/bus1/dbus-broker/wiki"
+license  = ["Apache-2.0"]
+deps     = ["audit", "dbus", "expat", "libcap-ng", "systemd"]
+makedeps = ["docutils", "meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/bus1/dbus-broker/releases/download/v{version}/dbus-broker-{version}.tar.xz"
+sha256 = "f819a8db8795fa08c767612e3823fd594694a0990f2543ecf35d6a1a6bf2ab5b"
+sig    = "https://github.com/bus1/dbus-broker/releases/download/v{version}/dbus-broker-{version}.tar.xz.asc"
+
+[update]
+source = "github"
+repo   = "bus1/dbus-broker"
+prefix = "v"

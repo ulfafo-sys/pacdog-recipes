@@ -47,6 +47,7 @@ cups-filters
 curl-impersonate
 cxx-rust-cssparser
 db5.3
+dbus-broker
 dbus-glib
 dbus-python
 ddcutil

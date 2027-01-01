@@ -1,0 +1,10 @@
+#!/bin/bash
+# It takes the place of dbus-daemon only once enabled, which the dbus package's units allow:
+#   systemctl enable dbus-broker.service
+#   systemctl --global enable dbus-broker.service
+# Then restart the computer.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D audit=true -D docs=true -D linux-4-17=true -D launcher=true -D apparmor=false -D selinux=false \
+    -D system-console-users=gdm,sddm,lightdm,lxdm
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
