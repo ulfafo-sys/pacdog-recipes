@@ -1,0 +1,19 @@
+name     = "cmocka"
+version  = "2.0.5"
+release  = 1
+summary  = "Unit testing framework for C with mock objects"
+url      = "https://cmocka.org/"
+license  = ["Apache-2.0"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://cmocka.org/files/{major_minor}/cmocka-{version}.tar.xz"
+sha256 = "84303d93cff31654a52deb500b2593dac188abd4420bafa9cf7ed346670368c1"
+sig    = "https://cmocka.org/files/{major_minor}/cmocka-{version}.tar.xz.asc"
+
+[update]
+source = "gitlab"
+host   = "gitlab.com"
+repo   = "cmocka/cmocka"
+prefix = "cmocka-"

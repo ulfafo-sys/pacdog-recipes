@@ -49,6 +49,7 @@ cifs-utils
 clonezilla
 clucene
 cmark
+cmocka
 colord
 composefs
 confuse
