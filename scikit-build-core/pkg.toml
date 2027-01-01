@@ -1,0 +1,16 @@
+name     = "scikit-build-core"
+version  = "1.2.1"
+release  = 1
+summary  = "Builds Python extensions that use CMake"
+url      = "https://github.com/scikit-build/scikit-build-core"
+license  = ["Apache-2.0"]
+deps     = ["cmake", "ninja", "packaging", "pathspec", "python"]
+makedeps = ["hatch-vcs", "hatchling"]
+
+[[source]]
+url    = "https://github.com/scikit-build/scikit-build-core/archive/v{version}/scikit-build-core-{version}.tar.gz"
+sha256 = "28ecc0005e090506d965e9330db26b3e554ac30c9836544d7a99254503db8168"
+
+[update]
+source  = "pypi"
+package = "scikit-build-core"
