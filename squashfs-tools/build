@@ -1,0 +1,6 @@
+#!/bin/bash
+options=(GZIP_SUPPORT=1 XZ_SUPPORT=1 LZMA_XZ_SUPPORT=1 LZO_SUPPORT=1 LZ4_SUPPORT=1 ZSTD_SUPPORT=1
+    XATTR_SUPPORT=1 USE_PREBUILT_MANPAGES=y)
+make -C squashfs-tools "${options[@]}"
+make -C squashfs-tools "${options[@]}" INSTALL_PREFIX="$PKGDIR/usr" \
+    INSTALL_MANPAGES_DIR="$PKGDIR/usr/share/man/man1" install

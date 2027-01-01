@@ -1,0 +1,15 @@
+name     = "squashfs-tools"
+version  = "4.7.5"
+release  = 1
+summary  = "Makes and unpacks squashfs, a compressed read-only filesystem"
+url      = "https://github.com/plougher/squashfs-tools"
+license  = ["GPL-2.0-or-later"]
+deps     = ["lz4", "lzo", "xz", "zlib", "zstd"]
+
+[[source]]
+url    = "https://github.com/plougher/squashfs-tools/archive/{version}/squashfs-tools-{version}.tar.gz"
+sha256 = "547b7b7f4d2e44bf91b6fc554664850c69563701deab9fd9cd7e21f694c88ea6"
+
+[update]
+source = "github"
+repo   = "plougher/squashfs-tools"
