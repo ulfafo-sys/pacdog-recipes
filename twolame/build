@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --enable-sndfile
+make
+make DESTDIR="$PKGDIR" install
+rm -f "${PKGDIR:?}/usr/share/doc/twolame/COPYING"

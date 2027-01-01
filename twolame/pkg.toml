@@ -1,0 +1,16 @@
+name    = "twolame"
+version = "0.4.0"
+release = 1
+summary = "Encodes sound to MP2 (MPEG audio layer 2)"
+url     = "http://www.twolame.org/"
+license = ["LGPL2.1"]
+deps    = ["libsndfile"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/njh/twolame/releases/download/{version}/twolame-{version}.tar.gz"
+sha256 = "cc35424f6019a88c6f52570b63e1baf50f62963a3eac52a03a800bb070d7c87d"
+
+[update]
+source = "github"
+repo   = "njh/twolame"
