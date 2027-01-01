@@ -1,0 +1,5 @@
+#!/bin/bash
+go build -trimpath -ldflags="-s -w -X github.com/docker/compose/v5/internal.Version=$VERSION" -o compose ./cmd
+install -Dm755 compose "$PKGDIR/usr/lib/docker/cli-plugins/docker-compose"
+install -d "$PKGDIR/usr/bin"
+ln -s ../lib/docker/cli-plugins/docker-compose "$PKGDIR/usr/bin/docker-compose"

@@ -112,6 +112,7 @@ dnsmasq
 dnspython
 dnssec-anchors
 docker
+docker-compose
 dolphin
 dotconf
 doxygen

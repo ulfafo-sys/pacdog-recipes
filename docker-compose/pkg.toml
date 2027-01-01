@@ -1,0 +1,20 @@
+name     = "docker-compose"
+version  = "5.8.1"
+release  = 1
+summary  = "Runs applications made of several containers from one YAML file"
+url      = "https://www.docker.com/"
+license  = ["Apache-2.0"]
+deps     = ["docker"]
+makedeps = ["go"]
+modules  = "go.modules"
+
+[[source]]
+url    = "https://github.com/docker/compose/archive/v{version}.tar.gz"
+name   = "docker-compose-{version}.tar.gz"
+sha256 = "5ed75d95a0aface6495a2aefc0a46c1fb56d0889abdf0840dc02c372a2ae7430"
+
+[update]
+source = "github"
+repo   = "docker/compose"
+prefix = "v"
+ignore = ["rc"]
