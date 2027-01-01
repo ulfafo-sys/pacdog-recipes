@@ -1,0 +1,18 @@
+name     = "gflags"
+version  = "2.2.2"
+release  = 1
+summary  = "Command line flags for C++ programs"
+url      = "https://github.com/gflags/gflags"
+license  = ["BSD-3-Clause"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/schuhschuh/gflags/archive/v{version}.tar.gz"
+name   = "gflags-{version}.tar.gz"
+sha256 = "34af2f15cf7367513b352bdcd2493ab14ce43692d2dcd9dfc499492966c64dcf"
+
+[update]
+source = "github"
+repo   = "schuhschuh/gflags"
+prefix = "v"

@@ -83,6 +83,7 @@ gc
 gcr-4
 gd
 gdb
+gflags
 ghostscript
 gjs
 glew
