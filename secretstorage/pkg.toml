@@ -1,0 +1,16 @@
+name     = "secretstorage"
+version  = "3.5.0"
+release  = 1
+summary  = "Stores passwords in the desktop's Secret Service from Python"
+url      = "https://github.com/mitya57/secretstorage"
+license  = ["BSD-3-Clause"]
+deps     = ["cryptography", "jeepney", "python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/mitya57/secretstorage/archive/{version}/secretstorage-{version}.tar.gz"
+sha256 = "339369a461bf3ded42d6fd2144ffcd242e85a9e7763496336e649eba1b528f7e"
+
+[update]
+source  = "pypi"
+package = "SecretStorage"

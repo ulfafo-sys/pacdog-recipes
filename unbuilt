@@ -891,6 +891,7 @@ sdl2_image
 sdl3_ttf
 sdl_image
 seabios
+secretstorage
 semantic-version
 sentry_sdk
 serd
