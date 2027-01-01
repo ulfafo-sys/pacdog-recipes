@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --libexecdir=/usr/lib --disable-static \
+    --disable-gtk-doc --disable-tests --disable-bash-completion
+make
+make DESTDIR="$PKGDIR" install

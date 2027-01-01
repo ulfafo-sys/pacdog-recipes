@@ -36,6 +36,7 @@ cups
 cups-filters
 curl-impersonate
 cxx-rust-cssparser
+dbus-glib
 dbus-python
 ddcutil
 dotconf
