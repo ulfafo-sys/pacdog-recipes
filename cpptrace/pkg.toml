@@ -1,0 +1,17 @@
+name     = "cpptrace"
+version  = "1.0.4"
+release  = 1
+summary  = "C++ library that prints stack traces with file names and line numbers"
+url      = "https://github.com/jeremy-rifkin/cpptrace"
+license  = ["MIT"]
+deps     = ["libdwarf", "libunwind", "zstd"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/jeremy-rifkin/cpptrace/archive/v{version}/cpptrace-{version}.tar.gz"
+sha256 = "5c9f5b301e903714a4d01f1057b9543fa540f7bfcc5e3f8bd1748e652e24f9ea"
+
+[update]
+source = "github"
+repo   = "jeremy-rifkin/cpptrace"
+prefix = "v"
