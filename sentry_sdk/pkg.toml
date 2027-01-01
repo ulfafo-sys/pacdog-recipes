@@ -1,0 +1,17 @@
+name     = "sentry_sdk"
+version  = "3.1.0"
+release  = 1
+summary  = "Reports errors from Python programs to a Sentry server"
+url      = "https://sentry.io/for/python"
+license  = ["MIT"]
+deps     = ["certifi", "python", "urllib3"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/getsentry/sentry-python/archive/refs/tags/{version}.tar.gz"
+name   = "python-sentry_sdk-{version}.tar.gz"
+sha256 = "6d5d07031da921d2276f4d1d0cb24e6adacd0df0328b5f30b508372263621024"
+
+[update]
+source  = "pypi"
+package = "sentry-sdk"

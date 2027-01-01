@@ -892,6 +892,7 @@ sdl3_ttf
 sdl_image
 seabios
 semantic-version
+sentry_sdk
 serd
 setproctitle
 setuptools-rust
