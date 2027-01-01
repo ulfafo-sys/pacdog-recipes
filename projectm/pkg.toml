@@ -1,0 +1,19 @@
+name    = "projectm"
+version = "3.1.12"
+release = 1
+summary = "Music visualizer that draws moving pictures to the sound, with presets"
+url     = "https://github.com/projectM-visualizer/projectm"
+license = ["LGPL"]
+deps    = ["mesa", "sdl2-compat"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/projectM-visualizer/projectm/releases/download/v{version}/projectM-{version}.tar.gz"
+sha256 = "b6b99dde5c8f0822ae362606a0429628ee478f4ec943a156723841b742954707"
+
+[update]
+source = "github"
+repo   = "projectM-visualizer/projectm"
+prefix = "v"
+# Version 4 is a rewrite with another interface, which VLC cannot use.
+ignore = ["4.", "rc"]

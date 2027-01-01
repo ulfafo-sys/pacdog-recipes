@@ -1,0 +1,13 @@
+#!/bin/bash
+# The Qt programs (for PulseAudio and JACK) would need Qt 5, so they are left out.
+./configure --prefix=/usr --disable-static --enable-gles --enable-sdl --enable-threading \
+    --disable-qt --disable-pulseaudio --disable-jack --disable-llvm --disable-emscripten
+make
+# A plain "make install" would add the test programs.
+make DESTDIR="$PKGDIR" install-data-am
+make -C src DESTDIR="$PKGDIR" install-am
+for dir in libprojectM NativePresets projectM-sdl; do
+    make -C "src/$dir" DESTDIR="$PKGDIR" install
+done
+# The release carries macOS metadata files.
+find "${PKGDIR:?}" -name '._*' -delete
