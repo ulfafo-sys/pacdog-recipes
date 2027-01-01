@@ -1,0 +1,18 @@
+name     = "pytest"
+version  = "9.2.0"
+release  = 1
+summary  = "Framework for writing and running Python tests"
+url      = "https://docs.pytest.org"
+license  = ["MIT"]
+deps     = ["iniconfig", "packaging", "pluggy", "pygments", "python"]
+makedeps = ["setuptools", "setuptools-scm", "wheel"]
+
+[[source]]
+url    = "https://github.com/pytest-dev/pytest/archive/{version}/pytest-{version}.tar.gz"
+sha256 = "d7a01f29a595ce4c5d7adf40bd9121323e0dd2bb437fff43b15e587270d08311"
+
+[update]
+source = "github"
+repo   = "pytest-dev/pytest"
+prefix = "v"
+ignore = ["dev", "pre", "alpha", "beta", "rc"]

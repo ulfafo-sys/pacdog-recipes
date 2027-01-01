@@ -805,6 +805,7 @@ pyqt6-sip
 pyqt6-webengine
 pyserial
 pyside6
+pytest
 python-systemd
 python-xxhash
 pytz
