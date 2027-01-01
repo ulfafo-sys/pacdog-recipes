@@ -1,0 +1,8 @@
+#!/bin/bash
+# PDF details would need the Qt 6 library of poppler, which the poppler recipe leaves out.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib -D BUILD_PYTHON_BINDINGS=OFF \
+    -D CMAKE_DISABLE_FIND_PACKAGE_Poppler=ON -D CMAKE_DISABLE_FIND_PACKAGE_QMobipocket6=ON \
+    -D CMAKE_DISABLE_FIND_PACKAGE_libappimage=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

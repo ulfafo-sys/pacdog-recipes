@@ -1,0 +1,20 @@
+name     = "kfilemetadata"
+version  = "6.33.0"
+release  = 1
+summary  = "Reading titles, authors and other details from files, for KDE programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["attr", "ebook-tools", "exiv2", "ffmpeg", "karchive", "kcodecs", "kconfig", "kcoreaddons", "ki18n", "libxml2", "libzip", "qt6-base", "taglib"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kfilemetadata-{version}.tar.xz"
+sha256 = "39c4087d3f81be2864aa592a8a43309e1d0cc5c5795d0d4492ab89b9a35526b3"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kfilemetadata-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kfilemetadata"
+prefix = "v"
+ignore = ["rc", "beta"]
