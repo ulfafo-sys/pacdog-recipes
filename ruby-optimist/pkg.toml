@@ -1,0 +1,16 @@
+name     = "ruby-optimist"
+version  = "3.2.1"
+release  = 1
+summary  = "Reads the command line options of Ruby programs"
+url      = "https://github.com/ManageIQ/optimist"
+license  = ["MIT"]
+deps     = ["ruby"]
+
+[[source]]
+url    = "https://github.com/ManageIQ/optimist/archive/v{version}/ruby-optimist-{version}.tar.gz"
+sha256 = "26eee23dfaa878fc9af948f71436435c42cc44c9a45914e15284491c479b4fa6"
+
+[update]
+source = "github"
+repo   = "ManageIQ/optimist"
+prefix = "v"

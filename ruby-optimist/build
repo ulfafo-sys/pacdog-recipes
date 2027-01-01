@@ -1,0 +1,8 @@
+#!/bin/bash
+# The list of files comes from git. Only the library is needed.
+sed -i 's/git ls-files -z/find lib -type f -print0/' optimist.gemspec
+gem build optimist.gemspec
+gems=$(gem env gemdir)
+gem install --local --ignore-dependencies --no-document --no-user-install \
+    --install-dir "$PKGDIR$gems" --bindir "$PKGDIR/usr/bin" "optimist-$VERSION.gem"
+rm -rf "${PKGDIR:?}$gems"/{cache,build_info,doc}
