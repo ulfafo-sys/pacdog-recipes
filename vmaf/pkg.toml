@@ -1,0 +1,17 @@
+name     = "vmaf"
+version  = "3.2.1"
+release  = 1
+summary  = "Measures how good a compressed video looks compared to the original"
+url      = "https://github.com/Netflix/vmaf/"
+license  = ["BSD-2-Clause-Patent"]
+deps     = []
+makedeps = ["meson", "nasm", "ninja", "vim"]
+
+[[source]]
+url    = "https://github.com/Netflix/vmaf/archive/v{version}/vmaf-{version}.tar.gz"
+sha256 = "5df7386911bc15fd1ca783132528748d219768ae4fc5f8e0b61184f041648092"
+
+[update]
+source = "github"
+repo   = "Netflix/vmaf"
+prefix = "v"
