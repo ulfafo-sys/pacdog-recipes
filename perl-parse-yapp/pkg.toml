@@ -1,0 +1,16 @@
+name    = "perl-parse-yapp"
+version = "1.21"
+release = 1
+summary = "Generates parsers in Perl from yacc-like grammars"
+url     = "https://search.cpan.org/dist/Parse-Yapp"
+license = ["GPL-1.0-or-later OR Artistic-1.0-Perl"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/W/WB/WBRASWELL/Parse-Yapp-{version}.tar.gz"
+sha256 = "3810e998308fba2e0f4f26043035032b027ce51ce5c8a52a8b8e340ca65f13e5"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/Parse-Yapp"
+regex  = '"archive"\s*:\s*"Parse-Yapp-v?([\d.]+)\.t'

@@ -544,6 +544,7 @@ perl-lwp-mediatypes
 perl-mailtools
 perl-mime-base32
 perl-net-http
+perl-parse-yapp
 perl-term-readkey
 perl-timedate
 perl-try-tiny
