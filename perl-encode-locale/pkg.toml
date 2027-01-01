@@ -1,0 +1,16 @@
+name    = "perl-encode-locale"
+version = "1.05"
+release = 1
+summary = "Perl module that finds the character encoding of the locale"
+url     = "https://metacpan.org/release/Encode-Locale"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/G/GA/GAAS/Encode-Locale-{version}.tar.gz"
+sha256 = "176fa02771f542a4efb1dbc2a4c928e8f4391bf4078473bd6040d8f11adb0ec1"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/Encode-Locale"
+regex  = '"archive"\s*:\s*"Encode-Locale-v?([\d.]+)\.t'
