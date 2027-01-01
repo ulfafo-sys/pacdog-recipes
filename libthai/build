@@ -1,0 +1,7 @@
+#!/bin/bash
+# The archive has no VERSION file, and without it configure asks git.
+echo "$VERSION" > VERSION
+autoreconf -fi
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --disable-doxygen-doc
+make
+make DESTDIR="$PKGDIR" install

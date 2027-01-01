@@ -1,0 +1,17 @@
+name     = "libthai"
+version  = "0.1.30"
+release  = 1
+summary  = "Thai language support: word breaking, sorting and character handling"
+url      = "https://linux.thai.net/projects/libthai"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["libdatrie"]
+makedeps = ["autoconf", "autoconf-archive", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/tlwg/libthai/archive/v{version}/libthai-{version}.tar.gz"
+sha256 = "d7d16c155d2f7561ba9eb1b2d8d68647f4ea0d870b5d2a26a5d421c8ed561667"
+
+[update]
+source = "github"
+repo   = "tlwg/libthai"
+prefix = "v"
