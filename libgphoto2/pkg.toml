@@ -1,0 +1,17 @@
+name     = "libgphoto2"
+version  = "2.5.34"
+release  = 1
+summary  = "Talks to digital cameras to list, fetch and take pictures"
+url      = "http://www.gphoto.org/"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["curl", "gd", "libexif", "libjpeg-turbo", "libtiff", "libtool", "libusb", "libxml2"]
+makedeps = ["meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/gphoto/libgphoto2/archive/v{version}/libgphoto2-{version}.tar.gz"
+sha256 = "2b0faae99e3e1ceaefbf9e78b0e1fff45c4fde1abf1538ad4472a7055ca8e5c9"
+
+[update]
+source = "github"
+repo   = "gphoto/libgphoto2"
+prefix = "v"

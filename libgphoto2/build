@@ -1,0 +1,14 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D docs=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+rm "${PKGDIR:?}/usr/lib/udev/check-ptp-camera"
+rm -rf "${PKGDIR:?}/usr/share/doc"
+# The udev files are written by a program that is part of this build.
+export LD_LIBRARY_PATH="$PKGDIR/usr/lib" CAMLIBS="$PKGDIR/usr/lib/libgphoto2/$VERSION"
+test -d "$CAMLIBS"
+build/packaging/generic/print-camera-list hwdb |
+    install -Dm644 /dev/stdin "$PKGDIR/usr/lib/udev/hwdb.d/20-gphoto.hwdb"
+build/packaging/generic/print-camera-list udev-rules version 201 |
+    install -Dm644 /dev/stdin "$PKGDIR/usr/lib/udev/rules.d/40-gphoto.rules"
