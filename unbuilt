@@ -84,6 +84,7 @@ libimobiledevice-glue
 libmanette
 libmbim
 libmd
+libnet
 libpanel
 libpaper
 libpcap
