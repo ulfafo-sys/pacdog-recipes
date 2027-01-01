@@ -1,0 +1,19 @@
+name     = "libxres"
+version  = "1.2.3"
+release  = 1
+summary  = "Ask the X server which resources its clients use"
+url      = "https://xorg.freedesktop.org"
+license  = ["X11"]
+deps     = ["libx11", "libxext", "xorgproto"]
+makedeps = ["util-macros"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/releases/individual/lib/libXres-{version}.tar.xz"
+sha256 = "d2de8f5401d6c86a8992791654547eb8def585dfdc0c08cc16e24ef6aeeb69dc"
+sig    = "https://xorg.freedesktop.org/releases/individual/lib/libXres-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/lib/libXres"
+host   = "gitlab.freedesktop.org"
+prefix = "libXres-"
