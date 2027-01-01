@@ -750,6 +750,7 @@ xorg-server
 xprop
 xrandr
 xrdb
+xvidcore
 zeromq
 zimg
 zint

@@ -1,0 +1,17 @@
+name     = "xvidcore"
+version  = "1.3.7"
+release  = 1
+summary  = "Encodes and decodes MPEG-4 video in the Xvid format"
+url      = "https://www.xvid.com/"
+license  = ["GPL-2.0-or-later"]
+deps     = []
+makedeps = ["nasm"]
+
+[[source]]
+url    = "https://downloads.xvid.com/downloads/xvidcore-{version}.tar.gz"
+sha256 = "abbdcbd39555691dd1c9b4d08f0a031376a3b211652c0d8b3b8aa9be1303ce2d"
+
+[update]
+source = "regex"
+url    = "https://downloads.xvid.com/downloads/"
+regex  = 'xvidcore-([\d.]+).tar.gz'

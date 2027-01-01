@@ -1,0 +1,10 @@
+#!/bin/bash
+# The old code does not compile as the newer C that gcc assumes.
+export CFLAGS+=' -O2 -std=gnu17'
+cd build/generic
+autoreconf -fiv
+./configure --prefix=/usr
+make
+make DESTDIR="$PKGDIR" install
+rm "${PKGDIR:?}/usr/lib/libxvidcore.a"
+chmod 755 "$PKGDIR"/usr/lib/libxvidcore.so.*
