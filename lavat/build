@@ -1,0 +1,3 @@
+#!/bin/bash
+make
+install -Dm755 lavat -t "$PKGDIR/usr/bin"

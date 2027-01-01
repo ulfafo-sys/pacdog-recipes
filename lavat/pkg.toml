@@ -1,0 +1,18 @@
+name     = "lavat"
+version  = "3.0.0"
+release  = 1
+summary  = "Lava lamp in the terminal"
+url      = "https://github.com/AngelJumbo/lavat"
+license  = ["MIT"]
+deps     = []
+makedeps = []
+
+[[source]]
+url    = "https://github.com/AngelJumbo/lavat/archive/refs/tags/v{version}.tar.gz"
+name   = "lavat-{version}.tar.gz"
+sha256 = "c5364203a75395953560b173fae90c316b753a046acb8f557c9e684eec6d76ba"
+
+[update]
+source = "github"
+repo   = "AngelJumbo/lavat"
+prefix = "v"
