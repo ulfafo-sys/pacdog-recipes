@@ -26,4 +26,5 @@ qt6-shadertools
 qt6-svg
 qt6-wayland
 quickshell
+syntax-highlighting
 unixodbc

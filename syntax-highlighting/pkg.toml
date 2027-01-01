@@ -1,0 +1,19 @@
+name     = "syntax-highlighting"
+version  = "6.33.0"
+release  = 1
+summary  = "Colors for source code"
+url      = "https://invent.kde.org/frameworks/syntax-highlighting"
+license  = ["MIT"]
+deps     = ["qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "perl", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/syntax-highlighting-{version}.tar.xz"
+sha256 = "1bfcf28c6a6b9db5258dca807f0ba927cfc87701ca5df40c307196822ba6e4de"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/syntax-highlighting-{version}.tar.xz.sig"
+
+[update]
+source = "github"
+repo   = "KDE/syntax-highlighting"
+prefix = "v"
+ignore = ["-rc"]
