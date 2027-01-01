@@ -262,6 +262,7 @@ gtk4
 gtkmm-4.0
 gtksourceview4
 gtksourceview5
+gtksourceviewmm
 gts
 guile
 gum

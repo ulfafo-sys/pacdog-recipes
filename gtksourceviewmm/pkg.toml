@@ -1,0 +1,17 @@
+name     = "gtksourceviewmm"
+version  = "3.91.1"
+release  = 1
+summary  = "Lets C++ programs use the GtkSourceView text editor"
+url      = "https://gitlab.gnome.org/GNOME/gtksourceviewmm"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["atkmm", "cairomm", "glib2", "glibmm", "gtk3", "gtkmm3", "gtksourceview4", "libsigc++", "pangomm"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/gtksourceviewmm/{major_minor}/gtksourceviewmm-{version}.tar.xz"
+sha256 = "feaae794c0f97f583a25f297c6c2b80f5f20151fdc9a4012fddb911520131721"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/gtksourceviewmm"
