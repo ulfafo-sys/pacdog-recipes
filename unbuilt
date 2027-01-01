@@ -692,6 +692,7 @@ pybind11
 pycairo
 pycparser
 pygments
+pyproject-hooks
 pyproject-metadata
 pyqt-builder
 pyqt5
