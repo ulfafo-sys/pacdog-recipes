@@ -1,0 +1,20 @@
+name     = "kjobwidgets"
+version  = "6.33.0"
+release  = 1
+summary  = "Widgets that show the progress of long-running jobs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kcoreaddons", "knotifications", "kwidgetsaddons", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kjobwidgets-{version}.tar.xz"
+sha256 = "b53d1b10e6731f7f590442c12247cffea001d1f1b6941ca54d076b184e7eb49c"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kjobwidgets-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kjobwidgets"
+prefix = "v"
+ignore = ["rc", "beta"]
