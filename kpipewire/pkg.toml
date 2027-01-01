@@ -1,0 +1,20 @@
+name     = "kpipewire"
+version  = "6.8.4"
+release  = 1
+summary  = "Showing and recording PipeWire video streams in KDE programs"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["ffmpeg", "kcoreaddons", "ki18n", "libdrm", "libepoxy", "libva", "mesa", "pipewire", "qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/kpipewire-{version}.tar.xz"
+sha256 = "46ac2f7ddb4e2b4ea7580174cc52341b0702904a4e40edfc6e3aad5d859f52ce"
+sig    = "https://download.kde.org/stable/plasma/{version}/kpipewire-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/kpipewire"
+prefix = "v"
+ignore = ["rc", "beta", ".80", ".90", ".91"]
