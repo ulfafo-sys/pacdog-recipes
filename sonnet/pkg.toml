@@ -1,0 +1,20 @@
+name     = "sonnet"
+version  = "6.33.0"
+release  = 1
+summary  = "Spell checking for Qt and KDE programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["hunspell", "qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/sonnet-{version}.tar.xz"
+sha256 = "d854349eda3b4197406f6c3619ba5d2dc5140eb56bc3ff0b40ab957d6ec0f015"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/sonnet-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/sonnet"
+prefix = "v"
+ignore = ["rc", "beta"]
