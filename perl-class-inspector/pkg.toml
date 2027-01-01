@@ -1,0 +1,16 @@
+name    = "perl-class-inspector"
+version = "1.36"
+release = 1
+summary = "Find out about the methods, files and subclasses of Perl classes"
+url     = "https://metacpan.org/release/Class-Inspector"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/P/PL/PLICEASE/Class-Inspector-{version}.tar.gz"
+sha256 = "cc295d23a472687c24489d58226ead23b9fdc2588e522f0b5f0747741700694e"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/Class-Inspector"
+regex  = '"archive"\s*:\s*"Class-Inspector-v?([\d.]+)\.t'

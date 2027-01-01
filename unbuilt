@@ -487,6 +487,7 @@ pbzip2
 pcaudiolib
 pcsclite
 pdfio
+perl-class-inspector
 perl-dbd-mariadb
 perl-dbi
 perl-term-readkey
