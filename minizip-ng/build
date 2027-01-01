@@ -1,0 +1,9 @@
+#!/bin/bash
+# The suffix keeps every file apart from those of minizip.
+# PPMd would be fetched from the network, so it is off.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_SHARED_LIBS=ON -D MZ_LIB_SUFFIX=-ng -D MZ_COMPAT=ON -D MZ_FETCH_LIBS=OFF \
+    -D MZ_ZLIB=ON -D MZ_BZIP2=ON -D MZ_LZMA=ON -D MZ_ZSTD=ON -D MZ_PPMD=OFF \
+    -D MZ_OPENSSL=ON -D MZ_LIBBSD=OFF -D MZ_ICONV=ON -D CMAKE_DISABLE_FIND_PACKAGE_ZLIB-NG=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

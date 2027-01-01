@@ -1,0 +1,16 @@
+name     = "minizip-ng"
+version  = "4.2.2"
+release  = 1
+summary  = "Library to read and write ZIP archives, with AES and more compressors"
+url      = "https://github.com/zlib-ng/minizip-ng"
+license  = ["Zlib"]
+deps     = ["bzip2", "openssl", "xz", "zlib", "zstd"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/zlib-ng/minizip-ng/archive/{version}/minizip-ng-{version}.tar.gz"
+sha256 = "71af7b9799856d8b03619df3949e9c1be9703f8de0795af71399ba283cb27aac"
+
+[update]
+source = "github"
+repo   = "zlib-ng/minizip-ng"
