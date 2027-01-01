@@ -1,0 +1,9 @@
+#!/bin/bash
+# GitLab's archive lacks the file that tells configure the version.
+echo "$VERSION" > .dist-version
+autoreconf -vfi
+./configure --prefix=/usr --disable-static
+make
+make DESTDIR="$PKGDIR" install
+# man-pages has this one.
+rm -f "${PKGDIR:?}/usr/share/man/man3/explicit_bzero.3"

@@ -11,6 +11,7 @@ extra-cmake-modules
 gpgmepp
 kirigami
 krb5
+libbsd
 libcupsfilters
 libdaemon
 libmd

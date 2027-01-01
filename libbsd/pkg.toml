@@ -1,0 +1,17 @@
+name    = "libbsd"
+version = "0.12.2"
+release = 1
+summary = "Functions from BSD systems that glibc lacks, such as strtonum"
+url     = "https://libbsd.freedesktop.org"
+license = ["custom"]
+deps    = ["libmd"]
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/libbsd/libbsd/-/archive/{version}/libbsd-{version}.tar.gz"
+sha256 = "d788da8d5d73f3f2575559233bb004615547f989322d0517a89411d1e08b5f7a"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "libbsd/libbsd"
