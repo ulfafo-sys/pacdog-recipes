@@ -1,0 +1,10 @@
+#!/bin/bash
+./configure --prefix=/usr --sysconfdir=/etc --disable-static
+make
+# localepaper prints the paper size of the current locale. It isn't part of the release.
+cp "$RECIPEDIR/localepaper.c" src/
+(cd src && gcc $CFLAGS $LDFLAGS -I.. -Ilibgnu -o localepaper localepaper.c libgnu/.libs/libgnupaper.a)
+make DESTDIR="$PKGDIR" install
+install -Dm755 -t "$PKGDIR/usr/lib" src/localepaper
+install -dm755 "$PKGDIR/etc/libpaper.d"
+echo '# Simply write the paper name. See man 1 paper and "paper --no-size --all" for possible values' > "$PKGDIR/etc/papersize"
