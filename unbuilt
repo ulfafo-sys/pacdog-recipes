@@ -754,6 +754,7 @@ perl-timedate
 perl-try-tiny
 perl-uri
 perl-www-robotrules
+perl-xml-namespacesupport
 perl-xml-parser
 perl-xml-writer
 pexpect
