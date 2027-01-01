@@ -521,6 +521,7 @@ pcaudiolib
 pcre
 pcsclite
 pdfio
+perl-archive-zip
 perl-class-inspector
 perl-clone
 perl-dbd-mariadb

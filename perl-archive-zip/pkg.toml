@@ -1,0 +1,16 @@
+name    = "perl-archive-zip"
+version = "1.70"
+release = 1
+summary = "Perl module to read and write ZIP archives"
+url     = "https://search.cpan.org/dist/Archive-Zip/"
+license = ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://github.com/redhotpenguin/perl-Archive-Zip/archive/v{version}/perl-Archive-Zip-{version}.tar.gz"
+sha256 = "ed8bf6a11bf4288d822ffcc90a0cb4917f49e9b4c4c94cfdfd9da811887e1014"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/Archive-Zip"
+regex  = '"archive"\s*:\s*"Archive-Zip-v?([\d.]+)\.t'
