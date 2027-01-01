@@ -1,0 +1,17 @@
+name     = "pahole"
+version  = "1.32"
+release  = 1
+summary  = "Shows the layout of C structs and makes BTF type data from DWARF"
+url      = "https://git.kernel.org/pub/scm/devel/pahole/pahole.git"
+license  = ["GPL-2.0-only"]
+deps     = ["bash", "elfutils", "libbpf", "libelf", "zlib"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://git.kernel.org/pub/scm/devel/pahole/pahole.git/snapshot/pahole-v{version}.tar.gz"
+sha256 = "f3bc640dbbfae1e15e6433c5ed4abc27a907509491b87edca26ebf069d9a02eb"
+
+[update]
+source = "github"
+repo   = "acmel/dwarves"
+prefix = "v"

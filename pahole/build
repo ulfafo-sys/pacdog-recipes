@@ -1,0 +1,6 @@
+#!/bin/bash
+# Without Python the ostra-cg tracing script is left out; it needs matplotlib.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D LIBBPF_EMBEDDED=OFF -D LIB_INSTALL_DIR=lib -D CMAKE_DISABLE_FIND_PACKAGE_Python3=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
