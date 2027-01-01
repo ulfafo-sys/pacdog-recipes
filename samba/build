@@ -1,0 +1,36 @@
+#!/bin/bash
+# The Active Directory domain controller is left out: it needs more Python modules. File and
+# print server, domain member and client are all here.
+# To serve files, write /etc/samba/smb.conf, then: systemctl enable --now smb nmb
+modules=idmap_ad,idmap_rid,idmap_adex,idmap_hash,idmap_tdb2,pdb_tdbsam,pdb_ldap,pdb_ads,pdb_smbpasswd,pdb_wbc_sam,auth_unix,auth_wbc,auth_server,auth_netlogond,auth_script,vfs_io_uring
+# The QUIC libraries are always the ones in the sources, so the result doesn't depend on the system.
+./configure --enable-fhs --prefix=/usr --sysconfdir=/etc --sbindir=/usr/sbin --libdir=/usr/lib \
+    --libexecdir=/usr/lib/samba --localstatedir=/var --with-configdir=/etc/samba \
+    --with-lockdir=/var/cache/samba --with-sockets-dir=/run/samba --with-piddir=/run \
+    --without-ad-dc --with-ads --with-ldap --with-winbind --with-acl-support --with-pam \
+    --with-pammodulesdir=/usr/lib/security --with-systemd --systemd-install-services \
+    --with-kernel-keyring --with-libarchive --with-quotas --with-sendfile-support --with-utmp \
+    --with-automount --with-syslog --with-iconv --with-regedit --with-profiling-data \
+    --enable-cups --enable-iprint --disable-avahi --disable-glusterfs --disable-cephfs \
+    --disable-cephrgw --disable-spotlight --disable-wsp --without-fam --without-dmapi \
+    --without-gpgme --without-lttng --without-libunwind --without-systemd-userdb \
+    --without-prometheus-exporter --without-fake-kaserver --without-cluster-support --without-winexe \
+    --private-libraries='!ldb' \
+    --bundled-libraries='!tdb,!talloc,!pytalloc-util,!tevent,!popt,!pyldb-util,libquic,libngtcp2,libngtcp2_crypto_gnutls' \
+    --with-shared-modules="$modules" --disable-rpath-install
+make
+make DESTDIR="$PKGDIR" install
+
+[ -e "$PKGDIR"/usr/bin/smbtar ] || install -m755 source3/script/smbtar "$PKGDIR"/usr/bin/
+install -d "$PKGDIR"/usr/lib/cups/backend
+ln -sf /usr/bin/smbspool "$PKGDIR"/usr/lib/cups/backend/smb
+sed -i '/^EnvironmentFile/ s/sysconfig/conf.d/' "$PKGDIR"/usr/lib/systemd/system/*.service
+install -D -m644 packaging/systemd/samba.sysconfig "$PKGDIR"/etc/conf.d/samba
+install -D -m644 "$RECIPEDIR"/samba.tmpfiles "$PKGDIR"/usr/lib/tmpfiles.d/samba.conf
+install -D -m644 "$RECIPEDIR"/samba.logrotate "$PKGDIR"/etc/logrotate.d/samba
+install -D -m644 "$RECIPEDIR"/samba.pam "$PKGDIR"/etc/pam.d/samba
+install -d -m755 "$PKGDIR"/etc/samba
+install -d -m700 "$PKGDIR"/etc/samba/private
+install -d -m1777 "$PKGDIR"/var/spool/samba
+rm -rf "${PKGDIR:?}/run" "${PKGDIR:?}/var/run" "${PKGDIR:?}/etc/sysconfig"
+install -D -m644 examples/LDAP/samba.schema "$PKGDIR"/usr/share/doc/samba/examples/LDAP/samba.schema

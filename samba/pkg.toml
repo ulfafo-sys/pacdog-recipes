@@ -1,0 +1,19 @@
+name     = "samba"
+version  = "4.25.4"
+release  = 1
+summary  = "Windows file and printer sharing: SMB server, client and winbind"
+url      = "https://www.samba.org"
+license  = ["GPL-3.0-or-later"]
+deps     = ["acl", "bash", "cups", "dbus", "gnutls", "icu", "jansson", "keyutils", "libarchive", "libbsd", "libcap", "libnsl", "libtasn1", "libtirpc", "liburing", "linux-pam", "lmdb", "ncurses", "openldap", "perl", "popt", "python", "readline", "systemd", "talloc", "tdb", "tevent", "zlib"]
+makedeps = ["bison", "docbook", "flex", "libxslt", "perl-json", "perl-parse-yapp", "pkgconf", "rpcsvc-proto"]
+backup   = ["etc/conf.d/samba", "etc/logrotate.d/samba", "etc/pam.d/samba"]
+
+[[source]]
+url    = "https://download.samba.org/samba/ftp/stable/samba-{version}.tar.gz"
+sha256 = "1a9e4545100e412e5404879689e07be8d9ded2b9675745984dbe115ec3e61355"
+sig    = "https://download.samba.org/samba/ftp/stable/samba-{version}.tar.asc"
+
+[update]
+source = "regex"
+url    = "https://www.samba.org/ftp/samba/"
+regex  = 'samba-([\d.]+).tar'
