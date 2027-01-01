@@ -1,0 +1,16 @@
+name    = "opencore-amr"
+version = "0.1.6"
+release = 1
+summary = "AMR speech codec, used for phone recordings and 3GP files"
+url     = "https://sourceforge.net/projects/opencore-amr/"
+license = ["Apache-2.0"]
+deps    = []
+
+[[source]]
+url    = "https://downloads.sourceforge.net/sourceforge/opencore-amr/opencore-amr-{version}.tar.gz"
+sha256 = "483eb4061088e2b34b358e47540b5d495a96cd468e361050fae615b1809dc4a1"
+
+[update]
+source = "git"
+url    = "https://git.code.sf.net/p/opencore-amr/code"
+prefix = "v"
