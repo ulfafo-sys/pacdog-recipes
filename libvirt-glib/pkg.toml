@@ -1,0 +1,19 @@
+name     = "libvirt-glib"
+version  = "5.0.0"
+release  = 1
+summary  = "GLib bindings for libvirt"
+url      = "https://libvirt.org"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "libvirt", "libxml2"]
+makedeps = ["gobject-introspection", "meson", "vala"]
+
+[[source]]
+url    = "https://libvirt.org/sources/glib/libvirt-glib-{version}.tar.xz"
+sha256 = "9bfec346382416a3575d87299bc641b2a464aa519fd9b1287e318aa43a2f3b8b"
+sig    = "https://libvirt.org/sources/glib/libvirt-glib-{version}.tar.xz.asc"
+
+[update]
+source = "gitlab"
+host   = "gitlab.com"
+repo   = "libvirt/libvirt-glib"
+prefix = "v"

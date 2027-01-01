@@ -624,6 +624,7 @@ libvdpau
 libverto
 libvips
 libvirt
+libvirt-glib
 libvirt-python
 libvisio
 libvncserver
