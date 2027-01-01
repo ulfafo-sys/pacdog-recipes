@@ -600,6 +600,7 @@ libvdpau
 libverto
 libvips
 libvirt
+libvirt-python
 libvisio
 libvncserver
 libvpl

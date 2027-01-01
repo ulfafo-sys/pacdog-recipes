@@ -1,0 +1,17 @@
+name     = "libvirt-python"
+version  = "12.10.0"
+release  = 1
+summary  = "Python bindings for libvirt, to manage virtual machines"
+url      = "https://gitlab.com/libvirt/libvirt-python"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["libvirt", "python"]
+makedeps = ["pkgconf", "setuptools", "wheel"]
+
+[[source]]
+url    = "https://gitlab.com/libvirt/libvirt-python/-/archive/v{version}/libvirt-python-v{version}.tar.gz"
+sha256 = "6c9b72d7e3530387ecc4b630d49bfd568edb7e31a684702554bb2fbf991c441b"
+
+[update]
+source = "github"
+repo   = "libvirt/libvirt-python"
+prefix = "v"
