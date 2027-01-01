@@ -1,0 +1,20 @@
+name     = "kcodecs"
+version  = "6.33.0"
+release  = 1
+summary  = "Converts text between encodings such as base64 and character sets"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "gperf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kcodecs-{version}.tar.xz"
+sha256 = "76f0addfb5874986937ac56dced732e22b26d0e85217fa53c7d176999ba1d8a5"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kcodecs-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kcodecs"
+prefix = "v"
+ignore = ["rc", "beta"]
