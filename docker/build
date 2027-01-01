@@ -1,0 +1,46 @@
+#!/bin/bash
+# Nothing is turned on and nobody joins the group docker, which is as good as root.
+# To use it: systemctl enable --now docker.socket
+cli="$SRCDIR/cli-$VERSION"
+moby="$SRCDIR/moby-docker-v$VERSION"
+tini="$SRCDIR/tini-de40ad007797e0dcd8b7126f27bb87401d224240"
+export CGO_CPPFLAGS="${CPPFLAGS}"
+export CGO_CFLAGS="${CFLAGS}"
+export CGO_CXXFLAGS="${CXXFLAGS}"
+export CGO_LDFLAGS="${LDFLAGS}"
+unset LDFLAGS
+# The Go modules come with the sources.
+export GOFLAGS="-trimpath -mod=vendor"
+
+# The client keeps its module file under another name.
+cd "$cli"
+ln -s vendor.mod go.mod
+ln -s vendor.sum go.sum
+VERSION="$VERSION" GITCOMMIT="v$VERSION" GO_LINKMODE=dynamic TARGET=build scripts/build/binary
+scripts/docs/generate-man.sh
+
+# There is no git checkout to take the commit from.
+cd "$moby"
+VERSION="$VERSION" DOCKER_GITCOMMIT="docker-v$VERSION" DOCKER_BUILDTAGS="seccomp journald apparmor" \
+    hack/make.sh dynbinary
+
+cd "$tini"
+cmake -B build -D CMAKE_POLICY_VERSION_MINIMUM=3.5
+cmake --build build --target tini-static
+
+install -Dm755 build/tini-static "$PKGDIR/usr/bin/docker-init"
+install -Dm755 "$moby/bundles/dynbinary-daemon/dockerd" "$moby/bundles/dynbinary-daemon/docker-proxy" \
+    -t "$PKGDIR/usr/bin"
+install -Dm644 "$moby/contrib/init/systemd/docker.service" "$moby/contrib/init/systemd/docker.socket" \
+    -t "$PKGDIR/usr/lib/systemd/system"
+install -Dm644 "$RECIPEDIR/docker.sysusers" "$PKGDIR/usr/lib/sysusers.d/docker.conf"
+
+cd "$cli"
+install -Dm755 build/docker "$PKGDIR/usr/bin/docker"
+for shell in bash:bash-completion/completions/docker fish:fish/vendor_completions.d/docker.fish \
+    zsh:zsh/site-functions/_docker; do
+    build/docker completion "${shell%%:*}" |
+        install -Dm644 /dev/stdin "$PKGDIR/usr/share/${shell#*:}"
+done
+mkdir -p "$PKGDIR/usr/share/man"
+cp -r man/man[1-9] "$PKGDIR/usr/share/man"

@@ -1,0 +1,26 @@
+name     = "docker"
+version  = "29.10.2"
+release  = 1
+summary  = "Builds, ships and runs applications in containers"
+url      = "https://www.docker.com/"
+license  = ["Apache-2.0"]
+deps     = ["containerd", "iproute2", "iptables", "nftables", "runc", "systemd"]
+makedeps = ["cmake", "go", "go-md2man", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/docker/cli/archive/v{version}/cli-{version}.tar.gz"
+sha256 = "484b866122bdd9a6487cba611b1dc8cd0fa1f5103555ea6fcfd313f3350b486b"
+
+[[source]]
+url    = "https://github.com/moby/moby/archive/docker-v{version}/moby-docker-v{version}.tar.gz"
+sha256 = "caf374d29b3436b06a77c6878d305df061aab2c5fbac493f28ca4a5b257f5e5b"
+
+[[source]]
+url    = "https://github.com/krallin/tini/archive/de40ad007797e0dcd8b7126f27bb87401d224240/tini-de40ad007797e0dcd8b7126f27bb87401d224240.tar.gz"
+sha256 = "79daf78f1107b26c0252e979038215d86a937c2dee98232d28a88c61e3e4ff2a"
+
+[update]
+source = "github"
+repo   = "moby/moby"
+prefix = "docker-v"
+ignore = ["rc", "alpha", "beta"]

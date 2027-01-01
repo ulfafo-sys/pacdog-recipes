@@ -104,6 +104,7 @@ dmidecode
 dnsmasq
 dnspython
 dnssec-anchors
+docker
 dolphin
 dotconf
 doxygen
