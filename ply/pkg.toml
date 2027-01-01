@@ -1,0 +1,16 @@
+name     = "ply"
+version  = "3.11"
+release  = 1
+summary  = "Implementation of lex and yacc parsing tools"
+url      = "https://www.dabeaz.com/ply/"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/dabeaz/ply/archive/{version}/ply-{version}.tar.gz"
+sha256 = "928c5642612f4710b168d3c49c25f6ece2913a5e8d1c5e37fde5d6162fec3fd2"
+
+[update]
+source  = "pypi"
+package = "ply"
