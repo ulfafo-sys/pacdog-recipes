@@ -1,0 +1,16 @@
+name    = "perl-file-chdir"
+version = "0.1011"
+release = 1
+summary = "Change directory in Perl for the length of a block only"
+url     = "https://search.cpan.org/dist/File-chdir"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://www.cpan.org/authors/id/D/DA/DAGOLDEN/File-chdir-{version}.tar.gz"
+sha256 = "31ebf912df48d5d681def74b9880d78b1f3aca4351a0ed1fe3570b8e03af6c79"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/File-chdir"
+regex  = '"archive"\s*:\s*"File-chdir-v?([\d.]+)\.t'
