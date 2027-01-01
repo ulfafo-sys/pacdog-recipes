@@ -1,0 +1,16 @@
+name    = "libmd"
+version = "1.3.0"
+release = 1
+summary = "Message digests such as MD5 and SHA, as on BSD"
+url     = "https://www.hadrons.org/software/libmd/"
+license = ["BSD-3-Clause AND BSD-2-Clause AND ISC AND Beerware AND CC-PDM-1.0"]
+deps    = []
+
+[[source]]
+url    = "https://libbsd.freedesktop.org/releases/libmd-{version}.tar.xz"
+sha256 = "fc0f1eb6b6766470326f2c014693809190e67dba84274a6fbae9d4912d066706"
+sig    = "https://libbsd.freedesktop.org/releases/libmd-{version}.tar.xz.asc"
+
+[update]
+source = "git"
+url    = "https://git.hadrons.org/git/libmd.git"

@@ -13,6 +13,7 @@ kirigami
 krb5
 libcupsfilters
 libdaemon
+libmd
 libpaper
 libppd
 libproxy
