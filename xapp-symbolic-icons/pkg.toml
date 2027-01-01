@@ -1,0 +1,16 @@
+name     = "xapp-symbolic-icons"
+version  = "1.1.2"
+release  = 1
+summary  = "Symbolic icons for the X-Apps and other GTK programs"
+url      = "https://github.com/xapp-project/xapp-symbolic-icons"
+license  = ["LGPL-3.0-only"]
+deps     = ["hicolor-icon-theme"]
+makedeps = ["meson", "ninja"]
+
+[[source]]
+url    = "https://github.com/xapp-project/xapp-symbolic-icons/archive/{version}/xapp-symbolic-icons-{version}.tar.gz"
+sha256 = "3d7f3d1e4936619986070a3932a9c545fd5deadebea5d492b1aa720b7c4132c2"
+
+[update]
+source = "github"
+repo   = "xapp-project/xapp-symbolic-icons"
