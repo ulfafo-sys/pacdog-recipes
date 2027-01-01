@@ -1,0 +1,17 @@
+name     = "libe-book"
+version  = "0.1.5"
+release  = 1
+summary  = "Reads various older e-book formats"
+url      = "https://sourceforge.net/projects/libebook/"
+license  = ["MPL-2.0"]
+deps     = ["icu", "liblangtag", "librevenge", "libxml2", "zlib"]
+makedeps = ["boost", "gperf", "pkgconf"]
+
+[[source]]
+url    = "https://sourceforge.net/projects/libebook/files//libe-book-{version}/libe-book-{version}.tar.xz"
+sha256 = "ca91df988c43a6742f0f5bd5c70b293b54d570f5b9b7eca7fa0d3bc76308f6f8"
+
+[update]
+source = "git"
+url    = "https://git.code.sf.net/p/libebook/code"
+prefix = "libe-book-"
