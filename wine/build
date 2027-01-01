@@ -1,0 +1,19 @@
+#!/bin/bash
+# The Windows side is built with clang and lld, for both 64 and 32 bits. The 32-bit programs run through
+# wine's WoW64 mode, which needs no 32-bit Linux libraries.
+export CROSSCFLAGS="-O2 -pipe" CROSSCXXFLAGS="-O2 -pipe" CROSSLDFLAGS="-Wl,-O1"
+mkdir build
+cd build
+../configure --prefix=/usr --libdir=/usr/lib --disable-tests --enable-archs=x86_64,i386 \
+    --enable-build-id --with-mingw=clang --with-alsa --with-cups --with-dbus --with-ffmpeg \
+    --with-gnutls --with-gphoto --with-gstreamer --with-opengl --with-pcap --with-pcsclite --with-pulse \
+    --with-sane --with-sdl --with-udev --with-usb --with-v4l2 --with-vulkan --with-wayland \
+    --without-capi --without-coreaudio --without-gssapi --without-hwloc --without-krb5 \
+    --without-netapi --without-opencl --without-va
+make
+make DESTDIR="$PKGDIR" install
+install -Dm644 "$RECIPEDIR/30-win32-aliases.conf" -t "$PKGDIR/usr/share/fontconfig/conf.avail"
+mkdir -p "$PKGDIR/usr/share/fontconfig/conf.default"
+ln -s ../conf.avail/30-win32-aliases.conf "$PKGDIR/usr/share/fontconfig/conf.default/"
+install -Dm644 "$RECIPEDIR/wine-binfmt.conf" "$PKGDIR/usr/lib/binfmt.d/wine.conf"
+install -Dm644 ../dlls/wineandroid.drv/wine.svg "$PKGDIR/usr/share/icons/hicolor/scalable/apps/wine.svg"

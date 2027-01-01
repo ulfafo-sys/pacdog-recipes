@@ -1,0 +1,20 @@
+name     = "wine"
+version  = "11.23"
+release  = 1
+summary  = "Runs Windows programs, 32-bit ones too"
+url      = "https://www.winehq.org"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["alsa-lib", "dbus", "desktop-file-utils", "ffmpeg", "fontconfig", "freetype2", "gettext", "glib2", "gnutls", "gst-plugins-base", "gstreamer", "hicolor-icon-theme", "libgphoto2", "libpcap", "libpulse", "libunwind", "libusb", "libx11", "libxcomposite", "libxcursor", "libxext", "libxfixes", "libxi", "libxinerama", "libxkbcommon", "libxrandr", "libxrender", "libxxf86vm", "mesa", "ntsync-autoload", "pcsclite", "sane", "sdl2-compat", "systemd", "vulkan-loader", "wayland"]
+makedeps = ["bison", "cups", "flex", "lld", "llvm", "perl", "pkgconf", "unixodbc", "v4l-utils", "vulkan-headers", "wayland-protocols"]
+
+[[source]]
+url    = "https://gitlab.winehq.org/wine/wine/-/archive/wine-{version}/wine-wine-{version}.tar.gz"
+sha256 = "8e44c3759cf8eaf123f18b447c42afa198ffa674033408717f65f54e2ad177a6"
+
+[update]
+source       = "gitlab"
+host         = "gitlab.winehq.org"
+repo         = "wine/wine"
+from_pattern = "^wine-"
+to_pattern   = ""
+ignore       = ["-rc"]
