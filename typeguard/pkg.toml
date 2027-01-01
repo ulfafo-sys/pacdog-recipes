@@ -1,0 +1,19 @@
+name     = "typeguard"
+version  = "4.7.0"
+release  = 1
+summary  = "Checks Python type annotations while the program runs"
+url      = "https://github.com/agronholm/typeguard"
+license  = ["MIT"]
+deps     = ["python", "typing_extensions"]
+makedeps = ["setuptools-scm", "wheel"]
+
+[[source]]
+url    = "https://github.com/agronholm/typeguard/archive/refs/tags/v{version}.tar.gz"
+name   = "typeguard-{version}.tar.gz"
+sha256 = "5afa2d323138e107849eff52e6915f347ba19058e7bb22677feb1b48981435de"
+
+[update]
+source = "github"
+repo   = "agronholm/typeguard"
+prefix = "v"
+ignore = ["alpha", "beta", "rc"]

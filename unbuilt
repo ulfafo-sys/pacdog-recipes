@@ -961,6 +961,7 @@ tree-sitter-vimdoc
 tslib
 twolame
 txt2man
+typeguard
 typing-inspection
 typing_extensions
 uchardet
