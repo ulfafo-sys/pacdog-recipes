@@ -1,0 +1,21 @@
+# The indexer doesn't start on its own. The build file says how to turn it on.
+name     = "localsearch"
+version  = "3.12.0"
+release  = 1
+summary  = "Indexes files and their metadata for searching"
+url      = "https://gnome.pages.gitlab.gnome.org/localsearch/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["dbus", "dconf", "exempi", "ffmpeg", "gexiv2", "giflib", "glib2", "gst-plugins-base", "gstreamer", "gupnp-dlna", "icu", "libcue", "libgsf", "libgxps", "libjpeg-turbo", "libmediainfo", "libosinfo", "libpng", "libseccomp", "libtiff", "libwebp", "libxml2", "libzip", "poppler", "tinysparql", "totem-pl-parser", "upower"]
+makedeps = ["asciidoc", "gobject-introspection", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/localsearch/{major_minor}/localsearch-{version}.tar.xz"
+sha256 = "4bf45440ce7a899f2eca4d20343d31fc620fa2a3fe53bb929de244305330e930"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/localsearch"
+ignore = ["alpha", "beta", "rc"]
+from_pattern = '\.([a-z])'
+to_pattern = '\1'

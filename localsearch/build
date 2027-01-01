@@ -1,0 +1,19 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D man=true -D functional_tests=false -D sandbox_tests=false -D landlock=enabled \
+    -D battery_detection=upower -D charset_detection=icu
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# Only used by the tests.
+rm -r "${PKGDIR:?}/usr/lib/localsearch-3.0/trackertestutils"
+
+# The indexer stays off: the files that would start it are set aside. To turn it on for yourself,
+# copy them and log in again:
+#   cp /usr/share/localsearch-3.0/autostart/*.service ~/.local/share/dbus-1/services/
+#   cp /usr/share/localsearch-3.0/autostart/localsearch-3.desktop ~/.config/autostart/
+# The second one is only needed without D-Bus activation, such as for an index kept up to date from
+# the start of a GNOME, KDE or Xfce session without systemd user services.
+off=$PKGDIR/usr/share/localsearch-3.0/autostart
+mkdir -p "$off"
+mv "$PKGDIR"/usr/share/dbus-1/services/org.freedesktop.{LocalSearch3,Tracker3.Miner.Files}.service "$off"
+mv "$PKGDIR/etc/xdg/autostart/localsearch-3.desktop" "$off"
