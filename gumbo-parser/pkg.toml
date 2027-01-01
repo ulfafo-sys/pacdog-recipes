@@ -1,0 +1,18 @@
+name    = "gumbo-parser"
+version = "0.14.1"
+release = 1
+summary = "HTML5 parsing library in pure C99"
+url     = "https://codeberg.org/gumbo-parser/gumbo-parser"
+license = ["Apache-2.0"]
+deps    = []
+makedeps = ["meson", "ninja"]
+
+[[source]]
+url    = "https://codeberg.org/gumbo-parser/gumbo-parser/archive/{version}.tar.gz"
+name   = "gumbo-parser-{version}.tar.gz"
+sha256 = "ba5d13b9b508ec693613b3b61518163aced38f8e885f7e28dc047348a4e61365"
+
+[update]
+source = "git"
+url    = "https://codeberg.org/gumbo-parser/gumbo-parser.git"
+prefix = "v"

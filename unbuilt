@@ -33,6 +33,7 @@ graphene
 graphite
 gtk4
 gtksourceview4
+gumbo-parser
 help2man
 hidapi
 hunspell
