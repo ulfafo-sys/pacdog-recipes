@@ -1,0 +1,19 @@
+name     = "xf86-input-libinput"
+version  = "1.5.0"
+release  = 1
+summary  = "X server driver for mice, keyboards and touchpads, using libinput"
+url      = "http://xorg.freedesktop.org/"
+license  = ["MIT"]
+deps     = ["libinput", "xorg-server"]
+makedeps = ["pkgconf", "xorgproto"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/releases/individual/driver/xf86-input-libinput-{version}.tar.xz"
+sha256 = "2524c35f196554ea11aef3bba1cf324759454e1d49f98ac026ace2f6003580e6"
+sig    = "https://xorg.freedesktop.org/releases/individual/driver/xf86-input-libinput-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/driver/xf86-input-libinput"
+host   = "gitlab.freedesktop.org"
+prefix = "xf86-input-libinput-"
