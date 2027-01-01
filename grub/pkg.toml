@@ -1,17 +1,23 @@
 name     = "grub"
 version  = "2.16"
-release  = 1
+release  = 2
 summary  = "Boot loader"
 url      = "https://www.gnu.org/software/grub/"
 license  = ["GPL-3.0-or-later"]
 deps     = ["gettext", "xz"]
-makedeps = ["bison", "flex", "python", "texinfo"]
+makedeps = ["bison", "flex", "freetype2", "pkgconf", "python", "texinfo"]
 backup   = ["etc/grub.d/40_custom"]
 
 [[source]]
 url    = "https://gitlab.freedesktop.org/api/v4/projects/26558/packages/generic/source-assets/grub-{version}/grub-{version}.tar.xz"
 sig    = "https://gitlab.freedesktop.org/api/v4/projects/26558/packages/generic/source-assets/grub-{version}/grub-{version}.tar.xz.sig"
 sha256 = "f0db0104927df0b9a48bc41b735c702936190d17eb2d73d3018fa77474a0cabe"
+
+# For the graphical menu, and for grub-mkrescue.
+[[source]]
+url    = "https://ftpmirror.gnu.org/unifont/unifont-18.0.02/unifont-18.0.02.bdf.gz"
+sha256 = "3d73068bacf35522cd5f6d13bdc7491f933e320a7c04662162b61b05700085aa"
+extract = false
 
 [update]
 source = "gitlab"

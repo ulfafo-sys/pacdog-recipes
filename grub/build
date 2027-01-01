@@ -1,10 +1,13 @@
 #!/bin/bash
 unset {C,CPP,CXX,LD}FLAGS
+# configure looks for the font here.
+gzip -dc ../unifont-*.bdf.gz > unifont.bdf
 
 # configure uses every library it can find, so turn off the ones that aren't dependencies.
 build() {
     ./configure --prefix=/usr --sysconfdir=/etc --disable-efiemu --disable-werror \
-        --disable-device-mapper --disable-grub-mkfont --disable-grub-mount --disable-grub-protect --disable-libzfs "$@"
+        --disable-device-mapper --disable-grub-mkfont --disable-grub-mount \
+        --disable-grub-protect --disable-grub-themes --disable-libzfs "$@"
     make
     make DESTDIR="$PKGDIR" install
 }
