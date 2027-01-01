@@ -1,0 +1,16 @@
+name     = "libmicrodns"
+version  = "0.2.0"
+release  = 1
+summary  = "Finds and announces services on the local network with mDNS"
+url      = "https://github.com/videolabs/libmicrodns"
+license  = ["LGPL-2.1-or-later"]
+deps     = []
+makedeps = ["meson"]
+
+[[source]]
+url    = "https://github.com/videolabs/libmicrodns/archive/{version}/libmicrodns-{version}.tar.gz"
+sha256 = "9864a088ffef4d4255d5abf63c6f603d1dc343dfec2809ff0c3f1624045b80fa"
+
+[update]
+source = "github"
+repo   = "videolabs/libmicrodns"
