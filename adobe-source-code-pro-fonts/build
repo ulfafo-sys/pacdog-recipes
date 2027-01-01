@@ -1,0 +1,2 @@
+#!/bin/bash
+install -Dm644 OTF/*.otf VF/*.otf -t "$PKGDIR/usr/share/fonts/adobe-source-code-pro"
