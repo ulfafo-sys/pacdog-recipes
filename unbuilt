@@ -47,5 +47,6 @@ quickshell
 syntax-highlighting
 talloc
 tdb
+tevent
 tslib
 unixodbc

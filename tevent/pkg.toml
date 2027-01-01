@@ -1,0 +1,18 @@
+name     = "tevent"
+version  = "0.17.4"
+release  = 1
+summary  = "Event loop built on the talloc memory allocator"
+url      = "https://tevent.samba.org/"
+license  = ["GPL-3.0-or-later"]
+deps     = ["libbsd", "libxcrypt", "python", "talloc"]
+makedeps = ["cmocka"]
+
+[[source]]
+url    = "https://samba.org/ftp/tevent/tevent-{version}.tar.gz"
+sha256 = "ffe5eff04c26fba4f710942635a4e520f9000c96cf1ad0c7cab16a516d93c852"
+sig    = "https://samba.org/ftp/tevent/tevent-{version}.tar.asc"
+
+[update]
+source = "regex"
+url    = "https://www.samba.org/ftp/tevent/"
+regex  = 'tevent-([\d.]+).tar'

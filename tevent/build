@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr --bundled-libraries=NONE --builtin-libraries=replace
+make
+make DESTDIR="$PKGDIR" install
