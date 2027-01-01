@@ -1,0 +1,18 @@
+name     = "rpds-py"
+version  = "2026.12.2"
+release  = 1
+summary  = "Persistent data structures for Python, written in Rust"
+url      = "https://github.com/crate-py/rpds"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["maturin", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/crate-py/rpds/archive/v{version}/rpds-{version}.tar.gz"
+sha256 = "5e8fe02a39391430050295f450cfadf6bfe0c660f23b618a52612cc47a50d141"
+
+[update]
+source = "github"
+repo   = "crate-py/rpds"
+prefix = "v"

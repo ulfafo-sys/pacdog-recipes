@@ -806,6 +806,7 @@ rocm-core
 rocm-llvm
 rocprofiler-register
 rpcbind
+rpds-py
 rtmpdump
 rubberband
 ruby-kramdown
