@@ -1,0 +1,17 @@
+name    = "ffcall"
+version = "2.5"
+release = 1
+summary = "Calls C functions and makes callbacks at run time, for interpreters"
+url     = "https://www.gnu.org/software/libffcall/"
+license = ["GPL-2.0-or-later"]
+deps    = []
+
+[[source]]
+url    = "https://ftp.gnu.org/gnu/libffcall/libffcall-{version}.tar.gz"
+sha256 = "7f422096b40498b1389093955825f141bb67ed6014249d884009463dc7846879"
+sig    = "https://ftp.gnu.org/gnu/libffcall/libffcall-{version}.tar.gz.sig"
+
+[update]
+source = "regex"
+url    = "https://ftp.gnu.org/gnu/libffcall/"
+regex  = 'libffcall-(\d+\.\d+)\.tar\.gz'

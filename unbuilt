@@ -97,6 +97,7 @@ extra-cmake-modules
 faac
 faad2
 fast_float
+ffcall
 filelock
 fluidsynth
 foliate
