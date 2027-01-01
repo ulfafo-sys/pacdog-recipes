@@ -1,0 +1,13 @@
+#!/bin/bash
+autoreconf -fi
+./configure --prefix=/usr --disable-static
+make
+make DESTDIR="$PKGDIR" install
+for lang in AG AU BS BW BZ CA DK GB GH HK IE IN JM NA NZ PH SG TT ZA ZW; do
+    ln -s hyph_en_US.dic "$PKGDIR/usr/share/hyphen/hyph_en_$lang.dic"
+done
+# Some programs look for the patterns next to the spelling dictionaries.
+mkdir -p "$PKGDIR/usr/share/myspell/dicts"
+for file in "$PKGDIR"/usr/share/hyphen/*; do
+    ln -s "../../hyphen/${file##*/}" "$PKGDIR/usr/share/myspell/dicts/"
+done

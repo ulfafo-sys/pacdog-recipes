@@ -1,0 +1,18 @@
+name    = "hyphen"
+version = "2.8.10"
+release = 1
+summary = "Library for hyphenating words, with American English patterns"
+url     = "https://github.com/hunspell/hyphen"
+license = ["GPL-2.0-only OR LGPL-2.1-or-later OR MPL-1.1"]
+deps    = ["perl"]
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://github.com/hunspell/hyphen/archive/refs/tags/v{version}.tar.gz"
+name   = "hyphen-{version}.tar.gz"
+sha256 = "a2333b255c1632cb89c9a369bcca9e07a3f26919e9fe31b2eab2dd9acb41f69d"
+
+[update]
+source = "github"
+repo   = "hunspell/hyphen"
+prefix = "v"
