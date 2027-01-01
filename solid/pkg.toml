@@ -1,0 +1,20 @@
+name     = "solid"
+version  = "6.33.0"
+release  = 1
+summary  = "Finding and watching hardware such as drives and batteries"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["libimobiledevice", "libplist", "media-player-info", "qt6-base", "systemd", "udisks2", "upower", "util-linux"]
+makedeps = ["bison", "cmake", "extra-cmake-modules", "flex", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/solid-{version}.tar.xz"
+sha256 = "01c936b4d9e1282431cce631d78fd2d27386f5cece2e1141d45fb925d23a659c"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/solid-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/solid"
+prefix = "v"
+ignore = ["rc", "beta"]
