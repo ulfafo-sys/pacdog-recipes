@@ -1,0 +1,9 @@
+#!/bin/bash
+# Makes the bundled copy of cJSON private to the library.
+patch -Np1 -i "$SRCDIR/020-librist-use-trimmed-and-hardneded-private-cjson.patch"
+export CFLAGS+=' -isystem /usr/include/mbedtls3'
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    --cmake-prefix-path=/usr/lib/mbedtls3/cmake \
+    -D test=false -D builtin_cjson=true -D builtin_lz4=false -D builtin_mbedtls=false -D fallback_builtin=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
