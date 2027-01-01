@@ -1,0 +1,5 @@
+#!/bin/bash
+./autogen
+./configure --prefix=/usr --mandir=/usr/share/man --disable-static
+make
+make DESTDIR="$PKGDIR" install

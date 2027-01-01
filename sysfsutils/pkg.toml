@@ -1,0 +1,17 @@
+name    = "sysfsutils"
+version = "2.1.1"
+release = 1
+summary = "Library and the systool program for reading devices from sysfs"
+url     = "http://linux-diag.sourceforge.net/Sysfsutils.html"
+license = ["GPL-2.0-only", "LGPL-2.0-only"]
+deps    = []
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://github.com/linux-ras/sysfsutils/archive/v{version}/sysfsutils-{version}.tar.gz"
+sha256 = "f7f669d27c997d3eb3f3e014b4c0aa1aa4d07ce4d6f9e41fa835240f2bf38810"
+
+[update]
+source = "github"
+repo   = "linux-ras/sysfsutils"
+prefix = "v"
