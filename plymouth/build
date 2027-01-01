@@ -1,0 +1,17 @@
+#!/bin/bash
+# To turn the splash screen on, add "quiet splash" to the kernel command line. Without an initramfs that
+# holds plymouth, it only appears once the root file system is mounted.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# bgrt shows the firmware's logo.
+sed -i 's/^Theme=spinner$/Theme=bgrt/' src/plymouthd.defaults
+sed -i 's/Cantarell/Adwaita Sans/
+        /TitleFont=Adwaita/a MonospaceFont=Adwaita Mono 12' scripts/keymap-render.py themes/*/*.plymouth.desktop
+
+# gtk is only the X11 window for testing themes.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D gtk=disabled -D upstart-monitoring=false -D release-file=/etc/os-release
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+rm -rf "${PKGDIR:?}/run"

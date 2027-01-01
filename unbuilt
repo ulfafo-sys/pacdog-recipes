@@ -269,6 +269,7 @@ plasma-browser-integration
 plasma-integration
 plasma-wayland-protocols
 plasma-workspace
+plymouth
 polkit-qt
 poppler
 postgresql

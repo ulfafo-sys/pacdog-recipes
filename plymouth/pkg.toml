@@ -1,0 +1,18 @@
+name     = "plymouth"
+version  = "26.134.222"
+release  = 1
+summary  = "Graphical boot splash screen"
+url      = "https://www.freedesktop.org/wiki/Software/Plymouth/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["adwaita-fonts", "bash", "cairo", "fontconfig", "freetype2", "glib2", "libdrm", "libevdev", "libpng", "libxkbcommon", "pango", "systemd", "xkeyboard-config"]
+makedeps = ["docbook", "gettext", "libxslt", "meson", "pkgconf"]
+backup   = ["etc/logrotate.d/bootlog", "etc/plymouth/plymouthd.conf"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/plymouth/plymouth/-/archive/{version}/plymouth-{version}.tar.gz"
+sha256 = "043f21b27c50ed70d0638a318460e747e5a12cc2af1bce960858b7a63b981ecc"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "plymouth/plymouth"
