@@ -1,0 +1,18 @@
+name     = "xsettingsd"
+version  = "1.0.4"
+release  = 1
+summary  = "Passes theme, font and other settings to X11 programs"
+url      = "https://codeberg.org/derat/xsettingsd"
+license  = ["BSD-3-Clause"]
+deps     = ["libx11", "libxfixes"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://codeberg.org/derat/xsettingsd/archive/v{version}.tar.gz"
+name   = "xsettingsd-{version}.tar.gz"
+sha256 = "3a36ce39bfadb3804c76b986c0654d211bb70ba85f900742dd3bb3403d17175f"
+
+[update]
+source = "git"
+url    = "https://codeberg.org/derat/xsettingsd.git"
+prefix = "v"

@@ -971,6 +971,7 @@ xprop
 xrandr
 xrdb
 xset
+xsettingsd
 xvidcore
 yaml-cpp
 yelp-tools
