@@ -1,0 +1,6 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D release=true -D docs=false -D tests=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+rm "${PKGDIR:?}/usr/lib/libproxy.a"

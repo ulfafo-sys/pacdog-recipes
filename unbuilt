@@ -10,6 +10,7 @@ gpgmepp
 kirigami
 krb5
 libdaemon
+libproxy
 libsasl
 libsodium
 libverto
