@@ -1,0 +1,17 @@
+#!/bin/bash
+# Anthropic only ships a finished program. The package's install scripts, which would add
+# Anthropic's apt repository, aren't unpacked.
+bsdtar -xOf "$SRCDIR/claude-desktop_${VERSION}_amd64.deb" 'data.tar.*' | bsdtar -xf - -C "$PKGDIR"
+rm -r "${PKGDIR:?}/usr/share/lintian" "${PKGDIR:?}/usr/share/doc"
+# Electron's sandbox uses user namespaces and doesn't need the setuid helper.
+rm "${PKGDIR:?}/usr/lib/claude-desktop/chrome-sandbox" "${PKGDIR:?}/usr/lib/claude-desktop/LICENSES.chromium.html"
+# The start script picks Wayland when there is a Wayland session.
+rm "${PKGDIR:?}/usr/bin/claude-desktop"
+install -Dm755 "$RECIPEDIR/claude-desktop.sh" "$PKGDIR/usr/bin/claude-desktop"
+install -Dm644 "$PKGDIR/usr/lib/claude-desktop/resources/linux-mime/com.anthropic.Claude.xml" \
+    -t "$PKGDIR/usr/share/mime/packages"
+# The app looks for virtiofsd and the firmware where Debian has them.
+ln -s ../lib/virtiofsd "$PKGDIR/usr/bin/virtiofsd"
+mkdir -p "$PKGDIR/usr/share/edk2"
+ln -s x64/OVMF_CODE.4m.fd "$PKGDIR/usr/share/edk2/OVMF_CODE_4M.fd"
+ln -s x64/OVMF_VARS.4m.fd "$PKGDIR/usr/share/edk2/OVMF_VARS_4M.fd"

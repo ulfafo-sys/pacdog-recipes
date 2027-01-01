@@ -1,0 +1,20 @@
+name    = "claude-desktop"
+version = "20.12914.0"
+release = 1
+summary = "Anthropic's desktop app for Claude, with chat, Cowork and Claude Code"
+url     = "https://claude.com/download"
+license = ["LicenseRef-Proprietary"]
+# qemu, edk2 and virtiofsd run the virtual machine that Cowork works in.
+deps    = ["alsa-lib", "at-spi2-core", "bash", "bubblewrap", "cairo", "cups", "dbus", "edk2", "expat", "glib2", "gtk3", "hicolor-icon-theme", "libcap-ng", "libdrm", "libnotify", "libseccomp", "libsecret", "libx11", "libxcb", "libxcomposite", "libxdamage", "libxext", "libxfixes", "libxkbcommon", "libxrandr", "libxtst", "mesa", "nspr", "nss", "pango", "pipewire", "qemu", "socat", "systemd", "util-linux", "virtiofsd", "xdg-desktop-portal", "xdg-utils"]
+makedeps = ["libarchive"]
+strip   = false
+
+[[source]]
+url    = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_{version}_amd64.deb"
+sha256 = "eba23f1f2c15e93b358158a7f6a74507b865f77c7aabdd56d8d7aecab01f06ba"
+extract = false
+
+[update]
+source = "regex"
+url    = "https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-amd64/Packages"
+regex  = "claude-desktop_([0-9.]+)_amd64\\.deb"
