@@ -1,0 +1,17 @@
+name     = "spandsp"
+version  = "3.1.2"
+release  = 1
+summary  = "Signal processing for telephony: modems, fax and tones"
+url      = "https://github.com/freeswitch/spandsp"
+license  = ["LGPL-2.1-only"]
+deps     = ["libjpeg-turbo", "libtiff"]
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://github.com/freeswitch/spandsp/archive/v{version}/spandsp-{version}.tar.gz"
+sha256 = "644668f459dde4ac5de8e8652fc557b7a50a256fdb7993fa689e9ed8ae64d49e"
+
+[update]
+source = "github"
+repo   = "freeswitch/spandsp"
+prefix = "v"
