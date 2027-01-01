@@ -1,0 +1,16 @@
+name    = "ruby-manpages"
+version = "0.6.1"
+release = 1
+summary = "Lets man find the manual pages that Ruby gems bring with them"
+url     = "https://github.com/bitboxer/manpages"
+license = ["MIT"]
+deps    = ["ruby"]
+
+[[source]]
+url    = "https://github.com/bitboxer/manpages/archive/{version}.tar.gz"
+name   = "ruby-manpages-{version}.tar.gz"
+sha256 = "c25fa337fd162c6442a42073d4aaf9468c2df49d7bfb953bd887790ca3872ced"
+
+[update]
+source = "github"
+repo   = "bitboxer/manpages"
