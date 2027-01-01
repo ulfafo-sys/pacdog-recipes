@@ -1,0 +1,16 @@
+name    = "ruby-net-pop"
+version = "0.1.2"
+release = 1
+summary = "POP3 client library for Ruby"
+url     = "https://github.com/ruby/net-pop"
+license = ["Ruby OR BSD-2-Clause"]
+deps    = ["ruby"]
+
+[[source]]
+url    = "https://github.com/ruby/net-pop/archive/v{version}/ruby-net-pop-{version}.tar.gz"
+sha256 = "f7aae9a69edac9989a5ded2d9d4546ee4c0b74c4ae0e682c54108d6412037680"
+
+[update]
+source = "github"
+repo   = "ruby/net-pop"
+prefix = "v"
