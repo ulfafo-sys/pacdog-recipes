@@ -1,0 +1,16 @@
+name     = "lazy-importer"
+version  = "0.1.0"
+release  = 1
+summary  = "Put off Python imports until they are first used"
+url      = "https://github.com/pganssle/lazy_importer"
+license  = ["Apache-2.0"]
+deps     = ["python"]
+makedeps = ["flit-core"]
+
+[[source]]
+url    = "https://github.com/pganssle/lazy_importer/archive/v{version}/lazy_importer-{version}.tar.gz"
+sha256 = "609a56a54bd9f1f6bd40ea0c7fa2b8f24ce04362c8a0038e3e2b99f69c256790"
+
+[update]
+source  = "pypi"
+package = "lazy-importer"
