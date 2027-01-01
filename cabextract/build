@@ -1,0 +1,7 @@
+#!/bin/bash
+# The sources are those of libmspack, which cabextract is a part of.
+cd cabextract
+autoreconf -fi
+./configure --prefix=/usr --sysconfdir=/etc --without-external-libmspack
+make
+make DESTDIR="$PKGDIR" install
