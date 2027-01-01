@@ -1,0 +1,18 @@
+name     = "qt6-webengine"
+version  = "6.140.1"
+release  = 1
+summary  = "Web browser engine for Qt programs, based on Chromium, with a PDF viewer"
+url      = "https://www.qt.io"
+license  = ["GPL-3.0-only", "LGPL-3.0-only", "LicenseRef-Qt-Commercial", "Qt-GPL-exception-1.0"]
+deps     = ["alsa-lib", "dbus", "dejavu-fonts", "expat", "ffmpeg", "fontconfig", "freetype2", "glib2", "harfbuzz", "icu", "lcms2", "libdrm", "libjpeg-turbo", "libpng", "libtiff", "libwebp", "libx11", "libxcb", "libxcomposite", "libxdamage", "libxext", "libxfixes", "libxi", "libxkbcommon", "libxkbfile", "libxml2", "libxrandr", "libxshmfence", "libxslt", "libxtst", "mesa", "nspr", "nss", "openh264", "openjpeg2", "opus", "qt6-base", "qt6-declarative", "qt6-positioning", "qt6-webchannel", "re2", "snappy", "systemd", "zlib"]
+makedeps = ["bison", "cmake", "flex", "gperf", "html5lib", "jsoncpp", "libepoxy", "libpulse", "libva", "libxcursor", "ninja", "nodejs", "perl", "pipewire", "pkgconf", "python", "qt6-tools", "xorgproto"]
+
+[[source]]
+url    = "https://download.qt.io/official_releases/qtwebengine/{major_minor}/{version}/src/qtwebengine-everywhere-src-{version}.tar.xz"
+sha256 = "41178e50c07c5c2d33e6852b7eca50a45124a492872fc0cad6ad056cb4e6f9d3"
+
+[update]
+source = "git"
+url    = "https://code.qt.io/qt/qtwebengine"
+prefix = "v"
+ignore = ["alpha", "beta", "rc"]
