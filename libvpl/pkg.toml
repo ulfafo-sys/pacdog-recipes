@@ -1,0 +1,18 @@
+name     = "libvpl"
+version  = "2.18.0"
+release  = 1
+summary  = "Runs video encoding and decoding on Intel graphics hardware"
+url      = "https://intel.github.io/libvpl/"
+license  = ["MIT"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/intel/libvpl/archive/v{version}/libvpl-{version}.tar.gz"
+sha256 = "94c7cec85c81564f5d3c2f0226dfd74c72cdcc35ab881a4b143d27ec6c2028be"
+
+[update]
+source = "github"
+repo   = "intel/libvpl"
+prefix = "v"
+ignore = ["v202"]
