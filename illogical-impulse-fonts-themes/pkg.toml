@@ -1,0 +1,9 @@
+# Installs nothing itself. It has no [update], because its version comes from the dotfiles.
+# Space Grotesk, Readex Pro and Rubik are in google-fonts.
+name    = "illogical-impulse-fonts-themes"
+version = "1.0"
+release = 6
+summary = "Fonts and themes for the illogical-impulse dotfiles"
+url     = "https://github.com/end-4/dots-hyprland"
+license = ["GPL-3.0-only"]
+deps    = ["adw-gtk3", "breeze", "breeze-plus", "darkly", "eza", "fish", "fontconfig", "google-fonts", "jetbrains-mono-nerd", "kitty", "material-symbols", "matugen", "starship", "ttf-twemoji"]
