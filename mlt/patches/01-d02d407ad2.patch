@@ -1,0 +1,27 @@
+From d02d407ad287b3943194ad6fbad791d69f3befd1 Mon Sep 17 00:00:00 2001
+From: Antonio Rojas <arojas@archlinux.org>
+Date: Fri, 11 Dec 2026 14:41:54 +0100
+Subject: [PATCH] Don't export cJSON symbols in plusgpl module
+
+The plusgpl module embers an ancient copy of cJSON and exports all its symbols. This can cause conflicts if an external cjson library is loaded by the same process (eg. via ffmpeg compiled with RIST protocol support).
+
+Mark the cJSON symbols as hidder to prevent such conflicts.
+---
+ src/modules/plusgpl/CMakeLists.txt | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/src/modules/plusgpl/CMakeLists.txt b/src/modules/plusgpl/CMakeLists.txt
+index e9bd982e400ad8db0c9be2d08becc1692782192f..cb28b83e083229be90e627688de179480222eab3 100644
+--- a/src/modules/plusgpl/CMakeLists.txt
++++ b/src/modules/plusgpl/CMakeLists.txt
+@@ -10,6 +10,10 @@ add_library(mltplusgpl MODULE
+   image.c
+   utils.c utils.h
+ )
++# Prevent conflicts with external cjson
++if(NOT MSVC)
++  set_source_files_properties(cJSON.c PROPERTIES COMPILE_OPTIONS "-fvisibility=hidden")
++endif()
+ 
+ file(GLOB YML "*.yml")
+ add_custom_target(Other_plsugpl_Files SOURCES

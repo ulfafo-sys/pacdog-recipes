@@ -1,0 +1,17 @@
+name     = "mlt"
+version  = "7.42.0"
+release  = 1
+summary  = "Multimedia framework for video editors and players"
+url      = "https://www.mltframework.org"
+license  = ["LGPL-2.1-only"]
+deps     = ["ffmpeg", "fftw", "fontconfig", "frei0r-plugins", "gdk-pixbuf", "glib2", "jack2", "libebur128", "libexif", "libplacebo", "libsamplerate", "libvorbis", "libxml2", "lilv", "pango", "python", "qt6-5compat", "qt6-base", "qt6-svg", "rnnoise", "rubberband", "sdl2-compat", "vid.stab"]
+makedeps = ["cmake", "ladspa", "ninja", "pkgconf", "swig", "vulkan-headers"]
+
+[[source]]
+url    = "https://github.com/mltframework/mlt/archive/v{version}/mlt-{version}.tar.gz"
+sha256 = "af769f988d13fba24404d280d4c435289772a25586468cf8cdc6f47a01e25ff7"
+
+[update]
+source = "github"
+repo   = "mltframework/mlt"
+prefix = "v"

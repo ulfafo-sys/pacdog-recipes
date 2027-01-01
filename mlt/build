@@ -1,0 +1,13 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# Off: Movit and OpenCV (large), RtAudio and SoX (SDL and FFmpeg cover them), and
+# Glaxnimate, whose sources are not in the release.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CLANG_FORMAT=OFF -D BUILD_TESTING=OFF \
+    -D MOD_QT6=ON -D SWIG_PYTHON=ON \
+    -D MOD_MOVIT=OFF -D MOD_OPENCV=OFF -D MOD_RTAUDIO=OFF -D MOD_SOX=OFF \
+    -D MOD_GLAXNIMATE_QT6=OFF -D MOD_NDI=OFF -D MOD_SDL1=OFF -D MOD_SPATIALAUDIO=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
