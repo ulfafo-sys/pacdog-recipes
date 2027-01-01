@@ -1,0 +1,16 @@
+name     = "build"
+version  = "1.6.1"
+release  = 1
+summary  = "Builds Python packages from their sources"
+url      = "https://github.com/pypa/build"
+license  = ["MIT"]
+deps     = ["packaging", "pyproject-hooks", "python"]
+makedeps = ["flit-core"]
+
+[[source]]
+url    = "https://github.com/pypa/build/archive/{version}/build-{version}.tar.gz"
+sha256 = "3f86cc69a22d5e0a45783be999ee49aad36181ab2be62300d98b4584c26d721f"
+
+[update]
+source = "github"
+repo   = "pypa/build"
