@@ -1,0 +1,19 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# OpenSSL no longer has CRYPTO_lock, which configure looks for.
+sed -i 's/CRYPTO_lock/X509_new/g' configure.ac
+autoreconf -fiv
+./configure --prefix=/usr --sysconfdir=/etc --disable-static --enable-pam --enable-ssl
+make
+make pamfile
+# Upstream misspells the module, which would make every login fail.
+sed -i 's/pam\.warn\.so/pam_warn.so/' partimaged.pam
+make DESTDIR="$PKGDIR" install
+install -Dm644 partimaged.pam "$PKGDIR/etc/pam.d/partimaged"
+install -Dm755 "$RECIPEDIR/partimaged-gencrt" "$PKGDIR/usr/sbin/partimaged-gencrt"
+chmod 644 "$PKGDIR/etc/partimaged/partimagedusers"
+# To use the server, run partimaged-gencrt and then: systemctl enable --now partimaged
+install -Dm644 "$RECIPEDIR/partimaged.service" "$PKGDIR/usr/lib/systemd/system/partimaged.service"
+install -Dm644 "$RECIPEDIR/partimage.sysusers" "$PKGDIR/usr/lib/sysusers.d/partimage.conf"
