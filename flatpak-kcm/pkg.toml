@@ -1,0 +1,20 @@
+name     = "flatpak-kcm"
+version  = "6.8.4"
+release  = 1
+summary  = "System Settings page for the permissions of Flatpak apps"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["flatpak", "glib2", "kcmutils", "kconfig", "kcoreaddons", "ki18n", "kirigami", "kitemmodels", "kservice", "qt6-base", "qt6-declarative", "qt6-svg"]
+makedeps = ["extra-cmake-modules"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/flatpak-kcm-{version}.tar.xz"
+sha256 = "062d85f0ba7a6b0d63ea3dd08d6ce98f00ebbb4b210c52f30a7662dc66bc56c5"
+sig    = "https://download.kde.org/stable/plasma/{version}/flatpak-kcm-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/flatpak-kcm"
+prefix = "v"
+ignore = ["rc", "beta"]
