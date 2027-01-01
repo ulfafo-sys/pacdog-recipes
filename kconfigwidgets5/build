@@ -1,0 +1,7 @@
+#!/bin/bash
+# Without KDocTools, so that it makes no difference whether that is installed.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib \
+    -D CMAKE_DISABLE_FIND_PACKAGE_KF5DocTools=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
