@@ -1,0 +1,6 @@
+#!/bin/bash
+# The code doesn't compile as C23, the default of gcc 15.
+export CFLAGS="$CFLAGS -std=gnu17"
+./configure --prefix=/usr --disable-static --enable-install-man
+make
+make DESTDIR="$PKGDIR" install

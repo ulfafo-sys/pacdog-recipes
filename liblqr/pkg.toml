@@ -1,0 +1,17 @@
+name    = "liblqr"
+version = "0.4.3"
+release = 1
+summary = "Resizes images without distorting what is in them (seam carving)"
+url     = "https://liblqr.wikidot.com/"
+license = ["LGPL-3.0-only"]
+deps     = ["glib2"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/carlobaldassi/liblqr/archive/v{version}/liblqr-{version}.tar.gz"
+sha256 = "64b0c4ac76d39cca79501b3f53544af3fc5f72b536ac0f28d2928319bfab6def"
+
+[update]
+source = "github"
+repo   = "carlobaldassi/liblqr"
+prefix = "v"
