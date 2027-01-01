@@ -19,6 +19,7 @@ enchant
 extra-cmake-modules
 foliate
 gd
+gjs
 gpgmepp
 gptfdisk
 graphene
