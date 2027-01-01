@@ -1,0 +1,16 @@
+name     = "libimobiledevice"
+version  = "1.4.0"
+release  = 1
+summary  = "Library and tools to talk to iPhones and iPads"
+url      = "https://libimobiledevice.org/"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["libimobiledevice-glue", "libplist", "libtatsu", "libusbmuxd", "openssl", "readline"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/libimobiledevice/libimobiledevice/archive/{version}/libimobiledevice-{version}.tar.gz"
+sha256 = "99e042acc1513815c36816723de52e0d0892e081f36ec29672531ce99ed59ccd"
+
+[update]
+source = "github"
+repo   = "libimobiledevice/libimobiledevice"
