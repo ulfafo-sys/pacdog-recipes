@@ -1,0 +1,5 @@
+#!/bin/bash
+./bootstrap
+./configure --prefix=/usr --mandir=/usr/share/man --disable-static --without-python
+make
+make DESTDIR="$PKGDIR" install

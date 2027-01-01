@@ -1,0 +1,20 @@
+name     = "libieee1284"
+version  = "0.2.11"
+release  = 1
+summary  = "Talks to devices on the parallel port"
+url      = "https://github.com/twaugh/libieee1284"
+license  = ["GPL-2.0-or-later"]
+deps     = []
+makedeps = ["autoconf", "automake", "docbook", "libtool", "xmlto"]
+
+[[source]]
+url    = "https://github.com/twaugh/libieee1284/archive/V{version_}.tar.gz"
+name   = "libieee1284-{version}.tar.gz"
+sha256 = "eb6a4305f5d44f74b548c8dd41ec1103175cabb57f9661bec4af49e11f8a0238"
+
+[update]
+source       = "github"
+repo         = "twaugh/libieee1284"
+prefix       = "V"
+from_pattern = "_"
+to_pattern   = "."
