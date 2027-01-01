@@ -1,0 +1,9 @@
+#!/bin/bash
+# xhost lets the program, run as root, open a window under Wayland.
+# File system tools such as dosfstools or btrfs-progs are used when installed.
+./configure --prefix=/usr --libexecdir=/usr/lib/gparted --disable-doc \
+    --enable-libparted-dmraid --enable-xhost-root
+make
+make DESTDIR="$PKGDIR" install
+# Missing if configure did not find pkexec, and then the menu entry can't get root.
+test -f "$PKGDIR/usr/share/polkit-1/actions/org.gnome.gparted.policy"

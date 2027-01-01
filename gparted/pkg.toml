@@ -1,0 +1,20 @@
+name     = "gparted"
+version  = "1.8.1"
+release  = 1
+summary  = "Graphical partition editor"
+url      = "https://gparted.org/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["atkmm", "bash", "cairomm", "glib2", "glibmm", "gtk3", "gtkmm3", "hicolor-icon-theme", "libsigc++", "pangomm", "parted", "polkit", "util-linux", "xhost"]
+makedeps = ["gettext", "pkgconf"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/project/gparted/gparted/gparted-{version}/gparted-{version}.tar.gz"
+sha256 = "67388ac405f9fe92a40636cb03b0e1e0bb6403ad89ccc174b2ff190ef6f32349"
+sig    = "https://downloads.sourceforge.net/project/gparted/gparted/gparted-{version}/gparted-{version}.tar.gz.sig"
+
+[update]
+source       = "gitlab"
+host         = "gitlab.gnome.org"
+repo         = "GNOME/gparted"
+from_pattern = 'GPARTED\_(\d+)\_(\d+)\_(\d+)'
+to_pattern   = '\1.\2.\3'
