@@ -1,0 +1,20 @@
+name     = "kcmutils"
+version  = "6.33.0"
+release  = 1
+summary  = "Loading and showing the settings modules of KDE programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kconfig", "kconfigwidgets", "kcoreaddons", "kguiaddons", "ki18n", "kio", "kirigami", "kitemviews", "kservice", "kwidgetsaddons", "kxmlgui", "qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kcmutils-{version}.tar.xz"
+sha256 = "49772d52e36318d9de8a65eab3f55da13d49f2371cd527ef7278bbd8a493ba38"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kcmutils-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kcmutils"
+prefix = "v"
+ignore = ["rc", "beta"]
