@@ -1,0 +1,5 @@
+#!/bin/bash
+autoreconf -fi
+./configure --prefix=/usr --mandir=/usr/share/man --disable-static --enable-shared
+make
+make DESTDIR="$PKGDIR" install
