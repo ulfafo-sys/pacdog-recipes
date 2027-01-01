@@ -1,0 +1,18 @@
+name     = "ksanecore"
+version  = "26.12.0"
+release  = 1
+summary  = "Scanning through SANE, used by KDE scanner programs"
+url      = "https://www.kde.org/"
+license  = ["GPL-2.0-or-later", "LGPL-2.0-or-later"]
+deps     = ["ki18n", "qt6-base", "sane"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/release-service/{version}/src/ksanecore-{version}.tar.xz"
+sha256 = "7fb79840d0a68e1eaa654d029920bc2269158031f7eb88038edd2dd323cc36f2"
+sig    = "https://download.kde.org/stable/release-service/{version}/src/ksanecore-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.kde.org/stable/release-service/"
+regex  = 'href="(\d\d\.\d\d\.\d)/"'
