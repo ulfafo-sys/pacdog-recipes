@@ -1,0 +1,17 @@
+name    = "libmspack"
+version = "1.12"
+release = 1
+summary = "Unpacks Microsoft formats such as CAB and CHM"
+url     = "https://www.cabextract.org.uk/libmspack/"
+license = ["LGPL-2.1-only"]
+deps    = []
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://github.com/kyz/libmspack/archive/v{version}/libmspack-{version}.tar.gz"
+sha256 = "e9941cbfdab991af2afdd16ac746d3e194012838d81c80ce14d6a61bc69f78ce"
+
+[update]
+source = "github"
+repo   = "kyz/libmspack"
+prefix = "v"

@@ -1,0 +1,6 @@
+#!/bin/bash
+cd libmspack
+autoreconf -fi
+./configure --prefix=/usr --disable-static
+make
+make DESTDIR="$PKGDIR" install
