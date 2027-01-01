@@ -1,0 +1,6 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+make prefix=/usr release
+make DESTDIR="$PKGDIR" prefix=/usr install-shared

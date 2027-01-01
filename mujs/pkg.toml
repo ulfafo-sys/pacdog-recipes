@@ -1,0 +1,17 @@
+name     = "mujs"
+version  = "1.3.11"
+release  = 1
+summary  = "Small JavaScript interpreter that other programs can embed"
+url      = "https://mujs.com/"
+license  = ["ISC"]
+deps     = ["readline"]
+makedeps = ["python"]
+
+[[source]]
+url    = "https://mujs.com/downloads/mujs-{version}.tar.gz"
+sha256 = "456a395769daf110a30f9bf6f793044261e261481d5dca33b63cdc8714774ca4"
+
+[update]
+source = "regex"
+url    = "https://mujs.com/downloads/"
+regex  = 'mujs-([0-9]+\.[0-9]+\.[0-9]+)\.tar\.gz'
