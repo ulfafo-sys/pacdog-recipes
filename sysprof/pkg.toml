@@ -1,0 +1,20 @@
+name     = "sysprof"
+version  = "51.0"
+release  = 1
+summary  = "Finds where programs and the kernel spend their time"
+url      = "https://apps.gnome.org/Sysprof/"
+license  = ["GPL-3.0-or-later"]
+deps     = ["cairo", "glib2", "graphene", "gtk4", "hicolor-icon-theme", "json-glib", "libadwaita", "libdex", "libelf", "libpanel", "libunwind", "pango", "polkit", "systemd"]
+makedeps = ["gettext", "meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/sysprof/-/archive/{version}/sysprof-{version}.tar.gz"
+sha256 = "f001d01233e87850f2e43cb79c9e8d6b084a15c159682e1da1564983d810f5d6"
+
+[update]
+source       = "gitlab"
+host         = "gitlab.gnome.org"
+repo         = "GNOME/sysprof"
+from_pattern = '\.([a-z])'
+to_pattern   = '\1'
+ignore       = ["alpha", "beta", "rc"]

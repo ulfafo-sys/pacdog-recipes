@@ -124,6 +124,7 @@ solid
 sonnet
 sshfs
 syntax-highlighting
+sysprof
 talloc
 tdb
 tevent
