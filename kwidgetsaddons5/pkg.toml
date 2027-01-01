@@ -1,0 +1,20 @@
+name     = "kwidgetsaddons5"
+version  = "5.116.0"
+release  = 1
+summary  = "Extra widgets for Qt 5 programs, from KDE Frameworks 5"
+url      = "https://community.kde.org/Frameworks"
+license  = ["LGPL"]
+deps     = ["qt5-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt5-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kwidgetsaddons-{version}.tar.xz"
+sha256 = "a8e1e054f16760e90d4c830b96d62ed066404f71c01f33e99f472795f9119565"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kwidgetsaddons-{version}.tar.xz.sig"
+
+[update]
+# Only version 5: the repository also has the tags of version 6 and of its test versions 5.24x.
+source = "git"
+url    = "https://invent.kde.org/frameworks/kwidgetsaddons.git"
+prefix = "v"
+ignore = ["v6.", "5.24", "-rc", "-beta"]
