@@ -1,0 +1,6 @@
+#!/bin/bash
+# The cursor theme programs use when none is set. Change it in this file.
+install -Dm644 /dev/stdin "$PKGDIR/usr/share/icons/default/index.theme" <<END
+[Icon Theme]
+Inherits=Adwaita
+END

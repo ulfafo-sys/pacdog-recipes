@@ -1,0 +1,9 @@
+name    = "default-cursors"
+version = "3"
+release = 1
+summary = "Makes the Adwaita cursors the default ones"
+url     = "https://gitlab.archlinux.org/archlinux/packaging/packages/default-cursors"
+license = ["CC0-1.0"]
+deps    = ["adwaita-icon-theme"]
+# No [update]: the package is this one file, with no releases of its own.
+backup  = ["usr/share/icons/default/index.theme"]

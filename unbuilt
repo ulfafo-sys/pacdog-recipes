@@ -52,6 +52,7 @@ dbus-glib
 dbus-python
 ddcutil
 debugedit
+default-cursors
 dolphin
 dotconf
 dracut
