@@ -1,0 +1,6 @@
+#!/bin/bash
+autoreconf -fi
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --libexecdir=/usr/lib --disable-static \
+    --with-gnome --with-gtk4
+make
+make DESTDIR="$PKGDIR" install

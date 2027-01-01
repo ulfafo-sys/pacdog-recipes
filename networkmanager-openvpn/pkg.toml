@@ -1,0 +1,18 @@
+name     = "networkmanager-openvpn"
+version  = "1.12.5"
+release  = 1
+summary  = "NetworkManager VPN plugin for OpenVPN"
+url      = "https://networkmanager.dev/docs/vpn/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["glib2", "gtk3", "gtk4", "libnma", "libsecret", "networkmanager", "openvpn"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/NetworkManager-openvpn/-/archive/{version}/NetworkManager-openvpn-{version}.tar.gz"
+sha256 = "45b213ddc42ba999a9143d3770b46779dc6e8e89383dd83c12842cc7411ef00f"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/NetworkManager-openvpn"
+ignore = ["1.11.", "1.13.", "1.15.", "rc", "dev"]

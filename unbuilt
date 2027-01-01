@@ -672,6 +672,7 @@ net-snmp
 net-tools
 netpbm
 network-manager-applet
+networkmanager-openvpn
 networkmanager-qt
 nfs-utils
 nftables
