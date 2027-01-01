@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static
+make
+make DESTDIR="$PKGDIR" install
+rm -rf "${PKGDIR:?}/usr/share/doc"

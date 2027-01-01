@@ -1,0 +1,17 @@
+name    = "xapian-core"
+version = "2.2.1"
+release = 1
+summary = "Search engine library for full text search"
+url     = "https://www.xapian.org/"
+license = ["GPL-2.0-or-later"]
+deps    = ["bash", "util-linux", "zlib"]
+
+[[source]]
+url    = "https://oligarchy.co.uk/xapian/{version}/xapian-core-{version}.tar.xz"
+sha256 = "3e8bc925832ebb89e06dfb7f90af2be9ae08fe7c9e3f82601ddb9170557687f6"
+sig    = "https://oligarchy.co.uk/xapian/{version}/xapian-core-{version}.tar.xz.asc"
+
+[update]
+source = "github"
+repo   = "xapian/xapian"
+prefix = "v"
