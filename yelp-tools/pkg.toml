@@ -1,0 +1,18 @@
+name     = "yelp-tools"
+version  = "42.1"
+release  = 1
+summary  = "Builds, checks and converts Mallard and DocBook help"
+url      = "https://gitlab.gnome.org/GNOME/yelp-tools"
+license  = ["GPL-2.0-or-later"]
+deps     = ["docbook", "itstool", "libxml2", "libxslt", "lxml", "mallard-ducktype", "yelp-xsl"]
+makedeps = ["meson"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/yelp-tools/-/archive/{version}/yelp-tools-{version}.tar.gz"
+sha256 = "4776766816aaa4fff5a9be7229d03e2444fca2f60a11f645c6171abe8bb73925"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/yelp-tools"
+ignore = ["alpha", "beta", "rc"]
