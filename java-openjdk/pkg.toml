@@ -1,0 +1,27 @@
+# Java is needed to build Java, so this also downloads a finished one from Adoptium. It can be version
+# 26 or 27, so it only has to change with a new major version.
+#
+# After installing, make it the default: archlinux-java set java-27-openjdk
+name     = "java-openjdk"
+version  = "27.0.1.1+4"
+release  = 1
+summary  = "Java 27: the runtime and the development kit"
+url      = "https://openjdk.org"
+license  = ["GPL-2.0-only WITH Classpath-exception-2.0"]
+deps     = ["alsa-lib", "fontconfig", "freetype2", "giflib", "harfbuzz", "hicolor-icon-theme", "lcms2", "libjpeg-turbo", "libpng", "libx11", "libxext", "libxi", "libxrender", "libxtst", "zlib"]
+makedeps = ["autoconf", "bash", "cpio", "cups", "file", "libxrandr", "libxt", "pkgconf", "unzip", "which", "xorgproto", "zip"]
+backup   = ["etc/java-openjdk/logging.properties", "etc/java-openjdk/management/jmxremote.access", "etc/java-openjdk/management/jmxremote.password.template", "etc/java-openjdk/management/management.properties", "etc/java-openjdk/net.properties", "etc/java-openjdk/security/java.policy", "etc/java-openjdk/security/java.security", "etc/java-openjdk/security/policy/README.txt", "etc/java-openjdk/security/policy/limited/default_US_export.policy", "etc/java-openjdk/security/policy/limited/default_local.policy", "etc/java-openjdk/security/policy/limited/exempt_local.policy", "etc/java-openjdk/security/policy/unlimited/default_US_export.policy", "etc/java-openjdk/security/policy/unlimited/default_local.policy", "etc/java-openjdk/sound.properties"]
+
+[[source]]
+url    = "https://github.com/openjdk/jdk27u/archive/jdk-{version}.tar.gz"
+sha256 = "93eb9316f5c932929cb91dd6781d5537e972661ac4b9f8037de35bef4e1181bc"
+
+[[source]]
+url     = "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_x64_linux_hotspot_27.0.1.1_4.tar.gz"
+sha256  = "005e57ee860978acfeeff1be2b30f770664fe2b941e9b803c61c76992086d107"
+extract = false
+
+[update]
+source = "regex"
+url    = "https://api.adoptium.net/v3/info/release_versions?release_type=ga&page_size=1&version=%5B27%2C28%29"
+regex  = '"openjdk_version"\s*:\s*"(27[0-9.]*\+[0-9]+)'

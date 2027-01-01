@@ -1,0 +1,48 @@
+#!/bin/bash
+jvmdir=/usr/lib/jvm/java-27-openjdk
+mkdir ../boot
+tar -xf ../OpenJDK27U-jdk_x64_linux_hotspot_*.tar.gz -C ../boot --strip-components=1
+
+# The build system chooses its own flags and number of jobs.
+unset CFLAGS CXXFLAGS LDFLAGS MAKEFLAGS
+bash configure \
+    --with-boot-jdk="$SRCDIR/boot" \
+    --with-jobs="$JOBS" \
+    --with-version-string="$VERSION" \
+    --with-vendor-name=LangHund \
+    --with-source-date=version \
+    --with-build-user=pacdog \
+    --with-native-debug-symbols=none \
+    --with-stdc++lib=dynamic \
+    --with-zlib=system \
+    --with-libjpeg=system \
+    --with-giflib=system \
+    --with-libpng=system \
+    --with-lcms=system \
+    --with-harfbuzz=system \
+    --with-freetype=system \
+    --disable-dtrace \
+    --disable-ccache \
+    --disable-warnings-as-errors
+make images
+
+images=(build/*/images)
+mkdir -p "$PKGDIR$jvmdir" "$PKGDIR/etc"
+cp -a "${images[0]}"/jdk/{bin,conf,demo,include,jmods,lib,release} "$PKGDIR$jvmdir"
+mv "$PKGDIR$jvmdir/conf" "$PKGDIR/etc/java-openjdk"
+ln -s /etc/java-openjdk "$PKGDIR$jvmdir/conf"
+
+for size in 16 24 32 48; do
+    install -Dm644 "src/java.desktop/unix/classes/sun/awt/X11/java-icon$size.png" \
+        "$PKGDIR/usr/share/icons/hicolor/${size}x$size/apps/java27-openjdk.png"
+done
+install -Dm644 "$RECIPEDIR/freedesktop-java.desktop" "$PKGDIR/usr/share/applications/java-java-openjdk.desktop"
+install -Dm644 "$RECIPEDIR/freedesktop-jconsole.desktop" "$PKGDIR/usr/share/applications/jconsole-java-openjdk.desktop"
+install -Dm644 "$RECIPEDIR/freedesktop-jshell.desktop" "$PKGDIR/usr/share/applications/jshell-java-openjdk.desktop"
+
+# One JDK at a time, so its programs can be in the usual place.
+ln -s java-27-openjdk "$PKGDIR/usr/lib/jvm/default"
+mkdir -p "$PKGDIR/usr/bin"
+for program in "$PKGDIR$jvmdir"/bin/*; do
+    ln -s "../lib/jvm/default/bin/${program##*/}" "$PKGDIR/usr/bin/"
+done
