@@ -1,0 +1,9 @@
+#!/bin/bash
+patch -Np1 -i "$SRCDIR/libmypaint-autoconf-2.7.patch"
+# autogen.sh asks for automake 1.16 by name.
+ACLOCAL=aclocal AUTOMAKE=automake ./autogen.sh
+autoreconf -fi
+./configure --prefix=/usr --disable-static --enable-gegl --enable-introspection=yes --enable-i18n \
+    --disable-docs --disable-openmp --disable-gperftools
+make
+make DESTDIR="$PKGDIR" install

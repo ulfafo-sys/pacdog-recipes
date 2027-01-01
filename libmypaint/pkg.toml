@@ -1,0 +1,24 @@
+name     = "libmypaint"
+version  = "1.6.1"
+release  = 1
+summary  = "Brush engine of MyPaint, also used by GIMP"
+url      = "https://github.com/mypaint/libmypaint"
+license  = ["ISC"]
+deps     = ["gegl", "glib2", "json-c"]
+makedeps = ["autoconf", "automake", "gettext", "gobject-introspection", "intltool", "libtool", "pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/mypaint/libmypaint/archive/v{version}/libmypaint-{version}.tar.gz"
+sha256 = "9d888a0f13deeba06f2d63949426f4a5e4656f451b9052e4d8f7fd372a6f274e"
+
+[[source]]
+url    = "https://github.com/mypaint/libmypaint/commit/a6bac154db018e1f1cc4dbddc34f6c8422c891fb.patch"
+name   = "libmypaint-autoconf-2.7.patch"
+sha256 = "8fb23df5d82559590e50d427859aabb592761e3edc08000e3d00c7e36a445c11"
+extract = false
+
+[update]
+source = "github"
+repo   = "mypaint/libmypaint"
+prefix = "v"
+ignore = ["alpha", "beta", "rc"]
