@@ -1,0 +1,17 @@
+name    = "mypaint-brushes"
+version = "2.0.2"
+release = 1
+summary = "Brushes for MyPaint, GIMP and other programs using libmypaint"
+url     = "https://github.com/mypaint/mypaint-brushes"
+license = ["CC0-1.0"]
+deps    = []
+makedeps = ["autoconf", "automake"]
+
+[[source]]
+url    = "https://github.com/mypaint/mypaint-brushes/archive/v{version}/mypaint-brushes-{version}.tar.gz"
+sha256 = "01032550dd817bb0f8e85d83a632ed2e50bc16e0735630839e6c508f02f800ac"
+
+[update]
+source = "github"
+repo   = "mypaint/mypaint-brushes"
+prefix = "v"
