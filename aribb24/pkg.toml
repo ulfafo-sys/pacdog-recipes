@@ -1,0 +1,24 @@
+name    = "aribb24"
+version = "1.0.3"
+release = 1
+summary = "Library for decoding captions of Japanese ARIB STD-B24 broadcasts"
+url     = "https://github.com/nkoriyama/aribb24"
+license = ["LGPL-3.0-or-later"]
+deps    = ["libpng"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/nkoriyama/aribb24/archive/v{version}.tar.gz"
+name   = "aribb24-{version}.tar.gz"
+sha256 = "f61560738926e57f9173510389634d8c06cabedfa857db4b28fb7704707ff128"
+
+[[source]]
+url    = "https://github.com/nkoriyama/aribb24/commit/b08931895599e42ce6930a720a3fca74f6f6d9cb.patch"
+name   = "aribb24-{version}-add-missing-libm.patch"
+sha256 = "e9311b9ec6df28eb93ad92982c9a5286b0f1afc049501694e7674496440a463e"
+extract = false
+
+[update]
+source = "github"
+repo   = "nkoriyama/aribb24"
+prefix = "v"

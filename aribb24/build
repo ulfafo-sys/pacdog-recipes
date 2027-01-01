@@ -1,0 +1,7 @@
+#!/bin/bash
+patch -Np1 -i "$SRCDIR/aribb24-$VERSION-add-missing-libm.patch"
+autoreconf -fi
+./configure --prefix=/usr --disable-static
+make
+make DESTDIR="$PKGDIR" install
+rm "${PKGDIR:?}/usr/share/doc/aribb24/COPYING"
