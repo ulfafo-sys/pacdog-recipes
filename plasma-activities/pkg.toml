@@ -1,0 +1,20 @@
+name     = "plasma-activities"
+version  = "6.8.4"
+release  = 1
+summary  = "Library and QML module for Plasma's activities"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["kconfig", "kcoreaddons", "qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/plasma-activities-{version}.tar.xz"
+sha256 = "95b6b1c64b0d4f4d0af56bffacf65477620d1320bc6ff2af8c41af93e71e5c01"
+sig    = "https://download.kde.org/stable/plasma/{version}/plasma-activities-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/plasma-activities"
+prefix = "v"
+ignore = ["rc", "beta"]
