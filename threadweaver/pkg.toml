@@ -1,0 +1,20 @@
+name     = "threadweaver"
+version  = "6.33.0"
+release  = 1
+summary  = "Running jobs on several threads in KDE programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/threadweaver-{version}.tar.xz"
+sha256 = "3989872f4297de833ef099c9b578e2e801996000aabd75cf10691b2ffcf60315"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/threadweaver-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/threadweaver"
+prefix = "v"
+ignore = ["rc", "beta"]
