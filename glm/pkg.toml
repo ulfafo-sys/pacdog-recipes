@@ -1,0 +1,17 @@
+name     = "glm"
+version  = "1.0.3"
+release  = 1
+summary  = "C++ mathematics headers for graphics programs, in the style of GLSL"
+url      = "http://glm.g-truc.net"
+license  = ["MIT"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/g-truc/glm/archive/refs/tags/{version}.tar.gz"
+name   = "glm-{version}.tar.gz"
+sha256 = "6775e47231a446fd086d660ecc18bcd076531cfedd912fbd66e576b118607001"
+
+[update]
+source = "github"
+repo   = "g-truc/glm"
