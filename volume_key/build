@@ -1,0 +1,8 @@
+#!/bin/bash
+autoreconf -fiv
+CFLAGS+=" $(python3-config --includes)" ./configure --prefix=/usr --disable-static \
+    --without-python --with-python3
+# libtool would link the libraries to more than they use.
+sed -i 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
+make
+make DESTDIR="$PKGDIR" install
