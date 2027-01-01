@@ -1,0 +1,17 @@
+name     = "libcue"
+version  = "2.4.4"
+release  = 1
+summary  = "Read cue sheets, the track lists of CD images"
+url      = "https://github.com/lipnitsk/libcue/"
+license  = ["GPL-2.0-only"]
+deps     = []
+makedeps = ["bison", "cmake", "flex", "ninja"]
+
+[[source]]
+url    = "https://github.com/lipnitsk/libcue/archive/v{version}/libcue-{version}.tar.gz"
+sha256 = "d972a35ef525c2d8aacc6d8dd47ac9379d9abf8166cdae93b2e385f287476918"
+
+[update]
+source = "github"
+repo   = "lipnitsk/libcue"
+prefix = "v"
