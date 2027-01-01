@@ -1,0 +1,17 @@
+name     = "libmad"
+version  = "0.16.5"
+release  = 1
+summary  = "Decodes MPEG audio such as MP3"
+url      = "https://codeberg.org/tenacityteam/libmad"
+license  = ["GPL-2.0-or-later"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://codeberg.org/tenacityteam/libmad/archive/{version}.tar.gz"
+name   = "libmad-{version}.tar.gz"
+sha256 = "e32320a010e3cc00bfa66e0cde523a969313cddfd81e07ec4e3ef06d10ad3fe0"
+
+[update]
+source = "git"
+url    = "https://codeberg.org/tenacityteam/libmad.git"
