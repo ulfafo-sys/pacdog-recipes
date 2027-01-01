@@ -1,0 +1,17 @@
+#!/bin/bash
+sed -i 's|/usr/libexec|/usr/lib/rdma|g' redhat/rdma.mlx4* kernel-boot/dracut/50rdma/module-setup.sh
+sed -i 's|"drm"|"libdrm"|' CMakeLists.txt   # the include directory is libdrm
+# The release archive has the man pages that would need pandoc ready-made.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_INSTALL_RUNDIR=/run -D CMAKE_INSTALL_SYSCONFDIR=/etc \
+    -D CMAKE_INSTALL_LIBEXECDIR=/usr/lib/rdma -D CMAKE_INSTALL_MODPROBEDIR=/usr/lib/modprobe.d \
+    -D CMAKE_INSTALL_PERLDIR="$(perl -MConfig -e 'print $Config{vendorlib}')" \
+    -D NO_PYVERBS=1 -D ENABLE_VALGRIND=0
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+rm -rf "${PKGDIR:?}/etc/init.d" "${PKGDIR:?}/usr/share/doc/rdma-core/tests"
+install -Dm644 redhat/rdma.conf "$PKGDIR/etc/rdma/rdma.conf"
+install -Dm755 redhat/rdma.mlx4-setup.sh "$PKGDIR/usr/lib/rdma/mlx4-setup.sh"
+install -Dm644 redhat/rdma.mlx4.conf "$PKGDIR/etc/rdma/mlx4.conf"
+install -Dm644 redhat/rdma.mlx4.sys.modprobe "$PKGDIR/usr/lib/modprobe.d/libmlx4.conf"
+install -Dm755 kernel-boot/dracut/50rdma/module-setup.sh -t "$PKGDIR/usr/lib/dracut/modules.d/50rdma"

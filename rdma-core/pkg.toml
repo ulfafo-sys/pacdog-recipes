@@ -1,0 +1,20 @@
+name     = "rdma-core"
+version  = "66.0"
+release  = 1
+summary  = "Libraries, daemons and tools for RDMA and InfiniBand hardware"
+url      = "https://github.com/linux-rdma/rdma-core"
+license  = ["GPL-2.0-or-later OR LicenseRef-OpenIB.org-BSD-MIT", "GPL-2.0-or-later OR LicenseRef-OpenIB.org-BSD-FreeBSD", "GPL-2.0-or-later OR LicenseRef-Intel-BSD-3-Clause", "GPL-2.0-or-later OR LicenseRef-PathScale-BSD-Patent-License", "CC0-1.0", "MIT", "BSD-2-Clause", "CPL-1.0 OR BSD-2-Clause OR GPL-2.0-or-later"]
+deps     = ["bash", "libnl", "perl", "systemd"]
+makedeps = ["cmake", "docutils", "libdrm", "ninja", "pkgconf", "python"]
+backup   = ["etc/rdma/mlx4.conf", "etc/rdma/rdma.conf"]
+
+[[source]]
+url    = "https://github.com/linux-rdma/rdma-core/releases/download/v{version}/rdma-core-{version}.tar.gz"
+name   = "rdma-core-{version}-release.tar.gz"
+sha256 = "a03fadbb2b523505743ff00f4e0f86d3bfd6e0beacf330357b1dfa8fbd9d246b"
+
+[update]
+source = "github"
+repo   = "linux-rdma/rdma-core"
+prefix = "v"
+ignore = ["pre", "rc", "alpha", "beta"]
