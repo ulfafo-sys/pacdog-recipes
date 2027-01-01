@@ -1,0 +1,22 @@
+name     = "libbluray"
+version  = "1.5.1"
+release  = 1
+summary  = "Reads Blu-ray discs for video players"
+url      = "https://www.videolan.org/developers/libbluray.html"
+license  = ["LGPL-2.1-only"]
+deps     = ["fontconfig", "freetype2", "libxml2"]
+makedeps = ["meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://code.videolan.org/videolan/libbluray/-/archive/{version}/libbluray-{version}.tar.gz"
+sha256 = "ee46f99adc591d18a9485b404cb04be6ba6fcde5bd45590ea94d0c1432d448c9"
+
+# The submodule that the release archive leaves out.
+[[source]]
+url    = "https://code.videolan.org/videolan/libudfread/-/archive/139a2194525f2745b98a98e4d8fa627d07440176/libudfread-139a2194525f2745b98a98e4d8fa627d07440176.tar.gz"
+sha256 = "aaccb7877139abe3c47a6bdb142dc3b1f1ab885a0e4b4e956e631d7a0445f960"
+
+[update]
+source = "gitlab"
+host   = "code.videolan.org"
+repo   = "videolan/libbluray"

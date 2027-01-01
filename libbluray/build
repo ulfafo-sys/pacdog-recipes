@@ -1,0 +1,9 @@
+#!/bin/bash
+rmdir contrib/libudfread
+cp -r "$SRCDIR"/libudfread-139a2194525f2745b98a98e4d8fa627d07440176 contrib/libudfread
+# BD-J menus need Java and ant, so they are left out.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    --force-fallback-for=libudfread -D default_library=shared -D embed_udfread=true \
+    -D bdj_jar=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
