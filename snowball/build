@@ -1,0 +1,10 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+make
+install -D snowball stemwords -t "$PKGDIR/usr/bin"
+install -D -m644 include/libstemmer.h -t "$PKGDIR/usr/include"
+install -D -m755 libstemmer.so.0 "$PKGDIR/usr/lib/libstemmer.so.0.0.0"
+ln -s libstemmer.so.0.0.0 "$PKGDIR/usr/lib/libstemmer.so.0"
+ln -s libstemmer.so.0 "$PKGDIR/usr/lib/libstemmer.so"

@@ -1,0 +1,17 @@
+name    = "snowball"
+version = "3.2.1"
+release = 1
+summary  = "Reduces words to their stems for search, as the libstemmer library"
+url     = "https://snowballstem.org/"
+license = ["BSD-3-Clause"]
+deps    = []
+makedeps = ["perl"]
+
+[[source]]
+url    = "https://github.com/snowballstem/snowball/archive/v{version}/snowball-{version}.tar.gz"
+sha256 = "78f19c30ce2a3c571db1a475dadfb341ac4fd9addafc411da88db94463b665c4"
+
+[update]
+source = "github"
+repo   = "snowballstem/snowball"
+prefix = "v"
