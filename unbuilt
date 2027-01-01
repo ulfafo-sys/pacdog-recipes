@@ -69,6 +69,7 @@ enchant
 espeak-ng
 exiv2
 extra-cmake-modules
+faac
 faad2
 filelock
 fluidsynth

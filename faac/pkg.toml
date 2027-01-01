@@ -1,0 +1,17 @@
+name     = "faac"
+version  = "2.2"
+release  = 1
+summary  = "AAC audio encoder"
+url      = "https://github.com/knik0/faac"
+license  = ["LGPL-2.1-or-later"]
+deps     = []
+makedeps = ["meson", "ninja"]
+
+[[source]]
+url    = "https://github.com/knik0/faac/archive/faac-{version}/faac-faac-{version}.tar.gz"
+sha256 = "a93963573907c83e26e8cfabbf80d3a9c360f06ea4ecf1ea6cb74a202494d8d9"
+
+[update]
+source = "github"
+repo   = "knik0/faac"
+prefix = "faac-"
