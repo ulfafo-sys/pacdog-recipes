@@ -1,0 +1,20 @@
+#!/bin/bash
+# The server stays off. To use it: systemctl enable --now named
+# rndc needs a key first: rndc-confgen -a, then chgrp named and chmod 640 on /etc/rndc.key.
+# The release has finished man pages; sphinx is not looked for.
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static \
+    --enable-fixed-rrset --enable-doh --enable-geoip --disable-dnstap --with-cmocka=no \
+    --with-gssapi=yes --with-maxminddb=yes --with-jemalloc=yes --with-json-c=yes --with-libxml2=yes \
+    --with-lmdb=yes --with-libnghttp2=yes --with-libidn2=yes --with-readline=libedit --with-zlib=yes \
+    ac_cv_path_SPHINX_BUILD=
+make
+make DESTDIR="$PKGDIR" install
+
+install -Dm644 "$RECIPEDIR/tmpfiles.conf" "$PKGDIR/usr/lib/tmpfiles.d/bind.conf"
+install -Dm644 "$RECIPEDIR/sysusers.conf" "$PKGDIR/usr/lib/sysusers.d/bind.conf"
+install -Dm644 "$RECIPEDIR/named.service" "$PKGDIR/usr/lib/systemd/system/named.service"
+# 20 is the group of named.
+install -Dm640 -g 20 "$RECIPEDIR/named.conf" "$PKGDIR/etc/named.conf"
+install -d -m770 -g 20 "$PKGDIR/var/named"
+install -m640 -g 20 -t "$PKGDIR/var/named" "$RECIPEDIR/localhost.zone" "$RECIPEDIR/localhost.ip6.zone" \
+    "$RECIPEDIR/127.0.0.zone"

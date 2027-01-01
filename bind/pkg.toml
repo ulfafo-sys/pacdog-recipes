@@ -1,0 +1,19 @@
+name     = "bind"
+version  = "9.20.32"
+release  = 1
+summary  = "DNS server (named), with dig, host and nslookup"
+url      = "https://www.isc.org/software/bind/"
+license  = ["MPL-2.0"]
+deps     = ["jemalloc", "json-c", "krb5", "libcap", "libedit", "libidn2", "libmaxminddb", "liburcu", "libuv", "libxml2", "lmdb", "nghttp2", "openssl", "zlib"]
+makedeps = ["pkgconf"]
+backup   = ["etc/named.conf", "var/named/127.0.0.zone", "var/named/localhost.ip6.zone", "var/named/localhost.zone"]
+
+[[source]]
+url    = "https://downloads.isc.org/isc/bind9/{version}/bind-{version}.tar.xz"
+sha256 = "309b1acdd82cf7da0d43c2d4b6d995a41f8764dec9df7f214acdd741199bbf3c"
+
+# Only even minor numbers are stable releases.
+[update]
+source = "regex"
+url    = "https://downloads.isc.org/isc/bind9/"
+regex  = 'href="(9\.\d*[02468]\.\d+)/"'
