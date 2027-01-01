@@ -1,0 +1,9 @@
+#!/bin/bash
+# The parser is written anew from the grammar, for the version of tree-sitter here.
+tree-sitter generate src/grammar.json
+make PREFIX=/usr PARSER_URL=https://github.com/neovim/tree-sitter-vimdoc
+make DESTDIR="$PKGDIR" PREFIX=/usr install
+rm "${PKGDIR:?}/usr/lib/libtree-sitter-vimdoc.a"
+install -Dm644 -t "$PKGDIR/usr/share/tree-sitter/queries/vimdoc" queries/vimdoc/*.scm
+install -d "$PKGDIR/usr/lib/tree_sitter"
+ln -s ../libtree-sitter-vimdoc.so "$PKGDIR/usr/lib/tree_sitter/vimdoc.so"

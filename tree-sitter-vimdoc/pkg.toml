@@ -1,0 +1,17 @@
+name     = "tree-sitter-vimdoc"
+version  = "4.1.0"
+release  = 1
+summary  = "Vim help file grammar for tree-sitter"
+url      = "https://github.com/neovim/tree-sitter-vimdoc"
+license  = ["Apache-2.0"]
+deps     = []
+makedeps = ["tree-sitter"]
+
+[[source]]
+url    = "https://github.com/neovim/tree-sitter-vimdoc/archive/v{version}/tree-sitter-vimdoc-{version}.tar.gz"
+sha256 = "020e8f117f648c8697fca967995c342e92dbd81dab137a115cc7555207fbc84f"
+
+[update]
+source = "github"
+repo   = "neovim/tree-sitter-vimdoc"
+prefix = "v"

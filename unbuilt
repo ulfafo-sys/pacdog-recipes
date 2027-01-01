@@ -678,6 +678,7 @@ tree-sitter-lua
 tree-sitter-markdown
 tree-sitter-query
 tree-sitter-vim
+tree-sitter-vimdoc
 tslib
 twolame
 unifdef
