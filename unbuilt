@@ -7,6 +7,7 @@ ddcutil
 double-conversion
 extra-cmake-modules
 fftw
+jansson
 krb5
 libsasl
 libsodium

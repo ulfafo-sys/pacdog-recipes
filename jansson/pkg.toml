@@ -1,0 +1,16 @@
+name    = "jansson"
+version = "2.15.1"
+release = 1
+summary = "Reads and writes JSON"
+url     = "https://github.com/akheron/jansson"
+license = ["MIT"]
+
+[[source]]
+url    = "https://github.com/akheron/jansson/releases/download/v{version}/jansson-{version}.tar.bz2"
+sha256 = "f9aa4b3ec8496fee69db94f06f3d76fd4a26b012ee9bf1e917078c2cd2841881"
+sig    = "https://github.com/akheron/jansson/releases/download/v{version}/jansson-{version}.tar.bz2.asc"
+
+[update]
+source = "github"
+repo   = "akheron/jansson"
+prefix = "v"
