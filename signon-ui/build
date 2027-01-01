@@ -1,0 +1,6 @@
+#!/bin/bash
+# Leave out the tests.
+sed -i -e 's|src \\|src|' -e '/tests/d' signon-ui.pro
+qmake6 PREFIX=/usr LIBDIR=/usr/lib
+make
+make INSTALL_ROOT="$PKGDIR" install
