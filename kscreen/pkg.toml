@@ -1,0 +1,20 @@
+name     = "kscreen"
+version  = "6.8.4"
+release  = 1
+summary  = "Setting up screens in KDE Plasma"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["kcmutils", "kconfig", "kcoreaddons", "kcrash", "ki18n", "kimageformats", "kirigami", "kitemmodels", "ksvg", "kwindowsystem", "layer-shell-qt", "libkscreen", "libplasma", "plasma5support", "qt6-base", "qt6-declarative", "wayland"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "wayland-protocols"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/kscreen-{version}.tar.xz"
+sha256 = "faf7c05ad5bcdb74413bd2a5d9918fb9ca3398bf79aea39a10880994d4406bec"
+sig    = "https://download.kde.org/stable/plasma/{version}/kscreen-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/kscreen"
+prefix = "v"
+ignore = ["rc", "beta"]
