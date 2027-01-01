@@ -1,0 +1,16 @@
+name     = "gevent"
+version  = "26.9.0"
+release  = 1
+summary  = "Lets Python programs do many network tasks at once with greenlets"
+url      = "http://www.gevent.org"
+license  = ["MIT"]
+deps     = ["c-ares", "cffi", "greenlet", "libev", "libuv", "python", "setuptools", "zope-event", "zope-interface"]
+makedeps = ["cython", "setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/gevent/gevent/archive/{version}/gevent-{version}.tar.gz"
+sha256 = "0e01ad76349153b9ca4b700d4d7feaea03e604c40ac53a5e601a98dcd453a868"
+
+[update]
+source  = "pypi"
+package = "gevent"

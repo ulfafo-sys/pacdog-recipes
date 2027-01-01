@@ -161,6 +161,7 @@ gcr-4
 gd
 gdb
 gegl
+gevent
 gexiv2
 gflags
 gfxstream
