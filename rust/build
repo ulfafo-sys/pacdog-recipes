@@ -1,7 +1,7 @@
 #!/bin/bash
 # x.py checks these against its own list and doesn't download them again.
-mkdir -p build/cache/2026-10-01
-mv ../*-1.99.0-*.tar.xz build/cache/2026-10-01
+mkdir -p build/cache/2026-11-12
+mv ../*-1.100.0-*.tar.xz build/cache/2026-11-12
 cat > bootstrap.toml << EOF
 change-id = "ignore"
 
