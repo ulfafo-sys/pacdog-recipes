@@ -1,0 +1,8 @@
+#!/bin/bash
+autoreconf -fiv
+# The headers that come with it, so that none have to be installed to build it.
+./configure --prefix=/usr --disable-static --enable-official-khronos-headers
+make
+make DESTDIR="$PKGDIR" install
+# An example source file and the manual page as HTML.
+rm -r "${PKGDIR:?}/usr/share/doc"

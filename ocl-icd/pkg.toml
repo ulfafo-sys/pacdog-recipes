@@ -1,0 +1,18 @@
+name     = "ocl-icd"
+version  = "2.3.5"
+release  = 1
+summary  = "Loads the installed OpenCL drivers for programs that compute on the GPU"
+url      = "https://github.com/OCL-dev/ocl-icd"
+license  = ["BSD-2-Clause"]
+deps     = []
+makedeps = ["asciidoc", "autoconf", "automake", "docbook", "libtool", "ruby", "xmlto"]
+
+[[source]]
+url    = "https://github.com/OCL-dev/ocl-icd/archive/v{version}.tar.gz"
+name   = "ocl-icd-{version}.tar.gz"
+sha256 = "cdd7984425fa92d37273eee4180b5f57b047eda6dd8fd623e58498f844b09b75"
+
+[update]
+source = "github"
+repo   = "OCL-dev/ocl-icd"
+prefix = "v"
