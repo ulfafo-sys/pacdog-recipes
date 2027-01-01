@@ -1,0 +1,12 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+autoreconf -fiv
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static \
+    --enable-cxx --enable-gl --enable-imlib2 --enable-ncurses --enable-network \
+    --enable-python --enable-slang --enable-x11 \
+    --disable-cocoa --disable-conio --disable-cppunit --disable-csharp --disable-doc \
+    --disable-java --disable-kernel --disable-ruby --disable-vga --disable-win32 --disable-zzuf
+make
+make DESTDIR="$PKGDIR" install

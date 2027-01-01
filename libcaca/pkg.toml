@@ -1,0 +1,17 @@
+name     = "libcaca"
+version  = "0.99.beta20"
+release  = 1
+summary  = "Draws graphics and video as colored text"
+url      = "http://caca.zoy.org/wiki/libcaca"
+license  = ["WTFPL"]
+deps     = ["freeglut", "glu", "imlib2", "libx11", "mesa", "ncurses", "slang", "zlib"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/cacalabs/libcaca/archive/v{version}/libcaca-{version}.tar.gz"
+sha256 = "3edb8763a8f888ed4d4b85b3a056e81c840d5d27f79bdebc0b991688b23084f2"
+
+[update]
+source = "github"
+repo   = "cacalabs/libcaca"
+prefix = "v"
