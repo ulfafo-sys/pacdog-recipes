@@ -1141,6 +1141,7 @@ xfsprogs
 xhost
 xinit
 xinput
+xkill
 xlib
 xmessage
 xmlsec
