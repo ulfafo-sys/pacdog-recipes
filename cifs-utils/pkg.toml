@@ -7,6 +7,10 @@ license  = ["GPL-3.0-or-later"]
 deps     = ["keyutils", "krb5", "libcap-ng", "linux-pam", "samba", "talloc"]
 makedeps = ["autoconf", "automake", "docutils", "pkgconf"]
 
+# Lets users mount the shares that /etc/fstab allows them to.
+[perms]
+"usr/sbin/mount.cifs" = { mode = "4755" }
+
 [[source]]
 url    = "https://download.samba.org/pub/linux-cifs/cifs-utils/cifs-utils-{version}.tar.bz2"
 sha256 = "9f3750f402520b15c2c8eb52fd485df6ea77e5e66fe5e39ce8ac4386c32c0296"

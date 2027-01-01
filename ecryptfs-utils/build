@@ -7,4 +7,3 @@ done
     --disable-tspi --disable-gui --disable-docs-gen --disable-tests
 make
 make DESTDIR="$PKGDIR" rootsbindir=/usr/sbin install
-chmod u+s "$PKGDIR"/usr/sbin/mount.ecryptfs_private

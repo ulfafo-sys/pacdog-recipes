@@ -11,6 +11,9 @@ recipe from Arch's build files; you turn the drafts into good recipes.
 ## Limits
 - Nobody builds these now. Don't compile, run `pacdog -B` without `-l`, or run anything that came with a
   download: no configure, no setup.py, no scripts. Look at sources with `peek.py` only.
+- A build runs as a normal user. Owners, groups, setuid and setgid go into `pkg.toml`, one line for each path, as
+  `plocate` and `polkit` show: `[perms]` with `"usr/bin/x" = { mode = "4755" }` or `{ owner = 40, group = 40 }`. Never
+  `chown`, `chgrp` or `install -o`/`-g`.
 - A build can't set file capabilities (`setcap`), and packages don't keep them. Use a pacdog hook, like `libksysguard` does, and put `libcap` in deps.
 - Stop any command of your own that is still running before you report.
 - Only touch the folders of recipes in your batch, also with `chmod` or `sed`. Name them one by one: a

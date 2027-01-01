@@ -8,6 +8,14 @@ deps     = ["jemalloc", "json-c", "krb5", "libcap", "libedit", "libidn2", "libma
 makedeps = ["pkgconf"]
 backup   = ["etc/named.conf", "var/named/127.0.0.zone", "var/named/localhost.ip6.zone", "var/named/localhost.zone"]
 
+# 20 is the group named.
+[perms]
+"etc/named.conf"                = { group = 20 }
+"var/named"                     = { mode = "0770", group = 20 }
+"var/named/127.0.0.zone"        = { group = 20 }
+"var/named/localhost.ip6.zone"  = { group = 20 }
+"var/named/localhost.zone"      = { group = 20 }
+
 [[source]]
 url    = "https://downloads.isc.org/isc/bind9/{version}/bind-{version}.tar.xz"
 sha256 = "309b1acdd82cf7da0d43c2d4b6d995a41f8764dec9df7f214acdd741199bbf3c"

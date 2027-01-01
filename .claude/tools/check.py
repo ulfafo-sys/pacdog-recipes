@@ -63,6 +63,10 @@ def one(n):
     r = subprocess.run(['bash', '-n', f'{R}/build'], capture_output=True, text=True) if b else None
     if r and r.returncode: out.append('build: ' + r.stderr.strip()[-200:])
     out += scm(n, t, b)
+    for l in b.splitlines():
+        if l.lstrip().startswith('#'): continue
+        if re.search(r'^\s*(chown|chgrp) |\binstall [^#]*\s-[a-zA-Z]*[og] ?[0-9a-z]+ ', l): out.append(f'a build runs as a normal user, so owners and groups go under [perms]: {l.strip()[:80]}')
+        if re.search(r'\bchmod [^#"]*([ugo]*\+[rwx]*s\b|\b[2467][0-7]{3}\b)|\binstall [^#]*-[a-zA-Z]*m ?0?[2467][0-7]{3}\b', l) and not t.get('perms'): out.append(f'setuid and setgid go under [perms]: {l.strip()[:80]}')
     for i, l in enumerate(b.splitlines(), 1):
         for w, why in WRONG:
             if re.search(w, l) and not (l.strip().startswith('#') and 'DRAFT' not in l and not l.startswith('#---')): out.append(f'build:{i}: {why}: {l.strip()[:80]}')

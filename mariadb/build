@@ -4,6 +4,8 @@ for patch in "$RECIPEDIR"/patches/*; do
 done
 # Left out: ColumnStore and DuckDB (very large, and ColumnStore downloads Boost), Mroonga, OQGraph
 # (needs judy), the cracklib check, Snappy and LZO, and ODBC, JDBC and MongoDB in CONNECT.
+# [perms] needs to know the server's user number.
+sed -i 's/^u @MYSQLD_USER@ - /u @MYSQLD_USER@ 40 /' support-files/sysusers.conf.in
 cmake -B build -G Ninja -Wno-dev -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
     -D COMPILATION_COMMENT=LangHund \
     -D INSTALL_SYSCONFDIR=/etc -D INSTALL_SYSCONF2DIR=/etc/my.cnf.d -D INSTALL_RUNDIR=/run \
@@ -37,7 +39,6 @@ done
 install -d "$PKGDIR/usr/lib/security" "$PKGDIR/etc/security"
 mv "$PKGDIR/usr/share/pam_user_map.so" "$PKGDIR/usr/lib/security/"
 mv "$PKGDIR/usr/share/user_map.conf" "$PKGDIR/etc/security/"
-chmod 4755 "$PKGDIR/usr/lib/mysql/plugin/auth_pam_tool_dir/auth_pam_tool"
 
 # Tests, benchmarks, old init scripts, and mytop, which needs Perl modules there are no recipes for.
 rm -rf "${PKGDIR:?}/usr/mariadb-test" "${PKGDIR:?}/usr/sql-bench" "${PKGDIR:?}/etc/logrotate.d" \

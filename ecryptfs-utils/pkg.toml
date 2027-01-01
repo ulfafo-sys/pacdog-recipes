@@ -7,6 +7,10 @@ license  = ["GPL-2.0-or-later"]
 deps     = ["bash", "keyutils", "linux-pam", "nss", "openssl"]
 makedeps = ["gettext", "intltool", "perl", "pkgconf"]
 
+# Lets users open their own encrypted folder.
+[perms]
+"usr/sbin/mount.ecryptfs_private" = { mode = "4755" }
+
 [[source]]
 url    = "https://launchpad.net/ecryptfs/trunk/{version}/+download/ecryptfs-utils_{version}.orig.tar.gz"
 sha256 = "112cb3e37e81a1ecd8e39516725dec0ce55c5f3df6284e0f4cc0f118750a987f"

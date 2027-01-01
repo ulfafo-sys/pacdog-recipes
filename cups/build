@@ -24,6 +24,4 @@ find "$PKGDIR/usr/share/cups/model" -name '*.ppd' -exec gzip -n9f {} +
 sed -i -E 's/^(.*[[:space:]]+bannertops[[:space:]]*)$/#\1/' "$PKGDIR/usr/share/cups/mime/mime.convs"
 sed -i 's/PageLogFormat/#PageLogFormat/' "$PKGDIR"/etc/cups/cupsd.conf*
 touch "$PKGDIR"/etc/cups/{printers,classes,subscriptions}.conf
-# 9 is the group lp.
-install -dm700 -g 9 "$PKGDIR/etc/cups/ssl"
-chgrp -R 9 "$PKGDIR/etc/cups"
+install -dm700 "$PKGDIR/etc/cups/ssl"

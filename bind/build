@@ -13,8 +13,7 @@ make DESTDIR="$PKGDIR" install
 install -Dm644 "$RECIPEDIR/tmpfiles.conf" "$PKGDIR/usr/lib/tmpfiles.d/bind.conf"
 install -Dm644 "$RECIPEDIR/sysusers.conf" "$PKGDIR/usr/lib/sysusers.d/bind.conf"
 install -Dm644 "$RECIPEDIR/named.service" "$PKGDIR/usr/lib/systemd/system/named.service"
-# 20 is the group of named.
-install -Dm640 -g 20 "$RECIPEDIR/named.conf" "$PKGDIR/etc/named.conf"
-install -d -m770 -g 20 "$PKGDIR/var/named"
-install -m640 -g 20 -t "$PKGDIR/var/named" "$RECIPEDIR/localhost.zone" "$RECIPEDIR/localhost.ip6.zone" \
+install -Dm640 "$RECIPEDIR/named.conf" "$PKGDIR/etc/named.conf"
+install -d -m770 "$PKGDIR/var/named"
+install -m640 -t "$PKGDIR/var/named" "$RECIPEDIR/localhost.zone" "$RECIPEDIR/localhost.ip6.zone" \
     "$RECIPEDIR/127.0.0.zone"

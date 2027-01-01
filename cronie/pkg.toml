@@ -7,6 +7,10 @@ license = ["ISC AND BSD-3-Clause AND GPL-2.0-or-later"]
 deps    = ["bash", "linux-pam", "run-parts"]
 backup  = ["etc/anacrontab", "etc/cron.d/0hourly", "etc/cron.deny", "etc/crontab", "etc/default/anacron", "etc/pam.d/crond", "etc/sysconfig/crond"]
 
+# Lets users change their own jobs.
+[perms]
+"usr/bin/crontab" = { mode = "4755" }
+
 [[source]]
 url    = "https://github.com/cronie-crond/cronie/archive/cronie-{version}/cronie-cronie-{version}.tar.gz"
 sha256 = "be987024bbe1be6923dc137b53d0bbb94ce0474e525beaa9e59b3f54f63bb9ac"

@@ -42,7 +42,7 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **kservice:** check that the desktop has an `applications.menu`; `kservice5` removes its own.
 - **pyqt6:** each Qt part it offers needs the matching `qt6-*` package installed; they aren't in its deps.
 - **xdg-desktop-portal-kde:** Arch also lists `plasma-workspace`. It's left out, because that would be a circle through `plasma-integration`.
-- **wine:** 64 bits with WoW64, its Windows side built with clang. No Mono or Gecko yet, and `winetricks` downloads things when it runs.
+- **wine:** 64 bits with WoW64, its Windows side built with clang.
 - **plymouth:** the splash starts after the root disk is there, because there is no initramfs. Needs `quiet splash` on the kernel's command line.
 - **prismlauncher:** one extra source is a fixed commit, to be changed by hand with each update.
 - **qt6-webengine:** 6.140.1 is newer than Qt's separate fix for CVE-2026-124750, so it should include it. Check that before relying on it.

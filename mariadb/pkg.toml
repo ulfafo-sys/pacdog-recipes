@@ -8,6 +8,11 @@ deps     = ["bash", "bzip2", "coreutils", "curl", "fmt", "jemalloc", "krb5", "li
 makedeps = ["bison", "cmake", "ninja", "pkgconf"]
 backup   = ["etc/my.cnf", "etc/my.cnf.d/client.cnf", "etc/my.cnf.d/enable_encryption.preset", "etc/my.cnf.d/mysql-clients.cnf", "etc/my.cnf.d/provider_bzip2.cnf", "etc/my.cnf.d/provider_lz4.cnf", "etc/my.cnf.d/provider_lzma.cnf", "etc/my.cnf.d/s3.cnf", "etc/my.cnf.d/server.cnf", "etc/my.cnf.d/spider.cnf", "etc/security/user_map.conf"]
 
+# Checks passwords through PAM. Only the server, user 40, may run it.
+[perms]
+"usr/lib/mysql/plugin/auth_pam_tool_dir"               = { mode = "0700", owner = 40, group = 40 }
+"usr/lib/mysql/plugin/auth_pam_tool_dir/auth_pam_tool" = { mode = "4755" }
+
 [[source]]
 # The release archive has the submodules, which GitHub's leaves out.
 url    = "https://archive.mariadb.org/mariadb-{version}/source/mariadb-{version}.tar.gz"

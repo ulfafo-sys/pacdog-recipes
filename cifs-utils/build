@@ -9,5 +9,3 @@ make DESTDIR="$PKGDIR" install
 install -d "$PKGDIR"/etc/request-key.d "$PKGDIR"/etc/cifs-utils
 install -m644 contrib/request-key.d/cifs.idmap.conf contrib/request-key.d/cifs.spnego.conf "$PKGDIR"/etc/request-key.d
 ln -s /usr/lib/cifs-utils/idmapwb.so "$PKGDIR"/etc/cifs-utils/idmap-plugin
-# Lets users mount the shares that /etc/fstab allows them to.
-chmod u+s "$PKGDIR"/usr/sbin/mount.cifs
