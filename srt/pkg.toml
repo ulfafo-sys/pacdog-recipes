@@ -1,0 +1,18 @@
+name     = "srt"
+version  = "1.5.7"
+release  = 1
+summary  = "Sends live video and audio reliably over unreliable networks"
+url      = "https://www.srtalliance.org/"
+license  = ["MPL-2.0"]
+deps     = ["bash", "openssl"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/Haivision/srt/archive/v{version}/srt-{version}.tar.gz"
+sha256 = "017cd1e437ef2073a4dd10ddf7b55e86bc3d6ebac0393d13bd22f6a57055d32b"
+
+[update]
+source = "github"
+repo   = "Haivision/srt"
+prefix = "v"
+ignore = ["rc"]
