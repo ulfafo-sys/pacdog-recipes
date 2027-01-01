@@ -1,0 +1,6 @@
+#!/bin/bash
+make prefix=/usr
+make prefix=/usr DESTDIR="$PKGDIR" install-bin install-man
+for f in completion/*.bash; do
+    install -Dm644 "$f" "$PKGDIR/usr/share/bash-completion/completions/$(basename "$f" .bash)"
+done
