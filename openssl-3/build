@@ -1,0 +1,19 @@
+#!/bin/bash
+# Only the libraries, next to the system's newer OpenSSL. Headers and pkg-config files are in openssl-3
+# folders, so a program has to ask for them.
+./Configure --prefix=/usr --openssldir=/etc/ssl --libdir=lib/openssl-3 \
+    shared enable-ktls enable-brotli enable-zlib enable-zstd enable-ec_nistp_64_gcc_128 \
+    no-docs no-tests linux-x86_64
+make build_libs
+make build_modules
+make DESTDIR="$PKGDIR" install_dev install_modules
+
+lib="${PKGDIR:?}/usr/lib/openssl-3"
+rm -f "${lib:?}"/*.a
+mkdir -p "$PKGDIR/usr/include/openssl-3"
+mv "$PKGDIR/usr/include/openssl" "$PKGDIR/usr/include/openssl-3/"
+mv "$lib/libcrypto.so.3" "$lib/libssl.so.3" "$PKGDIR/usr/lib/"
+ln -sf ../libssl.so.3 "$lib/libssl.so"
+ln -sf ../libcrypto.so.3 "$lib/libcrypto.so"
+sed -i 's|/include[[:blank:]]*$|/include/openssl-3|' "$lib"/pkgconfig/*.pc
+sed -i 's|/include"|/include/openssl-3"|' "$lib/cmake/OpenSSL/OpenSSLConfig.cmake"

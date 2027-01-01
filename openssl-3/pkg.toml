@@ -1,0 +1,18 @@
+name     = "openssl-3"
+version  = "3.5.10"
+release  = 1
+summary  = "OpenSSL 3.5 libraries and headers, for programs that need the old version"
+url      = "https://www.openssl.org"
+license  = ["Apache-2.0"]
+deps     = ["brotli", "zlib", "zstd"]
+makedeps = ["perl"]
+
+[[source]]
+url    = "https://github.com/openssl/openssl/releases/download/openssl-{version}/openssl-{version}.tar.gz"
+sha256 = "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03"
+sig    = "https://github.com/openssl/openssl/releases/download/openssl-{version}/openssl-{version}.tar.gz.asc"
+
+[update]
+source = "regex"
+url    = "https://api.github.com/repos/openssl/openssl/git/matching-refs/tags/openssl-3.5."
+regex  = 'refs/tags/openssl-(3\.5\.\d+)"'
