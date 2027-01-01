@@ -1,0 +1,17 @@
+name     = "libodfgen"
+version  = "0.1.9"
+release  = 1
+summary  = "Writes documents in Open Document Format"
+url      = "https://sourceforge.net/p/libwpd/wiki/libodfgen/"
+license  = ["LGPL-2.1-or-later OR MPL-2.0"]
+deps     = ["librevenge", "libxml2"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://sourceforge.net/projects/libwpd/files/libodfgen/libodfgen-{version}/libodfgen-{version}.tar.xz"
+sha256 = "b68ec10c23b8ac7abed8dfeb181b8592714c1e5bd33997ced0ee8bd6c4612bc5"
+
+[update]
+source = "git"
+url    = "https://git.code.sf.net/p/libwpd/libodfgen"
+prefix = "libodfgen-"

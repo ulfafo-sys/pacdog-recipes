@@ -104,6 +104,7 @@ libmspub
 libmwaw
 libnet
 libnumbertext
+libodfgen
 liborcus
 libpagemaker
 libpanel
