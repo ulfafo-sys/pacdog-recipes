@@ -1,0 +1,23 @@
+name    = "libao"
+version = "1.2.2"
+release = 1
+summary = "Cross-platform audio output library and plugins"
+url     = "https://xiph.org/ao/"
+license = ["GPL-2.0-or-later"]
+deps    = ["alsa-lib", "libpulse"]
+backup  = ["etc/libao.conf"]
+
+[[source]]
+url    = "https://gitlab.xiph.org/xiph/libao/-/archive/{version}/libao-{version}.tar.gz"
+sha256 = "df8a6d0e238feeccb26a783e778716fb41a801536fe7b6fce068e313c0e2bf4d"
+
+[[source]]
+url    = "https://gitlab.xiph.org/xiph/libao/-/commit/1f998f5d6d77674dad01b181811638578ad68242.patch"
+name   = "libao-{version}-add-missing-time-include.patch"
+sha256 = "9dbb85c0aaf0f35791e5ca8f6f0a2d8a0686baa129543ae63d956b6728393723"
+extract = false
+
+[update]
+source = "gitlab"
+host   = "gitlab.xiph.org"
+repo   = "xiph/libao"

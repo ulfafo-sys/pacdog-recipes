@@ -1,0 +1,9 @@
+#!/bin/bash
+patch -Np1 -i "$SRCDIR/libao-$VERSION-add-missing-time-include.patch"
+autoreconf -fiv
+./configure --prefix=/usr --sysconfdir=/etc --disable-static \
+    --enable-alsa --enable-alsa-mmap --enable-pulse \
+    --disable-esd --disable-arts --disable-nas --disable-wmm
+make
+make DESTDIR="$PKGDIR" install
+install -vDm 644 "$RECIPEDIR/libao.conf" -t "$PKGDIR/etc/"
