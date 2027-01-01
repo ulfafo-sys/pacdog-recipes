@@ -1,0 +1,10 @@
+# Installs nothing itself. It has no [update], because its version comes from the dotfiles.
+# The dotfiles pin commit 4f508be500dea6e5732cc3d50382a0048b17e7b1, which is quickshell 0.3.2. A newer
+# quickshell may not work with them.
+name    = "illogical-impulse-quickshell-git"
+version = "0.3.2"
+release = 1
+summary = "Quickshell and the Qt parts for the illogical-impulse dotfiles"
+url     = "https://github.com/end-4/dots-hyprland"
+license = ["GPL-3.0-only"]
+deps    = ["kdialog", "kirigami", "qt6-5compat", "qt6-avif-image-plugin", "qt6-imageformats", "qt6-multimedia", "qt6-positioning", "qt6-quicktimeline", "qt6-sensors", "qt6-svg", "qt6-tools", "qt6-translations", "qt6-virtualkeyboard", "qt6-wayland", "quickshell", "syntax-highlighting"]
