@@ -1,0 +1,16 @@
+name    = "perl-http-message"
+version = "7.04"
+release = 1
+summary = "Perl classes for HTTP requests, responses and headers"
+url     = "https://metacpan.org/release/HTTP-Message"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl", "perl-clone", "perl-encode-locale", "perl-http-date", "perl-io-html", "perl-lwp-mediatypes", "perl-uri"]
+
+[[source]]
+url    = "https://github.com/libwww-perl/HTTP-Message/archive/v{version}/perl-http-message-{version}.tar.gz"
+sha256 = "efcdd1b3b1cefd4e84851c5ab1394420dab2263a654bd40cd97bb00ef07cd765"
+
+[update]
+source = "github"
+repo   = "libwww-perl/HTTP-Message"
+prefix = "v"
