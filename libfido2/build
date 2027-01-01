@@ -1,0 +1,7 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_INSTALL_LIBDIR=lib \
+    -D CMAKE_BUILD_TYPE=Release -D BUILD_STATIC_LIBS=OFF -D BUILD_EXAMPLES=OFF \
+    -D BUILD_TESTS=OFF -D BUILD_TOOLS=ON -D BUILD_MANPAGES=ON -D USE_HIDAPI=OFF \
+    -D USE_PCSC=OFF -D NFC_LINUX=ON -Wno-dev
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

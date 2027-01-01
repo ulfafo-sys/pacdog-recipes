@@ -361,6 +361,7 @@ libetonyek
 libev
 libexttextcat
 libfabric
+libfido2
 libfreeaptx
 libfreehand
 libftdi

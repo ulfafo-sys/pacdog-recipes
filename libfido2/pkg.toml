@@ -1,0 +1,17 @@
+name     = "libfido2"
+version  = "1.17.0"
+release  = 1
+summary  = "Talks to FIDO2 security keys, with tools to manage them"
+url      = "https://developers.yubico.com/libfido2/"
+license  = ["BSD-2-Clause"]
+deps     = ["libcbor", "openssl", "systemd", "zlib"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://developers.yubico.com/libfido2/Releases/libfido2-{version}.tar.gz"
+sha256 = "c1012c8871d71b65872fd5ff1a9d6b0838a55683a03e85ba97479ce57129c736"
+sig    = "https://developers.yubico.com/libfido2/Releases/libfido2-{version}.tar.gz.sig"
+
+[update]
+source = "github"
+repo   = "Yubico/libfido2"
