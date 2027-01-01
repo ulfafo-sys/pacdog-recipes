@@ -1,0 +1,16 @@
+name     = "signond"
+version  = "8.61"
+release  = 1
+summary  = "D-Bus service that signs in to online accounts for other programs"
+url      = "https://gitlab.com/accounts-sso/signond/"
+license  = ["LGPL-2.1-only"]
+deps     = ["qt6-base"]
+
+[[source]]
+url    = "https://gitlab.com/nicolasfella/signond/-/archive/c8ad98249af541514ff7a81634d3295e712f1a39/signond-c8ad98249af541514ff7a81634d3295e712f1a39.tar.gz"
+sha256 = "2c3dd97fcdb90f38bb9884f7e11d0fb9ba214f78bddaacb27e4969cefff7d690"
+
+[update]
+source = "gitlab"
+repo   = "accounts-sso/signond"
+prefix = "VERSION_"
