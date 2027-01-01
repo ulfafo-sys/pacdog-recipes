@@ -1,0 +1,20 @@
+name     = "libmbim"
+version  = "1.34.0"
+release  = 1
+summary  = "Library and tools for mobile broadband modems that speak MBIM"
+url      = "https://www.freedesktop.org/wiki/Software/libmbim/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["bash", "glib2"]
+makedeps = ["gobject-introspection", "help2man", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/mobile-broadband/libmbim/-/archive/{version}/libmbim-{version}.tar.gz"
+sha256 = "55bb88df358f8a36b6e01e63877500d7c6420f5907d2d3101812b4912eabe08f"
+
+[update]
+source       = "gitlab"
+host         = "gitlab.freedesktop.org"
+repo         = "mobile-broadband/libmbim"
+from_pattern = "-([a-z])"
+to_pattern   = '\1'
+ignore       = ["alpha", "beta", "rc", "dev", "1.29.", "1.31.", "1.33.", "1.35.", "1.37.", "1.39."]
