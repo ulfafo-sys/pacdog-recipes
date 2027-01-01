@@ -1,0 +1,5 @@
+#!/bin/bash
+# autogen.sh writes configure.ac and then runs configure with these options.
+./autogen.sh --prefix=/usr --disable-static
+make
+make DESTDIR="$PKGDIR" install
