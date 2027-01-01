@@ -1,0 +1,16 @@
+name     = "pygments"
+version  = "2.21.1"
+release  = 1
+summary  = "Syntax highlighter for source code, with the pygmentize command"
+url      = "https://pygments.org/"
+license  = ["BSD-2-Clause"]
+deps     = ["python"]
+makedeps = ["hatchling"]
+
+[[source]]
+url    = "https://github.com/pygments/pygments/archive/{version}/python-pygments-{version}.tar.gz"
+sha256 = "c929ce1512a8c584d99b60847e5c9f5ecd22a5493b76217ba65df38f6f5f82d8"
+
+[update]
+source  = "pypi"
+package = "pygments"
