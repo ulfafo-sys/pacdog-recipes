@@ -1,0 +1,17 @@
+name     = "pixz"
+version  = "1.0.7"
+release  = 1
+summary  = "xz compression on all cores, with an index for reading single files"
+url      = "https://github.com/vasi/pixz"
+license  = ["BSD-2-Clause"]
+deps     = ["libarchive", "xz"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/vasi/pixz/releases/download/v{version}/pixz-{version}.tar.gz"
+sha256 = "d1b6de1c0399e54cbd18321b8091bbffef6d209ec136d4466f398689f62c3b5f"
+
+[update]
+source = "github"
+repo   = "vasi/pixz"
+prefix = "v"
