@@ -426,7 +426,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "pacdog"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "lexopt",
@@ -437,20 +437,18 @@ dependencies = [
 
 [[package]]
 name = "pacdog-bump"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "lexopt",
  "pacdog-core",
- "serde_json",
  "tempfile",
- "toml",
  "toml_edit",
 ]
 
 [[package]]
 name = "pacdog-core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "base64 0.22.1",
  "goblin",
@@ -460,6 +458,7 @@ dependencies = [
  "proptest",
  "rustix",
  "serde",
+ "serde_json",
  "sha2",
  "tar",
  "tempfile",
