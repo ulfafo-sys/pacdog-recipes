@@ -1,0 +1,17 @@
+name     = "mtools"
+version  = "4.0.51"
+release  = 1
+summary  = "Works with files on FAT disks without mounting them"
+url      = "https://www.gnu.org/software/mtools/"
+license  = ["GPL-3.0-or-later"]
+makedeps = ["texinfo"]
+backup   = ["etc/mtools.conf"]
+
+[[source]]
+url    = "https://ftpmirror.gnu.org/mtools/mtools-{version}.tar.bz2"
+sha256 = "5771e1d400ff754fccb6db31d2c69e6c246ef48c427f1338844747ec85eaa5b0"
+sig    = "https://ftpmirror.gnu.org/mtools/mtools-{version}.tar.bz2.sig"
+
+[update]
+source  = "gnu-ftp"
+package = "mtools"

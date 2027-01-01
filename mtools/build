@@ -1,0 +1,7 @@
+#!/bin/bash
+# The example settings in it are only comments after this.
+sed -i '/^SAMPLE FILE$/s/^/# /' mtools.conf
+./configure --prefix=/usr --sysconfdir=/etc --disable-floppyd
+make
+make DESTDIR="$PKGDIR" install
+install -Dm644 mtools.conf -t "$PKGDIR/etc"
