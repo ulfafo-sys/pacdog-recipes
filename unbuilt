@@ -973,6 +973,7 @@ setuptools-rust
 setxkbmap
 sfml
 shaderc
+shtab
 signify
 signon-kwallet-extension
 signon-plugin-oauth2

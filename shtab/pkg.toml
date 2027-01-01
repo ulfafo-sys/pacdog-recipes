@@ -1,0 +1,17 @@
+name     = "shtab"
+version  = "1.14.2"
+release  = 1
+summary  = "Makes shell tab completion for Python command line programs"
+url      = "https://github.com/iterative/shtab"
+license  = ["Apache-2.0"]
+deps     = ["python"]
+makedeps = ["setuptools", "setuptools-scm", "wheel"]
+
+[[source]]
+url    = "https://github.com/iterative/shtab/archive/v{version}/shtab-{version}.tar.gz"
+sha256 = "19f026c7326195fd5bf3b9a9e27214dc883f4200c8b37d0e0ecb4524e343f61b"
+
+[update]
+source = "github"
+repo   = "iterative/shtab"
+prefix = "v"
