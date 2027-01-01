@@ -1,0 +1,20 @@
+name     = "kuserfeedback"
+version  = "6.33.0"
+release  = 1
+summary  = "Opt-in usage statistics and surveys for Qt programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["qt6-base", "qt6-declarative"]
+makedeps = ["bison", "cmake", "extra-cmake-modules", "flex", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kuserfeedback-{version}.tar.xz"
+sha256 = "ed34efdf7c11d1d1d436648902ffbd822d2b8f550087a3842d9bd1bfb974432b"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kuserfeedback-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kuserfeedback"
+prefix = "v"
+ignore = ["rc", "beta"]
