@@ -81,3 +81,4 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **xdp-tools:** if its programs for the kernel don't load, try `strip = false`.
 - **multipath-tools, mdadm:** services are off, but their udev rules are active as soon as they're installed.
 - **libmysofa:** Arch has another checksum for 1.3.5, probably from before the tag was moved. Homebrew and vcpkg have the one in the recipe.
+- **perl-net-http:** needs the Perl module IO::Socket::SSL for https, and there is no recipe for that yet.

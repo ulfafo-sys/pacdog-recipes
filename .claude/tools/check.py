@@ -6,7 +6,7 @@ from draft import digest, verify
 PACDOG, BUMP = c.PACDOG, c.BUMP
 WRONG = [(r'# ?DRAFT|^#---', 'still has marks of the draft'), (r'\$\{?(pkgdir|srcdir|pkgver|pkgname|pkgbase|pkgrel|CARCH|CHOST)\b', "a variable of Arch's makepkg"), (r'^\s*local\b', "'local' only works in functions"),
     (r'\b(curl|wget|git clone|git submodule|npm (ci|install)|cargo fetch|go mod download|pip3? download)\b', 'the build has no network'), (r'/usr/local|DESTDIR=\$PKGDIR(?=\s)', "/usr/local, or $PKGDIR without quotes"), (r'libalpm|arch-meson|makepkg', 'only exists on Arch'), (r'sbindir[= ]/?(usr/)?bin\b', 'programs for root stay in /usr/sbin'),
-    (r'\bsudo\b|\bsystemctl\b', 'a build only writes to $PKGDIR'), (r'share/licenses', 'licences are not installed here'), (r'CMAKE_BUILD_TYPE=(None|Debug)', 'use Release'), (r'\b(ctest|meson test|make check|make test)\b', 'tests go in the file check')]
+    (r'\bsudo\b|\bsystemctl\b', 'a build only writes to $PKGDIR'), (r'ssl/certs/ca-certificates\.crt', 'the certificates are in /etc/pki/tls/certs/ca-bundle.crt'), (r'share/licenses', 'licences are not installed here'), (r'CMAKE_BUILD_TYPE=(None|Debug)', 'use Release'), (r'\b(ctest|meson test|make check|make test)\b', 'tests go in the file check')]
 def options(name, build):
     """Options in the build script that the sources don't know."""
     given = {'meson': set(re.findall(r'(?<!\w)-D ?([\w:.-]+)=', build)) if 'meson setup' in build else set(), 'cmake': set(re.findall(r'(?<!\w)-D ?(\w+)(?::\w+)?=', build)) if re.search(r'\bcmake\b', build) else set(),

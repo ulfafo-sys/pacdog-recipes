@@ -5,7 +5,7 @@ echo "$VERSION" > doc/version.xml
 LC_ALL=C date -u -r NEWS +"%e %B %Y" | tr -d '\n' > doc/date.xml
 autoreconf -fiv -I macros
 ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --enable-shared --disable-static \
-    --with-ssl=openssl --with-ca-bundle=/etc/ssl/certs/ca-certificates.crt --with-expat --with-gssapi \
+    --with-ssl=openssl --with-ca-bundle=/etc/pki/tls/certs/ca-bundle.crt --with-expat --with-gssapi \
     --without-libproxy --without-libntlm --without-pakchois
 make
 make docs-man compile-gmo
