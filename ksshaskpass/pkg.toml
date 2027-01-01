@@ -1,0 +1,20 @@
+name     = "ksshaskpass"
+version  = "6.8.4"
+release  = 1
+summary  = "Asks for SSH passphrases in a window and keeps them in the keyring"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["kconfig", "kcoreaddons", "ki18n", "kwidgetsaddons", "qt6-base", "qtkeychain"]
+makedeps = ["cmake", "extra-cmake-modules", "kdoctools", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/ksshaskpass-{version}.tar.xz"
+sha256 = "f5b166a115db5b7a526e2cd810941e6bd72e8697b23c57c487a05258dee52a6f"
+sig    = "https://download.kde.org/stable/plasma/{version}/ksshaskpass-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/ksshaskpass"
+prefix = "v"
+ignore = ["rc", "beta"]
