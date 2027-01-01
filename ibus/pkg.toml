@@ -1,0 +1,17 @@
+name     = "ibus"
+version  = "1.5.35"
+release  = 1
+summary = "Framework for typing languages with input methods"
+url      = "https://github.com/ibus/ibus/wiki"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["cairo", "dbus", "dconf", "gdk-pixbuf", "glib2", "gtk3", "gtk4", "hicolor-icon-theme", "iso-codes", "libdbusmenu", "libnotify", "libx11", "libxfixes", "libxi", "libxkbcommon", "pango", "pygobject", "python", "systemd", "wayland", "xkeyboard-config"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf", "vala", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/ibus/ibus/archive/{version}/ibus-{version}.tar.gz"
+sha256 = "d98ec4c004b4e8badeb9a198539eaedffae4b41d538767cc04479bbc560cba77"
+
+[update]
+source = "github"
+repo   = "ibus/ibus"
+ignore = ["beta", "rc", "alpha"]

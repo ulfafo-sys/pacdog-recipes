@@ -1,0 +1,15 @@
+#!/bin/bash
+# The emoji and Unicode pickers need data files that aren't packaged, so they are off.
+# Start it with "ibus-daemon -rxd", or from the desktop's input method settings.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# Without this the git archive calls itself a release candidate.
+sed -i 's/^IBUS_RELEASED=0/IBUS_RELEASED=1/' meson.config
+
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    --libexecdir=/usr/lib/ibus \
+    -D gtk2=disabled -D gtk3=true -D gtk4=true -D gtk-doc=false -D tests=false \
+    -D emoji-dict=false -D unicode-dict=false -D memconf=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
