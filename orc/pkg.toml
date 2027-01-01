@@ -1,0 +1,17 @@
+name     = "orc"
+version  = "0.4.44"
+release  = 1
+summary  = "Compiles small array loops to vector code at run time, used by GStreamer"
+url      = "https://gstreamer.freedesktop.org/modules/orc.html"
+license  = ["BSD-3-Clause"]
+deps     = []
+makedeps = ["meson", "ninja"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/gstreamer/orc/-/archive/{version}/orc-{version}.tar.gz"
+sha256 = "f497abd377b0784913a1052b3d6ca324821564ae7b9aa5d55cede5705a177c15"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "gstreamer/orc"
