@@ -1,0 +1,18 @@
+name     = "suitesparse"
+version  = "7.14.1"
+release  = 1
+summary  = "Libraries for calculating with sparse matrices"
+url      = "https://people.engr.tamu.edu/davis/suitesparse.html"
+license  = ["BSD-3-Clause", "LGPL-2.1-or-later", "GPL-2.0-or-later", "Apache-2.0", "GPL-3.0-only"]
+deps     = ["gmp", "mpfr", "openblas"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/DrTimothyAldenDavis/SuiteSparse/archive/v{version}/SuiteSparse-{version}.tar.gz"
+sha256 = "81e560e1f74546df139edb765b3f5bc865866da23062312ffe8fd821063c8397"
+
+[update]
+source = "github"
+repo   = "DrTimothyAldenDavis/SuiteSparse"
+prefix = "v"
+ignore = ["beta", "rc"]
