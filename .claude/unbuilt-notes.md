@@ -97,3 +97,6 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **vtk, opencv:** many options, so a first build may need some changes.
 - **texlive-bin:** only the programs. TeX needs its packages and fonts as well, and there is no recipe for those yet.
 - **pydantic, pydantic-core:** belong to each other, update both together.
+- **mlt, frei0r-plugins:** built without OpenCV, so their face and tracking effects are missing.
+- **libgtop, libxklavier, libiptcdata, libgsf:** the gtk-doc parts are cut out with sed. If the first build fails, look there.
+- **docker, containerd:** built differently from Arch, with the Go modules that come with the sources.

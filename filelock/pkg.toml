@@ -5,7 +5,7 @@ summary  = "File locks for Python that work across platforms"
 url      = "https://github.com/tox-dev/filelock"
 license  = ["MIT"]
 deps     = ["python"]
-makedeps = ["hatch-fancy-pypi-readme", "hatch-vcs", "hatchling", "sbom"]
+makedeps = ["hatch-fancy-pypi-readme", "hatch-vcs", "hatchling"]
 
 [[source]]
 url    = "https://github.com/tox-dev/filelock/archive/{version}/filelock-{version}.tar.gz"

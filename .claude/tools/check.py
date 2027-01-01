@@ -88,7 +88,7 @@ if __name__ == '__main__':
     except subprocess.TimeoutExpired: up = ['looking for new versions took too long']
     with cf.ThreadPoolExecutor(4) as ex:
         for n, out, info in ex.map(one, ns):
-            rx = re.compile(rf'(^|[\s/]){re.escape(n)}(?=[\s:/]|$)')
+            rx = re.compile(rf'(^|\s|{re.escape(c.REPO)}/|\./){re.escape(n)}(?=[\s:/]|$)')  # not OTHER/build for the recipe build
             out += [l for l in lint if rx.search(l) and 'no recipe for its dependency' not in l and not re.search(r'\b0 problems', l)]; v = [l.strip() for l in up if rx.search(l) and ' core:' not in l]; out += [f'[update]: {l}' for l in v if 'found no version' in l]; info += ['version check: ' + l for l in v if 'found no version' not in l]
             if not out and os.path.exists(f'{c.REPO}/{n}/.draft'): os.remove(f'{c.REPO}/{n}/.draft')
             if re.search(r'(?m)^license\s*=\s*\[\s*(\]|.*"\?")', open(f'{n}/pkg.toml').read()): out.append('the licence is unknown: look in the sources')
