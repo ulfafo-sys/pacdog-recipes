@@ -493,6 +493,7 @@ perl-dbd-mariadb
 perl-dbi
 perl-encode-locale
 perl-error
+perl-file-listing
 perl-http-date
 perl-term-readkey
 perl-timedate
