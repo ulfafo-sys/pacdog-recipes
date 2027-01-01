@@ -212,6 +212,7 @@ libqmi
 libqrtr-glib
 libqxp
 libraqm
+libraw1394
 librevenge
 librice
 libsasl
