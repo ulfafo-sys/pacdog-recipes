@@ -1,0 +1,17 @@
+name     = "kdsingleapplication"
+version  = "1.2.1"
+release  = 1
+summary  = "Qt library that lets a program run only once at a time"
+url      = "https://github.com/KDAB/KDSingleApplication"
+license  = ["MIT"]
+deps     = ["qt6-base"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/KDAB/KDSingleApplication/archive/v{version}/KDSingleApplication-{version}.tar.gz"
+sha256 = "e3254ce9dc5ecf6d61ef83264bc61d486a307f0e3c9ed1bb2176f068cdbcbe09"
+
+[update]
+source = "github"
+repo   = "KDAB/KDSingleApplication"
+prefix = "v"

@@ -1,0 +1,7 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D KDSingleApplication_QT6=ON -D KDSingleApplication_EXAMPLES=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# Only licence texts and the readme.
+rm -r "${PKGDIR:?}/usr/share/doc"
