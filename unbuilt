@@ -17,6 +17,7 @@ kconfig
 kcoreaddons
 kcrash
 kdbusaddons
+kdeclarative
 kglobalaccel
 kguiaddons
 ki18n
