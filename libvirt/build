@@ -1,0 +1,33 @@
+#!/bin/bash
+# Nothing is turned on after installing. To use it:
+#   systemctl enable --now libvirtd.socket
+# The default network starts with: virsh net-start default
+# Software TPMs need swtpm, and NFS storage pools need nfs-utils.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+sed -i 's|/usr/libexec/qemu-bridge-helper|/usr/lib/qemu/qemu-bridge-helper|g' \
+    src/qemu/qemu.conf.in src/qemu/test_libvirtd_qemu.aug.in
+# Only the QEMU and LXC drivers. Storage on Gluster, Ceph, ZFS and iscsiadm is left out.
+meson setup build --prefix=/usr --libexecdir=lib/libvirt --buildtype=release --wrap-mode=nofallback \
+    --auto-features=enabled -D werror=false -D git_werror=disabled -D runstatedir=/run \
+    -D initconfdir=/etc/conf.d -D init_script=systemd -D qemu_user=libvirt-qemu -D qemu_group=libvirt-qemu \
+    -D tests=disabled -D expensive_tests=disabled -D bash_completion=disabled -Dcurl=disabled \
+    -D glusterfs=disabled -D netcf=disabled -D openwsman=disabled -D sanlock=disabled -D selinux=disabled \
+    -D apparmor=disabled -D apparmor_profiles=disabled -D secdriver_apparmor=disabled \
+    -D secdriver_selinux=disabled -D wireshark_dissector=disabled -D dtrace=disabled -D numad=disabled \
+    -D nbdkit=disabled -D nbdkit_config_default=disabled -D pm_utils=disabled -D login_shell=disabled \
+    -D driver_qemu=enabled -D driver_lxc=enabled -D driver_bhyve=disabled -D driver_ch=disabled \
+    -D driver_esx=disabled -D driver_hyperv=disabled -D driver_libxl=disabled -D driver_openvz=disabled \
+    -D driver_vbox=disabled -D driver_vmware=disabled -D driver_vz=disabled -D storage_gluster=disabled \
+    -D storage_iscsi=disabled -D storage_rbd=disabled -D storage_vstorage=disabled -D storage_zfs=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# Upstream's file is for a user named qemu and adds it to the group kvm.
+install -Dm644 "$RECIPEDIR/libvirt-qemu.sysusers" "$PKGDIR/usr/lib/sysusers.d/libvirt-qemu.conf"
+chmod 600 "$PKGDIR"/etc/libvirt/nwfilter/*.xml "$PKGDIR/etc/libvirt/qemu/networks/default.xml"
+chmod 700 "$PKGDIR/etc/libvirt/secrets"
+rm -rf "${PKGDIR:?}/run" "${PKGDIR:?}/var/lib/libvirt/qemu" "${PKGDIR:?}/var/cache/libvirt/qemu" \
+    "${PKGDIR:?}/usr/share/doc"
+# The default network doesn't start by itself.
+rm -f "${PKGDIR:?}/etc/libvirt/qemu/networks/autostart/default.xml"

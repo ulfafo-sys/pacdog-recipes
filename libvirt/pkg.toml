@@ -1,0 +1,18 @@
+name     = "libvirt"
+version  = "12.10.0"
+release  = 1
+summary  = "Run and manage virtual machines with QEMU and containers with LXC"
+url      = "https://libvirt.org/"
+license  = ["LGPL-2.1-or-later", "GPL-3.0-or-later"]
+deps     = ["acl", "attr", "audit", "bash", "device-mapper", "dmidecode", "dnsmasq", "fuse", "glib2", "gnutls", "iproute2", "json-c", "libcap-ng", "libiscsi", "libnbd", "libnl", "libpcap", "libpciaccess", "libsasl", "libssh", "libssh2", "libtirpc", "libxml2", "lvm2", "nftables", "numactl", "parted", "polkit", "python", "qemu", "readline", "systemd", "util-linux"]
+makedeps = ["docutils", "gettext", "libxslt", "meson", "ninja", "perl", "pkgconf", "python"]
+backup   = ["etc/libvirt/libvirt-admin.conf", "etc/libvirt/libvirt.conf", "etc/libvirt/libvirtd.conf", "etc/libvirt/lxc.conf", "etc/libvirt/network.conf", "etc/libvirt/nwfilter/allow-arp.xml", "etc/libvirt/nwfilter/allow-dhcp-server.xml", "etc/libvirt/nwfilter/allow-dhcp.xml", "etc/libvirt/nwfilter/allow-dhcpv6-server.xml", "etc/libvirt/nwfilter/allow-dhcpv6.xml", "etc/libvirt/nwfilter/allow-incoming-ipv4.xml", "etc/libvirt/nwfilter/allow-incoming-ipv6.xml", "etc/libvirt/nwfilter/allow-ipv4.xml", "etc/libvirt/nwfilter/allow-ipv6.xml", "etc/libvirt/nwfilter/clean-traffic-gateway.xml", "etc/libvirt/nwfilter/clean-traffic.xml", "etc/libvirt/nwfilter/no-arp-ip-spoofing.xml", "etc/libvirt/nwfilter/no-arp-mac-spoofing.xml", "etc/libvirt/nwfilter/no-arp-spoofing.xml", "etc/libvirt/nwfilter/no-ip-multicast.xml", "etc/libvirt/nwfilter/no-ip-spoofing.xml", "etc/libvirt/nwfilter/no-ipv6-multicast.xml", "etc/libvirt/nwfilter/no-ipv6-spoofing.xml", "etc/libvirt/nwfilter/no-mac-broadcast.xml", "etc/libvirt/nwfilter/no-mac-spoofing.xml", "etc/libvirt/nwfilter/no-other-l2-traffic.xml", "etc/libvirt/nwfilter/no-other-rarp-traffic.xml", "etc/libvirt/nwfilter/qemu-announce-self-rarp.xml", "etc/libvirt/nwfilter/qemu-announce-self.xml", "etc/libvirt/qemu-lockd.conf", "etc/libvirt/qemu.conf", "etc/libvirt/qemu/networks/default.xml", "etc/libvirt/virtinterfaced.conf", "etc/libvirt/virtlockd.conf", "etc/libvirt/virtlogd.conf", "etc/libvirt/virtlxcd.conf", "etc/libvirt/virtnetworkd.conf", "etc/libvirt/virtnodedevd.conf", "etc/libvirt/virtnwfilterd.conf", "etc/libvirt/virtproxyd.conf", "etc/libvirt/virtqemud.conf", "etc/libvirt/virtsecretd.conf", "etc/libvirt/virtstoraged.conf", "etc/logrotate.d/libvirtd", "etc/logrotate.d/libvirtd.lxc", "etc/logrotate.d/libvirtd.qemu", "etc/sasl2/libvirt.conf"]
+
+[[source]]
+url    = "https://download.libvirt.org/libvirt-{version}.tar.xz"
+sha256 = "1971a88810afa93f9b82699e6c4a948664edef5aa91b19f1ffacb98b7093c588"
+
+[update]
+source = "github"
+repo   = "libvirt/libvirt"
+prefix = "v"
