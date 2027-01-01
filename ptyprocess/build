@@ -1,0 +1,15 @@
+#!/bin/bash
+# flit_core 4 no longer reads the old [tool.flit.metadata] table.
+cat > pyproject.toml <<'END'
+[build-system]
+requires = ["flit_core"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "ptyprocess"
+readme = "README.rst"
+license = "ISC"
+dynamic = ["version", "description"]
+END
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps "$PWD"
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps --find-links dist ptyprocess

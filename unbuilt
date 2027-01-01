@@ -716,6 +716,7 @@ protobuf-c
 protontricks
 prrte
 psutil
+ptyprocess
 pulseaudio
 pulseaudio-qt
 purpose
