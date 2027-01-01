@@ -1,0 +1,18 @@
+name     = "libjuice"
+version  = "1.7.3"
+release  = 1
+summary  = "UDP Interactive Connectivity Establishment (ICE) library"
+url      = "https://github.com/paullouisageneau/libjuice"
+license  = ["MPL-2.0"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/paullouisageneau/libjuice/archive/refs/tags/v{version}.tar.gz"
+name   = "libjuice-{version}.tar.gz"
+sha256 = "86e075ca4732882746b6d5733ff1b6090f942e5750df58630b191b5f00f30010"
+
+[update]
+source = "github"
+repo   = "paullouisageneau/libjuice"
+prefix = "v"
