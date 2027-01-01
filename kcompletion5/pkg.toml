@@ -1,0 +1,20 @@
+name     = "kcompletion5"
+version  = "5.116.0"
+release  = 1
+summary  = "Completion of typed text for Qt 5 programs, with widgets"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kconfig5", "kwidgetsaddons5", "qt5-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt5-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kcompletion-{version}.tar.xz"
+sha256 = "52badaaa51052470cc604ac32ccb3f993d17933ab0e7af17d2ab1613d77d09ea"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kcompletion-{version}.tar.xz.sig"
+
+[update]
+source = "git"
+url    = "https://invent.kde.org/frameworks/kcompletion.git"
+prefix = "v"
+# Only version 5: the repository also has the tags of version 6, and 5.240 to 5.249 were its test versions.
+ignore = ["rc", "beta", "v6.", "v5.24"]
