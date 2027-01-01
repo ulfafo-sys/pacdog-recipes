@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --with-pthread --with-libevent --without-libev --without-glib
+make
+make DESTDIR="$PKGDIR" install
+find "${PKGDIR:?}" -name '*.la' -delete
