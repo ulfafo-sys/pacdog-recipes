@@ -1,0 +1,19 @@
+name    = "redland"
+version = "1.0.17"
+release = 1
+summary = "Library for storing and querying RDF data"
+url     = "http://librdf.org/"
+license = ["LGPL-2.1-or-later OR Apache-2.0"]
+# The MariaDB, PostgreSQL and Virtuoso stores are left out, as they need those servers.
+deps    = ["bash", "libtool", "raptor", "rasqal", "sqlite"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "http://download.librdf.org/source/redland-{version}.tar.gz"
+sha256 = "de1847f7b59021c16bdc72abb4d8e2d9187cd6124d69156f3326dd34ee043681"
+sig    = "http://download.librdf.org/source/redland-{version}.tar.gz.asc"
+
+[update]
+source = "regex"
+url    = "https://librdf.org/"
+regex  = 'redland-([\d.]+)\.'

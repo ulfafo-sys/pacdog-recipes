@@ -1,0 +1,7 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --enable-release --with-raptor=system --with-rasqal=system \
+    --with-sqlite=3 --with-bdb=no --with-threestore=no --with-mysql=no --with-postgresql=no --with-virtuoso=no
+# No rpath in the programs and libraries.
+sed -i 's/^hardcode_libdir_flag_spec=.*/hardcode_libdir_flag_spec=" "/' libtool
+make
+make DESTDIR="$PKGDIR" install
