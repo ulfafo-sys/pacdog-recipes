@@ -1,0 +1,20 @@
+name     = "ocean-sound-theme"
+version  = "6.8.4"
+release  = 1
+summary  = "Sound effects of the Plasma desktop"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = []
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "qt6-base"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/ocean-sound-theme-{version}.tar.xz"
+sha256 = "a2751f8f9140de381422751d3407f812e1e7221800f227d05604337061ded63b"
+sig    = "https://download.kde.org/stable/plasma/{version}/ocean-sound-theme-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/ocean-sound-theme"
+prefix = "v"
+ignore = ["rc", "beta"]
