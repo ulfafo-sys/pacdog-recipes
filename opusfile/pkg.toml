@@ -1,0 +1,17 @@
+name    = "opusfile"
+version = "0.12"
+release = 1
+summary = "Library for opening, seeking and decoding .opus files"
+url     = "https://opus-codec.org/"
+license = ["BSD-3-Clause"]
+deps    = ["libogg", "openssl", "opus"]
+
+[[source]]
+url    = "https://downloads.xiph.org/releases/opus/opusfile-{version}.tar.gz"
+sha256 = "118d8601c12dd6a44f52423e68ca9083cc9f2bfe72da7a8c1acb22a80ae3550b"
+
+[update]
+source = "gitlab"
+host   = "gitlab.xiph.org"
+repo   = "xiph/opusfile"
+prefix = "v"
