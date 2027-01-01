@@ -182,6 +182,7 @@ libdvbpsi
 libdvdnav
 libdvdread
 libe-book
+libebml
 libepubgen
 libetonyek
 libexttextcat

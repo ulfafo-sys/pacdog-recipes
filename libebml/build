@@ -1,0 +1,7 @@
+#!/bin/bash
+# Without utf8cpp, cmake would try to fetch it from the network.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_POLICY_VERSION_MINIMUM=3.5 -D BUILD_SHARED_LIBS=ON \
+    -D FETCHCONTENT_FULLY_DISCONNECTED=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
