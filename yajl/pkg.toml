@@ -1,0 +1,17 @@
+name     = "yajl"
+version  = "2.1.0"
+release  = 1
+summary  = "Small C library that reads and writes JSON as a stream"
+url      = "https://github.com/lloyd/yajl"
+license  = ["ISC"]
+deps     = []
+makedeps = ["cmake"]
+
+[[source]]
+url    = "https://github.com/lloyd/yajl/archive/refs/tags/{version}.tar.gz"
+name   = "yajl-{version}.tar.gz"
+sha256 = "3fb73364a5a30efe615046d07e6db9d09fd2b41c763c5f7d3bfb121cd5c5ac5a"
+
+[update]
+source = "github"
+repo   = "lloyd/yajl"

@@ -1,0 +1,8 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+cmake -B build -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release -W no-dev
+cmake --build build -j "$JOBS"
+DESTDIR="$PKGDIR" cmake --install build
+rm "${PKGDIR:?}/usr/lib/libyajl_s.a"

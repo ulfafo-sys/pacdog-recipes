@@ -1295,6 +1295,7 @@ xsettingsd
 xterm
 xvidcore
 xwininfo
+yajl
 yaml-cpp
 yarl
 yelp-tools
