@@ -1,0 +1,18 @@
+name     = "pavucontrol"
+version  = "6.2"
+release  = 1
+summary  = "Volume mixer window for PulseAudio and PipeWire"
+url      = "https://freedesktop.org/software/pulseaudio/pavucontrol/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["glib2", "glibmm-2.68", "gtk4", "gtkmm-4.0", "hicolor-icon-theme", "json-glib", "libcanberra", "libpulse", "libsigc++-3.0"]
+makedeps = ["gettext", "meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/pulseaudio/pavucontrol/-/archive/v{version}/pavucontrol-v{version}.tar.gz"
+sha256 = "e3677926f1eec42e24dd14ac5208e8ad557a807c3c18b1cd6c5faea531e840de"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "pulseaudio/pavucontrol"
+prefix = "v"
