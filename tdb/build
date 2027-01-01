@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --sysconfdir=/etc/samba --localstatedir=/var \
+    --bundled-libraries=NONE --builtin-libraries=replace
+make
+make DESTDIR="$PKGDIR" install

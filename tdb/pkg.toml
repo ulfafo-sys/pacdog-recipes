@@ -1,0 +1,18 @@
+name     = "tdb"
+version  = "1.4.16"
+release  = 1
+summary  = "Small key and value database that allows several writers at once"
+url      = "https://tdb.samba.org/"
+license  = ["GPL-3.0-or-later"]
+deps     = ["libbsd", "libxcrypt", "python"]
+makedeps = ["docbook", "libxslt"]
+
+[[source]]
+url    = "https://samba.org/ftp/tdb/tdb-{version}.tar.gz"
+sha256 = "2e0482c4c8578f0b740bff6b849dbe8a0c79e601edbf4f8fe25f2bee58b98ec8"
+sig    = "https://samba.org/ftp/tdb/tdb-{version}.tar.asc"
+
+[update]
+source = "regex"
+url    = "https://www.samba.org/ftp/tdb/"
+regex  = 'tdb-(\d+\.\d+\.\d+).tar.gz'
