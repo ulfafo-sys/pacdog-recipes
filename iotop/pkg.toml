@@ -1,0 +1,18 @@
+name     = "iotop"
+version  = "0.6"
+release  = 1
+summary  = "Show which processes are reading and writing to disk"
+url      = "http://guichaz.free.fr/iotop/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "http://guichaz.free.fr/iotop/files/iotop-{version}.tar.bz2"
+sha256 = "3adea2a24eda49bbbaeb4e6ed2042355b441dbd7161e883067a02bfc8dcef75b"
+sig    = "http://guichaz.free.fr/iotop/files/iotop-{version}.tar.bz2.asc"
+
+[update]
+source = "git"
+url    = "https://repo.or.cz/iotop.git"
+prefix = "iotop-"
