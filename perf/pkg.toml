@@ -1,0 +1,19 @@
+# The same kernel source as the recipe linux: update both together.
+name     = "perf"
+version  = "7.3.11"
+release  = 1
+summary  = "Profiles programs and the kernel with performance counters"
+url      = "https://perfwiki.github.io/main/"
+license  = ["GPL-2.0-only"]
+deps     = ["bash", "elfutils", "libelf", "libpfm", "libtraceevent", "numactl", "openssl", "python", "slang", "xz", "zlib", "zstd"]
+makedeps = ["asciidoc", "bison", "flex", "pkgconf", "setuptools", "xmlto"]
+
+[[source]]
+url    = "https://www.kernel.org/pub/linux/kernel/v7.x/linux-{version}.tar.xz"
+sig    = "https://www.kernel.org/pub/linux/kernel/v7.x/linux-{version}.tar.sign"
+sha256 = "8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e"
+
+[update]
+source = "regex"
+url    = "https://www.kernel.org/pub/linux/kernel/v7.x/"
+regex  = 'linux-(7\.\d+\.\d+)\.tar\.xz'

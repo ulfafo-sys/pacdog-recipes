@@ -802,6 +802,7 @@ pcaudiolib
 pcre
 pcsclite
 pdfio
+perf
 perl-alien-build
 perl-alien-build-plugin-download-gitlab
 perl-alien-libxml2

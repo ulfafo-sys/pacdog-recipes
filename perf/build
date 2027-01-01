@@ -1,0 +1,11 @@
+#!/bin/bash
+# BPF skeletons are off: they are generated from the running kernel's BTF, so the package would differ
+# from machine to machine. The Perl, Java and LLVM parts are left out too.
+opts=(prefix=/usr lib=lib/perf perfexecdir=lib/perf PYTHON=python PYTHON_CONFIG=python-config WERROR=0
+    BUILD_BPF_SKEL=0 LIBPFM4=1 NO_SDT=1 NO_LIBLLVM=1 NO_LIBDEBUGINFOD=1 NO_CAPSTONE=1 NO_BABELTRACE2=1
+    NO_JVMTI=1 NO_RUST=1)
+# install-tools instead of install: that one also installs the tests.
+make -C tools/perf -f Makefile.perf "${opts[@]}" DESTDIR="$PKGDIR" -j"$JOBS" install-tools try-install-man install-python_ext
+install -Dm644 "$PKGDIR/etc/bash_completion.d/perf" "$PKGDIR/usr/share/bash-completion/completions/perf"
+rm -r "${PKGDIR:?}/etc"
+find "$PKGDIR/usr/share" -type f -exec chmod a-x {} +
