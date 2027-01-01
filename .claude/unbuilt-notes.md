@@ -100,3 +100,5 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **libgtop, libxklavier, libiptcdata, libgsf:** the gtk-doc parts are cut out with sed. If the first build fails, look there.
 - **docker, containerd:** built differently from Arch, with the Go modules that come with the sources.
 - **glusterfs:** an old version that may not compile with the current gcc.
+- **dvisvgm:** like `texlive-bin`, of little use before TeX's own packages and fonts have a recipe.
+- **inkscape:** its submodules are pinned by commit, so update them together with the version.
