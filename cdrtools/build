@@ -1,0 +1,18 @@
+#!/bin/bash
+sed -i 's|/opt/schily|/usr|g; s|DEFINSGRP=.*|DEFINSGRP=root|' DEFAULTS/Defaults.linux
+# Upstream installs these setuid root. Here only root, or who may use the drive, runs them.
+sed -i 's/^INSMODE=.*/INSMODE=\t0755/' cdrecord/Makefile cdda2wav/Makefile readcd/Makefile rscsi/Makefile
+export GMAKE_NOWARN=true
+export CFLAGS="$CFLAGS -std=gnu89 -fno-strict-aliasing"
+# The makefiles don't work in parallel.
+make -j1 INS_BASE=/usr INS_RBASE=/ VERSION_OS=_LangHund LDOPTX="$LDFLAGS"
+make -j1 INS_BASE=/usr INS_RBASE=/ DESTDIR="$PKGDIR" install
+rm "${PKGDIR:?}"/usr/lib/*.a
+rm -r "${PKGDIR:?}/usr/lib/profiled" "${PKGDIR:?}/usr/include" "${PKGDIR:?}/usr/share/man/man3"
+# cdrecord needs the sg module.
+echo sg | install -Dm644 /dev/stdin "$PKGDIR/usr/lib/modules-load.d/cdrecord.conf"
+# The names cdrkit uses.
+ln -s cdrecord "$PKGDIR/usr/bin/wodim"
+ln -s readcd "$PKGDIR/usr/bin/readom"
+ln -s mkisofs "$PKGDIR/usr/bin/genisoimage"
+ln -s cdda2wav "$PKGDIR/usr/bin/icedax"

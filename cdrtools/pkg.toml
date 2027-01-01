@@ -1,0 +1,17 @@
+name    = "cdrtools"
+version = "3.02a09"
+release = 1
+summary = "Tools to write and read CDs, DVDs and Blu-ray discs"
+url     = "https://sourceforge.net/projects/cdrtools/"
+license = ["GPL-2.0-or-later", "LGPL-2.1-or-later", "CDDL-1.0"]
+deps    = ["acl", "libcap"]
+backup  = ["etc/default/cdrecord", "etc/default/rscsi"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/cdrtools/cdrtools-{version}.tar.bz2"
+sha256 = "aa28438f458ef3f314b79f2029db27679dae1d5ffe1569b6de57742511915e81"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/cdrtools/files/alpha/"
+regex  = 'cdrtools-(\d+\.\d+[ab]\d+)\.tar\.bz2'
