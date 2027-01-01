@@ -1,0 +1,17 @@
+name     = "ndctl"
+version  = "86"
+release  = 1
+summary  = "Manages persistent memory (NVDIMM) and CXL devices"
+url      = "https://github.com/pmem/ndctl"
+license  = ["LGPL-2.1-only", "GPL-2.0-only", "CC0-1.0", "MIT"]
+deps     = ["iniparser", "json-c", "keyutils", "kmod", "libtraceevent", "libtracefs", "systemd", "util-linux"]
+makedeps = ["asciidoctor", "meson"]
+
+[[source]]
+url    = "https://github.com/pmem/ndctl/archive/v{version}/ndctl-{version}.tar.gz"
+sha256 = "b6e070a76309454c5f83db3459463818090f80a68e81d1e8f2819967583400a6"
+
+[update]
+source = "github"
+repo   = "pmem/ndctl"
+prefix = "v"

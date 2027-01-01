@@ -1,0 +1,7 @@
+#!/bin/bash
+# The monitor services stay off. To turn one on: systemctl enable --now ndctl-monitor.service
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D version-tag="$VERSION" -D modprobedatadir=/usr/lib/modprobe.d \
+    -D bashcompletiondir=/usr/share/bash-completion/completions
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
