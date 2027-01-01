@@ -1,0 +1,6 @@
+#!/bin/bash
+# vim is for xxd.
+make
+make DESTDIR="$PKGDIR" install
+# Themes for a login screen that no longer reads them.
+rm -r "${PKGDIR:?}/usr/share/gdm"

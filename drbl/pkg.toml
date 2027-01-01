@@ -1,0 +1,18 @@
+name     = "drbl"
+version  = "5.12.2"
+release  = 1
+summary  = "Boots many diskless clients from one server to deploy Linux to them"
+url      = "https://github.com/stevenshiau/drbl"
+license  = ["GPL-2.0-only"]
+deps     = ["bash", "bc", "perl"]
+makedeps = ["vim"]
+backup   = ["etc/drbl/drbl.conf"]
+
+[[source]]
+url    = "https://github.com/stevenshiau/drbl/archive/v{version}/drbl-{version}.tar.gz"
+sha256 = "c06a622ea9236e18b3bfc22dac7f58068bf59fd7f4bdb6cefd40514e1fe2f494"
+
+[update]
+source = "github"
+repo   = "stevenshiau/drbl"
+prefix = "v"
