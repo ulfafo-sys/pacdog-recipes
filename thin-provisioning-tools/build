@@ -1,0 +1,3 @@
+#!/bin/bash
+cargo build --release --locked
+make DESTDIR="$PKGDIR" BINDIR="$PKGDIR/usr/sbin" install
