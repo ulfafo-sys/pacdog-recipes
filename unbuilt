@@ -763,6 +763,7 @@ pcre
 pcsclite
 pdfio
 perl-alien-build
+perl-alien-libxml2
 perl-archive-zip
 perl-capture-tiny
 perl-class-inspector

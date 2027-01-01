@@ -1,0 +1,7 @@
+#!/bin/bash
+# Use the installed libxml2. Without this it may download and build its own.
+export ALIEN_INSTALL_TYPE=system
+PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor
+make
+make DESTDIR="$PKGDIR" install
+find "${PKGDIR:?}" \( -name perllocal.pod -o -name .packlist \) -delete

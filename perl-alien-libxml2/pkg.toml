@@ -1,0 +1,17 @@
+name     = "perl-alien-libxml2"
+version  = "0.20"
+release  = 1
+summary  = "Install the C libxml2 library on your system"
+url      = "https://metacpan.org/release/Alien-Libxml2"
+license  = ["Artistic-1.0-Perl OR GPL-1.0-or-later"]
+deps     = ["libxml2", "perl", "perl-alien-build"]
+makedeps = ["perl-alien-build-plugin-download-gitlab", "perl-html-parser", "perl-sort-versions", "perl-uri", "pkgconf"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/P/PL/PLICEASE/Alien-Libxml2-{version}.tar.gz"
+sha256 = "56aae7b339bbeb02f77c5801f57a821be5791b51f43bf7f9062bb3bfa444c328"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/Alien-Libxml2"
+regex  = '"archive"\s*:\s*"Alien-Libxml2-v?([\d.]+)\.t'
