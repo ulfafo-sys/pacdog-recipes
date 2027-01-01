@@ -1,0 +1,11 @@
+#!/bin/bash
+# Code for every instruction set up to AVX-512 is built, the processor picks at run time.
+# ISPC support needs the ispc compiler and is off.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D EMBREE_ISPC_SUPPORT=OFF -D EMBREE_SYCL_SUPPORT=OFF -D EMBREE_TUTORIALS=OFF \
+    -D EMBREE_ZIP_MODE=OFF -D EMBREE_MAX_ISA=AVX512 -D EMBREE_BACKFACE_CULLING=OFF \
+    -D EMBREE_TASKING_SYSTEM=TBB
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# The test program, and documentation that is mostly licences.
+rm -rf "${PKGDIR:?}/usr/bin" "${PKGDIR:?}/usr/share/doc"

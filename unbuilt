@@ -166,6 +166,7 @@ egl-wayland
 egl-wayland2
 eglexternalplatform
 elfutils
+embree
 enchant
 espeak-ng
 ethtool

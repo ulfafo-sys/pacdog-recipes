@@ -1,0 +1,18 @@
+name     = "embree"
+version  = "4.4.1"
+release  = 1
+summary  = "Ray tracing kernels for renderers"
+url      = "https://embree.github.io/"
+license  = ["Apache-2.0"]
+deps     = ["onetbb"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/embree/embree/archive/v{version}/embree-{version}.tar.gz"
+sha256 = "dcf338cc61b636c871ccf370e673bfd380c5ecb71ce49ad50f28e1d4ec9995dc"
+
+[update]
+source = "github"
+repo   = "embree/embree"
+prefix = "v"
+ignore = ["rc", "alpha", "beta"]
