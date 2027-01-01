@@ -1,15 +1,22 @@
 Submitted by:            Xi Ruoyao <xry111@xry111.site>
-Date:                    2026-09-15
-Initial Package Version: 9.12
+Date:                    2026-12-28
+Initial Package Version: 9.13
 Upstream Status:         Rejected
 Origin:                  https://src.fedoraproject.org/rpms/coreutils/raw/0095d94d91e4/f/coreutils-i18n.patch
                          (originally for 9.8, rebased for 9.9,
-                          edited for 9.10, 9.11, and then 9.12)
+                          edited for 9.10, 9.11, 9.12, and then 9.13)
 Description:             Fixes i18n issues with pr and sort.
 
-diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
---- coreutils-9.10/src/pr.c	2026-01-31 16:20:52.000000000 -0600
-+++ coreutils-9.10.patched/src/pr.c	2026-02-07 18:28:47.472251064 -0600
+commit 92efed3b6a90150ee3fbc27631313cceb956a473
+Author: Xi Ruoyao <xry111@xry111.site>
+Date:   Sat Dec 26 11:58:57 2026 +0800
+
+    i18n
+
+diff --git a/src/pr.c b/src/pr.c
+index b022052c3..69e919e0a 100644
+--- a/src/pr.c
++++ b/src/pr.c
 @@ -311,6 +311,24 @@
  
  #include <getopt.h>
@@ -54,7 +61,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
  /* The official name of this program (e.g., no 'g' prefix).  */
  #define PROGRAM_NAME "pr"
  
-@@ -416,7 +446,20 @@
+@@ -416,7 +446,20 @@ struct COLUMN
  
  typedef struct COLUMN COLUMN;
  
@@ -76,7 +83,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
  static bool read_line (COLUMN *p);
  static bool print_page (void);
  static bool print_stored (COLUMN *p);
-@@ -427,6 +470,7 @@
+@@ -427,6 +470,7 @@ static void pad_across_to (int position);
  static void add_line_number (COLUMN *p);
  static int getoptnum (char const *n_str, int min, char const *errfmt);
  static void getoptarg (char *arg, char switch_char, char *character,
@@ -84,7 +91,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
                         int *number);
  static void print_files (int number_of_files, char **av);
  static void init_parameters (int number_of_files);
-@@ -440,7 +484,6 @@
+@@ -440,7 +484,6 @@ static void store_char (char c);
  static void pad_down (unsigned int lines);
  static void read_rest_of_line (COLUMN *p);
  static void skip_read (COLUMN *p, int column_number);
@@ -92,7 +99,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
  static void cleanup (void);
  static void print_sep_string (void);
  static void separator_string (char const *optarg_S);
-@@ -452,7 +495,7 @@
+@@ -452,7 +495,7 @@ static COLUMN *column_vector;
     we store the leftmost columns contiguously in buff.
     To print a line from buff, get the index of the first character
     from line_vector[i], and print up to line_vector[i + 1]. */
@@ -101,7 +108,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
  
  /* Index of the position in buff where the next character
     will be stored. */
-@@ -556,7 +599,7 @@
+@@ -556,7 +599,7 @@ static int chars_per_column;
  static bool untabify_input = false;
  
  /* (-e) The input tab character. */
@@ -110,7 +117,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
  
  /* (-e) Tabstops are at chars_per_tab, 2*chars_per_tab, 3*chars_per_tab, ...
     where the leftmost column is 1. */
-@@ -566,7 +609,10 @@
+@@ -566,7 +609,10 @@ static int chars_per_input_tab = 8;
  static bool tabify_output = false;
  
  /* (-i) The output tab character. */
@@ -122,7 +129,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
  
  /* (-i) The width of the output tab. */
  static int chars_per_output_tab = 8;
-@@ -636,7 +682,13 @@
+@@ -636,7 +682,13 @@ static int line_number;
  static bool numbered_lines = false;
  
  /* (-n) Character which follows each line number. */
@@ -137,7 +144,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
  
  /* (-n) line counting starts with 1st line of input file (not with 1st
     line of 1st page printed). */
-@@ -689,6 +741,7 @@
+@@ -689,6 +741,7 @@ static bool use_col_separator = false;
     -a|COLUMN|-m is a 'space' and with the -J option a 'tab'. */
  static char const *col_sep_string = "";
  static int col_sep_length = 0;
@@ -145,7 +152,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
  static char *column_separator = (char *) " ";
  static char *line_separator = (char *) "\t";
  
-@@ -851,6 +904,13 @@
+@@ -851,6 +904,13 @@ separator_string (char const *optarg_S)
      integer_overflow ();
    col_sep_length = len;
    col_sep_string = optarg_S;
@@ -159,7 +166,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
  }
  
  int
-@@ -875,6 +935,21 @@
+@@ -875,6 +935,21 @@ main (int argc, char **argv)
  
    atexit (close_stdout);
  
@@ -181,7 +188,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
    n_files = 0;
    file_names = (argc > 1
                  ? xnmalloc (argc - 1, sizeof (char *))
-@@ -951,8 +1026,12 @@
+@@ -951,8 +1026,12 @@ main (int argc, char **argv)
            break;
          case 'e':
            if (optarg)
@@ -196,7 +203,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
            /* Could check tab width > 0. */
            untabify_input = true;
            break;
-@@ -965,8 +1044,12 @@
+@@ -965,8 +1044,12 @@ main (int argc, char **argv)
            break;
          case 'i':
            if (optarg)
@@ -211,7 +218,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
            /* Could check tab width > 0. */
            tabify_output = true;
            break;
-@@ -985,8 +1068,8 @@
+@@ -985,8 +1068,8 @@ main (int argc, char **argv)
          case 'n':
            numbered_lines = true;
            if (optarg)
@@ -222,7 +229,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
            break;
          case 'N':
            skip_count = false;
-@@ -1012,6 +1095,7 @@
+@@ -1012,6 +1095,7 @@ main (int argc, char **argv)
            /* Reset an additional input of -s, -S dominates -s */
            col_sep_string = "";
            col_sep_length = 0;
@@ -230,7 +237,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
            use_col_separator = true;
            if (optarg)
              separator_string (optarg);
-@@ -1167,7 +1251,8 @@
+@@ -1167,7 +1251,8 @@ getoptnum (char const *n_str, int min, char const *err)
     a number. */
  
  static void
@@ -238,13 +245,13 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
 +getoptarg (char *arg, char switch_char, char *character, int *character_length,
 +           int *character_width, int *number)
  {
-   if (!*arg)
-     {
-@@ -1176,7 +1261,41 @@
+   char const *num = arg;
+ 
+@@ -1178,7 +1263,41 @@ getoptarg (char *arg, char switch_char, char *character, int *number)
      }
  
-   if (!c_isdigit (*arg))
--    *character = *arg++;
+   if (!c_isdigit (*num))
+-    *character = *num++;
 +    {
 +#ifdef HAVE_MBRTOWC
 +      if (MB_CUR_MAX > 1)        /* for multibyte locale. */
@@ -254,7 +261,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
 +          int width;
 +          mbstate_t state = {'\0'};
 +
-+          mblength = mbrtowc (&wc, arg, strnlen(arg, MB_LEN_MAX), &state);
++          mblength = mbrtowc (&wc, num, strnlen(num, MB_LEN_MAX), &state);
 +
 +          if (mblength == (size_t)-1 || mblength == (size_t)-2)
 +            {
@@ -268,22 +275,22 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
 +              *character_width = (width < 0) ? 0 : width;
 +            }
 +
-+          strncpy (character, arg, *character_length);
-+          arg += *character_length;
++          strncpy (character, num, *character_length);
++          num += *character_length;
 +        }
 +      else                        /* for single byte locale. */
 +#endif
 +        {
-+          *character = *arg++;
++          *character = *num++;
 +          *character_length = 1;
 +          *character_width = 1;
 +        }
 +    }
 +
-   if (*arg)
+   if (*num)
      {
        long int tmp_long;
-@@ -1205,6 +1324,11 @@
+@@ -1207,6 +1326,11 @@ static void
  init_parameters (int number_of_files)
  {
    int chars_used_by_number = 0;
@@ -295,7 +302,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
  
    lines_per_body = lines_per_page - lines_per_header - lines_per_footer;
    if (lines_per_body <= 0)
-@@ -1242,7 +1366,7 @@
+@@ -1244,7 +1368,7 @@ init_parameters (int number_of_files)
            else
              col_sep_string = column_separator;
  
@@ -304,21 +311,16 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
            use_col_separator = true;
          }
        /* It's rather pointless to define a TAB separator with column
-@@ -1274,11 +1398,11 @@
+@@ -1276,7 +1400,7 @@ init_parameters (int number_of_files)
               + TAB_WIDTH (chars_per_input_tab, chars_per_number);   */
  
        /* Estimate chars_per_text without any margin and keep it constant. */
--      if (number_separator == '\t')
-+      if (number_separator[0] == '\t')
-         number_width = (chars_per_number
-                         + TAB_WIDTH (chars_per_default_tab, chars_per_number));
-       else
--        number_width = chars_per_number + 1;
-+        number_width = chars_per_number + number_separator_width;
- 
-       /* The number is part of the column width unless we are
-          printing files in parallel. */
-@@ -1287,7 +1411,7 @@
+-      int separator_width = (number_separator == '\t'
++      int separator_width = (number_separator[0] == '\t'
+                              ? TAB_WIDTH (chars_per_default_tab,
+                                           chars_per_number)
+                              : 1);
+@@ -1290,7 +1414,7 @@ init_parameters (int number_of_files)
      }
  
    int sep_chars, useful_chars;
@@ -327,7 +329,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
      sep_chars = INT_MAX;
    if (ckd_sub (&useful_chars, chars_per_line - chars_used_by_number,
                 sep_chars))
-@@ -1310,7 +1434,7 @@
+@@ -1313,7 +1437,7 @@ init_parameters (int number_of_files)
       We've to use 8 as the lower limit, if we use chars_per_default_tab = 8
       to expand a tab which is not an input_tab-char. */
    free (clump_buff);
@@ -336,7 +338,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
  }
  
  /* Open the necessary files,
-@@ -1416,7 +1540,7 @@
+@@ -1419,7 +1543,7 @@ init_funcs (void)
  
    /* Enlarge p->start_position of first column to use the same form of
       padding_not_printed with all columns. */
@@ -345,7 +347,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
  
    /* This loop takes care of all but the rightmost column. */
  
-@@ -1450,7 +1574,7 @@
+@@ -1453,7 +1577,7 @@ init_funcs (void)
          }
        else
          {
@@ -354,7 +356,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
            h_next = h + chars_per_column;
          }
      }
-@@ -1750,9 +1874,9 @@
+@@ -1756,9 +1880,9 @@ static void
  align_column (COLUMN *p)
  {
    padding_not_printed = p->start_position;
@@ -366,7 +368,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
        padding_not_printed = ANYWHERE;
      }
  
-@@ -2029,13 +2153,13 @@
+@@ -2035,13 +2159,13 @@ store_char (char c)
        /* May be too generous. */
        buff = xpalloc (buff, &buff_allocated, 1, -1, sizeof *buff);
      }
@@ -382,7 +384,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
    char *s;
    int num_width;
  
-@@ -2052,22 +2176,24 @@
+@@ -2058,22 +2182,24 @@ add_line_number (COLUMN *p)
        /* Tabification is assumed for multiple columns, also for n-separators,
           but 'default n-separator = TAB' hasn't been given priority over
           equal column_width also specified by POSIX. */
@@ -411,7 +413,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
          output_position = POS_AFTER_TAB (chars_per_output_tab,
                            output_position);
      }
-@@ -2226,7 +2352,7 @@
+@@ -2233,7 +2359,7 @@ print_white_space (void)
    while (goal - h_old > 1
           && (h_new = POS_AFTER_TAB (chars_per_output_tab, h_old)) <= goal)
      {
@@ -420,7 +422,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
        h_old = h_new;
      }
    while (++h_old <= goal)
-@@ -2246,6 +2372,7 @@
+@@ -2253,6 +2379,7 @@ print_sep_string (void)
  {
    char const *s = col_sep_string;
    int l = col_sep_length;
@@ -428,7 +430,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
  
    if (separators_not_printed <= 0)
      {
-@@ -2257,6 +2384,7 @@
+@@ -2264,6 +2391,7 @@ print_sep_string (void)
      {
        for (; separators_not_printed > 0; --separators_not_printed)
          {
@@ -436,7 +438,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
            while (l-- > 0)
              {
                /* 3 types of sep_strings: spaces only, spaces and chars,
-@@ -2270,12 +2398,15 @@
+@@ -2277,12 +2405,15 @@ print_sep_string (void)
                  }
                else
                  {
@@ -453,7 +455,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
            /* sep_string ends with some spaces */
            if (spaces_not_printed > 0)
              print_white_space ();
-@@ -2306,7 +2437,7 @@
+@@ -2313,7 +2444,7 @@ print_clump (COLUMN *p, int n, char *clump)
     required number of tabs and spaces. */
  
  static void
@@ -462,7 +464,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
  {
    if (tabify_output)
      {
-@@ -2330,6 +2461,74 @@
+@@ -2337,6 +2468,74 @@ print_char (char c)
    putchar (c);
  }
  
@@ -537,7 +539,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
  /* Skip to page PAGE before printing.
     PAGE may be larger than total number of pages. */
  
-@@ -2506,9 +2705,9 @@
+@@ -2515,9 +2714,9 @@ read_line (COLUMN *p)
            align_empty_cols = false;
          }
  
@@ -549,25 +551,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
            padding_not_printed = ANYWHERE;
          }
  
-@@ -2577,7 +2776,7 @@
-   COLUMN *q;
- 
-   int line = p->current_line++;
--  char *first = &buff[line_vector[line]];
-+  unsigned char *first = &buff[line_vector[line]];
-   /* FIXME
-      UMR: Uninitialized memory read:
-      * This is occurring while in:
-@@ -2589,7 +2788,7 @@
-      xmalloc        [xmalloc.c:94]
-      init_store_cols [pr.c:1648]
-      */
--  char *last = &buff[line_vector[line + 1]];
-+  unsigned char *last = &buff[line_vector[line + 1]];
- 
-   pad_vertically = true;
- 
-@@ -2609,9 +2808,9 @@
+@@ -2608,25 +2807,25 @@ print_stored (COLUMN *p)
          }
      }
  
@@ -579,7 +563,16 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
        padding_not_printed = ANYWHERE;
      }
  
-@@ -2624,8 +2823,8 @@
+   if (use_col_separator)
+     print_sep_string ();
+ 
+-  char *first = &buff[line_vector[line]];
+-  char *last = &buff[line_vector[line + 1]];
++  unsigned char *first = &buff[line_vector[line]];
++  unsigned char *last = &buff[line_vector[line + 1]];
+   while (first != last)
+     print_char (*first++);
+ 
    if (spaces_not_printed == 0)
      {
        output_position = p->start_position + end_vector[line];
@@ -590,7 +583,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
      }
  
    return true;
-@@ -2644,7 +2843,7 @@
+@@ -2645,7 +2844,7 @@ print_stored (COLUMN *p)
     number of characters is 1.) */
  
  static int
@@ -599,7 +592,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
  {
    unsigned char uc = c;
    char *s = clump_buff;
-@@ -2653,10 +2852,10 @@
+@@ -2654,10 +2853,10 @@ char_to_clump (char c)
    int chars;
    int chars_per_c = 8;
  
@@ -612,7 +605,7 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
      {
        width = TAB_WIDTH (chars_per_c, input_position);
  
-@@ -2737,6 +2936,164 @@
+@@ -2741,6 +2940,164 @@ char_to_clump (char c)
    return chars;
  }
  
@@ -777,9 +770,10 @@ diff -Naur -i coreutils-9.10/src/pr.c coreutils-9.10.patched/src/pr.c
  /* We've just printed some files and need to clean up things before
     looking for more options and printing the next batch of files.
  
-diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
---- coreutils-9.10/src/sort.c	2026-01-21 07:51:40.000000000 -0600
-+++ coreutils-9.10.patched/src/sort.c	2026-02-07 18:28:47.472920908 -0600
+diff --git a/src/sort.c b/src/sort.c
+index 3917b43e3..99164468d 100644
+--- a/src/sort.c
++++ b/src/sort.c
 @@ -29,6 +29,14 @@
  #include <sys/wait.h>
  #include <signal.h>
@@ -795,7 +789,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
  #include "system.h"
  #include "argmatch.h"
  #include "assure.h"
-@@ -148,14 +156,39 @@
+@@ -150,14 +158,39 @@ static int thousands_sep;
  /* We currently ignore multi-byte grouping chars.  */
  static bool thousands_sep_ignored;
  
@@ -836,7 +830,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
  /* The kind of blanks for '-b' to skip in various options. */
  enum blanktype { bl_start, bl_end, bl_both };
  
-@@ -332,13 +365,11 @@
+@@ -350,13 +383,11 @@ static bool stable;
  /* An int value outside char range.  */
  enum { NON_CHAR = CHAR_MAX + 1 };
  
@@ -853,7 +847,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
  
  /* Flag to remove consecutive duplicate lines from the output.
     Only the last of a sequence of equal lines will be output. */
-@@ -374,6 +405,46 @@
+@@ -392,6 +423,46 @@ struct tempnode
  static struct tempnode *volatile temphead;
  static struct tempnode *volatile *temptail = &temphead;
  
@@ -900,7 +894,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
  /* Clean up any remaining temporary files.  */
  
  static void
-@@ -1381,7 +1452,7 @@
+@@ -1402,7 +1473,7 @@ zaptemp (char const *name)
    free (node);
  }
  
@@ -909,7 +903,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
  
  static int
  struct_month_cmp (void const *m1, void const *m2)
-@@ -1396,7 +1467,7 @@
+@@ -1417,7 +1488,7 @@ struct_month_cmp (void const *m1, void const *m2)
  /* Initialize the character class tables. */
  
  static void
@@ -918,7 +912,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
  {
    for (size_t i = 0; i < UCHAR_LIM; ++i)
      {
-@@ -1406,7 +1477,7 @@
+@@ -1427,7 +1498,7 @@ inittables (void)
        fold_toupper[i] = toupper (i);
      }
  
@@ -927,7 +921,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
    /* If we're not in the "C" locale, read different names for months.  */
    if (hard_LC_TIME)
      {
-@@ -1486,6 +1557,84 @@
+@@ -1507,6 +1578,83 @@ specify_nmerge (int oi, char c, char const *s)
      xstrtol_fatal (e, oi, c, long_options, s);
  }
  
@@ -937,18 +931,17 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
 +{
 +  int i, j, k, l;
 +  char *name, *s, *lc_time, *lc_ctype;
++  const char *tmp;
 +  size_t s_len, mblength;
 +  char mbc[MB_LEN_MAX];
 +  wchar_t wc, pwc;
 +  mbstate_t state_mb, state_wc;
 +
-+  lc_time = setlocale (LC_TIME, "");
-+  if (lc_time)
-+    lc_time = xstrdup (lc_time);
++  tmp = setlocale (LC_TIME, "");
++  lc_time = tmp ? xstrdup (tmp) : NULL;
 +
-+  lc_ctype = setlocale (LC_CTYPE, "");
-+  if (lc_ctype)
-+    lc_ctype = xstrdup (lc_ctype);
++  tmp = setlocale (LC_CTYPE, "");
++  lc_ctype = tmp ? xstrdup (tmp) : NULL;
 +
 +  if (lc_time && lc_ctype)
 +    /* temporarily set LC_CTYPE to match LC_TIME, so that we can convert
@@ -1012,7 +1005,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
  /* Specify the amount of main memory to use when sorting.  */
  static void
  specify_sort_size (int oi, char c, char const *s)
-@@ -1712,7 +1861,7 @@
+@@ -1870,7 +2018,7 @@ maybe_growbuf (struct buffer *buf, struct sort_buffer_policy *policy)
     by KEY in LINE. */
  
  static char *
@@ -1021,7 +1014,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
  {
    char *ptr = line->text, *lim = ptr + line->length - 1;
    size_t sword = key->sword;
-@@ -1721,10 +1870,10 @@
+@@ -1879,10 +2027,10 @@ begfield (struct line const *line, struct keyfield const *key)
    /* The leading field separator itself is included in a field when -t
       is absent.  */
  
@@ -1034,7 +1027,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
          ptr = sep ? sep : lim;
          if (ptr < lim)
            ++ptr;
-@@ -1754,12 +1903,71 @@
+@@ -1912,12 +2060,71 @@ begfield (struct line const *line, struct keyfield const *key)
    return ptr;
  }
  
@@ -1107,7 +1100,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
  {
    char *ptr = line->text, *lim = ptr + line->length - 1;
    size_t eword = key->eword, echar = key->echar;
-@@ -1774,10 +1982,10 @@
+@@ -1932,10 +2139,10 @@ limfield (struct line const *line, struct keyfield const *key)
       'beginning' is the first character following the delimiting TAB.
       Otherwise, leave PTR pointing at the first 'blank' character after
       the preceding field.  */
@@ -1120,7 +1113,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
          ptr = sep ? sep : lim;
          if (ptr < lim && (eword || echar))
            ++ptr;
-@@ -1823,10 +2031,10 @@
+@@ -1981,10 +2188,10 @@ limfield (struct line const *line, struct keyfield const *key)
       */
  
    /* Make LIM point to the end of (one byte past) the current field.  */
@@ -1133,7 +1126,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
        if (newlim)
          lim = newlim;
      }
-@@ -1861,6 +2069,130 @@
+@@ -2019,6 +2226,130 @@ limfield (struct line const *line, struct keyfield const *key)
    return ptr;
  }
  
@@ -1264,7 +1257,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
  /* Fill BUF reading from FP, moving buf->left bytes from the end
     of buf->buf to the beginning first.  If EOF is reached and the
     file wasn't terminated by a newline, supply one.  Set up BUF's line
-@@ -1947,8 +2279,22 @@
+@@ -2106,8 +2437,22 @@ fillbuf (struct buffer *buf, FILE *fp, char const *file,
                    else
                      {
                        if (key->skipsblanks)
@@ -1289,7 +1282,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
                        line->keybeg = line_start;
                      }
                  }
-@@ -2086,12 +2432,10 @@
+@@ -2247,12 +2592,10 @@ find_unit_order (char const *number)
  
  ATTRIBUTE_PURE
  static int
@@ -1305,7 +1298,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
  
    int diff = find_unit_order (a) - find_unit_order (b);
    return (diff ? diff : strnumcmp (a, b, decimal_point, thousands_sep));
-@@ -2103,7 +2447,7 @@
+@@ -2264,7 +2607,7 @@ human_numcompare (char const *a, char const *b)
  
  ATTRIBUTE_PURE
  static int
@@ -1314,7 +1307,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
  {
    while (blanks[to_uchar (*a)])
      a++;
-@@ -2113,6 +2457,25 @@
+@@ -2274,6 +2617,25 @@ numcompare (char const *a, char const *b)
    return strnumcmp (a, b, decimal_point, thousands_sep);
  }
  
@@ -1340,7 +1333,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
  static int
  nan_compare (long double a, long double b)
  {
-@@ -2154,7 +2517,7 @@
+@@ -2315,7 +2677,7 @@ general_numcompare (char const *sa, char const *sb)
     Return 0 if the name in S is not recognized.  */
  
  static int
@@ -1349,7 +1342,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
  {
    size_t lo = 0;
    size_t hi = MONTHS_PER_YEAR;
-@@ -2493,15 +2856,14 @@
+@@ -2662,15 +3024,14 @@ debug_key (struct line const *line, struct keyfield const *key)
            char saved = *lim;
            *lim = '\0';
  
@@ -1367,7 +1360,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
            else if (key->general_numeric)
              ignore_value (strtold (beg, &tighter_lim));
            else if (key->numeric || key->human_numeric)
-@@ -2646,7 +3008,7 @@
+@@ -2815,7 +3176,7 @@ key_warnings (struct keyfield const *gkey, bool gkey_only)
        /* Warn about significant leading blanks.  */
        bool implicit_skip = key_numeric (key) || key->month;
        bool line_offset = key->eword == 0 && key->echar != 0; /* -k1.x,1.y  */
@@ -1376,7 +1369,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
            && ((!key->skipsblanks && !implicit_skip)
                || (!key->skipsblanks && key->schar)
                || (!key->skipeblanks && key->echar)))
-@@ -2694,9 +3056,9 @@
+@@ -2863,9 +3224,9 @@ key_warnings (struct keyfield const *gkey, bool gkey_only)
    bool number_locale_warned = false;
    if (basic_numeric_field_span)
      {
@@ -1389,7 +1382,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
          {
            error (0, 0,
                   _("field separator %s is treated as a "
-@@ -2707,9 +3069,9 @@
+@@ -2876,9 +3237,9 @@ key_warnings (struct keyfield const *gkey, bool gkey_only)
      }
    if (basic_numeric_field_span || general_numeric_field_span)
      {
@@ -1402,7 +1395,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
          {
            error (0, 0,
                   _("field separator %s is treated as a "
-@@ -2717,19 +3079,19 @@
+@@ -2886,19 +3247,19 @@ key_warnings (struct keyfield const *gkey, bool gkey_only)
                   quote (((char []) {decimal_point, 0})));
            number_locale_warned = true;
          }
@@ -1426,7 +1419,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
          }
      }
  
-@@ -2781,11 +3143,87 @@
+@@ -2950,11 +3311,87 @@ diff_reversed (int diff, bool reversed)
    return reversed ? _GL_CMP (0, diff) : diff;
  }
  
@@ -1515,7 +1508,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
  {
    struct keyfield *key = keylist;
  
-@@ -2866,7 +3304,7 @@
+@@ -3035,7 +3472,7 @@ keycompare (struct line const *a, struct line const *b)
            else if (key->human_numeric)
              diff = human_numcompare (ta, tb);
            else if (key->month)
@@ -1524,7 +1517,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
            else if (key->random)
              diff = compare_random (ta, tlena, tb, tlenb);
            else if (key->version)
-@@ -2976,6 +3414,211 @@
+@@ -3145,6 +3582,211 @@ keycompare (struct line const *a, struct line const *b)
    return diff_reversed (diff, key->reverse);
  }
  
@@ -1736,7 +1729,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
  /* Compare two lines A and B, returning negative, zero, or positive
     depending on whether A compares less than, equal to, or greater than B. */
  
-@@ -3003,7 +3646,7 @@
+@@ -3172,7 +3814,7 @@ compare (struct line const *a, struct line const *b)
      diff = - NONZERO (blen);
    else if (blen == 0)
      diff = 1;
@@ -1745,7 +1738,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
      {
        /* xmemcoll0 is a performance enhancement as
           it will not unconditionally write '\0' after the
-@@ -4381,6 +5024,7 @@
+@@ -4578,6 +5220,7 @@ set_ordering (char const *s, struct keyfield *key, enum blanktype blanktype)
            break;
          case 'f':
            key->translate = fold_toupper;
@@ -1753,7 +1746,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
            break;
          case 'g':
            key->general_numeric = true;
-@@ -4460,7 +5104,7 @@
+@@ -4657,7 +5300,7 @@ main (int argc, char **argv)
    initialize_exit_failure (SORT_FAILURE);
  
    hard_LC_COLLATE = hard_locale (LC_COLLATE);
@@ -1762,7 +1755,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
    hard_LC_TIME = hard_locale (LC_TIME);
  #endif
  
-@@ -4483,5 +5127,28 @@
+@@ -4680,6 +5323,29 @@ main (int argc, char **argv)
        thousands_sep = NON_CHAR;
    }
  
@@ -1791,7 +1784,8 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
 +
    inittables ();
  
-@@ -4729,13 +5396,34 @@
+   {
+@@ -4925,13 +5591,34 @@ main (int argc, char **argv)
  
          case 't':
            {
@@ -1830,7 +1824,7 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
                  else
                    {
                      /* Provoke with 'sort -txx'.  Complain about
-@@ -4746,9 +5434,11 @@
+@@ -4942,9 +5629,11 @@ main (int argc, char **argv)
                             quote (optarg));
                    }
                }
@@ -1844,11 +1838,11 @@ diff -Naur -i coreutils-9.10/src/sort.c coreutils-9.10.patched/src/sort.c
            }
            break;
  
- 
-diff -Naur -i coreutils-9.10/tests/Coreutils.pm coreutils-9.10.patched/tests/Coreutils.pm
---- coreutils-9.10/tests/Coreutils.pm	2026-01-19 06:16:08.000000000 -0600
-+++ coreutils-9.10.patched/tests/Coreutils.pm	2026-02-07 18:28:47.473865675 -0600
-@@ -269,6 +269,9 @@
+diff --git a/tests/Coreutils.pm b/tests/Coreutils.pm
+index 9168db9d2..925f90d99 100644
+--- a/tests/Coreutils.pm
++++ b/tests/Coreutils.pm
+@@ -290,6 +290,9 @@ sub run_tests ($$$$$)
        # Yes, this is an arbitrary limit.  If it causes trouble,
        # consider removing it.
        my $max = 30;
@@ -1858,43 +1852,11 @@ diff -Naur -i coreutils-9.10/tests/Coreutils.pm coreutils-9.10.patched/tests/Cor
        if ($max < length $test_name)
          {
            warn "$program_name: $test_name: test name is too long (> $max)\n";
-diff -Naur -i coreutils-9.10/tests/i18n/sort.sh coreutils-9.10.patched/tests/i18n/sort.sh
---- coreutils-9.10/tests/i18n/sort.sh	1969-12-31 18:00:00.000000000 -0600
-+++ coreutils-9.10.patched/tests/i18n/sort.sh	2026-02-07 18:28:47.473995440 -0600
-@@ -0,0 +1,29 @@
-+#!/bin/sh
-+# Verify sort's multi-byte support.
-+
-+. "${srcdir=.}/tests/init.sh"; path_prepend_ ./src
-+print_ver_ sort
-+
-+export LC_ALL=en_US.UTF-8
-+locale -k LC_CTYPE | grep -q "charmap.*UTF-8" \
-+  || skip_ "No UTF-8 locale available"
-+
-+# Enable heap consistency checkng on older systems
-+export MALLOC_CHECK_=2
-+
-+
-+# check buffer overflow issue due to
-+# expanding multi-byte representation due to case conversion
-+# https://bugzilla.suse.com/show_bug.cgi?id=928749
-+cat <<EOF > exp
-+.
-+ɑ
-+EOF
-+cat <<EOF | sort -f > out || fail=1
-+.
-+ɑ
-+EOF
-+compare exp out || { fail=1; cat out; }
-+
-+
-+Exit $fail
-diff -Naur -i coreutils-9.10/tests/local.mk coreutils-9.10.patched/tests/local.mk
---- coreutils-9.10/tests/local.mk	2026-01-30 07:30:40.000000000 -0600
-+++ coreutils-9.10.patched/tests/local.mk	2026-02-07 18:28:47.474030251 -0600
-@@ -423,6 +423,8 @@
+diff --git a/tests/local.mk b/tests/local.mk
+index 12e615924..df7ac9bfe 100644
+--- a/tests/local.mk
++++ b/tests/local.mk
+@@ -503,6 +503,8 @@ all_tests =					\
    tests/sort/sort-field-limit.sh		\
    tests/sort/sort-files0-from.pl		\
    tests/sort/sort-float.sh			\
@@ -1903,59 +1865,11 @@ diff -Naur -i coreutils-9.10/tests/local.mk coreutils-9.10.patched/tests/local.m
    tests/sort/sort-h-thousands-sep.sh		\
    tests/sort/sort-locale.sh			\
    tests/sort/sort-merge.pl			\
-diff -Naur -i coreutils-9.10/tests/misc/sort-mb-tests.sh coreutils-9.10.patched/tests/misc/sort-mb-tests.sh
---- coreutils-9.10/tests/misc/sort-mb-tests.sh	1969-12-31 18:00:00.000000000 -0600
-+++ coreutils-9.10.patched/tests/misc/sort-mb-tests.sh	2026-02-07 18:28:47.474193452 -0600
-@@ -0,0 +1,45 @@
-+#!/bin/sh
-+# Verify sort's multi-byte support.
-+
-+. "${srcdir=.}/tests/init.sh"; path_prepend_ ./src
-+print_ver_ sort
-+
-+export LC_ALL=en_US.UTF-8
-+locale -k LC_CTYPE | grep -q "charmap.*UTF-8" \
-+  || skip_ "No UTF-8 locale available"
-+
-+
-+cat <<EOF > exp
-+Banana＠5
-+Apple＠10
-+Citrus＠20
-+Cherry＠30
-+EOF
-+
-+cat <<EOF | sort -t ＠ -k2 -n > out || fail=1
-+Apple＠10
-+Banana＠5
-+Citrus＠20
-+Cherry＠30
-+EOF
-+
-+compare exp out || { fail=1; cat out; }
-+
-+
-+cat <<EOF > exp
-+Citrus＠ＡＡ20＠＠5
-+Cherry＠ＡＡ30＠＠10
-+Apple＠ＡＡ10＠＠20
-+Banana＠ＡＡ5＠＠30
-+EOF
-+
-+cat <<EOF | sort -t ＠ -k4 -n > out || fail=1
-+Apple＠ＡＡ10＠＠20
-+Banana＠ＡＡ5＠＠30
-+Citrus＠ＡＡ20＠＠5
-+Cherry＠ＡＡ30＠＠10
-+EOF
-+
-+compare exp out || { fail=1; cat out; }
-+
-+Exit $fail
-diff -Naur -i coreutils-9.10/tests/pr/pr-tests.pl coreutils-9.10.patched/tests/pr/pr-tests.pl
---- coreutils-9.10/tests/pr/pr-tests.pl	2026-01-19 06:16:08.000000000 -0600
-+++ coreutils-9.10.patched/tests/pr/pr-tests.pl	2026-02-07 18:28:47.474231855 -0600
-@@ -24,6 +24,15 @@
+diff --git a/tests/pr/pr-tests.pl b/tests/pr/pr-tests.pl
+index c867071a1..aa71d77c7 100755
+--- a/tests/pr/pr-tests.pl
++++ b/tests/pr/pr-tests.pl
+@@ -24,6 +24,15 @@ use strict;
  my $prog = 'pr';
  my $normalize_strerror = "s/': .*/'/";
  
@@ -1971,7 +1885,7 @@ diff -Naur -i coreutils-9.10/tests/pr/pr-tests.pl coreutils-9.10.patched/tests/p
  my @tv = (
  
  # -b option is no longer an official option. But it's still working to
-@@ -515,8 +524,48 @@
+@@ -531,8 +540,48 @@ push @Tests,
      {IN=>"x\tx\tx\tx\tx\nx\tx\tx\tx\tx\n"},
       {OUT=>"x\tx\tx\tx\tx\tx\tx\tx\tx\tx\n"} ];
  
@@ -2020,10 +1934,11 @@ diff -Naur -i coreutils-9.10/tests/pr/pr-tests.pl coreutils-9.10.patched/tests/p
  my $save_temps = $ENV{DEBUG};
  my $verbose = $ENV{VERBOSE};
  
-diff -Naur -i coreutils-9.10/tests/sort/sort-merge.pl coreutils-9.10.patched/tests/sort/sort-merge.pl
---- coreutils-9.10/tests/sort/sort-merge.pl	2026-01-19 06:16:08.000000000 -0600
-+++ coreutils-9.10.patched/tests/sort/sort-merge.pl	2026-02-07 18:28:47.474282863 -0600
-@@ -26,6 +26,15 @@
+diff --git a/tests/sort/sort-merge.pl b/tests/sort/sort-merge.pl
+index 16a6b0300..97a191faf 100755
+--- a/tests/sort/sort-merge.pl
++++ b/tests/sort/sort-merge.pl
+@@ -26,6 +26,15 @@ my $prog = 'sort';
  # Turn off localization of executable's output.
  @ENV{qw(LANGUAGE LANG LC_ALL)} = ('C') x 3;
  
@@ -2039,8 +1954,8 @@ diff -Naur -i coreutils-9.10/tests/sort/sort-merge.pl coreutils-9.10.patched/tes
  # three empty files and one that says 'foo'
  my @inputs = (+(map{{IN=> {"empty$_"=> ''}}}1..3), {IN=> {foo=> "foo\n"}});
  
-@@ -77,6 +86,39 @@
-         {OUT=>$big_input}],
+@@ -87,6 +96,39 @@ my @Tests =
+         {OUT=>$long_lines_in}],
      );
  
 +# Add _POSIX2_VERSION=199209 to the environment of each test
@@ -2079,10 +1994,11 @@ diff -Naur -i coreutils-9.10/tests/sort/sort-merge.pl coreutils-9.10.patched/tes
  my $save_temps = $ENV{DEBUG};
  my $verbose = $ENV{VERBOSE};
  
-diff -Naur -i coreutils-9.10/tests/sort/sort.pl coreutils-9.10.patched/tests/sort/sort.pl
---- coreutils-9.10/tests/sort/sort.pl	2026-01-19 06:16:08.000000000 -0600
-+++ coreutils-9.10.patched/tests/sort/sort.pl	2026-02-07 18:28:47.474324591 -0600
-@@ -24,10 +24,15 @@
+diff --git a/tests/sort/sort.pl b/tests/sort/sort.pl
+index e6cb4c5d6..c0d83218c 100755
+--- a/tests/sort/sort.pl
++++ b/tests/sort/sort.pl
+@@ -24,10 +24,15 @@ my $prog = 'sort';
  # Turn off localization of executable's output.
  @ENV{qw(LANGUAGE LANG LC_ALL)} = ('C') x 3;
  
@@ -2099,7 +2015,7 @@ diff -Naur -i coreutils-9.10/tests/sort/sort.pl coreutils-9.10.patched/tests/sor
  # Since each test is run with a file name and with redirected stdin,
  # the name in the diagnostic is either the file name or "-".
  # Normalize each diagnostic to use '-'.
-@@ -428,6 +433,38 @@
+@@ -480,6 +485,39 @@ foreach my $t (@Tests)
        }
    }
  
@@ -2130,6 +2046,7 @@ diff -Naur -i coreutils-9.10/tests/sort/sort.pl coreutils-9.10.patched/tests/sor
 +        next if (grep {ref $_ eq 'HASH' && exists $_->{ENV}} (@new_t));
 +        next if ($test_name =~ "18g" or $test_name =~ "sort-numeric" or $test_name =~ "08[ab]" or $test_name =~ "03[def]" or $test_name =~ "h4" or $test_name =~ "n1" or $test_name =~ "2[01]a" or $test_name =~ "invalid-parallel");
 +        next if ($test_name =~ "11[ab]"); # avoid FP: expected result differs to MB result due to collation rules.
++        next if ($test_name =~ "blank-"); # "\f" is ignored with UCA collation algorithm and default parameters
 +        push @new, ["$test_name-mb", @new_t, {ENV => "LC_ALL=$mb_locale"}];
 +       }
 +    push @Tests, @new;
@@ -2138,10 +2055,10 @@ diff -Naur -i coreutils-9.10/tests/sort/sort.pl coreutils-9.10.patched/tests/sor
  @Tests = triple_test \@Tests;
  
  # Remember that triple_test creates from each test with exactly one "IN"
-@@ -437,6 +474,7 @@
- # Remove the IN_PIPE version of the "output-is-input" test above.
- # The others aren't susceptible because they have three inputs each.
- @Tests = grep {$_->[0] ne 'output-is-input.p'} @Tests;
+@@ -491,6 +529,7 @@ foreach my $t (@Tests)
+ # Likewise, the IN_PIPE version of "dash-dash-t" has no file named -t=.
+ @Tests = grep {$_->[0] ne 'output-is-input.p'
+                && $_->[0] ne 'dash-dash-t.p'} @Tests;
 +@Tests = grep {$_->[0] ne 'output-is-input-mb.p'} @Tests;
  
  my $save_temps = $ENV{DEBUG};

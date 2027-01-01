@@ -1,6 +1,6 @@
 name     = "coreutils"
-version  = "9.12"
-release  = 2
+version  = "9.13"
+release  = 1
 summary  = "cp, ls, mv, sort and about a hundred more"
 url      = "https://www.gnu.org/software/coreutils/"
 license  = ["GPL-3.0-or-later"]
@@ -10,16 +10,11 @@ makedeps = ["autoconf", "automake", "gettext", "texinfo"]
 [[source]]
 url    = "https://ftpmirror.gnu.org/coreutils/coreutils-{version}.tar.xz"
 sig    = "https://ftpmirror.gnu.org/coreutils/coreutils-{version}.tar.xz.sig"
-sha256 = "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210"
+sha256 = "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9"
 
 [[source]]
-file   = "coreutils-9.12-i18n-1.patch"
-sha256 = "d82c2de2c43aea2423c4a11941915dc144727015a1821581f89f7a766923a1d0"
-
-# In 9.12, `env` puts quotes around values even when a script reads them. Fixed upstream after the release.
-[[source]]
-file   = "coreutils-9.12-env-quoting.patch"
-sha256 = "60df76f209ec6022c313d546370fb33045cd62179499c61bef3e3f2e4d82446e"
+file   = "coreutils-9.13-i18n-1.patch"
+sha256 = "1700c4f5ad7aba0604fdade9dacbe7b0802e8423cd0fc3d3d0858679a321c03c"
 
 [options.tests]
 
