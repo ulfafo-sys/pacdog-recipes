@@ -1,0 +1,17 @@
+name     = "kcolorpicker"
+version  = "0.3.1"
+release  = 1
+summary  = "Qt colour picker button with a popup menu"
+url      = "https://github.com/DamirPorobic/kColorPicker"
+license  = ["LGPL-3.0-only"]
+deps     = ["qt6-base"]
+makedeps = ["cmake"]
+
+[[source]]
+url    = "https://github.com/ksnip/kColorPicker/archive/v{version}/kColorPicker-{version}.tar.gz"
+sha256 = "e78c785ec4a8a22a48a91835c97601f5704b5076b154415353b0d2697dc0b4f7"
+
+[update]
+source = "github"
+repo   = "ksnip/kColorPicker"
+prefix = "v"
