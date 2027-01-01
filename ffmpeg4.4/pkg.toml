@@ -1,0 +1,17 @@
+name     = "ffmpeg4.4"
+version  = "4.4.9"
+release  = 1
+summary  = "Old FFmpeg libraries, for programs that cannot use the new ones"
+url      = "https://ffmpeg.org/"
+license  = ["GPL-3.0-or-later"]
+deps     = ["alsa-lib", "bzip2", "dav1d", "lame", "libdrm", "libva", "libvorbis", "libvpx", "openssl", "opus", "x264", "x265", "xz", "zlib"]
+makedeps = ["nasm", "perl", "pkgconf"]
+
+[[source]]
+url    = "https://ffmpeg.org/releases/ffmpeg-{version}.tar.xz"
+sha256 = "c85dc1f9f35c34bcd1bbba3fdbb44ece296e13769f822534b28b7b1c7be302a1"
+
+[update]
+source = "regex"
+url    = "https://ffmpeg.org/releases/"
+regex  = 'ffmpeg-(4\.4(?:\.\d+)?)\.tar\.xz'

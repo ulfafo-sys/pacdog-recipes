@@ -1,0 +1,24 @@
+#!/bin/bash
+# Only the libraries, next to the new FFmpeg: headers in /usr/include/ffmpeg4.4, and the
+# pkg-config files and .so links in /usr/lib/ffmpeg4.4. Only the common codecs.
+# The MagicYUV decoder is off, as at Arch, because of the "pixelsmash" flaw.
+CFLAGS+=" -Wno-incompatible-pointer-types" \
+./configure --prefix=/usr --incdir=/usr/include/ffmpeg4.4 --libdir=/usr/lib/ffmpeg4.4 \
+    --disable-autodetect --disable-debug --disable-doc --disable-programs --disable-static \
+    --disable-stripping --disable-decoder=magicyuv --enable-shared --enable-gpl --enable-version3 \
+    --enable-pthreads --enable-iconv --enable-alsa --enable-bzlib --enable-lzma --enable-zlib \
+    --enable-libdrm --enable-vaapi --enable-openssl --enable-libdav1d --enable-libmp3lame \
+    --enable-libopus --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265
+make
+make DESTDIR="$PKGDIR" install
+
+# The programs load the libraries from /usr/lib; the versions differ from the new FFmpeg's.
+cd "$PKGDIR"
+for f in usr/lib/ffmpeg4.4/*; do
+    if [[ $f == *.so ]]; then
+        ln -sf "../$(readlink "$f")" "$f"
+    elif [[ ! -d $f ]]; then
+        mv "$f" usr/lib/
+    fi
+done
+rm -rf "${PKGDIR:?}/usr/share"
