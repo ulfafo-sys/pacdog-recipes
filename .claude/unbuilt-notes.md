@@ -110,3 +110,4 @@ For whoever builds them first. Delete a line when it's dealt with.
   look for `introspection` in their `build`. Turn it on there first, with `gobject-introspection` in the makedeps.
 - **netifaces:** old and unmaintained, may not compile.
 - **scipy:** built without Fortran. Wants an older Cython than ours.
+- **perf:** uses the sources of `linux`, so update both together.
