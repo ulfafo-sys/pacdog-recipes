@@ -1,0 +1,18 @@
+name     = "openmpi"
+version  = "5.0.11"
+release  = 1
+summary  = "High performance message passing library (MPI)"
+url      = "https://www.open-mpi.org"
+license  = ["BSD-3-Clause AND LicenseRef-MPICH"]
+deps     = ["hwloc", "libevent", "libfabric", "openpmix", "openucx", "prrte", "zlib"]
+backup   = ["etc/openmpi/openmpi-mca-params.conf"]
+
+[[source]]
+url    = "https://www.open-mpi.org/software/ompi/v5.0/downloads/openmpi-{version}.tar.bz2"
+sha256 = "e668a3c4acd50c41dc204c8a6dd98a611e0f26af89cf677577fa9be8a2698003"
+
+[update]
+source = "github"
+repo   = "open-mpi/ompi"
+prefix = "v"
+ignore = ["pre", "rc", "alpha", "beta"]

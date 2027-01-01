@@ -1,0 +1,17 @@
+#!/bin/bash
+# No Fortran bindings (gcc has no Fortran) and no graphics card support.
+# The wrapper compilers don't need to add /usr/include.
+sed -i 's|"-I/usr/include",||' opal/tools/wrappers/opal_wrapper.c
+export HOSTNAME=buildhost USER=builduser
+./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc/openmpi --disable-static --disable-sphinx \
+    --enable-builtin-atomics --enable-pretty-print-stacktrace \
+    --disable-mpi-fortran --disable-oshmem-fortran --disable-mpi-java \
+    --with-hwloc=external --with-libevent=external --with-pmix=external --with-prrte=external \
+    --with-libfabric=/usr --with-ucx=/usr --with-zlib --without-zlibng \
+    --without-libev --without-cuda --without-rocm --without-ucc --without-valgrind --without-hcoll \
+    --without-knem --without-xpmem --without-cray_xpmem --without-psm2 --without-portals4 \
+    --without-usnic --without-ugni --without-libnl --without-lustre --without-gpfs \
+    --without-lsf --without-tm --without-memkind
+make
+make DESTDIR="$PKGDIR" install
+rm -rf "${PKGDIR:?}/usr/share/doc"
