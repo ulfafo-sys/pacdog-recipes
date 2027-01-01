@@ -1,0 +1,17 @@
+name     = "portaudio"
+version  = "19.7.0"
+release  = 1
+summary  = "Cross-platform library for recording and playing audio"
+url      = "https://github.com/portaudio/portaudio/"
+license  = ["MIT"]
+deps     = ["alsa-lib", "jack2"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/portaudio/portaudio//archive/v{version}/portaudio-v{version}.tar.gz"
+sha256 = "5af29ba58bbdbb7bbcefaaecc77ec8fc413f0db6f4c4e286c40c3e1b83174fa0"
+
+[update]
+source = "github"
+repo   = "portaudio/portaudio"
+prefix = "v"

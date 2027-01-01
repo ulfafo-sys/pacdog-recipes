@@ -286,6 +286,7 @@ plasma-workspace
 plymouth
 polkit-qt
 poppler
+portaudio
 postgresql
 ppp
 prismlauncher

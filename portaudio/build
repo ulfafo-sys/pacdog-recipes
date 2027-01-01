@@ -1,0 +1,8 @@
+#!/bin/bash
+(cd bindings/cpp && autoreconf -fiv)
+autoreconf -fiv
+./configure --prefix=/usr --disable-static --enable-cxx \
+    --with-alsa --with-jack --with-oss --without-asihpi
+# The build fails with more than one job.
+make -j1
+make DESTDIR="$PKGDIR" install
