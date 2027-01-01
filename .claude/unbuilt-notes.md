@@ -92,3 +92,6 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **dkms:** our `linux` recipe doesn't keep the files that modules are built with, so dkms can't do anything yet.
 - **xfsprogs:** the agent expects this one to need a fix.
 - **soupsieve:** install `beautifulsoup4`, not this one alone. It needs that one too, but listing it would be a circle.
+- **djvulibre:** the checker says its patch doesn't apply, because of a stray file in the archive. It does apply.
+- **opencv, suitesparse:** use `openblas`. Long builds.
+- **vtk, opencv:** many options, so a first build may need some changes.
