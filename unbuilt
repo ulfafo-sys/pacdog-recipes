@@ -22,6 +22,7 @@ ddcutil
 drbl
 ebook-tools
 ecryptfs-utils
+editorconfig-core-c
 enchant
 exiv2
 extra-cmake-modules

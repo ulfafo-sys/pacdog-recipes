@@ -1,0 +1,8 @@
+#!/bin/bash
+sed -i 's/-Werror//' src/CMakeLists.txt
+# Leave out the static library, also from the CMake files that programs read.
+sed -i '/^install(TARGETS editorconfig_static/,/ARCHIVE DESTINATION/d' src/lib/CMakeLists.txt
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_DOCUMENTATION=OFF -D BUILD_STATICALLY_LINKED_EXE=OFF -D PCRE2_STATIC=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

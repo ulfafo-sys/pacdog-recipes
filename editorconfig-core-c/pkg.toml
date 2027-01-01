@@ -1,0 +1,17 @@
+name     = "editorconfig-core-c"
+version  = "0.12.11"
+release  = 1
+summary  = "Reads .editorconfig files, as a library and a command"
+url      = "https://github.com/editorconfig/editorconfig-core-c"
+license  = ["BSD-3-Clause"]
+deps     = ["pcre2"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/editorconfig/editorconfig-core-c/archive/v{version}/editorconfig-core-c-{version}.tar.gz"
+sha256 = "9d8b420b56a969ea3cf784861c72d26fa0e158fa1494d732df2c8a1480d36a5c"
+
+[update]
+source = "github"
+repo   = "editorconfig/editorconfig-core-c"
+prefix = "v"
