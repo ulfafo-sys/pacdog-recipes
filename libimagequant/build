@@ -1,0 +1,5 @@
+#!/bin/bash
+cd imagequant-sys
+export CARGO_PROFILE_RELEASE_LTO=true CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
+cargo cbuild --release --locked --prefix=/usr --libdir=/usr/lib --library-type cdylib
+cargo cinstall --release --locked --prefix=/usr --libdir=/usr/lib --library-type cdylib --destdir="$PKGDIR"

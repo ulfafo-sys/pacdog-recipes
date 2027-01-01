@@ -1,0 +1,18 @@
+# Upstream has no Cargo.lock, so the one here was made with cargo generate-lockfile.
+name     = "libimagequant"
+version  = "4.4.1"
+release  = 1
+summary  = "Reduces RGBA images to a palette of 256 colours with good quality"
+url      = "https://pngquant.org/lib/"
+license  = ["GPL-3.0-or-later", "ISC", "BSD-2-Clause"]
+deps     = []
+makedeps = ["cargo-c", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/ImageOptim/libimagequant/archive/{version}/libimagequant-{version}.tar.gz"
+sha256 = "2464a3e922b5a220b633d674062b82f0670114f8f3dd30d1935a621c95965f1b"
+
+[update]
+source = "github"
+repo   = "ImageOptim/libimagequant"
