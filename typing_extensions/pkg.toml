@@ -1,0 +1,17 @@
+name     = "typing_extensions"
+version  = "4.16.0"
+release  = 1
+summary  = "Newer type hint features of Python for older versions of it"
+url      = "https://github.com/python/typing_extensions"
+license  = ["PSF-2.0"]
+deps     = ["python"]
+makedeps = ["flit-core"]
+
+[[source]]
+url    = "https://github.com/python/typing_extensions/archive/{version}/typing_extensions-{version}.tar.gz"
+sha256 = "4d569f4d4bcd3d26345e0d92cfd14ce1f1302cac2f62a5a7e337c06fb0fdc1ea"
+
+[update]
+source = "github"
+repo   = "python/typing_extensions"
+ignore = ["rc", "alpha", "beta"]

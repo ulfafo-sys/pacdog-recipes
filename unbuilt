@@ -841,6 +841,7 @@ tree-sitter-vimdoc
 tslib
 twolame
 txt2man
+typing_extensions
 uchardet
 unibilium
 unifdef
