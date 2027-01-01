@@ -1,0 +1,28 @@
+#!/bin/bash
+# The units don't build in parallel.
+make -j1 FPC=/usr/bin/fpc OPT='-gl -gw -Crtoi' LCL_PLATFORM=qt6 bigide
+
+# The IDE compiles packages from its own folder, so the whole tree is installed.
+dir="$PKGDIR/usr/lib/lazarus"
+mkdir -p "$dir" "$PKGDIR/usr/bin" "$PKGDIR/usr/share/man/man1" "$PKGDIR/usr/share/doc"
+rsync -a \
+    --exclude="CVS" --exclude=".cvsignore" --exclude=".git*" \
+    --exclude="*.ppw" --exclude="*.ppl" --exclude="*.ow" --exclude="*.a" \
+    --exclude="*.rst" --exclude=".#*" --exclude="*.~*" --exclude="*.bak" \
+    --exclude="*.orig" --exclude="*.rej" --exclude=".xvpics" \
+    --exclude="killme*" --exclude=".gdb_hist*" --exclude="debian" \
+    --exclude="COPYING*" --exclude="*.app" --exclude="tools/install" \
+    ./ "$dir"
+for p in lazbuild lazarus startlazarus; do
+    ln -s "/usr/lib/lazarus/$p" "$PKGDIR/usr/bin/$p"
+done
+cp install/man/man1/* "$PKGDIR/usr/share/man/man1/"
+mv "$dir/docs" "$PKGDIR/usr/share/doc/lazarus"
+mkdir "$dir/docs"
+ln -s /usr/share/doc/lazarus/chm "$dir/docs/html"
+ln -s /usr/share/doc/lazarus/lazdoc.css "$dir/docs/lazdoc.css"
+rm -r "${PKGDIR:?}/usr/lib/lazarus/install"
+
+sed -e 's|\(Categories\).*|\1=IDE;Development;|' -e 's|\.png|.xpm|' -i install/lazarus.desktop
+install -Dm644 install/lazarus.desktop "$PKGDIR/usr/share/applications/lazarus.desktop"
+install -Dm644 images/ide_icon48x48.png "$PKGDIR/usr/share/pixmaps/lazarus.png"

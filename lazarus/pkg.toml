@@ -1,0 +1,21 @@
+name     = "lazarus"
+version  = "4.8"
+release  = 1
+summary  = "IDE and component library for Free Pascal, with the Qt 6 interface"
+url      = "http://www.lazarus.freepascal.org/"
+license  = ["GPL-2.0-or-later", "LGPL-2.1-or-later", "MPL-1.1"]
+deps     = ["fpc", "gdb", "qt6pas"]
+makedeps = ["rsync"]
+
+[[source]]
+url    = "https://gitlab.com/freepascal.org/lazarus/lazarus/-/archive/lazarus_{version_}/lazarus-lazarus_{version_}.tar.bz2"
+sha256 = "fcdaa4b6c2675bc89d1d9ececa549401c8688f99b61650b1b766b9b3528de490"
+
+[update]
+source = "gitlab"
+host   = "gitlab.com"
+repo   = "freepascal.org/lazarus/lazarus"
+prefix = "lazarus_"
+from_pattern = '(\d+)_(\d+)'
+to_pattern   = '\1.\2'
+ignore = ["RC"]
