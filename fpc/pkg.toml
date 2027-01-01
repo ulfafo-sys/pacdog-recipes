@@ -1,0 +1,27 @@
+name    = "fpc"
+version = "3.2.4"
+release = 1
+summary = "Free Pascal compiler, for Pascal, Turbo Pascal and Delphi programs"
+url     = "https://www.freepascal.org"
+license = ["GPL-2.0-or-later", "LGPL-2.1-or-later", "LicenseRef-FPC-COPYING"]
+deps    = ["expat", "ncurses", "zlib"]
+backup  = ["etc/fpc.cfg", "etc/fppkg.cfg", "etc/fppkg/default"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/project/freepascal/Source/{version}/fpcbuild-{version}.source.tar.gz"
+sha256 = "b592e059c29587ea0bbdc70370779a34859892f413dcb03ee75ba7ab8ed30ba6"
+
+# The compiler is written in Pascal, so upstream's binary release compiles it. It is not installed.
+[[source]]
+url    = "https://downloads.sourceforge.net/project/freepascal/Linux/{version}/fpc-{version}.x86_64-linux.tar"
+sha256 = "7f46704ed33f53e087a3ed8dcbfeb62281059b6c17fdee385cbd39b0dc8fae3e"
+extract = false
+
+[update]
+source       = "gitlab"
+host         = "gitlab.com"
+repo         = "freepascal.org/fpc/source"
+prefix       = "release_"
+from_pattern = "_"
+to_pattern   = "."
+ignore       = ["rc", "RC"]
