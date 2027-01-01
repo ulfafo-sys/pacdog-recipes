@@ -1,6 +1,6 @@
 #!/bin/bash
 patch -Np1 -i "$SRCDIR/e18fd33710c13947c702143cc3d5a6464ba57019.patch"
-export CFLAGS+=" $CPPFLAGS"
+export CFLAGS+=" ${CPPFLAGS:-}"
 # Sending uses /usr/sbin/sendmail by default. It is named here so that the build does not look for it.
 make VAL_PREFIX=/usr VAL_SYSCONFDIR=/etc VAL_LIBEXECDIR=/usr/lib VAL_MAIL=/var/spool/mail \
     VAL_SID= VAL_MAILX=mail VAL_MTA=/usr/sbin/sendmail OPT_AUTOCC=0 \

@@ -4,7 +4,7 @@
 cli="$SRCDIR/cli-$VERSION"
 moby="$SRCDIR/moby-docker-v$VERSION"
 tini="$SRCDIR/tini-de40ad007797e0dcd8b7126f27bb87401d224240"
-export CGO_CPPFLAGS="${CPPFLAGS}"
+export CGO_CPPFLAGS="${CPPFLAGS:-}"
 export CGO_CFLAGS="${CFLAGS}"
 export CGO_CXXFLAGS="${CXXFLAGS}"
 export CGO_LDFLAGS="${LDFLAGS}"

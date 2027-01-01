@@ -4,6 +4,6 @@ options=(
     HAVE_ICONV=1
     BASHCOMPDIR=/usr/share/bash-completion/completions
 )
-make "${options[@]}" CFLAGS="$CFLAGS $CPPFLAGS"
-make "${options[@]}" CFLAGS="$CFLAGS $CPPFLAGS" prefix=/usr BASEDIR="$PKGDIR" install
+make "${options[@]}" CFLAGS="$CFLAGS ${CPPFLAGS:-}"
+make "${options[@]}" CFLAGS="$CFLAGS ${CPPFLAGS:-}" prefix=/usr BASEDIR="$PKGDIR" install
 install -Dm644 whois.conf -t "$PKGDIR/etc"

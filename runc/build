@@ -1,6 +1,6 @@
 #!/bin/bash
 # criu is optional and only needed for "runc checkpoint" and "runc restore".
-export CGO_CPPFLAGS="${CPPFLAGS}"
+export CGO_CPPFLAGS="${CPPFLAGS:-}"
 export CGO_CFLAGS="${CFLAGS}"
 export CGO_CXXFLAGS="${CXXFLAGS}"
 export CGO_LDFLAGS="${LDFLAGS}"

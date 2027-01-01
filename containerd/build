@@ -1,7 +1,7 @@
 #!/bin/bash
 # The service stays off. To turn it on: systemctl enable --now containerd
 sed -i 's,^ExecStart=.*,ExecStart=/usr/bin/containerd,' containerd.service
-export CGO_CPPFLAGS="${CPPFLAGS}"
+export CGO_CPPFLAGS="${CPPFLAGS:-}"
 export CGO_CFLAGS="${CFLAGS}"
 export CGO_CXXFLAGS="${CXXFLAGS}"
 export CGO_LDFLAGS="${LDFLAGS}"

@@ -16,7 +16,7 @@ make
 
 modules=(nssov autogroup lastbind lastmod passwd/sha2 passwd/pbkdf2 passwd/totp allowed noopsrch)
 for module in "${modules[@]}"; do
-    make -C "contrib/slapd-modules/$module" OPT="$CFLAGS $CPPFLAGS" prefix=/usr libexecdir=/usr/lib \
+    make -C "contrib/slapd-modules/$module" OPT="$CFLAGS ${CPPFLAGS:-}" prefix=/usr libexecdir=/usr/lib \
         sysconfdir=/etc/openldap
 done
 
