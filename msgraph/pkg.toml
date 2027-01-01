@@ -1,0 +1,18 @@
+name     = "msgraph"
+version  = "0.3.5"
+release  = 1
+summary  = "Library for the Microsoft Graph API, used for OneDrive"
+url      = "https://gitlab.gnome.org/GNOME/msgraph"
+license  = ["LGPL-3.0-or-later"]
+deps     = ["glib2", "gnome-online-accounts", "json-glib", "libsoup3"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/msgraph/-/archive/{version}/msgraph-{version}.tar.gz"
+sha256 = "838952bc63f585708e22d4065d85c74f9e87198ed2ff271bf66f310981eae4a8"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/msgraph"
+ignore = ["alpha", "beta", "rc"]

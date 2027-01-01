@@ -509,6 +509,7 @@ modemmanager
 modemmanager-qt
 more-itertools
 msgpack-c
+msgraph
 mujs
 multipath-tools
 musepack
