@@ -325,6 +325,7 @@ libnfs
 libnftnl
 libnghttp3
 libngtcp2
+libnice
 libnumbertext
 libodfgen
 liborcus
