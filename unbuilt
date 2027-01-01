@@ -443,6 +443,7 @@ mjpegtools
 mobile-broadband-provider-info
 modemmanager
 modemmanager-qt
+msgpack-c
 musepack
 neon
 nerd-fonts

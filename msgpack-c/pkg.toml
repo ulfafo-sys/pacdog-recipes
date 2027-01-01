@@ -1,0 +1,18 @@
+name     = "msgpack-c"
+version  = "7.0.2"
+release  = 1
+summary  = "Packs data into the compact binary MessagePack format, for C"
+url      = "https://msgpack.org/"
+license  = ["BSL-1.0"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/msgpack/msgpack-c/archive/c-{version}.tar.gz"
+name   = "msgpack-c-{version}.tar.gz"
+sha256 = "f720af974b72cda874c2c347d4bafef5385c4e7942a27b3c87d6fa482412d08c"
+
+[update]
+source = "github"
+repo   = "msgpack/msgpack-c"
+prefix = "c-"
