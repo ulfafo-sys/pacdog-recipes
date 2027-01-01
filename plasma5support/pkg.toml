@@ -1,0 +1,20 @@
+name     = "plasma5support"
+version  = "6.8.4"
+release  = 1
+summary  = "Data engines and other parts of Plasma 5 that some widgets still use"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["kconfig", "kcoreaddons", "kguiaddons", "kholidays", "ki18n", "kidletime", "kio", "kjobwidgets", "knotifications", "kservice", "kunitconversion", "libksysguard", "networkmanager-qt", "plasma-activities", "qt6-base", "qt6-declarative", "solid"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/plasma5support-{version}.tar.xz"
+sha256 = "85004fe6883270e3ed319c64671f81f5cb96d6adee6b7ef94f9f5e528ad03a1b"
+sig    = "https://download.kde.org/stable/plasma/{version}/plasma5support-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/plasma5support"
+prefix = "v"
+ignore = ["rc", "beta"]
