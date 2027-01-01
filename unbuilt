@@ -13,6 +13,7 @@ libdaemon
 libproxy
 libsasl
 libsodium
+liburcu
 libverto
 lmdb
 md4c
