@@ -1,0 +1,20 @@
+name     = "kwindowsystem"
+version  = "6.33.0"
+release  = 1
+summary  = "Information about and control of windows on X11 and Wayland"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["libx11", "libxcb", "libxfixes", "libxkbcommon", "qt6-base", "qt6-declarative", "wayland", "xcb-util-keysyms", "xcb-util-wm"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "plasma-wayland-protocols", "qt6-tools", "wayland-protocols"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kwindowsystem-{version}.tar.xz"
+sha256 = "1ca3494a26ef7dd0a77e71739bd08393b526c750749373ef2bfaaea24e0a4946"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kwindowsystem-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kwindowsystem"
+prefix = "v"
+ignore = ["rc", "beta"]
