@@ -1048,6 +1048,7 @@ sddm
 sdl12-compat
 sdl2-compat
 sdl2_image
+sdl2_ttf
 sdl3_ttf
 sdl_image
 seabios

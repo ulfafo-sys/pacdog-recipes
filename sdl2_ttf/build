@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --disable-freetype-builtin --enable-harfbuzz --disable-harfbuzz-builtin
+make
+make DESTDIR="$PKGDIR" install
