@@ -1,0 +1,5 @@
+#!/bin/bash
+cd lcl/interfaces/qt5/cbindings
+qmake-qt5 "QT += x11extras"
+make
+make INSTALL_ROOT="$PKGDIR" install

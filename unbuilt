@@ -649,6 +649,7 @@ qt5-tools
 qt5-translations
 qt5-wayland
 qt5-x11extras
+qt5pas
 qt6-3d
 qt6-5compat
 qt6-canvaspainter
