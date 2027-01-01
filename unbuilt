@@ -698,6 +698,7 @@ sdl2-compat
 sdl2_image
 sdl_image
 seabios
+semantic-version
 serd
 setuptools-rust
 setxkbmap

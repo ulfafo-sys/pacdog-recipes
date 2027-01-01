@@ -1,0 +1,17 @@
+name     = "semantic-version"
+version  = "2.10.0"
+release  = 1
+summary  = "Parses, compares and matches SemVer version numbers in Python"
+url      = "https://github.com/rbarrois/python-semanticversion"
+license  = ["BSD-2-Clause"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/rbarrois/python-semanticversion/archive/{version}/python-semanticversion-{version}.tar.gz"
+sha256 = "e234480908f633d2d80fdd97e87699135b2ed2fc9876b7f41d1d4a2d3262a0c4"
+
+[update]
+source = "github"
+repo   = "rbarrois/python-semanticversion"
+prefix = "v"
