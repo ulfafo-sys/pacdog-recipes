@@ -1,0 +1,16 @@
+name     = "websockets"
+version  = "17.4"
+release  = 1
+summary  = "WebSocket servers and clients for Python"
+url      = "https://github.com/python-websockets/websockets"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/python-websockets/websockets/archive/{version}/python-websockets-{version}.tar.gz"
+sha256 = "80563c93e613e1ef6b579de346b405019be300b73c22f8dae7cfc79067492ddf"
+
+[update]
+source  = "pypi"
+package = "websockets"
