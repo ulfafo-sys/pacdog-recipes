@@ -1,0 +1,8 @@
+#!/bin/bash
+# The old home folder of KDE 4, from which programs migrate their settings.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib \
+    -D _KDE4_DEFAULT_HOME_POSTFIX=4 \
+    -D CMAKE_DISABLE_FIND_PACKAGE_FAM=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
