@@ -1,0 +1,20 @@
+name     = "union"
+version  = "6.8.4"
+release  = 1
+summary  = "One style for both Qt Quick and Qt Widgets programs"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL"]
+deps     = ["cxx-rust-cssparser", "kcolorscheme", "kconfig", "kcoreaddons", "kguiaddons", "kiconthemes", "kirigami", "qt6-base", "qt6-declarative", "zlib"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "qt6-shadertools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/union-{version}.tar.xz"
+sha256 = "4a6df78894c1d6b6591316e291a69bf2451d6d3059e632a52e99921c1ba2f615"
+sig    = "https://download.kde.org/stable/plasma/{version}/union-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/union"
+prefix = "v"
+ignore = ["rc", "beta"]
