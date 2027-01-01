@@ -1,0 +1,21 @@
+name     = "pooch"
+version  = "1.9.0"
+release  = 1
+summary  = "Downloads data files for Python programs and caches them"
+url      = "https://www.fatiando.org/pooch/latest/"
+license  = ["BSD-3-Clause"]
+deps     = ["packaging", "platformdirs", "python", "requests"]
+makedeps = ["setuptools", "setuptools-scm", "wheel"]
+
+[[source]]
+url    = "https://github.com/fatiando/pooch/archive/v{version}/pooch-{version}.tar.gz"
+sha256 = "821caa8019859c1d21b10e3d2408517f9e90d84f7171cd9b5d2f70eb568b60d2"
+
+[[source]]
+url    = "https://github.com/fatiando/pooch/commit/96bd5437.patch"
+sha256 = "8c2b3e9749e3485ee1e636e134848928bb7024167376ce384d9cda1fab3032b3"
+extract = false
+
+[update]
+source  = "pypi"
+package = "pooch"

@@ -875,6 +875,7 @@ plymouth
 polkit-kde-agent
 polkit-qt
 polkit-qt5
+pooch
 poppler
 poppler-data
 portaudio
