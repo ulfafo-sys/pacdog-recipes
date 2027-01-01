@@ -1,0 +1,20 @@
+name     = "kpty"
+version  = "6.33.0"
+release  = 1
+summary  = "Pseudo terminals for KDE programs that run a terminal or a shell"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kcoreaddons", "ki18n", "libutempter", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kpty-{version}.tar.xz"
+sha256 = "1c444a01dbfad70f8ad8ebc016ea1fe53b1fc90c7447a7825186d25e61ce188e"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kpty-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kpty"
+prefix = "v"
+ignore = ["rc", "beta"]
