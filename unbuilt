@@ -45,6 +45,7 @@ cdparanoia
 certifi
 cffi
 cfitsio
+chardet
 charset-normalizer
 chipass
 chromaprint
