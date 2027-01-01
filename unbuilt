@@ -250,6 +250,7 @@ hsa-rocr
 html5lib
 htmlq
 hunspell
+hunspell-en
 hwloc
 hyphen
 i2c-tools

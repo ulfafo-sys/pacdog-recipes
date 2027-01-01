@@ -1,0 +1,19 @@
+#!/bin/bash
+# No .bdic files for Qt WebEngine: converting them needs all of qt6-webengine.
+dir="$PKGDIR/usr/share/hunspell"
+for lang in en_US en_AU en_CA en_GB; do
+    for ext in aff dic; do
+        file=$(find "$SRCDIR" -name "$lang-large.$ext" -print -quit)
+        install -Dm644 "$file" -t "$dir"
+        ln -s "$lang-large.$ext" "$dir/$lang.$ext"
+    done
+done
+for lang in en_AG en_BS en_BW en_BZ en_DK en_GH en_HK en_IE en_IN en_JM en_NA en_NG en_NZ en_SG en_TT en_ZA en_ZW; do
+    for ext in aff dic; do
+        ln -s "en_GB-large.$ext" "$dir/$lang.$ext"
+    done
+done
+install -d "$PKGDIR/usr/share/myspell/dicts"
+for file in "$dir"/*; do
+    ln -s "/usr/share/hunspell/${file##*/}" "$PKGDIR/usr/share/myspell/dicts/"
+done
