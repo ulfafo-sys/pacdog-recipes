@@ -23,3 +23,11 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **sysprof:** needs `libdw` from elfutils, and `libelf` only has libelf. Let `libelf` build libdw as well first.
 - **gjs, libmanette:** gjs has its tests cut out of `meson.build`, because they need a git submodule. libmanette isn't confirmed by Arch's checksum.
 - **libfakekey:** has no recipe, because its source couldn't be downloaded. `kdeconnect` lists it.
+- **gamescope:** its eight extra sources (submodules, glm, stb) have checksums from the agent's own downloads only.
+- **goverlay, qt6pas:** need `lazarus`, which has no recipe yet. `nerd-fonts` is one very large package with every family.
+- **sdl2-compat:** its signature couldn't be confirmed with the keys Arch lists.
+- **lpsolve:** its build scripts don't stop at errors, and the old C code may need `-std=gnu17`.
+- **clucene:** built with Ninja instead of Arch's make, and five patches have rewritten headers.
+- **Also not confirmed by Arch's checksum:** ppp, libtommath.
+- **java-openjdk:** built with a finished JDK from Adoptium, whose signature isn't checked. It has its own certificates, not the system's.
+- **liblangtag:** may try to download its data while building. If so, touch the shipped files first.
