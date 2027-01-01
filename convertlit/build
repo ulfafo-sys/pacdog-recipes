@@ -1,0 +1,13 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+sed -e 's|\(dir_program\[MAX_PATH\)\(] = \)|\1-1\2|' -i clit18/clit.c
+# Use the system libtommath, and keep our compiler flags.
+sed -e 's|../libtommath-0.30/libtommath.a|/usr/lib/libtommath.so ${LDFLAGS}|' -i clit18/Makefile
+sed -e 's|CFLAGS=-O3 -Wall|CFLAGS+=|' -i lib/Makefile
+sed -e 's|CFLAGS=-funsigned-char -Wall -O2|CFLAGS+=-funsigned-char|' -i clit18/Makefile
+export CFLAGS="${CFLAGS:-} -Wno-implicit-function-declaration"
+make -C lib
+make -C clit18
+install -Dm755 clit18/clit -t "$PKGDIR/usr/bin"
