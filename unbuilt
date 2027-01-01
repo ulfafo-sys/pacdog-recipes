@@ -1199,6 +1199,7 @@ xset
 xsetroot
 xsettingsd
 xvidcore
+xwininfo
 yaml-cpp
 yelp-tools
 yelp-xsl

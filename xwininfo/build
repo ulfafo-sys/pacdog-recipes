@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr --without-xcb-icccm --without-xcb-errors
+make
+make DESTDIR="$PKGDIR" install
