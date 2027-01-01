@@ -1,0 +1,18 @@
+name     = "sdl3_ttf"
+version  = "3.2.2"
+release  = 1
+summary  = "Draws text with TrueType fonts in SDL 3 programs"
+url      = "https://github.com/libsdl-org/SDL_ttf"
+license  = ["Zlib"]
+deps     = ["freetype2", "harfbuzz", "sdl3"]
+makedeps = ["cmake", "ninja", "perl", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/libsdl-org/SDL_ttf/releases/download/release-{version}/SDL3_ttf-{version}.tar.gz"
+sha256 = "63547d58d0185c833213885b635a2c0548201cc8f301e6587c0be1a67e1e045d"
+sig    = "https://github.com/libsdl-org/SDL_ttf/releases/download/release-{version}/SDL3_ttf-{version}.tar.gz.sig"
+
+[update]
+source = "github"
+repo   = "libsdl-org/SDL_ttf"
+prefix = "release-"

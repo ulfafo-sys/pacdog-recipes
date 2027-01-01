@@ -762,6 +762,7 @@ sddm
 sdl12-compat
 sdl2-compat
 sdl2_image
+sdl3_ttf
 sdl_image
 seabios
 semantic-version
