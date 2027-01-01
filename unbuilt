@@ -507,6 +507,7 @@ perl-http-negotiate
 perl-io-html
 perl-lwp-mediatypes
 perl-mime-base32
+perl-net-http
 perl-term-readkey
 perl-timedate
 perl-uri
