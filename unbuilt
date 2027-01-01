@@ -116,6 +116,7 @@ elfutils
 enchant
 espeak-ng
 ethtool
+evdev
 exempi
 exiv2
 extra-cmake-modules
