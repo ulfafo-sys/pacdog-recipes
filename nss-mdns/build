@@ -1,0 +1,6 @@
+#!/bin/bash
+# To look up .local names, change the hosts line in /etc/nsswitch.conf yourself: put
+# "mdns_minimal [NOTFOUND=return]" before "resolve" and "dns". avahi-daemon.service must run.
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --disable-tests
+make
+make DESTDIR="$PKGDIR" install
