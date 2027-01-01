@@ -1,0 +1,17 @@
+name    = "libmodplug"
+version = "0.8.9.2"
+release = 1
+summary = "Plays tracker music such as MOD, S3M, XM and IT files"
+url     = "https://github.com/Konstanty/libmodplug"
+license = ["LicenseRef-PublicDomain"]
+deps    = []
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://github.com/Konstanty/libmodplug/archive/v{version}/libmodplug-{version}.tar.gz"
+sha256 = "d85366ca22cd27861811a2713545ff03d140dca38a111595dfe4bbd00d149d93"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/modplug-xmms/best_release.json"
+regex  = 'libmodplug-([\d.]+).tar'

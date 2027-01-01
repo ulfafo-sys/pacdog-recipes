@@ -1,0 +1,9 @@
+#!/bin/bash
+# The patch drops -ffast-math, which broke floating point in programs using the library.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+autoreconf -vfi
+./configure --prefix=/usr --disable-static
+make
+make DESTDIR="$PKGDIR" install
