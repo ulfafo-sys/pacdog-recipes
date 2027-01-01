@@ -1,0 +1,6 @@
+#!/bin/bash
+cmake -B build -S . -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D QT_GENERATE_SBOM=OFF
+# Arch builds this with one job.
+ninja -C build -j1
+DESTDIR="$PKGDIR" ninja -C build install

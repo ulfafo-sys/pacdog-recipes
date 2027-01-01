@@ -1,0 +1,18 @@
+name     = "qt6-translations"
+version  = "6.12.1"
+release  = 1
+summary  = "Translations of the texts in Qt and its programs"
+url      = "https://www.qt.io"
+license  = ["LGPL-3.0-only", "GPL-3.0-only"]
+deps     = []
+makedeps = ["cmake", "ninja", "qt6-base", "qt6-tools"]
+
+[[source]]
+url    = "https://download.qt.io/official_releases/qt/{major_minor}/{version}/submodules/qttranslations-everywhere-src-{version}.tar.xz"
+sha256 = "5d537a0b849df9a0586fb20435ce232bc3e21e95025134f6ea8f5cc19622158a"
+
+[update]
+source = "github"
+repo   = "qt/qttranslations"
+prefix = "v"
+ignore = ["alpha", "beta", "rc"]
