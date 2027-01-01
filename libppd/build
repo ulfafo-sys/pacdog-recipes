@@ -1,0 +1,8 @@
+#!/bin/bash
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static \
+    --with-cups-rundir=/run/cups --enable-ghostscript --with-gs-path=/usr/bin/gs --disable-mutool \
+    --enable-pdftops --with-pdftops=hybrid --with-pdftops-path=/usr/bin/pdftops --with-pdftocairo-path=/usr/bin/pdftocairo
+make
+make DESTDIR="$PKGDIR" install
+# Left empty because the ppdc tools are off.
+if [[ -d $PKGDIR/usr/bin ]]; then rmdir "${PKGDIR:?}/usr/bin"; fi

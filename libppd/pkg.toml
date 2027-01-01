@@ -1,0 +1,17 @@
+name     = "libppd"
+version  = "2.1.1"
+release  = 1
+summary  = "Support for the old PPD printer description files"
+url      = "https://github.com/OpenPrinting/libppd"
+license  = ["Apache-2.0 WITH LLVM-exception"]
+deps     = ["cups", "ghostscript", "libcupsfilters", "poppler", "zlib"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/OpenPrinting/libppd/releases/download/{version}/libppd-{version}.tar.xz"
+sha256 = "3fa341cc03964046d2bf6b161d80c1b4b2e20609f38d860bcaa11cb70c1285e4"
+
+[update]
+source = "github"
+repo   = "OpenPrinting/libppd"
+ignore = ["2.0b", "2.1b", "rc", "beta", "alpha"]

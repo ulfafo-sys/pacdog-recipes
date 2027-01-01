@@ -11,6 +11,7 @@ kirigami
 krb5
 libcupsfilters
 libdaemon
+libppd
 libproxy
 libsasl
 libsodium
