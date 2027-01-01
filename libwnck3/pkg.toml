@@ -1,0 +1,17 @@
+name     = "libwnck3"
+version  = "43.3"
+release  = 1
+summary  = "Lists and controls X windows and workspaces, for panels and task bars"
+url      = "https://gitlab.gnome.org/GNOME/libwnck"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["at-spi2-core", "cairo", "gdk-pixbuf", "glib2", "gtk3", "libx11", "libxi", "libxrender", "libxres", "pango", "startup-notification"]
+makedeps = ["gobject-introspection", "meson", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/libwnck/-/archive/{version}/libwnck-{version}.tar.gz"
+sha256 = "5b73be090c2bc5185a81ac73bb3105864595ed0d4d260917a28f64e9780c103f"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/libwnck"
