@@ -1,0 +1,16 @@
+name     = "dvisvgm"
+version  = "3.7"
+release  = 1
+summary  = "Converter from DVI, EPS and PDF files to SVG"
+url      = "https://dvisvgm.de/"
+license  = ["GPL-3.0-or-later"]
+deps     = ["brotli", "freetype2", "ghostscript", "potrace", "texlive-bin", "woff2", "xxhash", "zlib"]
+makedeps = ["autoconf", "autoconf-archive", "automake", "libtool", "pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/mgieseki/dvisvgm/archive/{version}/dvisvgm-{version}.tar.gz"
+sha256 = "8ff158009220dd903c6823b2c3ed86fd9fa33fdd7b62ae821de6e4ddfa08744b"
+
+[update]
+source = "github"
+repo   = "mgieseki/dvisvgm"

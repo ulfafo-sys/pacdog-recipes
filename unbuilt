@@ -126,6 +126,7 @@ dracut
 drbl
 dtc
 dulwich
+dvisvgm
 ebook-tools
 ecryptfs-utils
 editorconfig-core-c
