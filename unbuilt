@@ -11,6 +11,7 @@ ddcutil
 drbl
 ecryptfs-utils
 extra-cmake-modules
+gd
 gpgmepp
 gptfdisk
 karchive
