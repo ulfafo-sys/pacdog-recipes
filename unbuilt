@@ -530,6 +530,7 @@ perl-http-negotiate
 perl-io-html
 perl-libwww
 perl-lwp-mediatypes
+perl-mailtools
 perl-mime-base32
 perl-net-http
 perl-term-readkey

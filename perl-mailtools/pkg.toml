@@ -1,0 +1,16 @@
+name    = "perl-mailtools"
+version = "2.22"
+release = 1
+summary = "Perl modules for reading, writing and sending e-mail"
+url     = "https://metacpan.org/release/MailTools"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl", "perl-timedate"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/M/MA/MARKOV/MailTools-{version}.tar.gz"
+sha256 = "3bf68bb212298fa699a52749dddff35583a74f36a92ca89c843b854f29d87c77"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/MailTools"
+regex  = '"archive"\s*:\s*"MailTools-v?([\d.]+)\.t'
