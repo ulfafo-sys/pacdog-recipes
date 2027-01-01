@@ -1,0 +1,18 @@
+name     = "qt6-websockets"
+version  = "6.12.1"
+release  = 1
+summary  = "WebSocket client and server support for Qt programs"
+url      = "https://www.qt.io"
+license  = ["LGPL-3.0-only", "GPL-3.0-only"]
+deps     = ["qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://download.qt.io/official_releases/qt/{major_minor}/{version}/submodules/qtwebsockets-everywhere-src-{version}.tar.xz"
+sha256 = "a8d91e4649b22e9f606eb1f363a10f77ac82d1c22945d5ff3c88a8f7410a0d8e"
+
+[update]
+source = "github"
+repo   = "qt/qtwebsockets"
+prefix = "v"
+ignore = ["alpha", "beta", "rc"]
