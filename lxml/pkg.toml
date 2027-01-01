@@ -1,0 +1,20 @@
+name     = "lxml"
+version  = "6.2.1"
+release  = 1
+summary  = "XML and HTML processing for Python, on libxml2 and libxslt"
+url      = "https://lxml.de/"
+license  = ["BSD-3-Clause", "MIT", "MIT-CMU", "GPL-2.0-only", "LicenseRef-RNG2Schtrn", "LicenseRef-XSD2Schtrn"]
+deps     = ["libxml2", "libxslt", "python"]
+makedeps = ["cython", "pkgconf", "setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/lxml/lxml/archive/lxml-{version}/lxml-lxml-{version}.tar.gz"
+sha256 = "7c0d87906486a40014ebedb2600eac7fb079ad67e1236b41000f74a58e63598a"
+
+[update]
+source       = "github"
+repo         = "lxml/lxml"
+prefix       = "lxml-"
+from_pattern = "-"
+to_pattern   = "_"
+ignore       = ["a1", "a2", "a3", "a4", "b1", "b2", "b3", "alpha", "beta", "rc"]
