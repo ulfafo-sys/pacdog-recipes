@@ -1,0 +1,20 @@
+name     = "plasma-browser-integration"
+version  = "6.8.4"
+release  = 1
+summary  = "Lets web browsers use Plasma for media controls, downloads and search"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["kconfig", "kcoreaddons", "kcrash", "kdbusaddons", "kfilemetadata", "ki18n", "kio", "kjobwidgets", "knotifications", "krunner", "kservice", "kstatusnotifieritem", "plasma-activities", "plasma-workspace", "purpose", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/plasma-browser-integration-{version}.tar.xz"
+sha256 = "272908be54a192eafdfea2dc5684659b1c1a4881c6c1e24b8def5d2067f96aa5"
+sig    = "https://download.kde.org/stable/plasma/{version}/plasma-browser-integration-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/plasma-browser-integration"
+prefix = "v"
+ignore = ["rc", "beta"]
