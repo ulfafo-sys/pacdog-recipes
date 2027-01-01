@@ -1,0 +1,16 @@
+name    = "cdparanoia"
+version = "10.2"
+release = 1
+summary = "Compact Disc Digital Audio extraction tool"
+url     = "https://www.xiph.org/paranoia/"
+license = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+deps    = []
+
+[[source]]
+url    = "https://downloads.xiph.org/releases/cdparanoia/cdparanoia-III-{version}.src.tgz"
+sha256 = "005db45ef4ee017f5c32ec124f913a0546e77014266c6a1c50df902a55fe64df"
+
+[update]
+source = "regex"
+url    = "https://ftp.osuosl.org/pub/xiph/releases/cdparanoia/"
+regex  = 'cdparanoia-III-([\d.]+).src'

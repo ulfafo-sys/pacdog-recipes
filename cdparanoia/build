@@ -1,0 +1,11 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+autoreconf -fiv
+./configure --prefix=/usr --mandir=/usr/share/man
+# The makefiles break with parallel jobs.
+make -j1
+make -j1 prefix="$PKGDIR/usr" MANDIR="$PKGDIR/usr/share/man" install
+rm "${PKGDIR:?}"/usr/lib/libcdda_{interface,paranoia}.a
+chmod 755 "$PKGDIR"/usr/lib/libcdda_*.so.*
