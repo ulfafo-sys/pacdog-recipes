@@ -1,0 +1,16 @@
+name     = "markdown"
+version  = "3.11.5"
+release  = 1
+summary  = "Turns Markdown text into HTML, from Python or the command line"
+url      = "https://python-markdown.github.io/"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+makedeps = ["setuptools"]
+
+[[source]]
+url    = "https://github.com/Python-Markdown/markdown/archive/{version}/markdown-{version}.tar.gz"
+sha256 = "ec44877f64334c8b972975cda96b2509e522d561655bc1110e484aef0ea3f8d7"
+
+[update]
+source = "github"
+repo   = "Python-Markdown/markdown"
