@@ -1,0 +1,9 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib \
+    -D WITH_NEW_SOLID_JOB=ON -D WITH_NEW_POWER_ASYNC_API=ON -D WITH_NEW_POWER_ASYNC_FREEDESKTOP=ON \
+    -D CMAKE_DISABLE_FIND_PACKAGE_IMobileDevice=ON -D CMAKE_DISABLE_FIND_PACKAGE_PList=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# The name without a number is left to version 6.
+mv "${PKGDIR:?}/usr/bin/solid-power" "${PKGDIR:?}/usr/bin/solid-power5"
