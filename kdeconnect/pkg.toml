@@ -1,0 +1,20 @@
+# It uses private parts of Qt, so it has to be rebuilt for every new version of Qt.
+# Browsing the phone's files also needs sshfs.
+name     = "kdeconnect"
+version  = "26.12.0"
+release  = 1
+summary  = "Connects the computer with your phone: files, notifications, remote control"
+url      = "https://kdeconnect.kde.org/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["dbus", "glib2", "kcolorscheme", "kconfig", "kcoreaddons", "kcrash", "kdbusaddons", "kdeclarative", "kguiaddons", "ki18n", "kiconthemes", "kio", "kirigami", "kirigami-addons", "kitemmodels", "kjobwidgets", "knotifications", "kpeople", "kservice", "kstatusnotifieritem", "kwidgetsaddons", "kwindowsystem", "libei", "libevdev", "libfakekey", "libx11", "libxkbcommon", "libxtst", "modemmanager-qt", "openssl", "pulseaudio-qt", "qqc2-desktop-style", "qt6-base", "qt6-connectivity", "qt6-declarative", "qt6-multimedia", "solid", "wayland"]
+makedeps = ["cmake", "extra-cmake-modules", "gettext", "kpackage", "ninja", "pkgconf", "wayland-protocols"]
+
+[[source]]
+url    = "https://download.kde.org/stable/release-service/{version}/src/kdeconnect-kde-{version}.tar.xz"
+sha256 = "8f0ee42ffd11885735bc0bb58efab56d82f0aa6a466fdc6fd60fed24cd30d245"
+sig    = "https://download.kde.org/stable/release-service/{version}/src/kdeconnect-kde-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.kde.org/stable/release-service/"
+regex  = 'href="(\d\d\.\d\d\.\d)/"'
