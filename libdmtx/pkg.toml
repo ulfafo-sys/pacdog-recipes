@@ -1,0 +1,16 @@
+name    = "libdmtx"
+version = "0.7.8"
+release = 1
+summary = "Library that reads and writes Data Matrix barcodes"
+url     = "https://libdmtx.sourceforge.net/"
+license = ["BSD-2-Clause"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/dmtx/libdmtx/archive/v{version}/libdmtx-{version}.tar.gz"
+sha256 = "2394bf1d1d693a5a4ca3cfcc1bb28a4d878bdb831ea9ca8f3d5c995d274bdc39"
+
+[update]
+source = "github"
+repo   = "dmtx/libdmtx"
+prefix = "v"
