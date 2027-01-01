@@ -1,0 +1,17 @@
+name     = "md4c"
+version  = "0.6.0"
+release  = 1
+summary  = "Markdown parser library in C, with an HTML converter"
+url      = "https://github.com/mity/md4c"
+license  = ["MIT"]
+deps     = []
+makedeps = ["cmake"]
+
+[[source]]
+url    = "https://github.com/mity/md4c/archive/v{version}/md4c-{version}.tar.gz"
+sha256 = "4d151298125a81da3b2efa2e0eed8bdb7a9318569804e4fa4d7a2375ab83ef70"
+
+[update]
+source = "github"
+repo   = "mity/md4c"
+prefix = "v"

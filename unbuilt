@@ -15,6 +15,7 @@ libsasl
 libsodium
 libverto
 lmdb
+md4c
 openjpeg2
 openldap
 openssl-3
