@@ -1,6 +1,6 @@
 # The server is off until you run: systemctl enable --now sshd
 name    = "openssh"
-version = "10.7p1"
+version = "10.7p2"
 release = 1
 summary = "Logs in to other computers, safely"
 url     = "https://www.openssh.com"
