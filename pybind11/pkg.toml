@@ -1,0 +1,17 @@
+name     = "pybind11"
+version  = "3.1.0"
+release  = 1
+summary  = "Header-only library to connect C++ code and Python"
+url      = "https://github.com/pybind/pybind11"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+makedeps = ["cmake", "ninja", "scikit-build-core"]
+
+[[source]]
+url    = "https://github.com/pybind/pybind11/archive/v{version}/pybind11-{version}.tar.gz"
+sha256 = "ef712655692a2e9bf7bb7874c022564a45f91d847ddee987e720cd9e28849665"
+
+[update]
+source = "github"
+repo   = "pybind/pybind11"
+prefix = "v"

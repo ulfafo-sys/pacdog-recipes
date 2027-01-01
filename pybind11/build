@@ -1,0 +1,10 @@
+#!/bin/bash
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps "$PWD"
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps --find-links dist pybind11
+
+# The headers and the files for cmake and pkg-config are inside the Python module. Link them to where C++ builds look.
+site=$(python3 -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+install -d "$PKGDIR"/usr/include "$PKGDIR"/usr/lib/cmake "$PKGDIR"/usr/lib/pkgconfig
+ln -sr "$PKGDIR$site/pybind11/include/pybind11" "$PKGDIR/usr/include/pybind11"
+ln -sr "$PKGDIR$site/pybind11/share/cmake/pybind11" "$PKGDIR/usr/lib/cmake/pybind11"
+ln -sr "$PKGDIR$site/pybind11/share/pkgconfig/pybind11.pc" "$PKGDIR/usr/lib/pkgconfig/pybind11.pc"
