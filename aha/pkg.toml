@@ -1,0 +1,15 @@
+name    = "aha"
+version = "0.5.1"
+release = 1
+summary = "Turns coloured terminal output into HTML"
+url     = "https://github.com/theZiz/aha"
+license = ["MPL-1.1", "LGPL-2.0-or-later"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/theZiz/aha/archive/{version}/aha-{version}.tar.gz"
+sha256 = "6aea13487f6b5c3e453a447a67345f8095282f5acd97344466816b05ebd0b3b1"
+
+[update]
+source = "github"
+repo   = "theZiz/aha"
