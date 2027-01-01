@@ -1,0 +1,18 @@
+name     = "pycairo"
+version  = "1.29.2"
+release  = 1
+summary  = "Python bindings for the cairo graphics library"
+url      = "https://pycairo.readthedocs.io/en/latest/"
+license  = ["LGPL2.1", "MPL"]
+deps     = ["cairo", "python"]
+makedeps = ["meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/pygobject/pycairo/releases/download/v{version}/pycairo-{version}.tar.gz"
+sha256 = "3e69fff74fe64f5ba2dfa31f67c6bdf26413342574047437d2ac520d35e9a489"
+sig    = "https://github.com/pygobject/pycairo/releases/download/v{version}/pycairo-{version}.tar.gz.sig"
+
+[update]
+source = "github"
+repo   = "pygobject/pycairo"
+prefix = "v"

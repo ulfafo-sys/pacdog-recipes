@@ -181,6 +181,7 @@ plasma-wayland-protocols
 poppler
 ppp
 pulseaudio-qt
+pycairo
 qca
 qqc2-desktop-style
 qt5-base
