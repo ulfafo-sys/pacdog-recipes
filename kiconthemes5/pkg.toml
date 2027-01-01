@@ -1,0 +1,20 @@
+name     = "kiconthemes5"
+version  = "5.116.0"
+release  = 1
+summary  = "Icon theme support and an icon picker for Qt 5 programs"
+url      = "https://community.kde.org/Frameworks"
+license  = ["LGPL"]
+deps     = ["karchive5", "kconfigwidgets5", "kcoreaddons5", "ki18n5", "kwidgetsaddons5", "qt5-base", "qt5-svg"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt5-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kiconthemes-{version}.tar.xz"
+sha256 = "9e6efbe228739d799c5968e11c7bebecb8d84894e8d077b954f4682fd74f0561"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kiconthemes-{version}.tar.xz.sig"
+
+[update]
+# Only version 5: the repository also has the tags of version 6 and of its test versions 5.24x.
+source = "git"
+url    = "https://invent.kde.org/frameworks/kiconthemes.git"
+prefix = "v"
+ignore = ["v6.", "5.24", "-rc", "-beta"]
