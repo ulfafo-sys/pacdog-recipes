@@ -1,0 +1,17 @@
+name     = "yarl"
+version  = "1.25.1"
+release  = 1
+summary  = "Parses and builds URLs in Python"
+url      = "https://github.com/aio-libs/yarl"
+license  = ["Apache-2.0"]
+deps     = ["idna", "multidict", "propcache", "python"]
+makedeps = ["cython", "expandvars", "setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/aio-libs/yarl/archive/v{version}/python-yarl-{version}.tar.gz"
+sha256 = "9626d015cb3e78e056589ec552e2cd38f87dfcb6e7a15b5a4d4937fb4e1f4639"
+
+[update]
+source = "github"
+repo   = "aio-libs/yarl"
+prefix = "v"
