@@ -1,0 +1,18 @@
+name     = "openxr"
+version  = "1.1.60"
+release  = 1
+summary  = "Common interface and loader for virtual and augmented reality devices"
+url      = "https://www.khronos.org/openxr/"
+license  = ["Apache-2.0"]
+deps     = ["jsoncpp"]
+makedeps = ["cmake", "libx11", "libxcb", "libxrandr", "libxxf86vm", "mesa", "ninja", "python", "vulkan-headers", "vulkan-loader", "wayland"]
+
+[[source]]
+url    = "https://github.com/KhronosGroup/OpenXR-SDK-Source/releases/download/release-{version}/OpenXR-SDK-Source-release-{version}.tar.gz"
+sha256 = "89105178608351340325177b9d54922cf38db2c0bbf5e13e9b0dc88e9e49f397"
+sig    = "https://github.com/KhronosGroup/OpenXR-SDK-Source/releases/download/release-{version}/OpenXR-SDK-Source-release-{version}.tar.gz.asc"
+
+[update]
+source = "github"
+repo   = "KhronosGroup/OpenXR-SDK-Source"
+prefix = "release-"

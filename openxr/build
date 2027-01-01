@@ -1,0 +1,8 @@
+#!/bin/bash
+# The tests are left out, and with them the sample programs such as hello_xr.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_INSTALL_LIBDIR=lib \
+    -D CMAKE_BUILD_TYPE=Release -D BUILD_TESTS=OFF -D BUILD_CONFORMANCE_TESTS=OFF \
+    -D BUILD_SDK_TESTS=OFF -D BUILD_API_LAYERS=ON -D BUILD_WITH_SYSTEM_JSONCPP=ON \
+    -D PRESENTATION_BACKEND=xlib -D DYNAMIC_LOADER=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
