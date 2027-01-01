@@ -1,0 +1,9 @@
+#!/bin/bash
+autoreconf -fi
+./configure --prefix=/usr --disable-static --sysconfdir=/etc --sbindir=/usr/sbin \
+    --localstatedir=/var --runstatedir=/run --libexecdir=/usr/lib/audit --enable-systemd \
+    --disable-gssapi-krb5 --disable-legacy-actions --disable-listener --disable-tls \
+    --disable-zos-remote --with-io_uring --with-libcap-ng --with-nftables --with-python3 \
+    --without-apparmor --without-golang --without-libwrap
+make
+make DESTDIR="$PKGDIR" install

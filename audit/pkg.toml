@@ -1,0 +1,19 @@
+# The service is off until you turn it on: systemctl enable --now auditd
+name     = "audit"
+version  = "4.2.2"
+release  = 1
+summary  = "Records what happens on the system"
+url      = "https://github.com/linux-audit/audit-userspace"
+license  = ["GPL-2.0-or-later AND LGPL-2.0-or-later"]
+deps     = ["libcap-ng", "python"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf", "swig"]
+backup   = ["etc/libaudit.conf", "etc/audit/auditd.conf", "etc/audit/audit-stop.rules", "etc/audit/audisp-filter.conf", "etc/audit/audisp-remote.conf", "etc/audit/plugins.d/af_unix.conf", "etc/audit/plugins.d/au-remote.conf", "etc/audit/plugins.d/filter.conf", "etc/audit/plugins.d/syslog.conf"]
+
+[[source]]
+url    = "https://github.com/linux-audit/audit-userspace/archive/v{version}/audit-userspace-{version}.tar.gz"
+sha256 = "b9bd1f374fb9c1413a0f2e8638d7dfb1e4287963ad60edacabcd5dc084248554"
+
+[update]
+source = "github"
+repo   = "linux-audit/audit-userspace"
+prefix = "v"
