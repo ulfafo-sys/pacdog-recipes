@@ -117,3 +117,9 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **microtex:** built against gtksourceviewmm 4 instead of 3, as the dotfiles do.
 - **ttf-twemoji:** the font file is built by the maintainer of the AUR package. Its settings are not turned on.
 - **xf86-video-amdgpu:** signed after its key expired, and no renewed key is to be found, so pacdog refuses it. Wayland doesn't need it.
+- **yapfast:** three git repositories are sources of their own, and the build points Cargo at them. `--locked` may object. A new version has to be done by hand.
+- **geogebra:** 6.0.804.0 from 2023 is the last download for Linux, with an old Electron.
+- **claude-desktop:** qemu, edk2 and virtiofsd are only for Cowork.
+- **umu-launcher:** LangHund has no 32-bit libraries, so 32-bit games may not work.
+- **visual-studio-code:** signing in to Microsoft inside the program needs webkit2gtk-4.1 and libsoup3, which aren't in deps.
+- **lapack:** needs gfortran, which our gcc is built without.
