@@ -1,0 +1,18 @@
+name    = "gnulib-l10n"
+version = "20241231"
+release = 1
+summary = "Translations of the messages in code from Gnulib"
+url     = "https://www.gnu.org/software/gnulib/"
+license = ["LGPL-2.0-or-later"]
+deps    = []
+makedeps = ["gettext"]
+
+[[source]]
+url    = "https://ftp.gnu.org/pub/gnu/gnulib/gnulib-l10n-{version}.tar.gz"
+sha256 = "155752ba6796aa294cde87c2bf0e771a5891eeeacb131345be0e080a3ec0ceea"
+sig    = "https://ftp.gnu.org/pub/gnu/gnulib/gnulib-l10n-{version}.tar.gz.sig"
+
+[update]
+source = "regex"
+url    = "https://ftp.gnu.org/pub/gnu/gnulib/"
+regex  = 'gnulib-l10n-([\d.]+).tar'
