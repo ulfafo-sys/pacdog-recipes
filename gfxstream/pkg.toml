@@ -1,0 +1,20 @@
+name     = "gfxstream"
+version  = "0.1.2"
+release  = 1
+summary  = "Forwards OpenGL and Vulkan calls from virtual machines to the host"
+url      = "https://android.googlesource.com/platform/hardware/google/gfxstream/"
+license  = ["Apache-2.0"]
+deps     = ["libaemu", "libx11", "mesa", "vulkan-loader"]
+makedeps = ["libdrm", "llvm", "meson", "ninja", "pkgconf", "python", "vulkan-headers", "xorgproto"]
+
+[[source]]
+url    = "https://github.com/google/gfxstream/archive/23d05703b94035ac045df60823fb1fc4be0fdf1c.tar.gz"
+name   = "gfxstream-{version}.tar.gz"
+sha256 = "cc82721aef9b9a5e0784e054984edef3e7f1f02a82f9b345c481ac82db88bdbc"
+
+[update]
+source = "git"
+url    = "https://android.googlesource.com/platform/hardware/google/gfxstream"
+from_pattern = '^v([\d.]+)-gfxstream-release$'
+to_pattern = '\1'
+ignore = ["aml_", "android", "platform-tools", "frc_", "studio"]
