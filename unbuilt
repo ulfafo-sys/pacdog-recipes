@@ -627,6 +627,7 @@ libwpg
 libwps
 libxaw
 libxfce4ui
+libxfce4util
 libxklavier
 libxml2-python
 libxmu

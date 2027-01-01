@@ -1,0 +1,19 @@
+name     = "libxfce4util"
+version  = "4.20.1"
+release  = 1
+summary = "Basic functions shared by Xfce programs"
+url      = "https://docs.xfce.org/xfce/libxfce4util/start"
+license  = ["GPL-2.0-or-later", "LGPL-2.0-or-later"]
+deps     = ["glib2"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf", "python", "vala"]
+
+[[source]]
+url    = "https://gitlab.xfce.org/xfce/libxfce4util/-/archive/libxfce4util-{version}/libxfce4util-libxfce4util-{version}.tar.gz"
+sha256 = "998e6ede1b908a34b2f91defcdcc9e7103e7d2628b7830698d65409743ccec72"
+
+[update]
+source = "gitlab"
+host   = "gitlab.xfce.org"
+repo   = "xfce/libxfce4util"
+prefix = "libxfce4util-"
+ignore = ["xfce-", "pre", "4.19.", "4.21.", "4.23."]
