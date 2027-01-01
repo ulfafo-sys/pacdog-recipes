@@ -664,6 +664,7 @@ ruby-kramdown-parser-gfm
 ruby-manpages
 ruby-mini_portile2
 ruby-mustache
+ruby-nokogiri
 ruby-optimist
 ruby-paint
 rust-bindgen

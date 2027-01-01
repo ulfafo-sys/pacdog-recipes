@@ -1,0 +1,17 @@
+name    = "ruby-nokogiri"
+version = "1.19.7"
+release = 1
+summary = "Reads, searches and writes XML and HTML from Ruby"
+url     = "https://nokogiri.org"
+license = ["MIT"]
+deps    = ["libxml2", "libxslt", "ruby", "ruby-mini_portile2"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/sparklemotion/nokogiri/archive/v{version}/ruby-nokogiri-{version}.tar.gz"
+sha256 = "cafbe02d5849a56a9502b470e95dcaaab2ce5fdb41c478e372f7d1bd5a8368a8"
+
+[update]
+source = "github"
+repo   = "sparklemotion/nokogiri"
+prefix = "v"

@@ -1,0 +1,15 @@
+#!/bin/bash
+# The Java archives are for JRuby only.
+sed -i -e 's/~>/>=/' -e '/\.jar/d' -e '/\.java/d' nokogiri.gemspec
+# libxml2 and libxslt come from the system. The HTML5 parser, libgumbo, is always the bundled one.
+export NOKOGIRI_USE_SYSTEM_LIBRARIES=1
+gem build nokogiri.gemspec
+gems=$(gem env gemdir)
+gem install --local --ignore-dependencies --no-document --no-user-install \
+    --install-dir "$PKGDIR$gems" --bindir "$PKGDIR/usr/bin" "nokogiri-$VERSION.gem"
+rm -rf "${PKGDIR:?}$gems"/{cache,build_info,doc}
+
+# What is left from compiling has the paths of the build in it.
+dir=$gems/gems/nokogiri-$VERSION
+rm -rf "${PKGDIR:?}$dir"/{ports,gumbo-parser,ext/nokogiri/tmp}
+find "${PKGDIR:?}$gems" \( -name '*.o' -o -name Makefile -o -name mkmf.log -o -name gem_make.out \) -delete
