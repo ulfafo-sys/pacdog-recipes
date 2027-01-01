@@ -594,6 +594,7 @@ xmlsec
 xmltoman
 xorg-server
 xrdb
+zeromq
 zint
 zvbi
 zxing-cpp
