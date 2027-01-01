@@ -1,0 +1,18 @@
+name     = "zenity"
+version  = "4.2.2"
+release  = 1
+summary  = "Shows dialog boxes from shell scripts"
+url      = "https://gitlab.gnome.org/GNOME/zenity"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "gtk4", "hicolor-icon-theme", "libadwaita", "pango"]
+makedeps = ["help2man", "meson", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/zenity/-/archive/{version}/zenity-{version}.tar.gz"
+sha256 = "62156891e975539cd8441231e7999c0027326159bb316e2ef95047498d523e81"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/zenity"
+ignore = ["alpha", "beta", "rc", "4.3.", "4.5.", "4.7.", "4.9."]
