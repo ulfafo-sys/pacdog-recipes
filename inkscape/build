@@ -1,0 +1,27 @@
+#!/bin/bash
+# The outer folders come first, so that the ones inside them have a place to go.
+for module in \
+    extensions-4f0376d82cc5f2feca21409f818d182b268af431:share/extensions \
+    themes-2fc6ece138323f905c9b475c3bcdef0d007eb233:share/themes \
+    translations-4d0992748d6192716036a90bf29d3b9f8ca423ac:po \
+    libcroco-0b5d1c68a3fd1452bd1671ed4fb493ee88fdaf13:src/3rdparty/libcroco \
+    libdepixelize-9395d85f53e486105169944d69df615a82b80927:src/3rdparty/libdepixelize \
+    libuemf-8acdea46acfd180f5496eb3ffa671e8b54e5fb32:src/3rdparty/libuemf \
+    extensions-gcodetools-f799a9ac8707cb08f2b04602c22a12c6d7acb9c7:share/extensions/other/gcodetools \
+    extension-manager-07664da04ffe6270d57023c3f1679fe06acd7c35:share/extensions/other/inkman \
+    inkscape-import-clipart-0b4e51a93e253bbef022393e0f5c551a3d2c06aa:share/extensions/other/clipart \
+    extension-xaml-d9d6f292b64ac84ab67697f4cd7d60184ca3efcc:share/extensions/other/extension-xaml \
+    extension-afdesign-eeafaac4333c731d5ae01cc7f77cb29b6b3ea272:share/extensions/other/extension-afdesign \
+    extension-curve-e2a95839d19c5025c17b9434d8bc78b0679a12ee:share/extensions/other/extension-curve
+do
+    dest=${module#*:}
+    mkdir -p "$dest"
+    cp -a "$SRCDIR/${module%:*}/." "$dest"
+done
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release -W no-dev \
+    -D BUILD_TESTING=OFF -D WITH_INTERNAL_2GEOM=OFF -D WITH_IMAGE_MAGICK=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

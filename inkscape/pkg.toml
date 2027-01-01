@@ -1,0 +1,72 @@
+name     = "inkscape"
+version  = "1.4.4"
+release  = 1
+summary  = "Editor for vector graphics"
+url      = "https://inkscape.org/"
+license  = ["GPL", "LGPL"]
+deps     = ["appdirs", "atkmm", "beautifulsoup4", "boost", "cachecontrol", "cairo", "cairomm", "certifi", "chardet", "cssselect", "dejavu-fonts", "double-conversion", "filelock", "fontconfig", "freetype2", "gc", "gdk-pixbuf", "glib2", "glibmm", "gobject-introspection", "graphicsmagick", "gsl", "gspell", "gtk3", "gtkmm3", "gtksourceview4", "harfbuzz", "hicolor-icon-theme", "idna", "lcms2", "lib2geom", "libcdr", "libepoxy", "libjpeg-turbo", "libpng", "librevenge", "libsigc++", "libvisio", "libwpg", "libx11", "libxml2", "libxslt", "lxml", "msgpack", "numpy", "packaging", "pango", "pangomm", "pillow", "poppler", "potrace", "pycairo", "pygobject", "pyserial", "python", "readline", "requests", "tinycss2", "urllib3", "zlib", "zstandard"]
+# Saving as optimized SVG needs the Python module scour.
+makedeps = ["cmake", "ninja", "perl", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.com/inkscape/inkscape/-/archive/INKSCAPE_{version_}/inkscape-INKSCAPE_{version_}.tar.gz"
+sha256 = "b4d5925c948fcb96b55dccb4997d87dd7f862c538f24a1e98246a3c2583feefe"
+
+# The release archive lacks the git submodules. These are the commits that the release tag points to:
+# take the new ones with every version.
+[[source]]
+url    = "https://gitlab.com/inkscape/extensions/-/archive/4f0376d82cc5f2feca21409f818d182b268af431/extensions-4f0376d82cc5f2feca21409f818d182b268af431.tar.gz"
+sha256 = "095ea88232868943c2b1661093caec9f6ac8a133204f7e414e7eedacdeaa2309"
+
+[[source]]
+url    = "https://gitlab.com/inkscape/themes/-/archive/2fc6ece138323f905c9b475c3bcdef0d007eb233/themes-2fc6ece138323f905c9b475c3bcdef0d007eb233.tar.gz"
+sha256 = "b2a0dd6b2ffdac00600f63d5faa869aa21660d3aea218aac7f8667971f5f59ce"
+
+[[source]]
+url    = "https://gitlab.com/inkscape/translations/-/archive/4d0992748d6192716036a90bf29d3b9f8ca423ac/translations-4d0992748d6192716036a90bf29d3b9f8ca423ac.tar.gz"
+sha256 = "d7dc6bf7fd28ba35eb2d6eda07490c8f206b0c09d435a9db3605ff9186d8f14e"
+
+[[source]]
+url    = "https://gitlab.com/inkscape/libcroco/-/archive/0b5d1c68a3fd1452bd1671ed4fb493ee88fdaf13/libcroco-0b5d1c68a3fd1452bd1671ed4fb493ee88fdaf13.tar.gz"
+sha256 = "5700af5e17782e2563de32666ac357aa7d32867b6d6a5fa7e53ccc26b2367a79"
+
+[[source]]
+url    = "https://gitlab.com/inkscape/devel/libdepixelize/-/archive/9395d85f53e486105169944d69df615a82b80927/libdepixelize-9395d85f53e486105169944d69df615a82b80927.tar.gz"
+sha256 = "c0a31d7257d9adb3ec2d7de1603f2dbe22688be03f71918b2e38bf0457a79919"
+
+[[source]]
+url    = "https://gitlab.com/inkscape/devel/libuemf/-/archive/8acdea46acfd180f5496eb3ffa671e8b54e5fb32/libuemf-8acdea46acfd180f5496eb3ffa671e8b54e5fb32.tar.gz"
+sha256 = "62cd80c171317d78ee11a2f113149f862c94d8fda332ceb2a56201314c5ac802"
+
+[[source]]
+url    = "https://gitlab.com/inkscape/extras/extensions-gcodetools/-/archive/f799a9ac8707cb08f2b04602c22a12c6d7acb9c7/extensions-gcodetools-f799a9ac8707cb08f2b04602c22a12c6d7acb9c7.tar.gz"
+sha256 = "e976cc49be13ce7fae923984ed51845227168a80abb5eaedf563209c01a8fac5"
+
+[[source]]
+url    = "https://gitlab.com/inkscape/extras/extension-manager/-/archive/07664da04ffe6270d57023c3f1679fe06acd7c35/extension-manager-07664da04ffe6270d57023c3f1679fe06acd7c35.tar.gz"
+sha256 = "af669873ce3de508a89f2ee57fc253c269abbe2ec094b49c7ffbaf5fa609d2e6"
+
+[[source]]
+url    = "https://gitlab.com/inkscape/extras/inkscape-import-clipart/-/archive/0b4e51a93e253bbef022393e0f5c551a3d2c06aa/inkscape-import-clipart-0b4e51a93e253bbef022393e0f5c551a3d2c06aa.tar.gz"
+sha256 = "07d4577bcf47dee85d7171f6a316a1a9c7fd7837a3d9b066c9a9632d24df5ca1"
+
+[[source]]
+url    = "https://gitlab.com/inkscape/extras/extension-xaml/-/archive/d9d6f292b64ac84ab67697f4cd7d60184ca3efcc/extension-xaml-d9d6f292b64ac84ab67697f4cd7d60184ca3efcc.tar.gz"
+sha256 = "09282d1a95851a2755880b474b821591f906b8116ddbca74b0262e0f70d686f9"
+
+[[source]]
+url    = "https://gitlab.com/inkscape/extras/extension-afdesign/-/archive/eeafaac4333c731d5ae01cc7f77cb29b6b3ea272/extension-afdesign-eeafaac4333c731d5ae01cc7f77cb29b6b3ea272.tar.gz"
+sha256 = "e4461f52083b84ae02740cf3ae9c6bb769d594443fc54046a14e98b65f797862"
+
+[[source]]
+url    = "https://gitlab.com/inkscape/extras/extension-curve/-/archive/e2a95839d19c5025c17b9434d8bc78b0679a12ee/extension-curve-e2a95839d19c5025c17b9434d8bc78b0679a12ee.tar.gz"
+sha256 = "e681cd6192a090bbfbd7ff43e6bed865d6cf9ec57ecfeb3a7f93245e21ebd23d"
+
+[update]
+source       = "gitlab"
+host         = "gitlab.com"
+repo         = "inkscape/inkscape"
+prefix       = "INKSCAPE_"
+from_pattern = "_"
+to_pattern   = "."
+ignore       = ["ALPHA", "BETA", "RC"]
