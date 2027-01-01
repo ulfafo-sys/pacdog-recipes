@@ -247,6 +247,7 @@ libbs2b
 libbsd
 libcaca
 libcacard
+libcbor
 libcddb
 libcdr
 libcloudproviders

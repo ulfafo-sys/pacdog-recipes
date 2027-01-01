@@ -1,0 +1,17 @@
+name     = "libcbor"
+version  = "0.14.0"
+release  = 1
+summary  = "Reads and writes CBOR, a compact binary data format, from C"
+url      = "https://github.com/PJK/libcbor"
+license  = ["MIT"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/PJK/libcbor/archive/v{version}/libcbor-{version}.tar.gz"
+sha256 = "a8c1516e741562cf95aa4479c64916c3d4d2623e24fdc35e414e2320e7300aae"
+
+[update]
+source = "github"
+repo   = "PJK/libcbor"
+prefix = "v"
