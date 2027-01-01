@@ -1,0 +1,20 @@
+name     = "kbookmarks5"
+version  = "5.116.0"
+release  = 1
+summary  = "Bookmarks kept in XBEL files, with menus for Qt 5 programs"
+url      = "https://community.kde.org/Frameworks"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kcodecs5", "kconfig5", "kconfigwidgets5", "kcoreaddons5", "kwidgetsaddons5", "kxmlgui5", "qt5-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt5-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kbookmarks-{version}.tar.xz"
+sha256 = "540a5ae54b7325218798af79f73a97d6ffcbcc683156de33b3a964e934368f05"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kbookmarks-{version}.tar.xz.sig"
+
+[update]
+source = "git"
+url    = "https://invent.kde.org/frameworks/kbookmarks.git"
+prefix = "v"
+# Only version 5: the repository also has the tags of version 6, and 5.240 to 5.249 were its test versions.
+ignore = ["rc", "beta", "v6.", "v5.24"]
