@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --disable-doxygen --enable-mtpz \
+    --with-udev=/usr/lib/udev
+make
+make DESTDIR="$PKGDIR" install
