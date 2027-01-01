@@ -1,0 +1,18 @@
+name     = "pycups"
+version  = "2.0.4"
+release  = 1
+summary  = "Python bindings for libcups"
+url      = "https://github.com/OpenPrinting/pycups"
+license  = ["GPL-2.0-or-later"]
+deps     = ["cups", "python"]
+makedeps = ["setuptools"]
+
+[[source]]
+url    = "https://github.com/OpenPrinting/pycups/archive/v{version}.tar.gz"
+name   = "python-pycups-{version}.tar.gz"
+sha256 = "31d9cf62df7884fe430d11970a8c9278282a47a0ff6b1529c58c7d26e8eb4789"
+
+[update]
+source = "github"
+repo   = "OpenPrinting/pycups"
+prefix = "v"

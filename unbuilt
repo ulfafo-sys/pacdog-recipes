@@ -915,6 +915,7 @@ pycairo
 pycparser
 pycryptodome
 pycryptodomex
+pycups
 pydantic
 pydantic-core
 pyelftools
