@@ -1,0 +1,18 @@
+name     = "librest"
+version  = "0.10.2"
+release  = 1
+summary  = "Library for programs that talk to RESTful web services"
+url      = "https://gitlab.gnome.org/GNOME/librest"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "json-glib", "libsoup3", "libxml2"]
+makedeps = ["gettext", "gobject-introspection", "meson", "ninja", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/librest/-/archive/{version}/librest-{version}.tar.gz"
+sha256 = "adef677ecdbe16f94906f59f07519938a82a207b8c019e37f2d68463f94a464d"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/librest"
+ignore = ["alpha", "beta", "rc"]
