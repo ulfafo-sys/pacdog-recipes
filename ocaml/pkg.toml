@@ -1,0 +1,17 @@
+name     = "ocaml"
+version  = "5.5.2"
+release  = 1
+summary  = "Compiler and tools for the OCaml programming language"
+url      = "https://ocaml.org/"
+license  = ["LGPL-2.1-only", "QPL-1.0"]
+deps     = ["zstd"]
+strip    = false
+
+[[source]]
+url    = "https://github.com/ocaml/ocaml/releases/download/{version}/ocaml-{version}.tar.gz"
+sha256 = "bb3ffef5e4fce4f04915b9f254f570663311e1f227fd669aa87a5ef7de9a1523"
+
+[update]
+source = "github"
+repo   = "ocaml/ocaml"
+ignore = ["alpha", "beta", "rc"]

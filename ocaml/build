@@ -1,0 +1,6 @@
+#!/bin/bash
+# The static libraries stay: native programs are linked against them.
+# pkg.toml turns stripping off, so that bytecode programs are left as they are.
+./configure --prefix=/usr --mandir=/usr/share/man --enable-frame-pointers
+make
+make DESTDIR="$PKGDIR" install
