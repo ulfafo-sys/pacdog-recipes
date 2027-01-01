@@ -1,5 +1,5 @@
 name    = "vim"
-version = "9.2.1434"
+version = "9.2.1646"
 release = 1
 summary = "Text editor"
 url     = "https://www.vim.org"
@@ -9,7 +9,7 @@ backup  = ["etc/vimrc"]
 
 [[source]]
 url    = "https://github.com/vim/vim/archive/v{version}/vim-{version}.tar.gz"
-sha256 = "e7e9537ab33d2091c62a39eb990b4d6242d9064e0f63e7910777cd2ef0de97e3"
+sha256 = "17a6054b766d0ccc4ae20277ec2b55575e21a366b46446ee7397f99375bf86c7"
 
 [options.tests]
 

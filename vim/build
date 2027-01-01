@@ -4,7 +4,7 @@ echo '#define SYS_VIMRC_FILE "/etc/vimrc"' >> src/feature.h
 unset SRCDIR
 # configure uses every library it can find, so turn off the ones that aren't dependencies.
 ./configure --prefix=/usr --enable-gui=no --with-x=no --with-wayland=no \
-    --disable-gpm --disable-canberra --disable-libsodium
+    --disable-gpm --disable-canberra --disable-libsodium --disable-pixman
 make
 make DESTDIR="$PKGDIR" install
 
