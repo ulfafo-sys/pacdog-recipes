@@ -1,0 +1,6 @@
+#!/bin/bash
+./configure --prefix=/usr --without-bzip2
+make
+make DESTDIR="$PKGDIR" install
+install -Dm755 "$RECIPEDIR/update-font-dirs" -t "$PKGDIR/usr/lib/mkfontscale"
+install -Dm644 "$RECIPEDIR/mkfontscale.toml" -t "$PKGDIR/etc/pacdog/hooks"

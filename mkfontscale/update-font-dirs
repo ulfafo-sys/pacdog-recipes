@@ -1,0 +1,8 @@
+#!/bin/bash
+# Writes fonts.scale and fonts.dir for each font folder that needs them.
+for d in /usr/share/fonts/*/; do
+    [[ -d $d ]] || continue
+    mkfontscale "$d"
+    mkfontdir "$d"
+    find "${d}fonts.scale" "${d}fonts.dir" -maxdepth 0 -size -3c -delete
+done
