@@ -1,0 +1,10 @@
+#!/bin/bash
+opts=(-G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release -D BUILD_TESTING=OFF
+    -D KDE_INSTALL_LIBEXECDIR=lib -D QT_GENERATE_SBOM=OFF)
+# The style for Qt 5 programs is a build of its own. Files that both install are replaced by the Qt 6 ones.
+cmake -B build5 "${opts[@]}" -D BUILD_QT6=OFF -D BUILD_CURSOR=OFF
+ninja -C build5
+DESTDIR="$PKGDIR" ninja -C build5 install
+cmake -B build "${opts[@]}" -D BUILD_QT5=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
