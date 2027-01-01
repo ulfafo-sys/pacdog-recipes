@@ -376,6 +376,7 @@ qt6-networkauth
 qt6-positioning
 qt6-quick3d
 qt6-quicktimeline
+qt6-serialport
 qt6-speech
 qt6-tools
 qt6-virtualkeyboard
