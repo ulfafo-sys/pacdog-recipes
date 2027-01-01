@@ -1,0 +1,19 @@
+name     = "powertop"
+version  = "2.16.1"
+release  = 1
+summary  = "Finds what uses power and tunes power saving"
+url      = "https://github.com/fenrus75/powertop/"
+license  = ["GPL-2.0-only"]
+deps     = ["libnl", "libtraceevent", "libtracefs", "ncurses", "pciutils"]
+makedeps = ["meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/fenrus75/powertop/archive/v{version}.tar.gz"
+name   = "powertop-{version}.tar.gz"
+sha256 = "73d5e96d992ed7f040e17c6c9130deebcf42c38990711840981c7afac6f7832f"
+
+[update]
+source = "github"
+repo   = "fenrus75/powertop"
+prefix = "v"
+ignore = ["pre", "alpha", "beta", "rc"]
