@@ -1,0 +1,17 @@
+name     = "shaderc"
+version  = "2026.5"
+release  = 1
+summary  = "Compiles GLSL and HLSL shaders to SPIR-V, with the glslc program"
+url      = "https://github.com/google/shaderc"
+license  = ["Apache-2.0"]
+deps     = ["glslang", "spirv-tools"]
+makedeps = ["asciidoctor", "cmake", "ninja", "pkgconf", "python", "spirv-headers"]
+
+[[source]]
+url    = "https://github.com/google/shaderc/archive/v{version}/shaderc-{version}.tar.gz"
+sha256 = "3fc77a44b18ab866009575675fb0cfd0c2953677d78d78e99b787f898c8b0d4b"
+
+[update]
+source = "github"
+repo   = "google/shaderc"
+prefix = "v"

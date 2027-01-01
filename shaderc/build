@@ -1,0 +1,16 @@
+#!/bin/bash
+# Use the installed glslang and SPIRV-Tools, and write the version file without git.
+sed -i '/examples/d;/third_party/d' CMakeLists.txt
+sed -i '/build-version/d' glslc/CMakeLists.txt
+spirv=$(pkg-config --modversion SPIRV-Tools)
+glslang=$(glslang --version | sed -n 's/^Glslang Version: *[0-9]*://p')
+printf '"%s\\n"\n' "$VERSION" "$spirv" "$glslang" > glslc/src/build-version.inc
+
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D SHADERC_SKIP_TESTS=ON -D SHADERC_SKIP_EXAMPLES=ON -D SHADERC_SKIP_COPYRIGHT_CHECK=ON \
+    -D SHADERC_ENABLE_WERROR_COMPILE=OFF -D glslang_SOURCE_DIR=/usr/include/glslang
+ninja -C build
+asciidoctor -b manpage glslc/README.asciidoc -o glslc.1
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm644 -t "$PKGDIR/usr/share/man/man1" glslc.1
+rm "${PKGDIR:?}"/usr/lib/*.a "${PKGDIR:?}"/usr/lib/pkgconfig/shaderc_{static,combined}.pc
