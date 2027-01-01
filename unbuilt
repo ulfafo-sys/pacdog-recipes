@@ -867,6 +867,7 @@ union
 unixodbc
 unzip
 urllib3
+usbmuxd
 usbredir
 utf8cpp
 uv

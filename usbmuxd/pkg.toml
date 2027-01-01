@@ -1,0 +1,16 @@
+name     = "usbmuxd"
+version  = "1.1.1"
+release  = 1
+summary  = "Lets programs talk to iPhones and iPads over USB"
+url      = "https://libimobiledevice.org"
+license  = ["GPL-2.0-only", "GPL-3.0-only"]
+deps     = ["libimobiledevice", "libplist", "libusb", "systemd"]
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://github.com/libimobiledevice/usbmuxd/archive/{version}/usbmuxd-{version}.tar.gz"
+sha256 = "e7ce30143e69d77fc5aa6fb0cb5f0cfcdbeff47eb1ac7fd90ac259a90de9fadd"
+
+[update]
+source = "github"
+repo   = "libimobiledevice/usbmuxd"

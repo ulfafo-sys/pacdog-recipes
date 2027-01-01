@@ -1,0 +1,12 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+NOCONFIGURE=1 ./autogen.sh
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --with-systemd
+make
+make DESTDIR="$PKGDIR" install
+
+# Nothing has to be turned on: udev starts the service when a device is plugged in.
+install -d "$PKGDIR/usr/lib/sysusers.d"
+echo 'u usbmux - "usbmux user"' > "$PKGDIR/usr/lib/sysusers.d/usbmuxd.conf"
