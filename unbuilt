@@ -503,6 +503,7 @@ perl-lwp-mediatypes
 perl-mime-base32
 perl-term-readkey
 perl-timedate
+perl-uri
 pigz
 pillow
 pixz

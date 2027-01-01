@@ -1,0 +1,16 @@
+name    = "perl-uri"
+version = "5.40"
+release = 1
+summary = "Perl module for parsing and building URIs"
+url     = "https://metacpan.org/release/URI"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl", "perl-mime-base32"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/URI-{version}.tar.gz"
+sha256 = "ef5d2ef099a1a24a6e83ffe543de73337805d3d39c00b84fa205d725ad1a1b63"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/URI"
+regex  = '"archive"\s*:\s*"URI-v?([\d.]+)\.t'
