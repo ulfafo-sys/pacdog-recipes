@@ -1,0 +1,18 @@
+name     = "libpwquality"
+version  = "1.5.0"
+release  = 1
+summary  = "Checks how good a password is and makes random ones"
+url      = "https://github.com/libpwquality/libpwquality"
+license  = ["BSD-3-Clause OR GPL-2.0-or-later"]
+deps     = ["cracklib", "linux-pam", "python"]
+makedeps = ["build", "installer", "setuptools", "wheel"]
+backup   = ["etc/security/pwquality.conf"]
+
+[[source]]
+url    = "https://github.com/libpwquality/libpwquality/archive/libpwquality-{version}/libpwquality-libpwquality-{version}.tar.gz"
+sha256 = "2a04824d81950a2bc961f3706f8c0a19ae91d4dc720b60f5ac7f3818df8aa562"
+
+[update]
+source = "github"
+repo   = "libpwquality/libpwquality"
+prefix = "libpwquality-"

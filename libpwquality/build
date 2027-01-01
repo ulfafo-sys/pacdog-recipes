@@ -1,0 +1,7 @@
+#!/bin/bash
+autoreconf -fiv
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static \
+    --enable-pam --enable-cracklib-check --enable-python-bindings --with-securedir=/usr/lib/security
+make
+make DESTDIR="$PKGDIR" install
+install -dm755 "$PKGDIR/etc/security/pwquality.conf.d"

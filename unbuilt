@@ -450,6 +450,7 @@ libplist
 libportal
 libppd
 libproxy
+libpwquality
 libqaccessibilityclient
 libqmi
 libqrtr-glib
