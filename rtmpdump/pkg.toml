@@ -1,0 +1,17 @@
+name    = "rtmpdump"
+version = "2.6"
+release = 1
+summary = "Download and serve RTMP video streams"
+url     = "https://rtmpdump.mplayerhq.hu/"
+license = ["GPL-2.0-only", "LGPL-2.1-only"]
+deps    = ["gmp", "gnutls", "nettle", "zlib"]
+
+# Debian's archive holds the same files as the git tag. git.ffmpeg.org offers none to scripts.
+[[source]]
+url    = "https://deb.debian.org/debian/pool/main/r/rtmpdump/rtmpdump_{version}.orig.tar.xz"
+sha256 = "f88e141ea3e126574dce24dca364f209560e13097fbba9c7f6b2f47a9a167646"
+
+[update]
+source = "git"
+url    = "https://git.ffmpeg.org/rtmpdump"
+prefix = "v"

@@ -636,6 +636,7 @@ ripgrep-all
 rocm-core
 rocm-llvm
 rocprofiler-register
+rtmpdump
 rubberband
 samba
 sane
