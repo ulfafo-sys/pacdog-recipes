@@ -851,6 +851,7 @@ sentry_sdk
 serd
 serf
 setproctitle
+setuptools-gettext
 setxkbmap
 sfml
 shtab

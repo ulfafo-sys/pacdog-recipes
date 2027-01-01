@@ -1,0 +1,17 @@
+name     = "setuptools-gettext"
+version  = "0.1.20"
+release  = 1
+summary  = "Compiles translations while Python packages are built with setuptools"
+url      = "https://github.com/breezy-team/setuptools-gettext"
+license  = ["GPL-2.0-or-later"]
+deps     = ["gettext", "python", "setuptools"]
+makedeps = ["wheel"]
+
+[[source]]
+url    = "https://github.com/breezy-team/setuptools-gettext/archive/v{version}/setuptools-gettext-{version}.tar.gz"
+sha256 = "b84be4c0d2f0c321402f506bb0edc4e3f7d604e6d39d71df955ab2b539f9b78e"
+
+[update]
+source = "github"
+repo   = "breezy-team/setuptools-gettext"
+prefix = "v"
