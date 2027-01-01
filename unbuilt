@@ -227,6 +227,7 @@ polkit-qt
 poppler
 postgresql
 ppp
+protobuf-c
 pulseaudio-qt
 pycairo
 qca

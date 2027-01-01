@@ -1,0 +1,8 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# The empty value keeps configure from using doxygen.
+./configure --prefix=/usr --disable-static ac_cv_prog_DOXYGEN=
+make
+make DESTDIR="$PKGDIR" install

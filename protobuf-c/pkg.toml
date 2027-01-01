@@ -1,0 +1,17 @@
+name    = "protobuf-c"
+version = "1.5.2"
+release = 1
+summary = "Protocol Buffers for C: a code generator and its runtime library"
+url     = "https://github.com/protobuf-c/protobuf-c"
+license = ["BSD-2-Clause"]
+deps    = ["protobuf"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/protobuf-c/protobuf-c/releases/download/v{version}/protobuf-c-{version}.tar.gz"
+sha256 = "e2c86271873a79c92b58fef7ebf8de1aa0df4738347a8bd5d4e65a80a16d0d24"
+
+[update]
+source = "github"
+repo   = "protobuf-c/protobuf-c"
+prefix = "v"
