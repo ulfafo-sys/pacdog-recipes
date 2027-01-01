@@ -1,0 +1,6 @@
+#!/bin/bash
+# The Makefile's own CFLAGS have -Werror.
+export CFLAGS="${CFLAGS:--O2}"
+make -C src LIBSUBDIR=lib
+make -C src LIBSUBDIR=lib DESTDIR="$PKGDIR" install
+rm "${PKGDIR:?}/usr/lib/libbpf.a"

@@ -1,0 +1,17 @@
+name    = "libbpf"
+version = "1.8.0"
+release = 1
+summary  = "Loads eBPF programs into the kernel and works with them"
+url     = "https://github.com/libbpf/libbpf"
+license = ["LGPL-2.1-only OR BSD-2-Clause"]
+deps    = ["libelf", "zlib"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/libbpf/libbpf/archive/v{version}/libbpf-{version}.tar.gz"
+sha256 = "b7a1e685f90f6a63ead0dd85d053694b222975da8d09c1a966041cff6f0055ff"
+
+[update]
+source = "github"
+repo   = "libbpf/libbpf"
+prefix = "v"

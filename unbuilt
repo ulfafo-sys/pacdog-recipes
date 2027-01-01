@@ -34,6 +34,7 @@ krb5
 kwidgetsaddons
 lbzip2
 libavif
+libbpf
 libbsd
 libcupsfilters
 libdaemon
