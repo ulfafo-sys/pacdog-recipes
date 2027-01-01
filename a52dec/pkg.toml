@@ -1,0 +1,17 @@
+name    = "a52dec"
+version = "0.8.2"
+release = 1
+summary = "Library for decoding ATSC A/52 (AC-3) audio streams"
+url     = "https://git.adelielinux.org/community/a52dec/"
+license = ["GPL-2.0-or-later"]
+deps    = []
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://git.adelielinux.org/community/a52dec/-/archive/v{version}/a52dec-v{version}.tar.gz"
+sha256 = "9a084365c1b9188d3945458585bfd4cdab7ff67080a61ab13f1fef066769099f"
+
+[update]
+source = "git"
+url    = "https://git.adelielinux.org/community/a52dec.git"
+prefix = "v"

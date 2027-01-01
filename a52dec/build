@@ -1,0 +1,7 @@
+#!/bin/bash
+autoreconf -fi
+./configure --prefix=/usr --enable-shared --disable-static
+make
+make DESTDIR="$PKGDIR" install
+# Some programs that decode AC-3 include this internal header.
+install -Dm644 -t "$PKGDIR/usr/include/a52dec" liba52/a52_internal.h
