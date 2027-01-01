@@ -1,0 +1,18 @@
+name     = "mutagen"
+version  = "1.48.1"
+release  = 1
+summary  = "Reads and writes the tags of audio files, with tools such as mid3v2"
+url      = "https://github.com/quodlibet/mutagen"
+license  = ["GPL-2.0-or-later"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/quodlibet/mutagen/releases/download/release-{version}/mutagen-{version}.tar.gz"
+sha256 = "8f95637ab9f6f305cec6bd1294e197debe207998e3e068596563c74f86b0a173"
+sig    = "https://github.com/quodlibet/mutagen/releases/download/release-{version}/mutagen-{version}.tar.gz.sig"
+
+[update]
+source = "github"
+repo   = "quodlibet/mutagen"
+prefix = "release-"
