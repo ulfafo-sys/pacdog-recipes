@@ -1,0 +1,21 @@
+name     = "glycin"
+version  = "2.2.6"
+release  = 1
+summary  = "Decodes images in a sandbox, so that a bad file can do little harm"
+url      = "https://gnome.pages.gitlab.gnome.org/glycin/"
+license  = ["MPL-2.0 OR LGPL-2.1-or-later"]
+deps     = ["bubblewrap", "cairo", "fontconfig", "glib2", "gtk4", "lcms2", "libheif", "libjxl", "librsvg", "libseccomp"]
+makedeps = ["gettext", "gobject-introspection", "meson", "ninja", "pkgconf", "rust", "vala"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/glycin/-/archive/{version}/glycin-{version}.tar.gz"
+sha256 = "b020a0725fa0672e31c9a7f3d4444b5551793ec861cf4ee52c2d0ec388d14796"
+
+[update]
+source       = "gitlab"
+host         = "gitlab.gnome.org"
+repo         = "GNOME/glycin"
+from_pattern = '\.([a-z])'
+to_pattern   = '\1'
+ignore = ["alpha", "beta", "rc"]
