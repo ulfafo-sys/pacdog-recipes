@@ -1,0 +1,18 @@
+name     = "assimp"
+version  = "6.0.6"
+release  = 1
+summary  = "Library and tool to import and convert 3D model files"
+url      = "https://github.com/assimp/assimp"
+license  = ["BSD-3-Clause"]
+deps     = ["zlib"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/assimp/assimp/archive/v{version}.tar.gz"
+name   = "assimp-{version}.tar.gz"
+sha256 = "5f7ed412b76575621df0525a762b31da5874afff352b3a890c6308db4ac7204c"
+
+[update]
+source = "github"
+repo   = "assimp/assimp"
+prefix = "v"
