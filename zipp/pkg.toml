@@ -1,0 +1,17 @@
+name     = "zipp"
+version  = "3.21.0"
+release  = 1
+summary  = "Path objects for the files inside a zip archive"
+url      = "https://github.com/jaraco/zipp"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["setuptools", "setuptools-scm"]
+
+[[source]]
+url    = "https://github.com/jaraco/zipp/archive/v{version}/zipp-{version}.tar.gz"
+sha256 = "283827890e5469cf3c3de3da153ae59912962158154d7ff2c09bcf0e7c46ec63"
+
+[update]
+source = "github"
+repo   = "jaraco/zipp"
+prefix = "v"
