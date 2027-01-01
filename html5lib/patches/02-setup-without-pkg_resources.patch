@@ -1,0 +1,21 @@
+The setup.py part of Arch's pkg_resources removal patch. The rest is for the tests.
+
+diff --git a/setup.py b/setup.py
+index 13c473d..9e5f72e 100644
+--- a/setup.py
++++ b/setup.py
+@@ -6,9 +6,12 @@ import sys
+ 
+ from os.path import join, dirname
+ from setuptools import setup, find_packages, __version__ as setuptools_version
+-from pkg_resources import parse_version
+ 
+-import pkg_resources
++try:
++    import pkg_resources
++    from pkg_resources import parse_version
++except ImportError:
++    pkg_resources = None
+ 
+ try:
+     import _markerlib.markers

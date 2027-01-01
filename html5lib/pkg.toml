@@ -1,0 +1,17 @@
+name     = "html5lib"
+version  = "1.1"
+release  = 1
+summary  = "Python HTML parser that follows the WHATWG HTML5 rules"
+url      = "https://github.com/html5lib"
+license  = ["MIT"]
+deps     = ["python", "six", "webencodings"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/html5lib/html5lib-python/archive/{version}.tar.gz"
+name   = "python-html5lib-{version}.tar.gz"
+sha256 = "66e9e24a53c10c27abb6be8a3cf2cf55824c6ea1cef8570a633cb223ec46e894"
+
+[update]
+source = "github"
+repo   = "html5lib/html5lib-python"
