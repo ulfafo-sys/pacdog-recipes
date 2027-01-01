@@ -1,0 +1,16 @@
+name     = "aiohappyeyeballs"
+version  = "2.7.1"
+release  = 1
+summary  = "Connects to whichever of a host's addresses answers first, for asyncio"
+url      = "https://github.com/aio-libs/aiohappyeyeballs"
+license  = ["PSF-2.0"]
+deps     = ["python"]
+makedeps = ["poetry-core"]
+
+[[source]]
+url    = "https://github.com/aio-libs/aiohappyeyeballs/archive/v{version}/aiohappyeyeballs-{version}.tar.gz"
+sha256 = "4f8e1d278ee4bafaefc92a5e054eee97e2e8159f5d78ede9b5b064f8ea3321cd"
+
+[update]
+source  = "pypi"
+package = "aiohappyeyeballs"
