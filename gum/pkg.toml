@@ -1,0 +1,18 @@
+name     = "gum"
+version  = "2.0.2"
+release  = 1
+summary  = "Prompts, menus and styled output for shell scripts"
+url      = "https://github.com/charmbracelet/gum"
+license  = ["MIT"]
+deps     = []
+makedeps = ["go"]
+modules  = "go.modules"
+
+[[source]]
+url    = "https://github.com/charmbracelet/gum/archive/v{version}/gum-{version}.tar.gz"
+sha256 = "06403707671e9b2af386640d8b9f6079efc0aadf77e8f6b091bd191fe16c1264"
+
+[update]
+source = "github"
+repo   = "charmbracelet/gum"
+prefix = "v"
