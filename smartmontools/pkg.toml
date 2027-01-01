@@ -1,0 +1,18 @@
+name    = "smartmontools"
+version = "7.5"
+release = 1
+summary = "Monitor the health of hard drives and SSDs with S.M.A.R.T."
+url     = "https://www.smartmontools.org/"
+license = ["GPL-2.0-or-later"]
+deps    = ["bash", "libcap-ng", "systemd"]
+backup  = ["etc/conf.d/smartd", "etc/smartd.conf"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/sourceforge/smartmontools/smartmontools-{version}.tar.gz"
+sha256 = "690b83ca331378da9ea0d9d61008c4b22dde391387b9bbad7f29387f2595f76e"
+sig    = "https://downloads.sourceforge.net/sourceforge/smartmontools/smartmontools-{version}.tar.gz.asc"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/smartmontools/files/smartmontools/"
+regex  = 'smartmontools-(\d+\.\d+).tar.gz'

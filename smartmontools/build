@@ -1,0 +1,16 @@
+#!/bin/bash
+# To watch the drives, turn the daemon on with: systemctl enable --now smartd
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var \
+    --with-drivedbdir \
+    --with-libcap-ng=yes \
+    --with-libsystemd=yes \
+    --with-selinux=no \
+    --with-initscriptdir=no \
+    --with-systemdsystemunitdir=/usr/lib/systemd/system \
+    --with-systemdenvfile=/etc/conf.d/smartd \
+    --with-smartdscriptdir=/usr/share/smartmontools \
+    --with-smartdplugindir=/usr/share/smartmontools/smartd_warning.d
+make
+sed -i -e 's:sysconfig/smartmontools:conf.d/smartd:g' -e 's:smartd_opts:SMARTD_ARGS:g' smartd.service
+make DESTDIR="$PKGDIR" install
+install -Dm644 "$RECIPEDIR/smartd.conf" "$PKGDIR/etc/conf.d/smartd"
