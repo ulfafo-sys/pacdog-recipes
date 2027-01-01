@@ -1,0 +1,20 @@
+name     = "plasma-nm"
+version  = "6.8.4"
+release  = 1
+summary  = "Network connections and VPNs in the Plasma panel and System Settings"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["glib2", "kcmutils", "kcolorscheme", "kcompletion", "kconfig", "kcoreaddons", "kdbusaddons", "kdeclarative", "ki18n", "kio", "kirigami", "kirigami-addons", "kjobwidgets", "knotifications", "kquickcharts", "kservice", "kwidgetsaddons", "kwindowsystem", "libplasma", "mobile-broadband-provider-info", "modemmanager-qt", "networkmanager", "networkmanager-qt", "openssl", "plasma-workspace", "prison", "qcoro", "qt6-base", "qt6-declarative", "qtkeychain", "solid"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/plasma-nm-{version}.tar.xz"
+sha256 = "74111ea898fa1fc5f72c895f22a261d1c8c2a4990ba6b4991be7458258570ced"
+sig    = "https://download.kde.org/stable/plasma/{version}/plasma-nm-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/plasma-nm"
+prefix = "v"
+ignore = ["rc", "beta"]
