@@ -1,0 +1,19 @@
+name     = "adwaita-fonts"
+version  = "51.0"
+release  = 1
+summary  = "Interface and monospace typefaces of GNOME"
+url      = "https://gitlab.gnome.org/GNOME/adwaita-fonts"
+license  = ["OFL-1.1"]
+deps     = []
+makedeps = ["meson"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/adwaita-fonts/-/archive/{version}/adwaita-fonts-{version}.tar.gz"
+sha256 = "d9d23a83ed9a6b3a28aad520c681effaf22522fbe4a8768482b8bf6dd664bd19"
+
+[update]
+source       = "gitlab"
+host         = "gitlab.gnome.org"
+repo         = "GNOME/adwaita-fonts"
+from_pattern = '\.([a-z])'
+to_pattern   = '\1'
