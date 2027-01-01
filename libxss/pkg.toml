@@ -1,0 +1,19 @@
+name     = "libxss"
+version  = "1.2.5"
+release  = 1
+summary  = "X11 Screen Saver extension library"
+url      = "https://gitlab.freedesktop.org/xorg/lib/libxscrnsaver"
+license  = ["X11"]
+deps     = ["libx11", "libxext", "xorgproto"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/releases/individual/lib/libXScrnSaver-{version}.tar.xz"
+sha256 = "5057365f847253e0e275871441e10ff7846c8322a5d88e1e187d326de1cd8d00"
+sig    = "https://xorg.freedesktop.org/releases/individual/lib/libXScrnSaver-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/lib/libXScrnSaver"
+host   = "gitlab.freedesktop.org"
+prefix = "libXScrnSaver-"
