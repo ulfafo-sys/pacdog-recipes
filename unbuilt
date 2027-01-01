@@ -411,6 +411,7 @@ libiscsi
 libisl
 libixion
 libkate
+libkdcraw
 libkexiv2
 libkscreen
 libksysguard

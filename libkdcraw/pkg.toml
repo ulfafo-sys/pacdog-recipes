@@ -1,0 +1,18 @@
+name     = "libkdcraw"
+version  = "26.12.0"
+release  = 1
+summary  = "Decodes RAW photos for KDE programs"
+url      = "https://www.kde.org/"
+license  = ["GPL-2.0-or-later", "LGPL-2.0-or-later"]
+deps     = ["libraw", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/release-service/{version}/src/libkdcraw-{version}.tar.xz"
+sha256 = "eb9fe92552532059e9a571d942ac85179d6a48e61ed6b230cfa566d5db253812"
+sig    = "https://download.kde.org/stable/release-service/{version}/src/libkdcraw-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.kde.org/stable/release-service/"
+regex  = 'href="(\d\d\.\d\d\.\d)/"'
