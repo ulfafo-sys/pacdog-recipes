@@ -76,3 +76,6 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **openmpi, hdf5:** without Fortran, because `gcc` here has none.
 - **libdovi:** its Cargo.lock is copied from the folder above and cargo runs with `--offline`. Untested.
 - **libpgm:** old code that may not compile with the new gcc.
+- **malcontent:** its login and name lookup modules are installed but not turned on.
+- **aubio:** needs `waf` as a program of its own, and there is no recipe for that yet.
+- **xdp-tools:** if its programs for the kernel don't load, try `strip = false`.
