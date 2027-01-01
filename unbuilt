@@ -3,3 +3,4 @@ libsodium
 libverto
 lmdb
 openssl-3
+unixodbc

@@ -1,0 +1,18 @@
+name    = "unixodbc"
+version = "2.3.14"
+release = 1
+summary = "ODBC driver manager, a common programming interface to databases"
+url     = "http://www.unixodbc.org/"
+license = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+deps    = ["libtool", "readline"]
+backup  = ["etc/odbc.ini", "etc/odbcinst.ini"]
+
+[[source]]
+url    = "https://github.com/lurcher/unixODBC/releases/download/v{version}/unixODBC-{version}.tar.gz"
+sha256 = "4e2814de3e01fc30b0b9f75e83bb5aba91ab0384ee951286504bb70205524771"
+
+[update]
+source = "github"
+repo   = "lurcher/unixODBC"
+prefix = "v"
+ignore = ["pre", "alpha", "beta", "rc"]
