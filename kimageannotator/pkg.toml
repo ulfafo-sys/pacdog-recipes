@@ -1,0 +1,17 @@
+name     = "kimageannotator"
+version  = "0.7.2"
+release  = 1
+summary  = "Tool for annotating images"
+url      = "https://github.com/ksnip/kImageAnnotator"
+license  = ["LGPL-3.0-only"]
+deps     = ["kcolorpicker", "libx11", "qt6-base", "qt6-svg"]
+makedeps = ["cmake", "qt6-tools"]
+
+[[source]]
+url    = "https://github.com/ksnip/kImageAnnotator/archive/v{version}/kImageAnnotator-{version}.tar.gz"
+sha256 = "7eb593d975b1590a184354ef68dbc3c26479d58eaea00de461d73695176f623c"
+
+[update]
+source = "github"
+repo   = "ksnip/kImageAnnotator"
+prefix = "v"
