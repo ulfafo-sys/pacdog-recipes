@@ -13,6 +13,7 @@ aiosignal
 alacritty
 alsa-topology-conf
 android-udev
+ani-cli
 annotated-types
 anyio
 appdirs

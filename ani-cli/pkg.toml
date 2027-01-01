@@ -1,0 +1,17 @@
+name    = "ani-cli"
+version = "5.2"
+release = 1
+summary = "Browse and watch anime from the terminal"
+url     = "https://github.com/pystardust/ani-cli"
+license = ["GPL-3.0"]
+deps    = ["curl", "ffmpeg", "fzf", "grep", "mpv", "sed"]
+
+[[source]]
+url    = "https://github.com/pystardust/ani-cli/archive/refs/tags/v{version}.tar.gz"
+name   = "ani-cli-{version}.tar.gz"
+sha256 = "af2e3102d661d2eab0606f98f3b30c9e1a63d8e38adcaf5de6d3c0b191c9bd91"
+
+[update]
+source = "github"
+repo   = "pystardust/ani-cli"
+prefix = "v"
