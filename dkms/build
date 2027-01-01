@@ -1,0 +1,7 @@
+#!/bin/bash
+# Building modules needs the kernel build files in /usr/lib/modules/VERSION/build.
+# The linux recipe doesn't keep them.
+make SBIN=/usr/sbin MODDIR=/usr/lib/modules
+make DESTDIR="$PKGDIR" SBIN=/usr/sbin MODDIR=/usr/lib/modules install
+# It builds missing modules at boot. To turn it on: systemctl enable dkms
+install -Dm644 dkms.service -t "$PKGDIR/usr/lib/systemd/system"
