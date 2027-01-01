@@ -1,0 +1,17 @@
+name     = "ftgl"
+version  = "2.4.0"
+release  = 1
+summary  = "Draws text in OpenGL programs using any font that FreeType reads"
+url      = "https://github.com/frankheckenbach/ftgl"
+license  = ["MIT"]
+deps     = ["freetype2", "glu", "mesa"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/frankheckenbach/ftgl/archive/v{version}/ftgl-{version}.tar.gz"
+sha256 = "aa97da1c3442a8fd3941037655df18016d70b5266381c81d81e8b5335f196ea8"
+
+[update]
+source = "github"
+repo   = "frankheckenbach/ftgl"
+prefix = "v"

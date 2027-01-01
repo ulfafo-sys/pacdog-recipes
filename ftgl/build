@@ -1,0 +1,12 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+autoreconf -fiv
+./configure --prefix=/usr --disable-static --with-pic
+# Only the library: the demos and the documentation are not wanted.
+make -C src
+make -C src DESTDIR="$PKGDIR" install
+make DESTDIR="$PKGDIR" install-pkgconfigDATA
+# Programs include these two, but upstream doesn't install them.
+install -m644 src/FT{Face,Size}.h -t "$PKGDIR/usr/include/FTGL"
