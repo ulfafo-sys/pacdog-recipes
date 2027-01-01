@@ -1,0 +1,20 @@
+name     = "bluedevil"
+version  = "6.8.4"
+release  = 1
+summary  = "Bluetooth settings, panel applet and file transfer for KDE Plasma"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["bluez-qt", "kcmutils", "kconfig", "kcoreaddons", "kdbusaddons", "kdeclarative", "ki18n", "kio", "kirigami", "kjobwidgets", "knotifications", "kservice", "ksvg", "kwidgetsaddons", "kwindowsystem", "libplasma", "qt6-base", "qt6-declarative", "shared-mime-info"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "kdoctools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/bluedevil-{version}.tar.xz"
+sha256 = "f8c62e6cb25c35b6b0fafb9bd555347742d9966b570ffd7cfe2c15f57280b967"
+sig    = "https://download.kde.org/stable/plasma/{version}/bluedevil-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/bluedevil"
+prefix = "v"
+ignore = ["rc", "beta"]
