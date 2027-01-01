@@ -1,0 +1,19 @@
+name     = "glibmm-2.68"
+version  = "2.90.0"
+release  = 1
+summary  = "GLib for C++ programs, the version for gtkmm 4"
+url      = "https://gtkmm.gnome.org"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "libsigc++-3.0", "perl"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+# The release archive has the generated files, so mm-common isn't needed.
+[[source]]
+url    = "https://download.gnome.org/sources/glibmm/{major_minor}/glibmm-{version}.tar.xz"
+sha256 = "e2efa45643f16b9fea2d6299f2f403d672eaeacddf0ff7f8094e1af9b0f5980b"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/glibmm"
+ignore = ["2.91.", "2.93.", "2.95."]
