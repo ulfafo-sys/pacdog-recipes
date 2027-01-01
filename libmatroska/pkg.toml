@@ -1,0 +1,17 @@
+name     = "libmatroska"
+version  = "1.7.2"
+release  = 1
+summary  = "Reads and writes Matroska (MKV) files, for C++"
+url      = "https://github.com/Matroska-Org/libmatroska"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["libebml"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/Matroska-Org/libmatroska/archive/release-{version}/libmatroska-release-{version}.tar.gz"
+sha256 = "ef1104f1d77971ac95a33ae6184656fc5ddb51232ca542c31c31daaa493fe204"
+
+[update]
+source = "github"
+repo   = "Matroska-Org/libmatroska"
+prefix = "release-"
