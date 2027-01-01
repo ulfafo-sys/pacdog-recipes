@@ -1,0 +1,16 @@
+name     = "libsamplerate"
+version  = "0.2.2"
+release  = 1
+summary  = "Library for converting audio from one sample rate to another"
+url      = "https://libsndfile.github.io/libsamplerate/"
+license  = ["BSD-2-Clause"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/libsndfile/libsamplerate/releases/download/{version}/libsamplerate-{version}.tar.xz"
+sha256 = "3258da280511d24b49d6b08615bbe824d0cacc9842b0e4caf11c52cf2b043893"
+
+[update]
+source = "github"
+repo   = "libsndfile/libsamplerate"
