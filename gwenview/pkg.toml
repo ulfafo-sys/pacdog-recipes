@@ -1,0 +1,18 @@
+name     = "gwenview"
+version  = "26.12.0"
+release  = 1
+summary  = "Image viewer of KDE with simple editing"
+url      = "https://apps.kde.org/gwenview/"
+license  = ["GPL-2.0-or-later", "LGPL-2.0-or-later"]
+deps     = ["baloo", "cfitsio", "exiv2", "kcolorscheme", "kcompletion", "kconfig", "kconfigwidgets", "kcoreaddons", "kcrash", "kfilemetadata", "kguiaddons", "ki18n", "kiconthemes", "kimageannotator", "kio", "kitemmodels", "kitemviews", "kjobwidgets", "knotifications", "kparts", "kservice", "kwidgetsaddons", "kwindowsystem", "kxmlgui", "lcms2", "libjpeg-turbo", "libkdcraw", "libpng", "libtiff", "libx11", "plasma-activities", "purpose", "qt6-base", "qt6-multimedia", "qt6-svg", "solid", "wayland"]
+makedeps = ["cmake", "extra-cmake-modules", "kdoctools", "ninja", "pkgconf", "wayland-protocols"]
+
+[[source]]
+url    = "https://download.kde.org/stable/release-service/{version}/src/gwenview-{version}.tar.xz"
+sha256 = "68271461b2ba297bd2b231159fdac8094dcffb6a22f53ece627b456cdc82fd29"
+sig    = "https://download.kde.org/stable/release-service/{version}/src/gwenview-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.kde.org/stable/release-service/"
+regex  = 'href="(\d\d\.\d\d\.\d)/"'

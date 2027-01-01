@@ -1,0 +1,7 @@
+#!/bin/bash
+# kimageformats and qt6-imageformats add more formats when installed.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib -D BUILD_PYTHON_BINDINGS=OFF -D QT_GENERATE_SBOM=OFF \
+    -D GWENVIEW_SEMANTICINFO_BACKEND=Baloo -D GWENVIEW_IMAGEANNOTATOR=ON -D WITHOUT_X11=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
