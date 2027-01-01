@@ -1,0 +1,17 @@
+name     = "apr-util"
+version  = "1.6.6"
+release  = 1
+summary  = "Database, LDAP, crypto and other helpers on top of APR"
+url      = "https://apr.apache.org/"
+license  = ["Apache-2.0"]
+deps     = ["apr", "expat", "gdbm", "libxcrypt", "openldap", "openssl", "sqlite", "unixodbc"]
+
+[[source]]
+url    = "https://www.apache.org/dist/apr/apr-util-{version}.tar.bz2"
+sha256 = "aa77dd25f036731b7246abbfbebe6cc813b42799b62c874bc82bd4e1f90f2918"
+sig    = "https://www.apache.org/dist/apr/apr-util-{version}.tar.bz2.asc"
+
+[update]
+source = "regex"
+url    = "https://archive.apache.org/dist/apr/"
+regex  = 'apr-util-(\d+\.\d+\.\d+)\.tar\.gz'

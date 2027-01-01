@@ -1,0 +1,24 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+export CFLAGS="${CFLAGS:--O2} -std=gnu89"
+./configure --prefix=/usr \
+    --with-apr=/usr \
+    --with-expat=/usr \
+    --with-ldap \
+    --with-crypto \
+    --with-openssl=/usr \
+    --with-gdbm=/usr \
+    --with-sqlite3=/usr \
+    --with-odbc=/usr \
+    --without-sqlite2 \
+    --without-berkeley-db \
+    --without-ndbm \
+    --without-pgsql \
+    --without-mysql \
+    --without-oracle \
+    --without-nss \
+    --without-commoncrypto
+make
+make DESTDIR="$PKGDIR" install
