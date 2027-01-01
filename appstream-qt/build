@@ -1,0 +1,17 @@
+#!/bin/bash
+# The same build as the recipe appstream, with the Qt library turned on. Update the two together.
+# itstool would only translate AppStream's description of itself. Copy the English one instead.
+sed -i -e 's/i18n.itstool_join(/custom_target(/' -e '/mo_targets:/d' \
+    -e "s/^ *its_files:.*/    command: ['cp', '@INPUT@', '@OUTPUT@'],/" data/meson.build
+# The manual page comes out the same with the stylesheets for DocBook 4, the only ones here.
+sed -i 's,release/xsl-ns/current,release/xsl/current,' docs/meson.build
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D apidocs=false \
+    -D apt-support=false -D bash-completion=false -D blake3-support=false -D compose=false \
+    -D docs=false -D gir=false -D install-docs=false -D qt=true -D stemming=false -D vapi=false
+ninja -C build
+DESTDIR="$PWD/all" ninja -C build install
+# Only the Qt library goes into the package. Everything else belongs to appstream.
+install -dm755 "$PKGDIR/usr/include" "$PKGDIR/usr/lib/cmake"
+cp -a all/usr/lib/libAppStreamQt.so* "$PKGDIR/usr/lib/"
+cp -a all/usr/include/AppStreamQt "$PKGDIR/usr/include/"
+cp -a all/usr/lib/cmake/AppStreamQt "$PKGDIR/usr/lib/cmake/"

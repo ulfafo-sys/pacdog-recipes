@@ -15,6 +15,7 @@ anyio
 aom
 appdirs
 appstream-glib
+appstream-qt
 apr
 apr-util
 argcomplete
