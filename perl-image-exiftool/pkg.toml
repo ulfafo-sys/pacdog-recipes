@@ -1,0 +1,16 @@
+name    = "perl-image-exiftool"
+version = "13.68"
+release = 1
+summary = "Read and change the data stored in photos and other files, with exiftool"
+url     = "https://exiftool.org/"
+license = ["Artistic-1.0-Perl OR GPL-3.0-or-later"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://github.com/exiftool/exiftool/archive/{version}/exiftool-{version}.tar.gz"
+sha256 = "d258d058c14feaefbffcc6a1776c45cadd1d29ee3fa6ff5533f558ca8c8a9523"
+
+[update]
+source = "regex"
+url    = "https://exiftool.sourceforge.net/history.html"
+regex  = 'production release is <a href="https://sourceforge.net/projects/exiftool/files/Image-ExifTool-(\d+\.\d+)'

@@ -1,0 +1,8 @@
+#!/bin/bash
+perl Makefile.PL INSTALLDIRS=vendor
+make
+make DESTDIR="$PKGDIR" install
+find "${PKGDIR:?}" \( -name perllocal.pod -o -name .packlist \) -delete
+# Ready-made output formats and settings, for use with -p, -config and -@.
+install -dm755 "$PKGDIR/usr/share/perl-image-exiftool"
+cp -r fmt_files config_files arg_files "$PKGDIR/usr/share/perl-image-exiftool"
