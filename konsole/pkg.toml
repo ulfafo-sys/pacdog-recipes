@@ -1,0 +1,18 @@
+name     = "konsole"
+version  = "26.12.0"
+release  = 1
+summary  = "Terminal emulator of KDE"
+url      = "https://apps.kde.org/konsole/"
+license  = ["GPL-2.0-or-later", "LGPL-2.0-or-later"]
+deps     = ["bash", "icu", "kbookmarks", "kcolorscheme", "kconfig", "kconfigwidgets", "kcoreaddons", "kcrash", "kdbusaddons", "kglobalaccel", "kguiaddons", "ki18n", "kiconthemes", "kio", "knewstuff", "knotifications", "knotifyconfig", "kparts", "kpty", "kservice", "ktextwidgets", "kwidgetsaddons", "kwindowsystem", "kxmlgui", "libssh", "libxkbcommon", "qt6-base", "qt6-multimedia"]
+makedeps = ["cmake", "extra-cmake-modules", "kdoctools", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/release-service/{version}/src/konsole-{version}.tar.xz"
+sha256 = "91713d56582b28da2545a12498791a40e53ffa1387945e2f23ace7b99ec3e3aa"
+sig    = "https://download.kde.org/stable/release-service/{version}/src/konsole-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.kde.org/stable/release-service/"
+regex  = 'href="(\d\d\.\d\d\.\d)/"'
