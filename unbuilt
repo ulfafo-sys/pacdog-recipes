@@ -674,6 +674,7 @@ tevent
 thunderbird
 tinysparql
 tinyxml2
+tqdm
 tree-sitter
 tree-sitter-c
 tree-sitter-lua

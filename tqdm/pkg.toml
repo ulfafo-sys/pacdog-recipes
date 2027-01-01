@@ -1,0 +1,17 @@
+name     = "tqdm"
+version  = "4.70.2"
+release  = 1
+summary  = "Progress bars for Python loops and shell pipes"
+url      = "https://github.com/tqdm/tqdm"
+license  = ["MIT", "MPL-2.0"]
+deps     = ["python"]
+makedeps = ["setuptools", "setuptools-scm"]
+
+[[source]]
+url    = "https://github.com/tqdm/tqdm/archive/v{version}/tqdm-{version}.tar.gz"
+sha256 = "d251062e79efae314545fbe4935eb47fa68996c612606e46e172a6ae5a549dbe"
+
+[update]
+source = "github"
+repo   = "tqdm/tqdm"
+prefix = "v"
