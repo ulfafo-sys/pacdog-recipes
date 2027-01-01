@@ -1,0 +1,17 @@
+name     = "totem-pl-parser"
+version  = "3.26.7"
+release  = 1
+summary  = "Reads and writes playlists in many formats"
+url      = "https://gitlab.gnome.org/GNOME/totem-pl-parser"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["glib2", "libarchive", "libgcrypt", "libxml2", "uchardet"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/totem-pl-parser/{major_minor}/totem-pl-parser-{version}.tar.xz"
+sha256 = "60d517c1acabe54ae337f64451264fc76730696eaae26b5480fb37166689b5f3"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/totem-pl-parser"
