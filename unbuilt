@@ -363,6 +363,7 @@ libavc1394
 libavif
 libavtp
 libayatana-appindicator
+libayatana-indicator
 libb2
 libbluray
 libbpf
