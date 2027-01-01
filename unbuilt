@@ -703,6 +703,7 @@ xauth
 xdg-desktop-portal-kde
 xdp-tools
 xf86-input-libinput
+xlib
 xmessage
 xmlsec
 xmltoman

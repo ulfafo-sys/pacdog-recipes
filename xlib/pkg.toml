@@ -1,0 +1,17 @@
+name     = "xlib"
+version  = "0.33"
+release  = 1
+summary  = "Talks to the X server from Python"
+url      = "https://github.com/python-xlib/python-xlib"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["python", "six"]
+makedeps = ["setuptools", "setuptools-scm"]
+
+[[source]]
+url    = "https://github.com/python-xlib/python-xlib/archive/{version}.tar.gz"
+name   = "python-xlib-{version}.tar.gz"
+sha256 = "e10d1b49655800bffe0fbb5eb31eeef915a4421952ef006d468d53d34901f6f8"
+
+[update]
+source  = "pypi"
+package = "python-xlib"
