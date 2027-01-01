@@ -1,0 +1,17 @@
+name     = "annotated-types"
+version  = "0.9.0"
+release  = 1
+summary  = "Reusable constraint types to use with typing.Annotated"
+url      = "https://github.com/annotated-types/annotated-types"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["hatchling"]
+
+[[source]]
+url    = "https://github.com/annotated-types/annotated-types/archive/refs/tags/v{version}.tar.gz"
+name   = "annotated-types-{version}.tar.gz"
+sha256 = "d313b4e1004aab483d86db7d5620fc908cdc25f535da6efcd4b0bbe36a08fb7a"
+
+[update]
+source  = "pypi"
+package = "annotated-types"
