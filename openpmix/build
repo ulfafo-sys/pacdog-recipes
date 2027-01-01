@@ -1,0 +1,8 @@
+#!/bin/bash
+# They would end up in the package otherwise.
+export HOSTNAME=buildhost USER=builduser
+./configure --prefix=/usr --sysconfdir=/etc/openpmix --disable-static --disable-sphinx \
+    --with-zlib --without-zlibng --without-libev --without-munge
+make
+make DESTDIR="$PKGDIR" install
+rm -rf "${PKGDIR:?}/usr/share/doc"

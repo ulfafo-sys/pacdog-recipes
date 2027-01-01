@@ -1,0 +1,19 @@
+name     = "openpmix"
+version  = "5.0.12"
+release  = 1
+summary  = "Extended version of the PMI standard"
+url      = "https://github.com/openpmix/openpmix"
+license  = ["BSD-3-Clause"]
+deps     = ["hwloc", "libevent", "zlib"]
+makedeps = ["perl", "python"]
+backup   = ["etc/openpmix/pmix-mca-params.conf"]
+
+[[source]]
+url    = "https://github.com/openpmix/openpmix/releases/download/v{version}/pmix-{version}.tar.gz"
+sha256 = "20222c5b749d9d8a85884d9cc63210089a94b2c1f4d47fa6941f022f3cfc07dc"
+
+[update]
+source = "github"
+repo   = "openpmix/openpmix"
+prefix = "v"
+ignore = ["pre", "rc", "alpha", "beta", "v6"]
