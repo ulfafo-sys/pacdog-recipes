@@ -1,0 +1,18 @@
+name     = "libheif"
+version  = "1.23.7"
+release  = 1
+summary  = "Reads and writes HEIF and AVIF images"
+url      = "https://github.com/strukturag/libheif"
+license  = ["LGPL-3.0-or-later"]
+deps     = ["aom", "dav1d", "libde265", "libjpeg-turbo", "libpng", "libtiff", "libwebp", "openh264", "openjpeg2", "rav1e", "svt-av1", "x264", "x265"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/strukturag/libheif/archive/v{version}/libheif-{version}.tar.gz"
+sha256 = "90e389caad285ca4946461d56d1c115e56bcbb5141d9038050282af91064fbc7"
+
+[update]
+source = "github"
+repo   = "strukturag/libheif"
+prefix = "v"
+ignore = ["beta", "rc"]
