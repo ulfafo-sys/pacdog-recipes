@@ -1,0 +1,19 @@
+name     = "ripgrep-all"
+version  = "0.10.10"
+release  = 1
+summary  = "Searches inside PDFs, e-books, office documents and archives with ripgrep"
+url      = "https://github.com/phiresky/ripgrep-all"
+license  = ["AGPL-3.0-or-later"]
+deps     = ["bzip2", "ripgrep", "sqlite", "xz", "zstd"]
+makedeps = ["rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/phiresky/ripgrep-all/archive/refs/tags/v{version}.tar.gz"
+name   = "ripgrep-all-{version}.tar.gz"
+sha256 = "17fadc7b73a51608d57f82b4a11f3edc0da87716cc4b302103eed9d4b9010fe5"
+
+[update]
+source = "github"
+repo   = "phiresky/ripgrep-all"
+prefix = "v"

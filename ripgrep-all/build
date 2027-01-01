@@ -1,0 +1,9 @@
+#!/bin/bash
+# It also runs pandoc, pdftotext (poppler) and ffmpeg, if installed, for their file types.
+export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+export ZSTD_SYS_USE_PKG_CONFIG=1
+export CARGO_PROFILE_RELEASE_SPLIT_DEBUGINFO=off
+cargo build --release --locked
+for p in rga rga-preproc rga-fzf rga-fzf-open; do
+    install -Dm755 "target/release/$p" -t "$PKGDIR/usr/bin"
+done
