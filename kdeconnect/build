@@ -1,9 +1,11 @@
 #!/bin/bash
+# The X11 part is off because it needs libfakekey, whose source is gone. On Wayland the phone can
+# still move the mouse.
 # With a firewall on, open TCP and UDP ports 1714 to 1764 for the phone to be found.
 cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
     -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib -D BUILD_PYTHON_BINDINGS=OFF \
     -D QT_GENERATE_SBOM=OFF \
-    -D WITH_X11=ON -D WITH_PULSEAUDIO=ON -D BLUETOOTH_ENABLED=ON \
+    -D WITH_X11=OFF -D WITH_PULSEAUDIO=ON -D BLUETOOTH_ENABLED=ON \
     -D INSTALL_UFW_APPLICATION_RULE=OFF
 ninja -C build
 DESTDIR="$PKGDIR" ninja -C build install

@@ -6,7 +6,7 @@ release  = 1
 summary  = "Connects the computer with your phone: files, notifications, remote control"
 url      = "https://kdeconnect.kde.org/"
 license  = ["GPL-2.0-or-later"]
-deps     = ["dbus", "glib2", "kcolorscheme", "kconfig", "kcoreaddons", "kcrash", "kdbusaddons", "kdeclarative", "kguiaddons", "ki18n", "kiconthemes", "kio", "kirigami", "kirigami-addons", "kitemmodels", "kjobwidgets", "knotifications", "kpeople", "kservice", "kstatusnotifieritem", "kwidgetsaddons", "kwindowsystem", "libei", "libevdev", "libfakekey", "libx11", "libxkbcommon", "libxtst", "modemmanager-qt", "openssl", "pulseaudio-qt", "qqc2-desktop-style", "qt6-base", "qt6-connectivity", "qt6-declarative", "qt6-multimedia", "solid", "wayland"]
+deps     = ["dbus", "glib2", "kcolorscheme", "kconfig", "kcoreaddons", "kcrash", "kdbusaddons", "kdeclarative", "kguiaddons", "ki18n", "kiconthemes", "kio", "kirigami", "kirigami-addons", "kitemmodels", "kjobwidgets", "knotifications", "kpeople", "kservice", "kstatusnotifieritem", "kwidgetsaddons", "kwindowsystem", "libei", "libevdev", "libxkbcommon", "modemmanager-qt", "openssl", "pulseaudio-qt", "qqc2-desktop-style", "qt6-base", "qt6-connectivity", "qt6-declarative", "qt6-multimedia", "solid", "wayland"]
 makedeps = ["cmake", "extra-cmake-modules", "gettext", "kpackage", "ninja", "pkgconf", "wayland-protocols"]
 
 [[source]]
