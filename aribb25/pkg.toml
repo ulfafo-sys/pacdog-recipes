@@ -1,0 +1,17 @@
+name    = "aribb25"
+version = "0.2.7"
+release = 1
+summary = "Library for descrambling Japanese ARIB STD-B25 broadcasts"
+url     = "https://code.videolan.org/videolan/aribb25"
+license = ["ISC"]
+deps    = ["pcsclite"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://code.videolan.org/videolan/aribb25/-/archive/{version}/aribb25-{version}.tar.bz2"
+sha256 = "d1a9130cf7cd8543afa6d4797b122d6f67398d057ca36e89eb3879c81e7aa520"
+
+[update]
+source = "gitlab"
+host   = "code.videolan.org"
+repo   = "videolan/aribb25"

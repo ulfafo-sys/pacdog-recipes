@@ -1,0 +1,6 @@
+#!/bin/bash
+autoreconf -fi
+./configure --prefix=/usr --disable-static
+make
+make DESTDIR="$PKGDIR" install
+rm "${PKGDIR:?}/usr/share/doc/aribb25/LICENCE"
