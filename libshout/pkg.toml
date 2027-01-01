@@ -1,0 +1,17 @@
+name    = "libshout"
+version = "2.4.6"
+release = 1
+summary = "Library for sending audio streams to Icecast and Shoutcast servers"
+url     = "https://www.icecast.org/"
+license = ["LGPL-2.0-or-later"]
+deps    = ["libogg", "libtheora", "libvorbis", "openssl", "speex"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://downloads.xiph.org/releases/libshout/libshout-{version}.tar.gz"
+sha256 = "39cbd4f0efdfddc9755d88217e47f8f2d7108fa767f9d58a2ba26a16d8f7c910"
+
+[update]
+source = "regex"
+url    = "https://ftp.osuosl.org/pub/xiph/releases/libshout/"
+regex  = 'libshout-([\d.]+)\.tar\.gz'
