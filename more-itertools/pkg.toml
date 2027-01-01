@@ -1,0 +1,17 @@
+name     = "more-itertools"
+version  = "11.2.1"
+release  = 1
+summary  = "Extra Python routines for working with iterables, beyond itertools"
+url      = "https://github.com/more-itertools/more-itertools"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["flit-core"]
+
+[[source]]
+url    = "https://github.com/more-itertools/more-itertools/archive/v{version}/more-itertools-{version}.tar.gz"
+sha256 = "fba19865fefdcd593b9d06260e8c15293fc5287720dfbe1b6245c7f38e8e2028"
+
+[update]
+source = "github"
+repo   = "more-itertools/more-itertools"
+prefix = "v"
