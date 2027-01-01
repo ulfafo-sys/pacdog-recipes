@@ -1,0 +1,16 @@
+name    = "perl-libwww"
+version = "6.83"
+release = 1
+summary = "Perl library for fetching web pages, with the LWP user agent"
+url     = "https://metacpan.org/release/libwww-perl"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl", "perl-encode-locale", "perl-file-listing", "perl-html-parser", "perl-http-cookiejar", "perl-http-cookies", "perl-http-daemon", "perl-http-date", "perl-http-message", "perl-http-negotiate", "perl-lwp-mediatypes", "perl-net-http", "perl-try-tiny", "perl-uri", "perl-www-robotrules"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/libwww-perl-{version}.tar.gz"
+sha256 = "e75f0fa9d3c6f0daf5a5a72fa9f8b1c9c0d23e3a84a8522ccb4f835232b95505"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/libwww-perl"
+regex  = '"archive"\s*:\s*"libwww-perl-v?([\d.]+)\.t'
