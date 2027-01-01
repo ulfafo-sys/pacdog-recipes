@@ -397,6 +397,7 @@ libvisio
 libvpl
 libvterm
 libwacom
+libwebsockets
 libwpd
 libwps
 libxaw
