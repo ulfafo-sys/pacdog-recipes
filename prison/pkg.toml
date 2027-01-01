@@ -1,0 +1,20 @@
+name     = "prison"
+version  = "6.33.0"
+release  = 1
+summary  = "Making and scanning barcodes such as QR codes, for KDE programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["MIT"]
+deps     = ["libdmtx", "qrencode", "qt6-base", "qt6-declarative", "qt6-multimedia", "zxing-cpp"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/prison-{version}.tar.xz"
+sha256 = "adac17d22a3cf040f5807552b5148ad7ebb47444e506380fd5fd54ed4933c45c"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/prison-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/prison"
+prefix = "v"
+ignore = ["rc", "beta"]

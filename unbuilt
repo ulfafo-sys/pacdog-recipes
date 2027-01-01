@@ -266,6 +266,7 @@ polkit-qt
 poppler
 postgresql
 ppp
+prison
 protobuf-c
 pulseaudio-qt
 pycairo
