@@ -1,0 +1,18 @@
+name    = "db"
+version = "6.2.32"
+release = 1
+summary = "The Berkeley DB embedded database system"
+url     = "https://www.oracle.com/technology/software/products/berkeley-db/index.html"
+license = ["AGPL-3.0-only"]
+deps    = []
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://download.oracle.com/berkeley-db/db-{version}.tar.gz"
+sha256 = "a9c5e2b004a5777aa03510cfe5cd766a4a3b777713406b02809c17c8e0e7a8fb"
+
+# 6.2.32 is the last release of this series and Oracle has no list of releases, so the version comes from Arch.
+[update]
+source = "regex"
+url    = "https://gitlab.archlinux.org/archlinux/packaging/packages/db/-/raw/main/PKGBUILD"
+regex  = 'pkgver=([\d.]+)'

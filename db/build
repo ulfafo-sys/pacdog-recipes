@@ -1,0 +1,10 @@
+#!/bin/bash
+patch -Np1 -i "$RECIPEDIR/patches/01-db-4.8.30-tls-configure.patch"
+cp /usr/share/autoconf/build-aux/config.* dist/
+(cd dist && ./s_config)
+cd build_unix
+CFLAGS+=" -std=gnu99" ../dist/configure --prefix=/usr --enable-compat185 --enable-shared --disable-static \
+    --enable-cxx --enable-dbm --enable-stl --disable-java --disable-tcl
+make LIBSO_LIBS=-lpthread
+make DESTDIR="$PKGDIR" install
+rm -r "${PKGDIR:?}/usr/docs"

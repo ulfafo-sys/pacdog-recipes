@@ -99,6 +99,7 @@ cxx-rust-cssparser
 cycler
 cython
 dateutil
+db
 db5.3
 dbus-broker
 dbus-glib
