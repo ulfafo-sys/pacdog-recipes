@@ -1,0 +1,18 @@
+name    = "mailcap"
+version = "2.1.54"
+release = 1
+summary = "Helper application and MIME type associations for file types"
+url     = "https://github.com/InfrastructureServices/mailcap"
+license = ["MIT"]
+deps    = []
+backup  = ["etc/mailcap", "etc/mime.types", "etc/nginx/mime.types"]
+
+[[source]]
+url    = "https://github.com/InfrastructureServices/mailcap/archive/r2-1-54/mailcap-r2-1-54.tar.gz"
+sha256 = "71ff0cbada4c56e9b80de8f4f433925ff93c47d517da4fe3bc30fade5599f1ae"
+
+[update]
+source       = "github"
+repo         = "InfrastructureServices/mailcap"
+from_pattern = '^r(\d+)-(\d+)-(\d+)$'
+to_pattern   = '\1.\2.\3'
