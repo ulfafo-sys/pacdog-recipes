@@ -1,0 +1,18 @@
+name     = "libsm"
+version  = "1.2.6"
+release  = 1
+summary  = "X11 session management library"
+url      = "https://www.x.org"
+license  = ["MIT"]
+deps     = ["libice", "util-linux"]
+makedeps = ["pkgconf", "util-macros", "xorgproto", "xtrans"]
+
+[[source]]
+url    = "https://www.x.org/pub/individual/lib/libSM-{version}.tar.xz"
+sha256 = "be7c0abdb15cbfd29ac62573c1c82e877f9d4047ad15321e7ea97d1e43d835be"
+sig    = "https://www.x.org/pub/individual/lib/libSM-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://www.x.org/pub/individual/lib/"
+regex  = 'libSM-(\d[\d.]*)\.tar\.xz'
