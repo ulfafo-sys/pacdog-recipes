@@ -1,0 +1,11 @@
+#!/bin/bash
+# The release archive has no git history to take the version from.
+export SETUPTOOLS_SCM_PRETEND_VERSION="$VERSION"
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps "$PWD"
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps --find-links dist protontricks
+install -Dm644 -t "$PKGDIR/usr/share/doc/protontricks" README.md CHANGELOG.md
+
+# The package already puts the menu entries into /usr/share/applications.
+site_packages=$(python3 -c 'import site; print(site.getsitepackages()[0])')
+rm "${PKGDIR:?}/usr/bin/protontricks-desktop-install"
+rm -r "${PKGDIR:?}$site_packages/protontricks/data/share"

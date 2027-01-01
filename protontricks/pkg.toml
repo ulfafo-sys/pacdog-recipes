@@ -1,0 +1,16 @@
+name     = "protontricks"
+version  = "1.15.2"
+release  = 1
+summary  = "Run Winetricks commands for games that Steam runs with Proton"
+url      = "https://github.com/Matoking/protontricks"
+license  = ["GPL-3.0-only"]
+deps     = ["pillow", "python", "vdf", "winetricks"]
+makedeps = ["setuptools", "setuptools-scm", "wheel"]
+
+[[source]]
+url    = "https://github.com/Matoking/protontricks/archive/{version}/protontricks-{version}.tar.gz"
+sha256 = "7a8f09f0bd6ebba93da7034c0d9def152f6d04b1bd193bf603d0183ac39434ba"
+
+[update]
+source = "github"
+repo   = "Matoking/protontricks"
