@@ -1,0 +1,19 @@
+name    = "rhash"
+version = "1.4.7"
+release = 1
+summary = "Compute and verify hash sums of files"
+url     = "https://github.com/rhash/RHash"
+license = ["0BSD"]
+deps    = []
+makedeps = ["gettext"]
+backup  = ["etc/rhashrc"]
+
+[[source]]
+url    = "https://github.com/rhash/RHash/archive/v{version}/rhash-{version}.tar.gz"
+sha256 = "fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6"
+sig    = "https://github.com/rhash/RHash/releases/download/v{version}/v{version}.tar.gz.asc"
+
+[update]
+source = "github"
+repo   = "rhash/RHash"
+prefix = "v"

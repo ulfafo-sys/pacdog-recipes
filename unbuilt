@@ -631,6 +631,7 @@ rdma-core
 redland
 requests
 resvg
+rhash
 ripgrep-all
 rocm-core
 rocm-llvm

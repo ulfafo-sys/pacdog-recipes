@@ -1,0 +1,6 @@
+#!/bin/bash
+./configure --prefix=/usr --sysconfdir=/etc --extra-cflags="$CFLAGS" --extra-ldflags="$LDFLAGS" \
+    --enable-gettext --disable-openssl --disable-lib-static
+make
+make DESTDIR="$PKGDIR" install install-pkg-config
+make -C librhash DESTDIR="$PKGDIR" install-lib-headers install-lib-shared install-so-link
