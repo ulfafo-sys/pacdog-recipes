@@ -1,0 +1,17 @@
+name     = "libglib-testing"
+version  = "0.2.0"
+release  = 1
+summary  = "Test harnesses and mock classes for programs that use GLib"
+url      = "https://gitlab.gnome.org/pwithnall/libglib-testing"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2"]
+makedeps = ["meson"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/pwithnall/libglib-testing/-/archive/{version}/libglib-testing-{version}.tar.gz"
+sha256 = "f5110420ad3f03156e237357996365a9f2a8b48ac00a9c99a2fd221cc1d16a4c"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "pwithnall/libglib-testing"

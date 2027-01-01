@@ -308,6 +308,7 @@ libfreeaptx
 libfreehand
 libftdi
 libgit2
+libglib-testing
 libgme
 libgoom2
 libgphoto2

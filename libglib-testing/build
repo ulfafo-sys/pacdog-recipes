@@ -1,0 +1,6 @@
+#!/bin/bash
+# The API documentation needs gtk-doc, and there is no option to leave it out.
+sed -i "/^subdir('docs')/d" libglib-testing/meson.build
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
