@@ -6,6 +6,7 @@ cava
 dbus-python
 ddcutil
 extra-cmake-modules
+gpgmepp
 kirigami
 krb5
 libdaemon

@@ -1,0 +1,17 @@
+name     = "gpgmepp"
+version  = "2.2.0"
+release  = 1
+summary  = "C++ bindings for GPGME"
+url      = "https://gnupg.org/software/gpgme/index.html"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["gpgme", "libgpg-error"]
+makedeps = ["cmake"]
+
+[[source]]
+url    = "https://github.com/gpg/gpgmepp/archive/gpgmepp-{version}/gpgmepp-gpgmepp-{version}.tar.gz"
+sha256 = "36987efee343dc2b22e4320880e25fc5cf1064ba1b7620a7d649dc348afb80d3"
+
+[update]
+source = "github"
+repo   = "gpg/gpgmepp"
+prefix = "gpgmepp-"
