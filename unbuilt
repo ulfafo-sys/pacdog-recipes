@@ -557,6 +557,7 @@ ocl-icd
 onetbb
 oniguruma
 openal
+openblas
 opencore-amr
 openexr
 openh264

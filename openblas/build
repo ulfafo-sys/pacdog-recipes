@@ -1,0 +1,14 @@
+#!/bin/bash
+# LangHund has no Fortran compiler, so LAPACK is built from its C translation.
+# TARGET and NUM_THREADS keep the result independent of the build machine, and
+# DYNAMIC_ARCH picks the fast routines for the processor at run time.
+# The headers go into their own folder, since the lapack package has a cblas.h
+# and a lapacke.h too. openblas.pc points there.
+opts=(NOFORTRAN=1 C_LAPACK=1 DYNAMIC_ARCH=1 USE_OPENMP=1 TARGET=CORE2 BINARY=64 NUM_THREADS=64
+    NO_AFFINITY=1 NO_WARMUP=1 NO_STATIC=1 PREFIX=/usr OPENBLAS_INCLUDE_DIR=/usr/include/openblas)
+# The default target would also build and run the tests.
+make -j"$JOBS" "${opts[@]}" shared
+make "${opts[@]}" DESTDIR="$PKGDIR" install
+# The CMake file ignores the include folder given above.
+sed -i 's|_OpenBLAS_ROOT_DIR}/include)|_OpenBLAS_ROOT_DIR}/include/openblas)|' \
+    "$PKGDIR/usr/lib/cmake/openblas/OpenBLASConfig.cmake"
