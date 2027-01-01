@@ -1,0 +1,4 @@
+#!/bin/bash
+# The Makefiles add -Werror, and would strip and write-protect the programs.
+make NOWERROR=TRUE
+make DESTDIR="$PKGDIR" INSTALLFLAGS="-m 755" install
