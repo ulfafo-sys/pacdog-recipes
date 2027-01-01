@@ -24,6 +24,21 @@ One directory per package:
 
 Check them all for mistakes with `pacdog --repo . -Bl`, and build one with `pacdog --repo . -B zlib`.
 
+## Recipes nobody has built yet
+
+Most recipes have been built and tried. The ones listed in `unbuilt` haven't: agents wrote them from Arch's build
+files, and only their downloads, signatures, patches and options have been checked. Some will fail the first time.
+Once one builds and works, take its name off the list.
+
+`.claude/agents/recipe-writer.md` has the agents' instructions, and `.claude/tools` what they use:
+
+| Tool | What it does |
+|---|---|
+| `draft.py NAME...` | drafts recipes from Arch's build files, which are only read as text |
+| `peek.py NAME` | shows a source's build options without unpacking it |
+| `check.py NAME...` | checks everything that can be checked without building |
+| `plan.py` | keeps the queue of packages without a recipe, dependencies first |
+
 ## pkg.toml
 
 ```toml
