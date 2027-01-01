@@ -189,6 +189,7 @@ tdb
 tevent
 tinysparql
 tslib
+unifdef
 unixodbc
 v4l-utils
 webkitgtk-6.0
