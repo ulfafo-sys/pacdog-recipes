@@ -1,0 +1,19 @@
+name     = "mercurial"
+version  = "7.2.6"
+release  = 1
+summary  = "Distributed version control system"
+url      = "https://www.mercurial-scm.org/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["python"]
+makedeps = ["docutils", "setuptools", "setuptools-scm", "wheel"]
+backup   = ["etc/mercurial/hgrc"]
+
+[[source]]
+url    = "https://www.mercurial-scm.org/release/mercurial-{version}.tar.gz"
+sha256 = "925cae0dda1a97406ef999e53c92a1d18ef375add42e2d35415bf48115a31799"
+sig    = "https://www.mercurial-scm.org/release/mercurial-{version}.tar.gz.asc"
+
+[update]
+source = "regex"
+url    = "https://www.mercurial-scm.org/release"
+regex  = 'mercurial-([\d\.]+)\.tar\.gz\.asc'
