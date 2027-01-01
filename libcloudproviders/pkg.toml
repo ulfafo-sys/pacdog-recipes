@@ -1,0 +1,17 @@
+name     = "libcloudproviders"
+version  = "0.4.2"
+release  = 1
+summary  = "Lets cloud sync clients show their folders to file managers over D-Bus"
+url      = "https://gitlab.gnome.org/GNOME/libcloudproviders"
+license  = ["LGPL-3.0-or-later"]
+deps     = ["glib2"]
+makedeps = ["gobject-introspection", "meson", "vala"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/libcloudproviders/-/archive/{version}/libcloudproviders-{version}.tar.gz"
+sha256 = "6cc73d02f5dbac05a1a6d733a0076a3dc0afe7730b4241edba69055e7219e015"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "World/libcloudproviders"

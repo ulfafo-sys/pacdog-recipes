@@ -67,6 +67,7 @@ libadwaita
 libavif
 libbpf
 libbsd
+libcloudproviders
 libcupsfilters
 libdaemon
 libde265
