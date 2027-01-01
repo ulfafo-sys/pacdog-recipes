@@ -1,0 +1,20 @@
+name     = "kwallet"
+version  = "6.33.0"
+release  = 1
+summary  = "Encrypted storage for passwords, with its daemon"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["glib2", "gpgmepp", "kcolorscheme", "kconfig", "kcoreaddons", "kcrash", "kdbusaddons", "ki18n", "knotifications", "kwidgetsaddons", "kwindowsystem", "libgcrypt", "libsecret", "qca", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "kdoctools", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kwallet-{version}.tar.xz"
+sha256 = "be54f39d49e885dfae3edca9bd9beb1f38e728c1d635a40492692cc59a11b56c"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kwallet-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kwallet"
+prefix = "v"
+ignore = ["rc", "beta"]
