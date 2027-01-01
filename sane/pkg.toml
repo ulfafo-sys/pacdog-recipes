@@ -1,0 +1,23 @@
+name     = "sane"
+version  = "1.4.0"
+release  = 1
+summary  = "Drivers for scanners, and saned to share them over the network"
+url      = "https://gitlab.com/sane-project/backends"
+license  = ["GPL-2.0-or-later", "LicenseRef-GPL-2.0-or-later-with-linking-exception"]
+deps     = ["acl", "avahi", "bash", "cairo", "curl", "glib2", "libgphoto2", "libieee1284", "libjpeg-turbo", "libpng", "libtiff", "libusb", "libxml2", "net-snmp", "poppler", "systemd", "v4l-utils"]
+makedeps = ["autoconf", "autoconf-archive", "automake", "gettext", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.com/sane-project/backends/-/archive/{version}/backends-{version}.tar.gz"
+sha256 = "9c50ee76e35d98d7ae0cbb97d4c2a3c15663a78fdd74b0ed2bf2fe8e1a73f63a"
+
+[[source]]
+url    = "https://gitlab.com/sane-project/backends/-/commit/d04d17b456d9847021b6df6eb08a3419a75172cf.patch"
+name   = "sane-gcc16.patch"
+sha256 = "a897949990de260cfbb024a4be5ff24fa243e1a949d627ec69062d7c4dfcef77"
+extract = false
+
+[update]
+source = "gitlab"
+host   = "gitlab.com"
+repo   = "sane-project/backends"

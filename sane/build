@@ -1,0 +1,32 @@
+#!/bin/bash
+patch -Np1 -i "$SRCDIR/sane-gcc16.patch"
+# Without these the translations differ between builds.
+cp po/en{_GB,@quot}.po
+cp po/en{_GB,@boldquot}.po
+# The archive has no git history to take the version from.
+echo "$VERSION" > .tarball-version
+echo "$VERSION" > .version
+autoreconf -fiv
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --docdir=/usr/share/doc/sane \
+    --disable-static --disable-locking --disable-rpath --enable-pthread \
+    --with-avahi --with-libcurl --with-poppler-glib --with-systemd --with-usb --with-snmp \
+    --with-v4l --with-gphoto2 --with-usb-record-replay
+make
+make DESTDIR="$PKGDIR" install
+
+udev=$PKGDIR/usr/lib/udev
+mkdir -p "$udev/rules.d" "$udev/hwdb.d"
+tools/sane-desc -m udev+hwdb -s doc/descriptions/ > "$udev/rules.d/65-sane.rules"
+tools/sane-desc -m udev+hwdb -s doc/descriptions-external/ >> "$udev/rules.d/65-sane.rules"
+{
+    tools/sane-desc -m hwdb -s doc/descriptions/
+    echo
+    tools/sane-desc -m hwdb -s doc/descriptions-external/
+} > "$udev/hwdb.d/20-sane.hwdb"
+
+# To share scanners: systemctl enable --now saned.socket
+install -D -m644 "$RECIPEDIR/saned.socket" -t "$PKGDIR/usr/lib/systemd/system"
+install -D -m644 "$RECIPEDIR/saned.service" "$PKGDIR/usr/lib/systemd/system/saned@.service"
+install -D -m644 "$RECIPEDIR/66-saned.rules" -t "$udev/rules.d"
+install -D -m644 "$RECIPEDIR/sane.sysusers" "$PKGDIR/usr/lib/sysusers.d/sane.conf"
+rm -rf "${PKGDIR:?}/usr/share/doc/sane/ChangeLogs"
