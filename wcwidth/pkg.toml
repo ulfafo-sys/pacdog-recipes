@@ -1,0 +1,16 @@
+name     = "wcwidth"
+version  = "0.9.6"
+release  = 1
+summary  = "Measure how many columns Unicode text takes in a terminal"
+url      = "https://github.com/jquast/wcwidth"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["setuptools"]
+
+[[source]]
+url    = "https://github.com/jquast/wcwidth/archive/{version}/wcwidth-{version}.tar.gz"
+sha256 = "b1c07eeaa8ea826157f82e1bf3d21a77227ca92938ccf1dcc740edfa22fb108b"
+
+[update]
+source = "github"
+repo   = "jquast/wcwidth"
