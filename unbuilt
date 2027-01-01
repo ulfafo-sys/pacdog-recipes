@@ -7,6 +7,7 @@ ddcutil
 extra-cmake-modules
 kirigami
 krb5
+libdaemon
 libsasl
 libsodium
 libverto

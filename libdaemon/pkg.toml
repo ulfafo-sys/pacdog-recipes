@@ -1,0 +1,17 @@
+name    = "libdaemon"
+version = "0.14"
+release = 1
+summary = "Small C library that helps writing UNIX daemons"
+url     = "http://0pointer.de/lennart/projects/libdaemon/"
+license = ["LGPL-2.1-or-later"]
+deps    = []
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "http://0pointer.de/lennart/projects/libdaemon/libdaemon-{version}.tar.gz"
+sha256 = "fd23eb5f6f986dcc7e708307355ba3289abe03cc381fc47a80bca4a50aa6b834"
+
+[update]
+source = "regex"
+url    = "https://0pointer.de/lennart/projects/libdaemon/"
+regex  = 'libdaemon-([\d.]+)\.tar\.gz'

@@ -1,0 +1,5 @@
+#!/bin/bash
+autoreconf -fi
+./configure --prefix=/usr --disable-static --localstatedir=/var --disable-lynx --disable-examples
+make
+make DESTDIR="$PKGDIR" install
