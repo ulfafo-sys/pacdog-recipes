@@ -1,0 +1,17 @@
+name     = "python-systemd"
+version  = "236"
+release  = 1
+summary  = "Python bindings for the systemd journal, logins and daemons"
+url      = "https://github.com/systemd/python-systemd"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["python", "systemd"]
+makedeps = ["meson", "meson-python", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/systemd/python-systemd/archive/v{version}/python-systemd-{version}.tar.gz"
+sha256 = "fc2c2ff4f03bf1a110f6ba2cadb874f51a7c0ce4fa0261d2bbe3371548ddbc88"
+
+[update]
+source = "github"
+repo   = "systemd/python-systemd"
+prefix = "v"
