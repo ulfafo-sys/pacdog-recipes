@@ -1,0 +1,17 @@
+name    = "gpm"
+version = "1.20.7.r38.ge82d1a6"
+release = 1
+summary = "Mouse support for the text console"
+url     = "https://www.nico.schottelius.org/software/gpm/"
+license = ["GPL-2.0-or-later"]
+deps    = ["bash", "ncurses", "procps-ng"]
+makedeps = ["autoconf", "automake", "bison", "libtool"]
+
+[[source]]
+url    = "https://github.com/telmich/gpm/archive/e82d1a653ca94aa4ed12441424da6ce780b1e530/gpm-e82d1a653ca94aa4ed12441424da6ce780b1e530.tar.gz"
+sha256 = "570e6fcf0d9312f76aad7edfa8fc8bf90ae714ebe5ee444faece7ed7bf270939"
+
+[update]
+source = "github"
+repo   = "telmich/gpm"
+ignore = ["1.99."]

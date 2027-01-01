@@ -1,0 +1,13 @@
+#!/bin/bash
+./autogen.sh
+# The old code doesn't compile as C23. Emacs and TeX are left out even if they are there.
+CFLAGS+=" -std=gnu17" ./configure --prefix=/usr --sysconfdir=/etc \
+    ac_cv_path_emacs=no ac_cv_path_TEX=no ac_cv_path_DVIPS=no ac_cv_path_TEXI2HTML=no
+make -j1
+make -j1 DESTDIR="$PKGDIR" install
+install -Dm644 "$RECIPEDIR/gpm.sh" "$PKGDIR/etc/profile.d/gpm.sh"
+install -Dm644 "$RECIPEDIR/gpm.path" "$PKGDIR/usr/lib/systemd/system/gpm.path"
+install -Dm644 "$RECIPEDIR/gpm.service" "$PKGDIR/usr/lib/systemd/system/gpm.service"
+cd "$PKGDIR/usr/lib"
+ln -sf libgpm.so.2.* libgpm.so
+chmod 755 libgpm.so.2.*
