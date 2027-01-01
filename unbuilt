@@ -161,6 +161,7 @@ layer-shell-qt
 lbzip2
 libabw
 libaccounts-glib
+libaccounts-qt
 libadwaita
 libatomic_ops
 libavc1394
