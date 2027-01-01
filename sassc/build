@@ -1,0 +1,7 @@
+#!/bin/bash
+# The archive has no git history to take the version from.
+echo "$VERSION" > VERSION
+autoreconf -fi
+./configure --prefix=/usr
+make
+make DESTDIR="$PKGDIR" install
