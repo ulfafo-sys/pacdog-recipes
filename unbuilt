@@ -9,6 +9,7 @@ extra-cmake-modules
 fftw
 jansson
 jemalloc
+kirigami
 krb5
 libsasl
 libsodium

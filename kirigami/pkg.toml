@@ -1,0 +1,19 @@
+name     = "kirigami"
+version  = "6.33.0"
+release  = 1
+summary  = "Building blocks for QML programs"
+url      = "https://invent.kde.org/frameworks/kirigami"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["qt6-base", "qt6-declarative", "qt6-svg"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-shadertools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kirigami-{version}.tar.xz"
+sha256 = "2c92fcac6ba5361257920aa85b1395dac34b89932fffa3e471a546968d432e01"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kirigami-{version}.tar.xz.sig"
+
+[update]
+source = "github"
+repo   = "KDE/kirigami"
+prefix = "v"
+ignore = ["-rc"]
