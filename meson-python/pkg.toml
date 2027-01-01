@@ -1,0 +1,16 @@
+name     = "meson-python"
+version  = "0.22.1"
+release  = 1
+summary  = "Builds Python packages that use Meson"
+url      = "https://github.com/mesonbuild/meson-python"
+license  = ["MIT"]
+deps     = ["meson", "ninja", "packaging", "patchelf", "pyproject-metadata", "python"]
+makedeps = []
+
+[[source]]
+url    = "https://github.com/mesonbuild/meson-python/archive/{version}/meson-python-{version}.tar.gz"
+sha256 = "6cc5fd67c97ef44443e9ee21c72000820f61f2c1f49341662bb63fdb9b701d75"
+
+[update]
+source = "github"
+repo   = "mesonbuild/meson-python"
