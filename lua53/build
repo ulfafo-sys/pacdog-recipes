@@ -1,0 +1,21 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# Some releases give an older number here, which would end up in the library's name.
+sed -i "s/^R= .*/R= $VERSION/" Makefile
+sed -r -e '/^LUA_(SO|A|T)=/ s/lua/lua5.3/' -e '/^LUAC_T=/ s/luac/luac5.3/' -i src/Makefile
+make MYCFLAGS="$CFLAGS -fPIC" MYLDFLAGS="$LDFLAGS" linux
+make TO_BIN='lua5.3 luac5.3' \
+    TO_LIB="liblua5.3.so liblua5.3.so.5.3 liblua5.3.so.$VERSION" \
+    INSTALL_DATA='cp -d' INSTALL_TOP="$PKGDIR/usr" INSTALL_INC="$PKGDIR/usr/include/lua5.3" \
+    INSTALL_MAN="$PKGDIR/usr/share/man/man1" install
+install -d "$PKGDIR/usr/lib/pkgconfig"
+sed -e "s/%VER%/5.3/g" -e "s/%REL%/$VERSION/g" -e 's:-llua:-llua5.3:' -e 's:/include$:/include/lua5.3:' \
+    "$RECIPEDIR/lua.pc" > "$PKGDIR/usr/lib/pkgconfig/lua53.pc"
+ln -s lua53.pc "$PKGDIR/usr/lib/pkgconfig/lua5.3.pc"
+ln -s lua53.pc "$PKGDIR/usr/lib/pkgconfig/lua-5.3.pc"
+ln -s liblua5.3.so "$PKGDIR/usr/lib/liblua.so.5.3"
+ln -s liblua5.3.so "$PKGDIR/usr/lib/liblua.so.$VERSION"
+mv "$PKGDIR/usr/share/man/man1/lua.1" "$PKGDIR/usr/share/man/man1/lua5.3.1"
+mv "$PKGDIR/usr/share/man/man1/luac.1" "$PKGDIR/usr/share/man/man1/luac5.3.1"
