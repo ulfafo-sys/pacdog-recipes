@@ -1,0 +1,18 @@
+name     = "ada"
+version  = "4.1.1"
+release  = 1
+summary  = "Fast URL parser library for C++"
+url      = "https://github.com/ada-url/ada"
+license  = ["Apache-2.0"]
+deps     = []
+makedeps = ["cmake", "ninja", "python"]
+
+[[source]]
+url    = "https://github.com/ada-url/ada/archive/refs/tags/v{version}.tar.gz"
+name   = "ada-{version}.tar.gz"
+sha256 = "ed818cfe260ec063e1f1d93fdafca4d158162ba515369bef085adc366a03a41c"
+
+[update]
+source = "github"
+repo   = "ada-url/ada"
+prefix = "v"
