@@ -1,0 +1,8 @@
+#!/bin/bash
+# Only the Qt 5 libraries. polkit-qt has the Qt 6 ones, and every file is named after its Qt version.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D QT_MAJOR_VERSION=5 \
+    -D BUILD_EXAMPLES=OFF \
+    -D BUILD_TEST=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

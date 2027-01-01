@@ -778,6 +778,7 @@ plocate
 plymouth
 polkit-kde-agent
 polkit-qt
+polkit-qt5
 poppler
 poppler-data
 portaudio
