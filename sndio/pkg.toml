@@ -1,0 +1,14 @@
+name    = "sndio"
+version = "1.11.0"
+release = 1
+summary = "Small audio and MIDI framework and its sound server, from OpenBSD"
+url     = "https://sndio.org"
+license = ["ISC"]
+deps    = ["alsa-lib", "libbsd"]
+backup  = ["etc/default/sndiod"]
+
+[[source]]
+url    = "https://sndio.org/sndio-{version}.tar.gz"
+sha256 = "3e274b5968aa863090d6c6857d7df4f432cd0bafbe4d27312bdca34726eff1e8"
+
+# No [update]: its server refuses curl, git and nvchecker, though pacdog can download from it.

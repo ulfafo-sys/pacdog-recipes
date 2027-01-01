@@ -1,0 +1,11 @@
+#!/bin/bash
+./configure --prefix=/usr --enable-alsa
+make
+make DESTDIR="$PKGDIR" install
+install -Dm644 contrib/sndiod.service -t "$PKGDIR/usr/lib/systemd/system"
+install -Dm644 contrib/default.sndiod "$PKGDIR/etc/default/sndiod"
+# The server drops its privileges to this user. It stays off: systemctl enable --now sndiod
+install -Dm644 /dev/stdin "$PKGDIR/usr/lib/sysusers.d/sndio.conf" <<EOF
+u sndiod - "sndio server"
+m sndiod audio
+EOF
