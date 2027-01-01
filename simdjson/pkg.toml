@@ -1,0 +1,18 @@
+name     = "simdjson"
+version  = "5.4.1"
+release  = 1
+summary  = "Very fast JSON parsing library for C++, with full validation"
+url      = "https://github.com/simdjson/simdjson"
+license  = ["Apache-2.0"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/simdjson/simdjson/archive/v{version}.tar.gz"
+name   = "simdjson-{version}.tar.gz"
+sha256 = "69441a278d01f834d3af21b6298ed7943afebfd04053b3830d584b2c4149f646"
+
+[update]
+source = "github"
+repo   = "simdjson/simdjson"
+prefix = "v"
