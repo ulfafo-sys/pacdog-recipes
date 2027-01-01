@@ -1,0 +1,18 @@
+name     = "liblrdf"
+version  = "0.6.1"
+release  = 1
+summary  = "Reads and writes the RDF descriptions of LADSPA audio plugins"
+url      = "https://github.com/swh/LRDF"
+license  = ["GPL-2.0-only"]
+deps     = ["raptor"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/swh/LRDF/archive/v{version}.tar.gz"
+name   = "liblrdf-{version}.tar.gz"
+sha256 = "d579417c477ac3635844cd1b94f273ee2529a8c3b6b21f9b09d15f462b89b1ef"
+
+[update]
+source = "github"
+repo   = "swh/LRDF"
+prefix = "v"
