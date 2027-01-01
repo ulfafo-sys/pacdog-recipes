@@ -1,0 +1,17 @@
+name    = "cracklib"
+version = "2.10.4"
+release = 1
+summary = "Library that rejects passwords which are easy to guess"
+url     = "https://github.com/cracklib/cracklib"
+license = ["GPL-2.0-or-later"]
+deps    = ["zlib"]
+
+[[source]]
+url    = "https://github.com/cracklib/cracklib/releases/download/v{version}/cracklib-{version}.tar.gz"
+sha256 = "69db67211c5aca41bf854974d7e97fcae096d06eeac30de7ddb119570c0277af"
+sig    = "https://github.com/cracklib/cracklib/releases/download/v{version}/cracklib-{version}.tar.gz.asc"
+
+[update]
+source = "github"
+repo   = "cracklib/cracklib"
+prefix = "v"

@@ -1,0 +1,9 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --without-python --with-zlib
+make
+make DESTDIR="$PKGDIR" install
+mkdir -p "$PKGDIR/usr/share/dict"
+ln -sf /usr/share/cracklib/cracklib-small "$PKGDIR/usr/share/dict/cracklib-small"
+# The dictionary that password checks read, made with the programs just built.
+sh ./util/cracklib-format dicts/cracklib-small |
+    sh ./util/cracklib-packer "$PKGDIR/usr/share/cracklib/pw_dict"
