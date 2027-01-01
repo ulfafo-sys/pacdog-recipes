@@ -1,5 +1,5 @@
 """Shared by draft.py, check.py and plan.py: where things are, and what Arch's packages are called here."""
-import json, os, re, shutil, subprocess, tarfile, tomllib, urllib.parse
+import json, os, re, shutil, subprocess, sys, tarfile, tomllib, urllib.parse
 
 REPO = os.path.realpath(os.environ.get('RECIPES', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')))
 WORK = os.path.expanduser('~/.cache/pacdog/agents')
@@ -12,7 +12,10 @@ BUMP = os.environ.get('PACDOG_BUMP') or shutil.which('pacdog-bump') or _old + '-
 for d in (ARCH, SRC): os.makedirs(d, exist_ok=True)
 
 def cool():
-    """Stay off the fastest cores and behind everything else: one busy script is enough to make them hot."""
+    """Stay off the fastest cores, behind everything else and at half a core: one busy script is enough to make a laptop hot."""
+    if 'AGENT_COOL' not in os.environ and shutil.which('systemd-run') and os.environ.get('XDG_RUNTIME_DIR'):
+        os.environ['AGENT_COOL'] = '1'; sys.stdout.flush()
+        os.execvp('systemd-run', ['systemd-run', '--user', '--scope', '--quiet', '--collect', f'--unit=agent-{os.getpid()}', '-p', 'CPUQuota=50%', sys.executable, *sys.orig_argv[1:]])
     try:
         f = {n: int(open(f'/sys/devices/system/cpu/cpu{n}/cpufreq/cpuinfo_max_freq').read()) for n in os.sched_getaffinity(0)}
         if len(set(f.values())) > 1: os.sched_setaffinity(0, {n for n, x in f.items() if x == min(f.values())})

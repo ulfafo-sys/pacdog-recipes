@@ -19,7 +19,7 @@ def options(name, build):
     t = text.getvalue(); out = []
     builtin = {'b_lto', 'b_ndebug', 'b_pie', 'b_lundef', 'c_args', 'cpp_args', 'c_std', 'cpp_std', 'c_link_args', 'cpp_link_args', 'default_library', 'werror', 'warning_level', 'optimization', 'debug', 'strip', 'prefix', 'libdir', 'sysconfdir', 'localstatedir', 'sharedstatedir', 'libexecdir', 'sbindir', 'bindir', 'datadir', 'mandir', 'auto_features', 'buildtype', 'pkg_config_path'}
     out += [f'-D {x}' for x in given['meson'] - given['cmake'] - mo if mo and x not in builtin and ':' not in x and not x.startswith('python.')]
-    out += [f'-D {x}' for x in given['cmake'] if not x.startswith(('CMAKE_', 'BUILD_', 'KDE_', 'QT_', 'FETCHCONTENT')) and x not in t]
+    out += [f'-D {x}' for x in given['cmake'] if not x.startswith(('CMAKE_', 'BUILD_', 'KDE_', 'QT_', 'FETCHCONTENT', 'PLUGIN_')) and x not in t and not (x.startswith('FEATURE_') and x[8:].replace('_', '-') in t)]
     for x in given['conf']:
         k = re.sub(r'^(enable|disable|with|without)-', '', x)
         if k not in ('static', 'shared', 'gnu-ld', 'pic', 'dependency-tracking', 'silent-rules', 'maintainer-mode', 'rpath', 'nls') and not re.search(r'\b' + re.escape(k).replace('\\-', '[-_]') + r'\b', t): out.append('--' + x)
