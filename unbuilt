@@ -102,6 +102,7 @@ libsasl
 libsodium
 libstaroffice
 libtatsu
+libtommath
 libtorrent-rasterbar
 libunwind
 liburcu

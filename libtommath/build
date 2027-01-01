@@ -1,0 +1,4 @@
+#!/bin/bash
+make -f makefile.shared PREFIX=/usr IGNORE_SPEED=1
+make -f makefile.shared PREFIX=/usr DESTDIR="$PKGDIR" install
+rm -f "${PKGDIR:?}/usr/lib/libtommath.a"
