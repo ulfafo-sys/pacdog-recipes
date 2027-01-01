@@ -1,0 +1,13 @@
+# The project has no releases or tags, so there is no [update].
+name    = "readex-pro"
+version = "1.204"
+release = 1
+summary = "Font for many scripts, grown out of Lexend"
+url     = "https://github.com/ThomasJockin/readexpro"
+license = ["OFL-1.1-RFN"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/ThomasJockin/readexpro/archive/1a5aaa4c15edb043c37113a8cddf020235917050.tar.gz"
+name   = "readex-pro-{version}-1a5aaa4.tar.gz"
+sha256 = "128848eba1ae8fe0454f279a367f5ef0e932949e131382f7b3e26b9373c9a7e4"

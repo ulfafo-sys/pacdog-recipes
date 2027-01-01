@@ -1,0 +1,6 @@
+#!/bin/bash
+install -Dm644 fonts/ttf/*.ttf fonts/variable/*.ttf -t "$PKGDIR/usr/share/fonts/readex-pro"
+# Programs that ask for Lexend get Readex Pro.
+install -Dm644 "$RECIPEDIR/99-readex-pro.conf" -t "$PKGDIR/usr/share/fontconfig/conf.avail"
+mkdir -p "$PKGDIR/etc/fonts/conf.d"
+ln -s /usr/share/fontconfig/conf.avail/99-readex-pro.conf "$PKGDIR/etc/fonts/conf.d/"
