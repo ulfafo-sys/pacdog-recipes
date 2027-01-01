@@ -1,0 +1,20 @@
+name     = "kglobalacceld"
+version  = "6.8.4"
+release  = 1
+summary  = "Background service that makes global keyboard shortcuts work in Plasma"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["kconfig", "kcoreaddons", "kglobalaccel", "kio", "kjobwidgets", "kservice", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/kglobalacceld-{version}.tar.xz"
+sha256 = "da2fe2a661c4e113ccdb9bdd322a9097f1827909f8fc79d8e879dea817846e57"
+sig    = "https://download.kde.org/stable/plasma/{version}/kglobalacceld-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/kglobalacceld"
+prefix = "v"
+ignore = ["rc", "beta"]
