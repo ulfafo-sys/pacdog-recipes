@@ -1,0 +1,16 @@
+name    = "net-tools"
+version = "2.10"
+release = 1
+summary = "The old network commands: ifconfig, netstat, route and arp"
+url     = "http://net-tools.sourceforge.net/"
+license = ["GPL-2.0-or-later"]
+deps    = []
+
+[[source]]
+url    = "https://downloads.sourceforge.net/project/net-tools/net-tools-{version}.tar.xz"
+sha256 = "b262435a5241e89bfa51c3cabd5133753952f7a7b7b93f32e08cb9d96f580d69"
+
+[update]
+source = "github"
+repo   = "ecki/net-tools"
+prefix = "v"
