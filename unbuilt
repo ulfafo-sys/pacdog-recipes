@@ -5,6 +5,7 @@ cava
 cli11
 ddcutil
 double-conversion
+extra-cmake-modules
 krb5
 libsasl
 libsodium

@@ -1,0 +1,19 @@
+name     = "extra-cmake-modules"
+version  = "6.33.0"
+release  = 1
+summary  = "Helpers for building KDE software"
+url      = "https://invent.kde.org/frameworks/extra-cmake-modules"
+license  = ["BSD-3-Clause"]
+deps     = ["cmake"]
+makedeps = ["ninja"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/extra-cmake-modules-{version}.tar.xz"
+sha256 = "fac715dbed88a9faa8ca0c43d7c2fc83d748707a5038178c472ed469cef6fd12"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/extra-cmake-modules-{version}.tar.xz.sig"
+
+[update]
+source = "github"
+repo   = "KDE/extra-cmake-modules"
+prefix = "v"
+ignore = ["-rc"]
