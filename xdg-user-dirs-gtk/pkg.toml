@@ -1,0 +1,17 @@
+name     = "xdg-user-dirs-gtk"
+version  = "0.16"
+release  = 1
+summary  = "Offers to rename the user folders after a change of language"
+url      = "https://gitlab.gnome.org/GNOME/xdg-user-dirs-gtk"
+license  = ["GPL-2.0-or-later"]
+deps     = ["glib2", "gtk3", "xdg-user-dirs"]
+makedeps = ["gettext", "meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/xdg-user-dirs-gtk/{major_minor}/xdg-user-dirs-gtk-{version}.tar.xz"
+sha256 = "be825de7f89175db5ead0cd3744d2761109c70943251a87092259163025520a9"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/xdg-user-dirs-gtk"
