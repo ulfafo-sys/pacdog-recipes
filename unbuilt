@@ -800,6 +800,7 @@ poppler
 poppler-data
 portaudio
 portmidi
+portsmf
 postgresql
 potrace
 powerdevil

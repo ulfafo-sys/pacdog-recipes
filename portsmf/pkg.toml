@@ -1,0 +1,18 @@
+name     = "portsmf"
+version  = "239"
+release  = 1
+summary  = "Portable library for reading and writing Standard MIDI Files"
+url      = "https://codeberg.org/tenacityteam/portsmf"
+license  = ["MIT"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+# Arch builds a Subversion checkout of the original project. This is its maintained continuation.
+[[source]]
+url    = "https://codeberg.org/tenacityteam/portsmf/archive/{version}.tar.gz"
+name   = "portsmf-{version}.tar.gz"
+sha256 = "fe7aee61453e398aa360608fe34bc26a6af612bce987cdacbc0fc40b18e01d58"
+
+[update]
+source = "git"
+url    = "https://codeberg.org/tenacityteam/portsmf.git"
