@@ -1,0 +1,17 @@
+name     = "ctags"
+version  = "6.2.1"
+release  = 1
+summary  = "Makes an index of the names in source code, for editors"
+url      = "https://ctags.io/"
+license  = ["GPL-2.0-only"]
+deps     = ["jansson", "libseccomp", "libxml2", "libyaml", "pcre2"]
+makedeps = ["autoconf", "automake", "docutils", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/universal-ctags/ctags/archive/v{version}/ctags-{version}.tar.gz"
+sha256 = "f56829e9a576025e98955597ee967099a871987b3476fbd8dbbc2b9dc921f824"
+
+[update]
+source = "github"
+repo   = "universal-ctags/ctags"
+prefix = "v"

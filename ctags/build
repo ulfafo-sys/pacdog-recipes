@@ -1,0 +1,7 @@
+#!/bin/bash
+autoreconf -fi
+./configure --prefix=/usr --sysconfdir=/etc --libexecdir=/usr/lib --enable-json --enable-pcre2 \
+    --enable-seccomp --enable-xml --enable-yaml --with-rst2man=/usr/bin/rst2man \
+    --with-rst2html=no --with-pegof=no
+make
+make DESTDIR="$PKGDIR" install

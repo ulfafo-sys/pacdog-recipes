@@ -54,6 +54,7 @@ cppdap
 cpptrace
 cppunit
 cryptography
+ctags
 cups
 cups-filters
 curl-impersonate
