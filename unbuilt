@@ -25,6 +25,7 @@ libppd
 libproxy
 libsasl
 libsodium
+libtorrent-rasterbar
 liburcu
 libutempter
 libverto

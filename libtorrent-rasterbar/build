@@ -1,0 +1,9 @@
+#!/bin/bash
+# The release archive brings libdatachannel and the other submodules.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D python-bindings=ON -D python-egg-info=ON -D python-install-system-dir=ON -D gnutls=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
