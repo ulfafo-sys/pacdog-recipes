@@ -551,6 +551,7 @@ plasma-nm
 plasma-wayland-protocols
 plasma-workspace
 plymouth
+polkit-kde-agent
 polkit-qt
 poppler
 portaudio

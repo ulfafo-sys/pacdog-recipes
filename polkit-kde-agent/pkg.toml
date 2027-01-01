@@ -1,0 +1,20 @@
+name     = "polkit-kde-agent"
+version  = "6.8.4"
+release  = 1
+summary  = "Asks for a password in Plasma when a program needs more rights"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["kcoreaddons", "kcrash", "kdbusaddons", "ki18n", "kirigami", "knotifications", "kwindowsystem", "polkit-qt", "qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/polkit-kde-agent-1-{version}.tar.xz"
+sha256 = "c0a36d7864ce08d8e34f11c910c933afb1f0374e7add85dc6bf1852c1d9277a1"
+sig    = "https://download.kde.org/stable/plasma/{version}/polkit-kde-agent-1-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/polkit-kde-agent-1"
+prefix = "v"
+ignore = ["rc", "beta"]
