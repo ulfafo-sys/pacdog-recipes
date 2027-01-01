@@ -1,0 +1,12 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# New compilers warn about more than the code was written for.
+sed -i 's/ -Werror//' src/Makefile
+# The first target in the Makefile plays sounds, so name the one that builds.
+make -C src targets
+make -C src INSTALL_PLUGINS_DIR="$PKGDIR/usr/lib/ladspa/" INSTALL_INCLUDE_DIR="$PKGDIR/usr/include/" \
+    INSTALL_BINARY_DIR="$PKGDIR/usr/bin/" install
+install -Dm644 -t "$PKGDIR/usr/share/doc/ladspa" doc/*.{html,txt}
+rm "${PKGDIR:?}/usr/share/doc/ladspa/license.html"

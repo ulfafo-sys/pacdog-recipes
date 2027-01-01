@@ -1,0 +1,16 @@
+name    = "ladspa"
+version = "1.17"
+release = 1
+summary = "Interface for audio effect plugins, with example plugins and tools"
+url     = "https://www.ladspa.org/"
+license = ["LGPL-2.1-or-later"]
+deps    = ["libsndfile"]
+
+[[source]]
+url    = "https://ladspa.org/download/ladspa_sdk_{version}.tgz"
+sha256 = "27d24f279e4b81bd17ecbdcc38e4c42991bb388826c0b200067ce0eb59d3da5b"
+
+[update]
+source = "regex"
+url    = "https://www.ladspa.org/ladspa_sdk/overview.html"
+regex  = 'LADSPA SDK v([0-9]+\.[0-9]+\.?[0-9a-zA-Z]*) Overview'
