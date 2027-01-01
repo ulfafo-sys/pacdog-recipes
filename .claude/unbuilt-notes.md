@@ -70,3 +70,5 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **graphicsmagick:** its Perl module is the part most likely to fail.
 - **edk2:** six extra sources that Arch has no checksums for, and 32-bit parts built with a gcc that has no 32-bit libraries. Change the extra sources by hand with each new version.
 - **libaemu, gfxstream:** the URLs name a commit, so a new version needs the new commit put in by hand.
+- **libasyncns:** release 0.8 from 2008 instead of Arch's slightly newer commit. Its old configure script may not get along with the new gcc.
+- **iputils:** without `ping`, which comes from `inetutils`.
