@@ -1,0 +1,18 @@
+name     = "pyxdg"
+version  = "0.28"
+release  = 1
+summary  = "Python library to access freedesktop.org standards"
+url      = "https://gitlab.freedesktop.org/xdg/pyxdg"
+license  = ["LGPL-2.0-only"]
+deps     = ["python"]
+makedeps = ["setuptools"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/xdg/pyxdg/-/archive/rel-{version}/pyxdg-rel-{version}.tar.gz"
+sha256 = "29152f20f46a5e2365ae74fc00341ba761688de879100ebccaff507971a78c36"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "xdg/pyxdg"
+prefix = "rel-"
