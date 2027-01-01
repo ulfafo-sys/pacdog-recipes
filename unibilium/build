@@ -1,0 +1,7 @@
+#!/bin/bash
+# The terminfo paths are named, or they depend on which ncurses is installed.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_SHARED_LIBS=ON -D BUILD_TESTS=OFF -D BUILD_TOOLS=OFF -D BUILD_MAN_PAGES=ON \
+    -D TERMINFO=/usr/share/terminfo -D TERMINFO_DIRS=/etc/terminfo:/usr/share/terminfo
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
