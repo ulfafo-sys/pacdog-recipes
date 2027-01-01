@@ -1,0 +1,16 @@
+name     = "click"
+version  = "8.5.1"
+release  = 1
+summary  = "Builds command line interfaces in Python"
+url      = "https://click.palletsprojects.com/"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+makedeps = ["flit-core"]
+
+[[source]]
+url    = "https://github.com/pallets/click/archive/{version}/python-click-{version}.tar.gz"
+sha256 = "a555e4e099a2f24086a8ffe57016cd16610e1a9525d9cbcaeb8d084496ddba20"
+
+[update]
+source = "github"
+repo   = "pallets/click"
