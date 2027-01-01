@@ -1,0 +1,18 @@
+name     = "kio-extras"
+version  = "26.12.0"
+release  = 1
+summary  = "More protocols and file previews for KDE programs, such as sftp and smb"
+url      = "https://www.kde.org/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["bash", "karchive", "kcmutils", "kconfig", "kcoreaddons", "kdbusaddons", "kdnssd", "kdsoap", "kdsoap-ws-discovery-client", "ki18n", "kio", "knotifications", "kservice", "kwidgetsaddons", "libimobiledevice", "libkexiv2", "libmtp", "libplist", "libproxy", "libssh", "libtirpc", "libxcursor", "openexr", "perl", "plasma-activities", "plasma-activities-stats", "qcoro", "qt6-base", "qt6-svg", "ripgrep", "samba", "solid", "syntax-highlighting", "taglib"]
+makedeps = ["cmake", "extra-cmake-modules", "gperf", "kdoctools", "ninja", "pkgconf", "qt6-tools", "shared-mime-info"]
+
+[[source]]
+url    = "https://download.kde.org/stable/release-service/{version}/src/kio-extras-{version}.tar.xz"
+sha256 = "03aaf123292172b189d22f2591fa6aded3cd97be0647998d7290aabed53f2883"
+sig    = "https://download.kde.org/stable/release-service/{version}/src/kio-extras-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.kde.org/stable/release-service/"
+regex  = 'href="(\d\d\.\d\d\.\d)/"'
