@@ -1,0 +1,18 @@
+name     = "kdsoap"
+version  = "2.3.0"
+release  = 1
+summary  = "Qt library for SOAP web service clients and servers"
+url      = "https://github.com/KDAB/KDSoap"
+license  = ["GPL-3.0-or-later"]
+deps     = ["qt6-base"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/KDAB/KDSoap/releases/download/kdsoap-{version}/kdsoap-{version}.tar.gz"
+sha256 = "d2184951145cb768cc30376a10701be13869a164c1272d09f831ba2d195f02de"
+sig    = "https://github.com/KDAB/KDSoap/releases/download/kdsoap-{version}/kdsoap-{version}.tar.gz.asc"
+
+[update]
+source = "github"
+repo   = "KDAB/KDSoap"
+prefix = "kdsoap-"

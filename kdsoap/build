@@ -1,0 +1,7 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D KDSoap_QT6=ON -D KDSoap_EXAMPLES=OFF -D KDSoap_TESTS=OFF -D KDSoap_DOCS=OFF \
+    -D QT_GENERATE_SBOM=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+rm -r "${PKGDIR:?}/usr/share/doc/KDSoap-qt6/LICENSES"
