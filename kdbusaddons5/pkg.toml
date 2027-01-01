@@ -1,0 +1,20 @@
+name     = "kdbusaddons5"
+version  = "5.116.0"
+release  = 1
+summary  = "Helpers on top of QtDBus for Qt 5, such as running only one instance"
+url      = "https://community.kde.org/Frameworks"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["qt5-base", "qt5-x11extras"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt5-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kdbusaddons-{version}.tar.xz"
+sha256 = "03b73a4b04c227175f17bfec9a84ae7acb9f5443adc7a1adbf7bd98926bc8e56"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kdbusaddons-{version}.tar.xz.sig"
+
+[update]
+source = "git"
+url    = "https://invent.kde.org/frameworks/kdbusaddons.git"
+prefix = "v"
+# Only version 5: the repository also has the tags of version 6, and 5.240 to 5.249 were its test versions.
+ignore = ["rc", "beta", "v6.", "v5.24"]
