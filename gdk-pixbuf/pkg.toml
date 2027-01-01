@@ -1,11 +1,11 @@
 name     = "gdk-pixbuf"
 version  = "2.44.8"
-release  = 1
+release  = 2
 summary  = "Loads pictures for GTK programs"
 url      = "https://gitlab.gnome.org/GNOME/gdk-pixbuf"
 license  = ["LGPL-2.1-or-later"]
 deps     = ["glib2", "libjpeg-turbo", "libpng", "shared-mime-info"]
-makedeps = ["docutils", "gettext", "meson", "ninja", "pkgconf", "python"]
+makedeps = ["docutils", "gettext", "gobject-introspection", "meson", "ninja", "pkgconf", "python"]
 
 [[source]]
 url    = "https://download.gnome.org/sources/gdk-pixbuf/{major_minor}/gdk-pixbuf-{version}.tar.xz"

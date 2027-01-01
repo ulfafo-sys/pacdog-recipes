@@ -1,11 +1,11 @@
 name     = "pango"
 version  = "1.59.0"
-release  = 1
+release  = 2
 summary  = "Lays out text"
 url      = "https://www.gtk.org/docs/architecture/pango"
 license  = ["LGPL-2.1-or-later"]
 deps     = ["cairo", "fontconfig", "freetype2", "fribidi", "glib2", "harfbuzz"]
-makedeps = ["meson", "ninja", "pkgconf", "python"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf", "python"]
 
 [[source]]
 url    = "https://download.gnome.org/sources/pango/{major_minor}/pango-{version}.tar.xz"

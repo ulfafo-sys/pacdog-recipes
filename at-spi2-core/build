@@ -1,5 +1,5 @@
 #!/bin/bash
 meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D default_bus=dbus-daemon \
-    -D gtk2_atk_adaptor=false -D introspection=disabled -D x11=enabled
+    -D gtk2_atk_adaptor=false -D introspection=enabled -D x11=enabled
 ninja -C build
 DESTDIR="$PKGDIR" ninja -C build install

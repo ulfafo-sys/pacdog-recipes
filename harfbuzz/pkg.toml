@@ -1,11 +1,11 @@
 name     = "harfbuzz"
 version  = "15.2.0"
-release  = 1
+release  = 2
 summary  = "Puts letters in the right place"
 url      = "https://harfbuzz.github.io"
 license  = ["MIT"]
 deps     = ["freetype2", "glib2", "libpng", "zlib"]
-makedeps = ["meson", "ninja", "pkgconf", "python"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf", "python"]
 
 [[source]]
 url    = "https://github.com/harfbuzz/harfbuzz/releases/download/{version}/harfbuzz-{version}.tar.xz"

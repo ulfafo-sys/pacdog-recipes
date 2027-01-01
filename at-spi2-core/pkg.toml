@@ -1,11 +1,11 @@
 name     = "at-spi2-core"
 version  = "2.62.2"
-release  = 1
+release  = 2
 summary  = "Accessibility for desktop programs"
 url      = "https://gitlab.gnome.org/GNOME/at-spi2-core"
 license  = ["LGPL-2.1-or-later"]
 deps     = ["dbus", "glib2", "gsettings-desktop-schemas", "libx11", "libxi", "libxml2", "libxtst", "systemd"]
-makedeps = ["gettext", "meson", "ninja", "pkgconf", "python", "xorgproto"]
+makedeps = ["gettext", "gobject-introspection", "meson", "ninja", "pkgconf", "python", "xorgproto"]
 
 [[source]]
 url    = "https://download.gnome.org/sources/at-spi2-core/{major_minor}/at-spi2-core-{version}.tar.xz"
