@@ -1,0 +1,5 @@
+#!/bin/bash
+# Link to the installed libsodium, not the copy in the sources.
+export SODIUM_INSTALL=system
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps "$PWD"
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps --find-links dist pynacl

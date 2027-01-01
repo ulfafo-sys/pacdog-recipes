@@ -871,6 +871,7 @@ pydantic-core
 pyelftools
 pygdbmi
 pygments
+pynacl
 pyopenssl
 pyproject-hooks
 pyproject-metadata
