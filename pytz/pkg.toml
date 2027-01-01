@@ -1,0 +1,16 @@
+name     = "pytz"
+version  = "2026.1"
+release  = 1
+summary  = "Time zones for Python"
+url      = "https://pypi.python.org/pypi/pytz"
+license  = ["MIT"]
+deps     = ["python", "tzdata"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://pypi.io/packages/source/p/pytz/pytz-{version}.tar.gz"
+sha256 = "10413c35476919b4c07bda6b9810c6e24d914378c430070bdb1869e18a37eee5"
+
+[update]
+source  = "pypi"
+package = "pytz"
