@@ -792,6 +792,7 @@ pycparser
 pycryptodomex
 pydantic
 pydantic-core
+pyelftools
 pygments
 pyopenssl
 pyproject-hooks
