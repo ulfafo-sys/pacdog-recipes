@@ -1,0 +1,19 @@
+name     = "webrtc-audio-processing-1"
+version  = "1.3"
+release  = 1
+summary  = "Echo cancelling and noise removal from WebRTC, older 1.x series"
+url      = "https://freedesktop.org/software/pulseaudio/webrtc-audio-processing/"
+license  = ["BSD-3-Clause"]
+deps     = ["abseil-cpp"]
+makedeps = ["meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/archive/v{version}/webrtc-audio-processing-v{version}.tar.gz"
+sha256 = "b04404884e705464c1a2da0d5036ae0fc02d87ed150faa7da4536c99d6966660"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "pulseaudio/webrtc-audio-processing"
+prefix = "v"
+ignore = ["2.", "3."]
