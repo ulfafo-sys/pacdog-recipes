@@ -14,4 +14,4 @@ sha256 = "9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11"
 [update]
 source = "regex"
 url    = "https://sourceforge.net/projects/lame/rss"
-regex  = 'lame-(\d[\d.]*)\.tar\.gz'
+regex  = 'lame-(\d+\.\d[\d.]*)\.tar\.gz'

@@ -23,4 +23,5 @@ sig    = "https://www.sudo.ws/dist/sudo-{version}.tar.gz.sig"
 [update]
 source = "regex"
 url    = "https://www.sudo.ws/dist/"
-regex  = 'sudo-(\d[\d.]*(?:p\d+)?)\.tar\.gz'
+# 1.9.17 would count as newer than 1.9.17p2.
+regex  = 'sudo-((?!1\.9\.17\.)\d[\d.]*(?:p\d+)?)\.tar\.gz'

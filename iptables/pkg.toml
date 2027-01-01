@@ -11,6 +11,6 @@ sha256 = "1afcd33da9e8f913ace6a2126788162e207e26f5d5e29c6573c0e581ffc58b99"
 sig    = "https://www.netfilter.org/projects/iptables/files/iptables-{version}.tar.xz.sig"
 
 [update]
-source = "regex"
-url    = "https://www.netfilter.org/projects/iptables/files/"
-regex  = 'iptables-(\d[\d.]*)\.tar\.xz'
+source = "git"
+url    = "https://git.netfilter.org/iptables"
+prefix = "v"

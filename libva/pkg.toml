@@ -14,3 +14,5 @@ sha256 = "0b4a3649ee8d683b9cce2ef094df4fb039d276c0cef7e49337c43d3b297b9f42"
 [update]
 source = "github"
 repo   = "intel/libva"
+# Very old tags are dates.
+ignore = ["_", "2009"]

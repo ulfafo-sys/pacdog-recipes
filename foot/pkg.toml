@@ -14,6 +14,5 @@ sha256 = "492c4017de59ccd6a49601e4b706274d24359a8e7b9afe3d70a0ec089f9b2fa0"
 sig    = "https://codeberg.org/dnkl/foot/releases/download/{version}/foot-{version}.tar.gz.sig"
 
 [update]
-source = "regex"
-url    = "https://codeberg.org/dnkl/foot/releases/download/1.29.0/"
-regex  = 'foot-(\d[\d.]*)\.tar\.gz'
+source = "git"
+url    = "https://codeberg.org/dnkl/foot.git"

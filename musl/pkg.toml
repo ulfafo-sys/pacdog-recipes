@@ -12,6 +12,6 @@ sha256 = "d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a"
 sig    = "https://musl.libc.org/releases/musl-{version}.tar.gz.asc"
 
 [update]
-source = "regex"
-url    = "https://musl.libc.org/releases/"
-regex  = 'musl-(\d[\d.]*)\.tar\.gz'
+source = "git"
+url    = "https://git.musl-libc.org/git/musl"
+prefix = "v"

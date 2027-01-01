@@ -14,4 +14,4 @@ sha256 = "1d5b4eadb355abebc73007431040802697331f50800b301369dcdbe1435ecd80"
 [update]
 source = "regex"
 url    = "https://gstreamer.freedesktop.org/src/gst-plugins-good/"
-regex  = 'gst-plugins-good-(\d[\d.]*)\.tar\.xz'
+regex  = 'gst-plugins-good-(\d+\.\d*[02468]\.\d+)\.tar\.xz'

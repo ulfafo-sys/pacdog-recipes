@@ -16,3 +16,4 @@ source = "gitlab"
 host   = "gitlab.gnome.org"
 repo   = "GNOME/libxml2"
 ignore = ["alpha", "beta", "rc"]
+prefix = "v"

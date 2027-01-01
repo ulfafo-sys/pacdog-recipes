@@ -14,3 +14,7 @@ sha256 = "689bbbcd98b9c70fdca7b40227548ee4d55bf158899a29e9002bdbe011e10e88"
 [update]
 source = "github"
 repo   = "tmux/tmux"
+# 3.8 would count as newer than 3.8b.
+prefix       = ""
+from_pattern = '^3\.8$'
+to_pattern   = '0'

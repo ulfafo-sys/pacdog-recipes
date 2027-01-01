@@ -21,3 +21,7 @@ extract = false
 [update]
 source = "github"
 repo   = "flatpak/flatpak"
+# Odd ones are for testing.
+prefix       = ""
+from_pattern = '^1\.\d*[13579]\..*'
+to_pattern   = '0'

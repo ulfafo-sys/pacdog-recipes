@@ -15,4 +15,4 @@ sha256 = "60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427"
 [update]
 source = "regex"
 url    = "https://www.libsdl.org/release/"
-regex  = 'SDL3-(\d[\d.]*)\.tar\.gz'
+regex  = 'SDL3-(\d+\.\d*[02468]\.\d+)\.tar\.gz'

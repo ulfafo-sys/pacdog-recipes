@@ -15,3 +15,4 @@ source = "gitlab"
 host   = "gitlab.gnome.org"
 repo   = "GNOME/libxslt"
 ignore = ["alpha", "beta", "rc"]
+prefix = "v"

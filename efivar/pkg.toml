@@ -17,3 +17,4 @@ extract = false
 [update]
 source = "github"
 repo   = "rhboot/efivar"
+ignore = ["rc"]
