@@ -1,0 +1,16 @@
+name    = "libsigsegv"
+version = "2.16"
+release = 1
+summary = "Lets programs handle page faults themselves"
+url     = "https://www.gnu.org/software/libsigsegv/"
+license = ["GPL-2.0-or-later"]
+deps    = []
+
+[[source]]
+url    = "https://ftp.gnu.org/gnu/libsigsegv/libsigsegv-{version}.tar.gz"
+sha256 = "f8b2fac06c091fc29d6474733d118dc163ed7cd6be4783240d31ad7af11efa30"
+
+[update]
+source = "regex"
+url    = "https://ftp.gnu.org/gnu/libsigsegv/"
+regex  = 'libsigsegv-(\d[\d.]*)\.tar\.gz'
