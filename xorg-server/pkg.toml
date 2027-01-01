@@ -1,0 +1,17 @@
+name     = "xorg-server"
+version  = "26.1.0"
+release  = 1
+summary  = "The X.Org display server, with Xvfb, Xephyr and Xnest"
+url      = "https://xorg.freedesktop.org"
+license  = ["LicenseRef-Adobe-Display-PostScript", "BSD-3-Clause", "LicenseRef-DEC-3-Clause", "HPND", "LicenseRef-HPND-sell-MIT-disclaimer-xserver", "HPND-sell-variant", "ICU", "ISC", "MIT", "MIT-open-group", "NTP", "SGI-B-2.0", "SMLNJ", "X11", "X11-distribute-modifications-variant"]
+deps     = ["bash", "dbus", "libdrm", "libepoxy", "libpciaccess", "libunwind", "libx11", "libxau", "libxcb", "libxcvt", "libxdmcp", "libxext", "libxfont2", "libxkbfile", "libxshmfence", "mesa", "nettle", "pixman", "setxkbmap", "systemd", "util-macros", "xauth", "xcb-util", "xcb-util-image", "xcb-util-keysyms", "xcb-util-renderutil", "xcb-util-wm", "xkbcomp", "xkeyboard-config", "xorgproto"]
+makedeps = ["font-util", "meson", "ninja", "pkgconf", "xtrans"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/xorg/xserver/-/archive/xorg-server-{version}/xserver-xorg-server-{version}.tar.gz"
+sha256 = "e383e3a8fe57ba1bfbe9c3b7e3a25f27d6f07863738fa51792feac06d6c5541b"
+
+[update]
+source = "regex"
+url    = "https://www.x.org/pub/individual/xserver/"
+regex  = 'xorg-server-(\d+\.\d+\.\d+)\.tar\.xz'

@@ -1,0 +1,21 @@
+#!/bin/bash
+# xf86-input-libinput is not in deps because it needs this package to build. Install it for keyboard and mouse.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# libbsd would be used when installed, and glibc has what is needed from it.
+sed -i "s/dependency('libbsd-overlay', required: false)/dependency('', required: false)/" meson.build
+meson setup build --prefix=/usr --libexecdir=lib --buildtype=release --wrap-mode=nofallback \
+    --auto-features=enabled -D xorg=true -D xephyr=true -D xvfb=true -D xnest=true -D glamor=true \
+    -D ipv6=true -D xcsecurity=true -D udev=true -D systemd_logind=true -D systemd_notify=true \
+    -D suid_wrapper=true -D sha1=libnettle -D libunwind=true -D hal=false -D xselinux=false \
+    -D linux_acpi=false -D dtrace=false -D xkb_dir=/usr/share/X11/xkb -D xkb_output_dir=/var/lib/xkb \
+    -D docs=false -D devel-docs=false -D docs-pdf=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# Xwayland installs these two as well.
+rm "${PKGDIR:?}/usr/lib/xorg/protocol.txt" "${PKGDIR:?}/usr/share/man/man1/Xserver.1"
+install -Dm644 xkb/README.compiled -t "$PKGDIR/var/lib/xkb"
+install -d "$PKGDIR/etc/X11/xorg.conf.d"
+install -Dm755 "$RECIPEDIR/xvfb-run" -t "$PKGDIR/usr/bin"
+install -Dm644 "$RECIPEDIR/xvfb-run.1" -t "$PKGDIR/usr/share/man/man1"
