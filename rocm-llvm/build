@@ -1,0 +1,63 @@
+#!/bin/bash
+# The compiler, the device libraries and comgr. Flang (Fortran) and the MLIR Python
+# bindings are off. The static LLVM libraries stay: its CMake files, which hsa-rocr
+# uses, refuse to load without them.
+
+# AMDGPU miscompile, https://github.com/ROCm/FlyDSL/issues/1087. The commit also
+# changes a test that this release lacks.
+sed '/^diff --git a\/llvm\/test\//,$d' "$SRCDIR/rocm-llvm-inlinespiller-lanes-full.patch" | patch -Np1
+
+exe_rpath='$ORIGIN/../lib:$ORIGIN/../../../lib'
+lib_rpath='$ORIGIN'
+# comgr is in /opt/rocm/lib, libLLVM.so in /opt/rocm/lib/llvm/lib.
+comgr_rpath='$ORIGIN/llvm/lib'
+
+# Built with clang: gcc's unique symbols would clash with the system's LLVM.
+cmake -B build -S llvm -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/opt/rocm/lib/llvm \
+    -D CMAKE_C_COMPILER=clang -D CMAKE_CXX_COMPILER=clang++ -D CMAKE_CXX_STANDARD=17 \
+    -D LLVM_HOST_TRIPLE=x86_64-pc-linux-gnu \
+    -D LLVM_ENABLE_PROJECTS='clang;lld;mlir' \
+    -D LLVM_ENABLE_RUNTIMES='compiler-rt;libunwind;libcxx;libcxxabi' \
+    -D CLANG_ENABLE_AMDCLANG=ON -D PACKAGE_VENDOR=AMD \
+    -D LIBCXX_ENABLE_SHARED=OFF -D LIBCXX_ENABLE_STATIC=ON -D LIBCXX_INSTALL_LIBRARY=OFF -D LIBCXX_INSTALL_HEADERS=OFF \
+    -D LIBCXXABI_ENABLE_SHARED=OFF -D LIBCXXABI_ENABLE_STATIC=ON -D LIBCXXABI_INSTALL_STATIC_LIBRARY=OFF \
+    -D LLVM_TARGETS_TO_BUILD='AMDGPU;NVPTX;Native' \
+    -D CLANG_DEFAULT_LINKER=lld -D ENABLE_LINKER_BUILD_ID=ON \
+    -D CLANG_DEFAULT_RTLIB=compiler-rt -D CLANG_DEFAULT_UNWINDLIB=libgcc \
+    -D LLVM_INSTALL_UTILS=ON -D LLVM_ENABLE_BINDINGS=OFF -D MLIR_ENABLE_BINDINGS_PYTHON=OFF \
+    -D LLVM_LINK_LLVM_DYLIB=ON -D LLVM_BUILD_LLVM_DYLIB=ON -D CLANG_LINK_CLANG_DYLIB=ON \
+    -D LLVM_ENABLE_FFI=ON -D LLVM_ENABLE_LIBEDIT=ON -D LLVM_ENABLE_LIBXML2=ON \
+    -D LLVM_ENABLE_ZLIB=ON -D LLVM_ENABLE_ZSTD=ON -D LLVM_ENABLE_CURL=OFF -D LLVM_ENABLE_Z3_SOLVER=OFF \
+    -D OCAMLFIND=NO -D LLVM_ENABLE_OCAMLDOC=OFF -D LLVM_INCLUDE_BENCHMARKS=OFF \
+    -D LLVM_BUILD_TESTS=OFF -D LLVM_INCLUDE_TESTS=OFF -D CLANG_INCLUDE_TESTS=OFF \
+    -D LLVM_BINUTILS_INCDIR=/usr/include \
+    -D CMAKE_SKIP_BUILD_RPATH=TRUE -D CMAKE_SKIP_INSTALL_RPATH=TRUE \
+    -D CMAKE_EXE_LINKER_FLAGS="-Wl,--enable-new-dtags,--build-id=sha1,--rpath,$exe_rpath" \
+    -D CMAKE_SHARED_LINKER_FLAGS="-Wl,--enable-new-dtags,--build-id=sha1,--rpath,$lib_rpath"
+# In this order, as in ROCm's own build script.
+ninja -C build clang lld compiler-rt llvm-link opt
+ninja -C build runtimes cxx
+ninja -C build
+
+cmake -B build-device-libs -S amd/device-libs -G Ninja -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_INSTALL_PREFIX=/opt/rocm -D CMAKE_PREFIX_PATH="$PWD/build"
+ninja -C build-device-libs
+
+cmake -B build-comgr -S amd/comgr -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/opt/rocm \
+    -D BUILD_TESTING=OFF -D CMAKE_C_COMPILER=clang -D CMAKE_CXX_COMPILER=clang++ \
+    -D CMAKE_PREFIX_PATH="$PWD/build;$PWD/build-device-libs" \
+    -D CMAKE_SKIP_BUILD_RPATH=TRUE -D CMAKE_SKIP_INSTALL_RPATH=TRUE \
+    -D CMAKE_SHARED_LINKER_FLAGS="-Wl,--enable-new-dtags,--build-id=sha1,--rpath,$comgr_rpath"
+ninja -C build-comgr
+
+for dir in build build-device-libs build-comgr; do
+    DESTDIR="$PKGDIR" ninja -C $dir install
+done
+rm -rf "${PKGDIR:?}/opt/rocm/share/doc"
+
+install -d "$PKGDIR/opt/rocm/bin" "$PKGDIR/opt/rocm/lib/llvm/lib/bfd-plugins"
+for name in amdclang amdclang++ amdclang-cl amdclang-cpp amdlld; do
+    ln -s /opt/rocm/lib/llvm/bin/$name "$PKGDIR/opt/rocm/bin/$name"
+done
+ln -s /opt/rocm/lib/llvm "$PKGDIR/opt/rocm/llvm"
+ln -s /opt/rocm/lib/llvm/lib/LLVMgold.so "$PKGDIR/opt/rocm/lib/llvm/lib/bfd-plugins/LLVMgold.so"

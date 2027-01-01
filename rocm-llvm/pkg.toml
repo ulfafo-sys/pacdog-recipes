@@ -1,0 +1,25 @@
+name     = "rocm-llvm"
+version  = "10.2"
+release  = 1
+summary  = "AMD's clang and lld for graphics cards, with device libraries and comgr"
+url      = "https://rocm.docs.amd.com/en/latest/reference/rocmcc.html"
+license  = ["Apache-2.0 WITH LLVM-exception", "NCSA"]
+deps     = ["libedit", "libffi", "libxml2", "ncurses", "perl", "rocm-core", "zlib", "zstd"]
+makedeps = ["cmake", "llvm", "ninja", "python", "rocm-cmake"]
+
+[[source]]
+url    = "https://github.com/ROCm/llvm-project/archive/therock-{version}/llvm-project-therock-{version}.tar.gz"
+sha256 = "a1955ec80de8cb48dc6302a88b57e50d6af944e0715afc794d266c7660e321a6"
+
+# With full_index the patch stays the same. It equals Arch's apart from the length of
+# the hashes in its index lines.
+[[source]]
+url    = "https://github.com/ROCm/llvm-project/commit/78302f03ff2523524989bd010a4896101a690330.patch?full_index=1"
+name   = "rocm-llvm-inlinespiller-lanes-full.patch"
+sha256 = "51febd53a7149740af71b6724a628e802d8fca2ff721ae6348e467a10fc913c5"
+extract = false
+
+[update]
+source = "github"
+repo   = "ROCm/llvm-project"
+prefix = "therock-"

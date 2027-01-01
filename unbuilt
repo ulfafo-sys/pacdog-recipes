@@ -486,6 +486,7 @@ rav1e
 redland
 ripgrep-all
 rocm-core
+rocm-llvm
 samba
 sane
 sassc
