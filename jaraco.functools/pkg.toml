@@ -1,0 +1,16 @@
+name     = "jaraco.functools"
+version  = "4.2.0"
+release  = 1
+summary  = "Extra Python function tools like those in functools"
+url      = "https://github.com/jaraco/jaraco.functools"
+license  = ["MIT"]
+deps     = ["more-itertools", "python"]
+makedeps = ["setuptools", "setuptools-scm"]
+
+[[source]]
+url    = "https://github.com/jaraco/jaraco.functools/archive/v{version}/jaraco.functools-{version}.tar.gz"
+sha256 = "742d56b9497ca22d469e740be0bd1fe4be7c6fc954bf32c400780ccf485289ec"
+
+[update]
+source  = "pypi"
+package = "jaraco.functools"
