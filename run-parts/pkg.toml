@@ -1,0 +1,17 @@
+name     = "run-parts"
+version  = "5.25"
+release  = 1
+summary  = "Runs all the scripts or programs in a directory"
+url      = "https://salsa.debian.org/debian/debianutils"
+license  = ["GPL-2.0-or-later"]
+deps     = []
+makedeps = ["autoconf", "automake"]
+
+[[source]]
+url    = "https://salsa.debian.org/debian/debianutils/-/archive/debian/{version}/debianutils-debian-{version}.tar.gz"
+sha256 = "a971cb5336668cafa830eea893ccffbf3ef75d81863d9ebc5d414d67ed7f5e16"
+
+[update]
+source = "git"
+url    = "https://salsa.debian.org/debian/debianutils.git"
+prefix = "debian/"

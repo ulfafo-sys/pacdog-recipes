@@ -1,0 +1,8 @@
+#!/bin/bash
+# Only run-parts is taken from Debian's collection of tools, without the translated man pages.
+sed -i "s/\[DEBIANUTILS_VERSION\]/[$VERSION]/" configure.ac
+autoreconf -fi
+./configure --prefix=/usr
+make run-parts
+install -Dm755 run-parts -t "$PKGDIR/usr/bin"
+install -Dm644 run-parts.8 -t "$PKGDIR/usr/share/man/man8"

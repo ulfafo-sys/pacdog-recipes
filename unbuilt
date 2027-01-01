@@ -841,6 +841,7 @@ ruby-optimist
 ruby-paint
 ruby-rdiscount
 ruby-ronn-ng
+run-parts
 runc
 rust-bindgen
 rutabaga-ffi
