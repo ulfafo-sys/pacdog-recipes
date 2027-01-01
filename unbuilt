@@ -554,6 +554,7 @@ sddm
 sdl12-compat
 sdl2-compat
 sdl_image
+serd
 setxkbmap
 sfml
 shaderc
