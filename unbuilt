@@ -1035,6 +1035,7 @@ xdp-tools
 xdpyinfo
 xf86-input-libinput
 xfsprogs
+xhost
 xinit
 xlib
 xmessage

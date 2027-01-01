@@ -1,0 +1,19 @@
+name     = "xhost"
+version  = "1.0.10"
+release  = 1
+summary  = "Controls which users and hosts may connect to the X server"
+url      = "https://xorg.freedesktop.org/"
+license  = ["MIT AND ICU"]
+deps     = ["libx11", "libxmu"]
+makedeps = ["libxau", "pkgconf", "xorgproto"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/archive/individual/app/xhost-{version}.tar.xz"
+sha256 = "a8afd70059479c712948b895e41c35a4a8bfcede3ba2d5a4b855c88bbb725be1"
+sig    = "https://xorg.freedesktop.org/archive/individual/app/xhost-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/app/xhost"
+host   = "gitlab.freedesktop.org"
+prefix = "xhost-"
