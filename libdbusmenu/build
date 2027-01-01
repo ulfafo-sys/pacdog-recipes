@@ -1,0 +1,13 @@
+#!/bin/bash
+# The API documentation and the tests are cut out, so that gtk-doc is not needed.
+sed -i '/^GTK_DOC_CHECK/d; /^docs\//d; /^tests\//d' configure.ac
+sed -i '/^\tdocs \\$/d; /TESTS_SUBDIR) \\$/d' Makefile.am
+intltoolize --force --copy --automake
+autoreconf -fiv
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static \
+    --disable-dumper --disable-tests --with-gtk=3 --enable-gtk --enable-introspection --enable-vala
+# Only the two libraries, without the test programs.
+for dir in libdbusmenu-glib libdbusmenu-gtk; do
+    make -C "$dir"
+    make -j1 -C "$dir" DESTDIR="$PKGDIR" install
+done

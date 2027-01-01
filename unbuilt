@@ -250,6 +250,7 @@ libcmis
 libcue
 libcupsfilters
 libdaemon
+libdbusmenu
 libdbusmenu-qt
 libdc1394
 libdca

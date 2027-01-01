@@ -1,0 +1,17 @@
+name     = "libdbusmenu"
+version  = "18.10.20180917"
+release  = 1
+summary  = "Library for passing menus over DBus"
+url      = "https://launchpad.net/libdbusmenu"
+license  = ["LGPL-2.1-only OR LGPL-3.0-only"]
+deps     = ["at-spi2-core", "gdk-pixbuf", "glib2", "gtk3", "pango"]
+makedeps = ["gobject-introspection", "intltool", "vala"]
+
+[[source]]
+url    = "https://deb.debian.org/debian/pool/main/libd/libdbusmenu/libdbusmenu_{version}~bzr492+repack1.orig.tar.xz"
+sha256 = "41298b926573419f21864205317461750b833c596af6ab0bd206e13336f8cee3"
+
+[update]
+source = "regex"
+url    = "https://deb.debian.org/debian/pool/main/libd/libdbusmenu/"
+regex  = 'libdbusmenu_([\d.]+)~bzr492\+repack1\.orig\.tar'
