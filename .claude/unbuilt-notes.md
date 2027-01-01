@@ -31,3 +31,8 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **Also not confirmed by Arch's checksum:** ppp, libtommath.
 - **java-openjdk:** built with a finished JDK from Adoptium, whose signature isn't checked. It has its own certificates, not the system's.
 - **liblangtag:** may try to download its data while building. If so, touch the shipped files first.
+- **Qt 6 parts (tools, multimedia, connectivity):** official tarballs from Qt, which Arch's checksums don't cover. Multimedia uses FFmpeg only.
+- **ghostscript:** its URL has the version in two forms, so updating it needs a hand.
+- **kdesu:** `kdesud` holds passwords for a while. Consider giving it a group of its own (setgid), so other programs can't look into it.
+- **mariadb, postgresql:** several storage engines and plugins are off, see the comments. postgresql stays at 18, because 19 needs the data converted.
+- **kfilemetadata:** reads no PDFs, because `poppler` has no Qt 6 library.
