@@ -1,0 +1,18 @@
+name    = "numactl"
+version = "2.0.19"
+release = 1
+summary = "Controls which NUMA memory nodes and processors programs use"
+url     = "https://github.com/numactl/numactl"
+license = ["GPL-2.0-only", "LGPL-2.1-only"]
+deps    = []
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://github.com/numactl/numactl/archive/refs/tags/v{version}.tar.gz"
+name   = "numactl-{version}.tar.gz"
+sha256 = "8b84ffdebfa0d730fb2fc71bb7ec96bb2d38bf76fb67246fde416a68e04125e4"
+
+[update]
+source = "github"
+repo   = "numactl/numactl"
+prefix = "v"

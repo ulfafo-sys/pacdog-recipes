@@ -1,0 +1,7 @@
+#!/bin/bash
+autoreconf -fiv
+./configure --prefix=/usr --disable-static
+make
+make DESTDIR="$PKGDIR" install
+# The system call man pages come with man-pages.
+rm -rf "${PKGDIR:?}/usr/share/man/man2"

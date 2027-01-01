@@ -172,6 +172,7 @@ net-snmp
 net-tools
 nilfs-utils
 ntfs-3g
+numactl
 openh264
 openjpeg2
 openldap
