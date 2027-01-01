@@ -1,0 +1,17 @@
+name     = "gtk-vnc"
+version  = "1.6.1"
+release  = 1
+summary  = "GTK widget for viewing VNC screens, with the gvncviewer program"
+url      = "https://gitlab.gnome.org/GNOME/gtk-vnc"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["cairo", "gdk-pixbuf", "glib2", "gmp", "gnutls", "gtk3", "libpulse", "libsasl", "libx11", "zlib"]
+makedeps = ["gettext", "gobject-introspection", "meson", "ninja", "perl", "pkgconf", "python", "vala"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/gtk-vnc/{major_minor}/gtk-vnc-{version}.tar.xz"
+sha256 = "a9ebc78e6d662c71ace0acb950b0bfa096e2d37427f7d7f81aac2d2ce96f8da4"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/gtk-vnc"

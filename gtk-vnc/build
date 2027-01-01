@@ -1,0 +1,7 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D gi-docs=disabled -D introspection=enabled -D with-vala=enabled -D pulseaudio=enabled \
+    -D sasl=enabled -D with-coroutine=ucontext -D valgrind=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm755 -t "$PKGDIR/usr/bin" build/examples/gvncviewer
