@@ -1,0 +1,18 @@
+name     = "containerd"
+version  = "2.4.4"
+release  = 1
+summary  = "Runs and manages containers, the daemon under Docker"
+url      = "https://containerd.io/"
+license  = ["Apache-2.0"]
+deps     = ["runc"]
+makedeps = ["go", "go-md2man"]
+
+[[source]]
+url    = "https://github.com/containerd/containerd/archive/v{version}/containerd-{version}.tar.gz"
+sha256 = "2b0627201f26aae996f7b38497be1b1468b15f686a1222be3fd9f6cf1e7fe4f0"
+
+[update]
+source = "github"
+repo   = "containerd/containerd"
+prefix = "v"
+ignore = ["pre", "rc", "alpha", "beta"]
