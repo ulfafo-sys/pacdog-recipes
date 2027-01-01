@@ -1,0 +1,17 @@
+name     = "soundtouch"
+version  = "2.4.1"
+release  = 1
+summary  = "Changes the tempo, pitch and playback speed of audio"
+url      = "https://www.surina.net/soundtouch/"
+license  = ["LGPL-2.1-only"]
+deps     = []
+makedeps = ["autoconf", "automake", "cmake", "libtool", "ninja"]
+
+[[source]]
+url    = "https://codeberg.org/soundtouch/soundtouch/archive/{version}.tar.gz"
+name   = "soundtouch-{version}.tar.gz"
+sha256 = "35d404e6e8c2ebd12fb4000da6fadd75c99e37eed2126a04721828c11c0377ec"
+
+[update]
+source = "git"
+url    = "https://codeberg.org/soundtouch/soundtouch.git"
