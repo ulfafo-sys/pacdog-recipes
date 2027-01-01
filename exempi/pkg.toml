@@ -1,0 +1,16 @@
+name     = "exempi"
+version  = "2.6.6"
+release  = 1
+summary  = "Library to read and write XMP metadata in files"
+url      = "https://libopenraw.freedesktop.org/exempi/"
+license  = ["BSD-3-Clause"]
+deps     = ["expat", "zlib"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/libopenraw/exempi/-/archive/{version}/exempi-{version}.tar.gz"
+sha256 = "72e7b7c7ad5da77dd00d8755590691c33ff050559c0bb9a06686bb6a2e175703"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "libopenraw/exempi"
