@@ -1,0 +1,17 @@
+name     = "libvdpau"
+version  = "1.5"
+release  = 1
+summary  = "Lets programs decode and show video on the GPU through VDPAU"
+url      = "https://www.freedesktop.org/wiki/Software/VDPAU/"
+license  = ["MIT"]
+deps     = ["libx11", "libxext"]
+makedeps = ["meson", "ninja", "pkgconf", "xorgproto"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/vdpau/libvdpau/-/archive/{version}/libvdpau-{version}.tar.gz"
+sha256 = "66490802f30426d30ff9e8af35263bbbbaa23b52d0a2d797d06959c3d19638fd"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "vdpau/libvdpau"

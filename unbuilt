@@ -386,6 +386,7 @@ liburcu
 libusb-compat
 libusbmuxd
 libutempter
+libvdpau
 libverto
 libvisio
 libvpl
