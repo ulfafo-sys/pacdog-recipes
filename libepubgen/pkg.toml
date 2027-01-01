@@ -1,0 +1,17 @@
+name     = "libepubgen"
+version  = "0.1.2"
+release  = 1
+summary  = "Writes EPUB books, for programs that use librevenge"
+url      = "https://sourceforge.net/projects/libepubgen/"
+license  = ["MPL-2.0"]
+deps     = ["librevenge"]
+makedeps = ["boost", "pkgconf"]
+
+[[source]]
+url    = "https://sourceforge.net/projects/libepubgen/files/libepubgen-{version}/libepubgen-{version}.tar.xz"
+sha256 = "196c4bf9380463a3b40eb82c7dbf8a8b6a954987b4abbefe55467c215996eb7e"
+
+[update]
+source = "git"
+url    = "https://git.code.sf.net/p/libepubgen/code"
+prefix = "libepubgen-"
