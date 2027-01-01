@@ -1,0 +1,17 @@
+name     = "mpvpaper"
+version  = "1.9"
+release  = 1
+summary  = "Video wallpapers for wlroots based Wayland compositors"
+url      = "https://github.com/GhostNaN/mpvpaper"
+license  = ["GPL-3.0"]
+deps     = ["mesa", "mpv", "wayland"]
+makedeps = ["meson", "ninja", "pkgconf", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/GhostNaN/mpvpaper/archive/{version}.tar.gz"
+name   = "mpvpaper-{version}.tar.gz"
+sha256 = "6de941b54941cfd5d00bac62d10ef47c1338f237dac4c78a7185d0f8d30cd4d1"
+
+[update]
+source = "github"
+repo   = "GhostNaN/mpvpaper"

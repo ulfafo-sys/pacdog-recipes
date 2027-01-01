@@ -1,0 +1,5 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm644 mpvpaper.man "$PKGDIR/usr/share/man/man1/mpvpaper.1"
