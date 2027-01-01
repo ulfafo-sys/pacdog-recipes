@@ -5,7 +5,7 @@ release  = 1
 summary  = "Modern style for Qt programs, a fork of Lightly"
 url      = "https://github.com/Bali10050/Darkly"
 license  = ["GPL-2.0-or-later"]
-deps     = ["frameworkintegration", "kcmutils", "kcolorscheme", "kconfig", "kconfigwidgets", "kcoreaddons", "kguiaddons", "ki18n", "kiconthemes", "kirigami", "kwindowsystem", "qt6-base", "qt6-declarative"]
+deps     = ["frameworkintegration", "kcmutils", "kcolorscheme", "kconfig", "kconfigwidgets", "kcoreaddons", "kguiaddons", "ki18n", "kiconthemes", "kirigami", "kwindowsystem", "libx11", "qt6-base", "qt6-declarative"]
 makedeps = ["cmake", "extra-cmake-modules", "ninja", "vulkan-headers"]
 
 [[source]]
