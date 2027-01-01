@@ -1,0 +1,11 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# The service is off. Turn it on with: systemctl enable --now wsdd
+install -D src/wsdd.py "$PKGDIR/usr/bin/wsdd"
+install -Dm644 AUTHORS README.md -t "$PKGDIR/usr/share/doc/wsdd"
+install -Dm644 etc/firewalld/services/* -t "$PKGDIR/usr/lib/firewalld/services"
+install -Dm644 etc/systemd/wsdd.conf "$PKGDIR/etc/conf.d/wsdd"
+install -Dm644 etc/systemd/*.{service,socket} -t "$PKGDIR/usr/lib/systemd/system"
+install -Dm644 man/wsdd.8 -t "$PKGDIR/usr/share/man/man8"

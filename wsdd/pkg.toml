@@ -1,0 +1,17 @@
+name    = "wsdd"
+version = "0.9"
+release = 1
+summary = "Makes this computer show up in the network view of Windows"
+url     = "https://github.com/christgau/wsdd"
+license = ["MIT"]
+deps    = ["defusedxml", "python", "python-systemd"]
+backup  = ["etc/conf.d/wsdd"]
+
+[[source]]
+url    = "https://github.com/christgau/wsdd/archive/v{version}/wsdd-{version}.tar.gz"
+sha256 = "009efafb763686d9e265ca8f1dd17696bc80fc0ee619f48ea7878ec21471f61e"
+
+[update]
+source = "github"
+repo   = "christgau/wsdd"
+prefix = "v"
