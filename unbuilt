@@ -1,4 +1,5 @@
 libsasl
+libsodium
 libverto
 lmdb
 openssl-3

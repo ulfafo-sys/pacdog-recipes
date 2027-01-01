@@ -1,0 +1,15 @@
+name    = "libsodium"
+version = "1.0.22"
+release = 1
+summary = "Easy to use cryptography library"
+url     = "https://github.com/jedisct1/libsodium"
+license = ["ISC"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/jedisct1/libsodium/archive/{version}-RELEASE/libsodium-{version}-RELEASE.tar.gz"
+sha256 = "5838bb0c3da6148c24ebe531d1ed1297de9a87aea77d426bcd99f289e681631c"
+
+[update]
+source = "github"
+repo   = "jedisct1/libsodium"
