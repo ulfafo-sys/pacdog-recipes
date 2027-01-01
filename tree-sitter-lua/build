@@ -1,0 +1,8 @@
+#!/bin/bash
+# The parser is written anew from the grammar, for the version of tree-sitter here.
+tree-sitter generate src/grammar.json
+make PREFIX=/usr
+make DESTDIR="$PKGDIR" PREFIX=/usr install
+rm "${PKGDIR:?}/usr/lib/libtree-sitter-lua.a"
+install -d "$PKGDIR/usr/lib/tree_sitter"
+ln -s ../libtree-sitter-lua.so "$PKGDIR/usr/lib/tree_sitter/lua.so"
