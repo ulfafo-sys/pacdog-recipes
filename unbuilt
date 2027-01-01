@@ -1261,6 +1261,7 @@ xrdb
 xset
 xsetroot
 xsettingsd
+xterm
 xvidcore
 xwininfo
 yaml-cpp

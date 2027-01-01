@@ -1,0 +1,16 @@
+name    = "xterm"
+version = "415"
+release = 1
+summary = "Terminal emulator for the X Window System"
+url     = "https://invisible-island.net/xterm/"
+license = ["MIT AND X11 AND HPND AND CC-BY-4.0"]
+deps    = ["fontconfig", "freetype2", "libice", "libutempter", "libx11", "libxaw", "libxext", "libxft", "libxmu", "libxpm", "libxt", "luit", "ncurses"]
+
+[[source]]
+url    = "https://github.com/ThomasDickey/xterm-snapshots/archive/xterm-{version}/xterm-snapshots-xterm-{version}.tar.gz"
+sha256 = "810ed32af0ab28c0c1dfb2144b5f70f699b6978666d7da6856ca1993323ce589"
+
+[update]
+source = "regex"
+url    = "https://invisible-island.net/xterm/xterm.log.html"
+regex  = 'Patch #(\d+) '

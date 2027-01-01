@@ -1,0 +1,12 @@
+#!/bin/bash
+./configure --prefix=/usr --mandir=/usr/share/man --with-app-defaults=/usr/share/X11/app-defaults/ \
+    --with-x --without-xinerama --disable-xcursor --without-setuid --disable-full-tgetent --disable-imake \
+    --enable-ansi-color --enable-88-color --enable-256-color --enable-broken-osc --enable-broken-st \
+    --enable-load-vt-fonts --enable-i18n --enable-wide-chars --enable-doublechars --enable-warnings \
+    --enable-tcap-query --enable-logging --enable-dabbrev --enable-freetype --enable-luit \
+    --enable-mini-luit --enable-narrowproto --enable-exec-xterm --enable-sixel-graphics \
+    --enable-regis-graphics --enable-block-select --with-tty-group=tty --with-utempter
+sed -i '/^LIBS\s*=/ s/$/ -lfreetype/' Makefile
+make
+make DESTDIR="$PKGDIR" install
+install -Dm644 xterm.desktop uxterm.desktop -t "$PKGDIR/usr/share/applications"
