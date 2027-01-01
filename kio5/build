@@ -1,0 +1,8 @@
+#!/bin/bash
+# Files that kio, version 6, also has are left out.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib \
+    -D KF6_COMPAT_BUILD=ON \
+    -D CMAKE_DISABLE_FIND_PACKAGE_KF5DocTools=ON -D CMAKE_DISABLE_FIND_PACKAGE_GSSAPI=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

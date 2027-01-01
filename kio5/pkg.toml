@@ -1,0 +1,20 @@
+name     = "kio5"
+version  = "5.116.0"
+release  = 1
+summary  = "Reading and managing local and network files, for Qt 5 KDE programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["acl", "karchive5", "kauth5", "kbookmarks5", "kcompletion5", "kconfig5", "kconfigwidgets5", "kcoreaddons5", "kcrash5", "kdbusaddons5", "kded5", "kguiaddons5", "ki18n5", "kiconthemes5", "kitemviews5", "kjobwidgets5", "knotifications5", "kservice5", "ktextwidgets5", "kwallet5", "kwidgetsaddons5", "kwindowsystem5", "kxmlgui5", "qt5-base", "qt5-declarative", "qt5-x11extras", "solid5", "util-linux"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "gettext", "qt5-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kio-{version}.tar.xz"
+sha256 = "efb719d6659c39a03b165dca3b6c84f729a833290fc44e7e1f99625690b6115a"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kio-{version}.tar.xz.sig"
+
+[update]
+source = "git"
+url    = "https://invent.kde.org/frameworks/kio.git"
+prefix = "v"
+# Only version 5: the repository also has the tags of version 6, and 5.240 to 5.249 were its test versions.
+ignore = ["rc", "beta", "v6.", "v5.24"]
