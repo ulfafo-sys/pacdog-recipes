@@ -756,6 +756,7 @@ perl-error
 perl-extutils-config
 perl-extutils-helpers
 perl-extutils-installpaths
+perl-ffi-checklib
 perl-file-listing
 perl-file-sharedir
 perl-file-sharedir-install
