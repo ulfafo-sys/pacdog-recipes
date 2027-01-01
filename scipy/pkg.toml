@@ -1,0 +1,17 @@
+name     = "scipy"
+version  = "1.18.1"
+release  = 1
+summary  = "Scientific computing for Python: optimisation, statistics, signals"
+url      = "https://scipy.org/"
+license  = ["BSD-3-Clause"]
+deps     = ["numpy", "openblas", "pooch", "python"]
+makedeps = ["cython", "meson-python", "ninja", "pkgconf", "pybind11", "pythran"]
+
+[[source]]
+url    = "https://files.pythonhosted.org/packages/source/s/scipy/scipy-{version}.tar.gz"
+name   = "scipy-{version}-pypi.tar.gz"
+sha256 = "52c4b7422442aba924d03ad4019852b08a92e64ea187b933135687bfe2747307"
+
+[update]
+source  = "pypi"
+package = "scipy"

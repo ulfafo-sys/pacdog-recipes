@@ -1032,6 +1032,7 @@ samba
 sane
 sassc
 scikit-build-core
+scipy
 scons
 screen
 sddm

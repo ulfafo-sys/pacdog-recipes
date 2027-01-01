@@ -1,0 +1,12 @@
+#!/bin/bash
+# The source is the one from PyPI, which has the git submodules in it.
+# LangHund has no Fortran compiler, so scipy.odr (deprecated) is left out.
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps \
+    -C compile-args=-j"$JOBS" \
+    -C setup-args=-Dblas=openblas \
+    -C setup-args=-Dlapack=openblas \
+    -C setup-args=-D_without-fortran=true \
+    -C setup-args=-Duse-pythran=true \
+    -C setup-args=-Duse-system-libraries=none \
+    "$PWD"
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps --find-links dist scipy
