@@ -1,0 +1,16 @@
+name    = "perl-www-robotrules"
+version = "6.03"
+release = 1
+summary = "Perl module that reads robots.txt rules and tells what a robot may fetch"
+url     = "https://metacpan.org/dist/WWW-RobotRules"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl", "perl-uri"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/WWW-RobotRules-{version}.tar.gz"
+sha256 = "8522b532935a11bfa688c2e113bac66729df4851be50c2c26d4b06f45fade472"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/WWW-RobotRules"
+regex  = '"archive"\s*:\s*"WWW-RobotRules-v?([\d.]+)\.t'

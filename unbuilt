@@ -535,6 +535,7 @@ perl-term-readkey
 perl-timedate
 perl-try-tiny
 perl-uri
+perl-www-robotrules
 pigz
 pillow
 pixz
