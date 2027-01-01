@@ -1,0 +1,5 @@
+#!/bin/bash
+# Let the Makefile add to the flags from the environment.
+sed -i '/^\(CXX\|LD\)FLAGS =/d' Makefile
+make
+make PREFIX=/usr DESTDIR="$PKGDIR" install

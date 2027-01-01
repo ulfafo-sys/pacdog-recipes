@@ -25,6 +25,7 @@ openssl-3
 partclone
 parted
 partimage
+pbzip2
 pdfio
 poppler
 qt6-5compat

@@ -1,0 +1,17 @@
+name    = "pbzip2"
+version = "1.1.13"
+release = 1
+summary = "bzip2 compression on all processor cores"
+url     = "http://compression.great-site.net/pbzip2/"
+license = ["bzip2-1.0.6"]
+deps    = ["bzip2"]
+
+[[source]]
+url    = "https://launchpad.net/pbzip2/{major_minor}/{version}/+download/pbzip2-{version}.tar.gz"
+sha256 = "8fd13eaaa266f7ee91f85c1ea97c86d9c9cc985969db9059cdebcb1e1b7bdbe6"
+sig    = "https://launchpad.net/pbzip2/{major_minor}/{version}/+download/pbzip2-{version}.tar.gz.asc"
+
+[update]
+source = "regex"
+url    = "https://launchpad.net/pbzip2"
+regex  = 'pbzip2-([\d.]+).tar'
