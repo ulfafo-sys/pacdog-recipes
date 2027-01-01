@@ -1,0 +1,4 @@
+#!/bin/bash
+make PREFIX=/usr USE_WERROR=0
+make DESTDIR="$PKGDIR" PREFIX=/usr USE_WERROR=0 install
+rm "${PKGDIR:?}/usr/lib/libhiredis.a"

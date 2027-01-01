@@ -1,0 +1,16 @@
+name    = "hiredis"
+version = "1.4.1"
+release = 1
+summary = "Minimalistic C client library for Redis"
+url     = "https://github.com/redis/hiredis/"
+license = ["BSD-3-Clause"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/redis/hiredis/archive/v{version}/hiredis-{version}.tar.gz"
+sha256 = "ca3180359a8b1275838a45415851f8cd5c411e27bdbf18f4823012e45507d2e4"
+
+[update]
+source = "github"
+repo   = "redis/hiredis"
+prefix = "v"

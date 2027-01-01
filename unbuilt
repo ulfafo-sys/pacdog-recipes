@@ -224,6 +224,7 @@ hdf5
 hdparm
 help2man
 hidapi
+hiredis
 hsa-rocr
 html5lib
 htmlq
