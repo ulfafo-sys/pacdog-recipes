@@ -1,0 +1,18 @@
+name     = "gexiv2"
+version  = "0.16.2"
+release  = 1
+summary  = "Lets GLib programs read and write photo metadata with Exiv2"
+url      = "https://gitlab.gnome.org/GNOME/gexiv2"
+license  = ["GPL-2.0-or-later"]
+deps     = ["exiv2", "glib2"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf", "pygobject", "python", "vala"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/gexiv2/-/archive/{version}/gexiv2-{version}.tar.gz"
+sha256 = "849598d08c48323d89ddcd318c52ca478e2a155e6e5f80c4caf7c3556d7a52f5"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/gexiv2"
+ignore = ["alpha", "beta", "rc", "0.15.", "0.17.", "0.19."]
