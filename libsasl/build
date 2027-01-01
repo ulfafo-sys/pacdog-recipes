@@ -1,0 +1,25 @@
+#!/bin/bash
+# Upstream fixes since 2.1.28, for newer versions of OpenSSL and GCC.
+for p in "$SRCDIR"/sasl-*.patch; do
+    patch -Np1 -i "$p"
+done
+autoreconf -fiv
+
+# The GSSAPI, LDAP and SQL plugins are off: krb5 and openldap themselves need this library.
+./configure --prefix=/usr --sysconfdir=/etc --mandir=/usr/share/man \
+    --disable-static --enable-shared \
+    --enable-alwaystrue --enable-anon --enable-auth-sasldb --enable-checkapop --enable-cram \
+    --enable-digest --enable-login --enable-ntlm --enable-plain --enable-scram \
+    --disable-gssapi --disable-ldapdb --disable-sql --disable-krb4 --disable-otp --disable-passdss \
+    --disable-srp --disable-srp-setpass --disable-httpform --disable-macos-framework \
+    --with-dblib=gdbm --with-devrandom=/dev/urandom \
+    --with-configdir=/etc/sasl2:/etc/sasl:/usr/lib/sasl2 --with-saslauthd=/var/run/saslauthd \
+    --without-pam --without-ldap --without-mysql --without-pgsql --without-sqlite --without-sqlite3 \
+    --with-sphinx-build=no
+make
+
+make DESTDIR="$PKGDIR" install-pkgconfigDATA
+for dir in include lib sasldb plugins utils; do
+    make DESTDIR="$PKGDIR" -C "$dir" install
+done
+find "${PKGDIR:?}" -name '*.la' -delete

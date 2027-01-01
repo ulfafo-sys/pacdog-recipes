@@ -1,0 +1,52 @@
+name     = "libsasl"
+version  = "2.1.28"
+release  = 1
+summary  = "Cyrus library for authentication in network protocols (SASL)"
+url      = "https://www.cyrusimap.org/sasl/"
+license  = ["BSD-3-Clause-Attribution"]
+deps     = ["gdbm", "openssl"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/cyrusimap/cyrus-sasl/archive/cyrus-sasl-{version}/cyrus-sasl-cyrus-sasl-{version}.tar.gz"
+sha256 = "3e38933a30b9ce183a5488b4f6a5937a702549cde0d3287903d80968ad4ec341"
+
+[[source]]
+url    = "https://github.com/cyrusimap/cyrus-sasl/commit/266f0acf7f5e029afbb3e263437039e50cd6c262.patch?full_index=1"
+name   = "sasl-2-266f0acf.patch"
+sha256 = "819342fe68475ac1690136ff4ce9b73c028f433ae150898add36f724a8e2274b"
+
+[[source]]
+url    = "https://github.com/cyrusimap/cyrus-sasl/commit/887dbc0435056ec58ee48c4d803f110ade1e4c39.patch?full_index=1"
+name   = "sasl-3-887dbc04.patch"
+sha256 = "cf6901c370f5ed454f58eef344c83ef00905b48ec8864799d8fe0f6057fc5cea"
+
+[[source]]
+url    = "https://github.com/cyrusimap/cyrus-sasl/commit/dfaa62392e7caecc6ecf0097b4d73738ec4fc0a8.patch?full_index=1"
+name   = "sasl-4-dfaa6239.patch"
+sha256 = "5ca5c661ea7011f3e5c5469aff7e8ce45388dc309ab069667d7459a9569221f9"
+
+[[source]]
+url    = "https://github.com/cyrusimap/cyrus-sasl/commit/c2bd3afbca57f176d8c650670ce371444bb7fcc0.patch?full_index=1"
+name   = "sasl-5-c2bd3afb.patch"
+sha256 = "654c4fc07ce4439894796596b2fdc8c1b9871cd367952ba61aeca9a0a8feeea1"
+
+[[source]]
+url    = "https://github.com/cyrusimap/cyrus-sasl/commit/6c5e359681cf341d190bb7677b6cd2ece570ba2c.patch?full_index=1"
+name   = "sasl-6-6c5e3596.patch"
+sha256 = "9d9a2912a837fd4098b2ad03fe876d48d7cbb84671972adf0e7cd5fecab8e7a9"
+
+[[source]]
+url    = "https://github.com/cyrusimap/cyrus-sasl/commit/79bce416883cab6dc45151575f2a66dc181c67e4.patch?full_index=1"
+name   = "sasl-7-79bce416.patch"
+sha256 = "3ce8fb3cd527a7442582bbbfeefe15d77cde72370e4d2bf66ba50fa384beb000"
+
+[[source]]
+url    = "https://github.com/cyrusimap/cyrus-sasl/commit/c3ccead6ee3773f624708ca22be41292cd5ce557.patch?full_index=1"
+name   = "sasl-8-c3ccead6.patch"
+sha256 = "28b860ed399abc52b794dc63e775c8f036e8ba23ebb75fead3a3cac4ee99c572"
+
+[update]
+source = "github"
+repo   = "cyrusimap/cyrus-sasl"
+prefix = "cyrus-sasl-"
