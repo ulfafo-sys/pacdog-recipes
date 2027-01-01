@@ -1,0 +1,18 @@
+name    = "libnetfilter_conntrack"
+version = "1.1.1"
+release = 1
+summary = "Access to the kernel's connection tracking table"
+url     = "https://www.netfilter.org/projects/libnetfilter_conntrack/"
+license = ["GPL-2.0-or-later"]
+deps    = ["libmnl", "libnfnetlink"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://www.netfilter.org/projects/libnetfilter_conntrack/files/libnetfilter_conntrack-{version}.tar.xz"
+sha256 = "769d3eaf57fa4fbdb05dd12873b6cb9a5be7844d8937e222b647381d44284820"
+sig    = "https://www.netfilter.org/projects/libnetfilter_conntrack/files/libnetfilter_conntrack-{version}.tar.xz.sig"
+
+[update]
+source = "git"
+url    = "https://git.netfilter.org/libnetfilter_conntrack"
+prefix = "libnetfilter_conntrack-"

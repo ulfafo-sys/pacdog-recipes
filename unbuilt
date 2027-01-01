@@ -323,6 +323,7 @@ libmspub
 libmtp
 libmwaw
 libnet
+libnetfilter_conntrack
 libnfnetlink
 libnfs
 libnftnl
