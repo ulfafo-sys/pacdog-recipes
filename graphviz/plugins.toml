@@ -1,0 +1,3 @@
+description = "Registering the graphviz plugins"
+paths = ["usr/lib/graphviz/libgvplugin_*"]
+command = ["/usr/bin/dot", "-c"]

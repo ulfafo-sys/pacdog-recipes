@@ -1,0 +1,13 @@
+#!/bin/bash
+./autogen.sh NOCONFIG
+./configure --prefix=/usr --disable-static --enable-ltdl --without-x \
+    --with-expat --with-freetype2 --with-libgd --with-pangocairo --with-rsvg --with-ghostscript --with-gts \
+    --disable-swig --disable-sharp --disable-d --disable-go --disable-guile --disable-java \
+    --disable-javascript --disable-lua --disable-perl --disable-php --disable-python3 --disable-r \
+    --disable-ruby --disable-tcl --disable-man-pdfs --without-webp --without-poppler --without-gdk \
+    --without-gdk-pixbuf --without-gtk --without-gtkgl --without-gtkglext --without-glade --without-qt \
+    --without-lasi --without-devil --without-ann --without-glut --without-smyrna --without-aalib
+make
+make DESTDIR="$PKGDIR" install
+# dot has to write down which plugins there are, and can only do that once installed.
+install -Dm644 "$RECIPEDIR/plugins.toml" "$PKGDIR/etc/pacdog/hooks/graphviz-plugins.toml"
