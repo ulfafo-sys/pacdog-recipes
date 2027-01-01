@@ -1,0 +1,8 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D UPNP_BUILD_STATIC=OFF -D UPNP_BUILD_SAMPLES=OFF -D BUILD_TESTING=OFF -D UPNP_ENABLE_OPEN_SSL=OFF \
+    -D UPNP_ENABLE_BLOCKING_TCP_CONNECTIONS=OFF -D UPNP_MINISERVER_REUSEADDR=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# The exported CMake files name install components as if they were folders.
+sed -e 's|/COMPONENT||g' -e 's|/UPNP_Development||g' -i "$PKGDIR"/usr/lib/cmake/*/*.cmake

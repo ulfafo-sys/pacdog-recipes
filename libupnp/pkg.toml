@@ -1,0 +1,18 @@
+name     = "libupnp"
+version  = "1.14.31"
+release  = 1
+summary  = "Library for building UPnP devices and control points"
+url      = "https://pupnp.sourceforge.io/"
+license  = ["BSD-3-Clause"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/pupnp/pupnp/archive/release-{version}/pupnp-release-{version}.tar.gz"
+sha256 = "ce1dd3da7268ad61a56041af0ee80a3d067e7fbd197e2a387ae53942f70068bd"
+
+# Stays on 1.14: later series change the interface.
+[update]
+source = "regex"
+url    = "https://api.github.com/repos/pupnp/pupnp/git/matching-refs/tags/release-1.14."
+regex  = 'release-(1\.14\.\d+)"'
