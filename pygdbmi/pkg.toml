@@ -1,0 +1,16 @@
+name     = "pygdbmi"
+version  = "0.11.0.0"
+release  = 1
+summary  = "Reads the machine interface output of gdb from Python"
+url      = "https://github.com/cs01/pygdbmi"
+license  = ["MIT"]
+deps     = ["gdb", "python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/cs01/pygdbmi/archive/v{version}/python-pygdbmi-{version}.tar.gz"
+sha256 = "5c52a37211d55eeeaf5c06eacc8e8d49e9dacfd36a526d3534b4a5d5f5ee94d9"
+
+[update]
+source  = "pypi"
+package = "pygdbmi"

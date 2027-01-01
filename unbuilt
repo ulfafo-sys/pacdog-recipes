@@ -846,6 +846,7 @@ pycryptodomex
 pydantic
 pydantic-core
 pyelftools
+pygdbmi
 pygments
 pyopenssl
 pyproject-hooks
