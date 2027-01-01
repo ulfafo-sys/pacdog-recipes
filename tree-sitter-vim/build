@@ -1,0 +1,8 @@
+#!/bin/bash
+# The parser is written anew from the grammar, for the version of tree-sitter here.
+tree-sitter generate src/grammar.json
+tree-sitter build --output libtree-sitter-vim.so
+install -Dm755 libtree-sitter-vim.so -t "$PKGDIR/usr/lib"
+install -Dm644 -t "$PKGDIR/usr/share/tree-sitter/queries/vim" queries/vim/*.scm
+install -d "$PKGDIR/usr/lib/tree_sitter"
+ln -s ../libtree-sitter-vim.so "$PKGDIR/usr/lib/tree_sitter/vim.so"
