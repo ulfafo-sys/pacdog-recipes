@@ -1,0 +1,20 @@
+name     = "modemmanager-qt"
+version  = "6.33.0"
+release  = 1
+summary  = "Using ModemManager from Qt programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["modemmanager", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/modemmanager-qt-{version}.tar.xz"
+sha256 = "0e4bb8b89f44f224c7c7795254cf9bfaf5eb54a973014a8564bab624ceb9b2aa"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/modemmanager-qt-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/modemmanager-qt"
+prefix = "v"
+ignore = ["rc", "beta"]
