@@ -1,0 +1,18 @@
+name     = "nftables"
+version  = "1.1.7"
+release  = 1
+summary  = "Sets up the firewall and other packet filtering rules of the kernel"
+url      = "https://netfilter.org/projects/nftables/"
+license  = ["GPL-2.0-only"]
+deps     = ["gmp", "jansson", "libmnl", "libnftnl", "python", "readline"]
+makedeps = ["setuptools", "wheel"]
+backup   = ["etc/nftables.conf"]
+
+[[source]]
+url    = "https://www.netfilter.org/projects/nftables/files/nftables-{version}.tar.xz"
+sha256 = "a6fbf060d8d4fff001517a2b94f356bb4366bfbf0ba366366f9d27cc38caa58f"
+
+[update]
+source = "git"
+url    = "https://git.netfilter.org/nftables"
+prefix = "v"
