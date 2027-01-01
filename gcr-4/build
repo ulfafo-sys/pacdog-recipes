@@ -1,0 +1,7 @@
+#!/bin/bash
+# gpg_path saves needing GnuPG while building. The viewer program needs GTK 4 and is left out.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    --libexecdir=lib -D crypto=gnutls -D gpg_path=/usr/bin/gpg -D gtk4=false -D gtk_doc=false \
+    -D systemd=enabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
