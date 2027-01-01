@@ -1,0 +1,19 @@
+name     = "appstream-glib"
+version  = "0.8.4"
+release  = 1
+summary  = "Objects and methods for reading and writing AppStream metadata"
+url      = "https://people.freedesktop.org/~hughsient/appstream-glib/"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["cairo", "curl", "fontconfig", "freetype2", "gdk-pixbuf", "glib2", "gtk3", "json-glib", "libarchive", "libyaml", "pango", "util-linux"]
+makedeps = ["docbook", "gobject-introspection", "gperf", "libxslt", "meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/hughsie/appstream-glib/archive/appstream_glib_{version_}/appstream-glib-appstream_glib_{version_}.tar.gz"
+sha256 = "19798c8fbd2734554848817e52ef351d21253b1df9fff288b7cf91c10618415d"
+
+[update]
+source       = "github"
+repo         = "hughsie/appstream-glib"
+prefix       = "appstream_glib_"
+from_pattern = "_"
+to_pattern   = "."

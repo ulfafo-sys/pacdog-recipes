@@ -1,0 +1,7 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D alpm=false -D rpm=false -D gtk-doc=false -D builder=true -D dep11=true -D fonts=true \
+    -D introspection=true -D man=true
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+rm -r "${PKGDIR:?}/usr/share/installed-tests"
