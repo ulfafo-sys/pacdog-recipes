@@ -1,0 +1,2 @@
+#!/bin/bash
+install -Dm644 "$RECIPEDIR/ntsync.conf" "$PKGDIR/usr/lib/modules-load.d/10-ntsync.conf"

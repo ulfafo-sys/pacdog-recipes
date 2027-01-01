@@ -1,0 +1,8 @@
+# Only a settings file of our own, so there is no new version to look for.
+name    = "ntsync-autoload"
+version = "1"
+release = 1
+summary = "Loads the kernel module for Windows-style synchronisation at boot"
+url     = "https://www.archlinux.org"
+license = ["0BSD"]
+deps    = ["linux"]

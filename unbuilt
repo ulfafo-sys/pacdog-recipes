@@ -247,6 +247,7 @@ net-snmp
 net-tools
 nilfs-utils
 ntfs-3g
+ntsync-autoload
 numactl
 ocean-sound-theme
 openal
