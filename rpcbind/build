@@ -1,0 +1,13 @@
+#!/bin/bash
+# It is off after installing. Enable rpcbind.socket with systemctl to turn it on.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+./configure --prefix=/usr --with-rpcuser=rpc --with-statedir=/var/lib/rpcbind --enable-warmstarts \
+    --enable-rmtcalls --disable-libwrap --disable-debug --with-systemdsystemunitdir=/usr/lib/systemd/system
+make
+make DESTDIR="$PKGDIR" install
+install -Dm644 man/rpcinfo.8 "$PKGDIR/usr/share/man/man8/rpcinfo.8"
+install -Dm644 "$RECIPEDIR/rpcbind.conf" "$PKGDIR/etc/conf.d/rpcbind"
+install -Dm644 "$RECIPEDIR/tmpfiles.d" "$PKGDIR/usr/lib/tmpfiles.d/rpcbind.conf"
+install -Dm644 "$RECIPEDIR/sysusers.d" "$PKGDIR/usr/lib/sysusers.d/rpcbind.conf"

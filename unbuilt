@@ -746,6 +746,7 @@ rocm-cmake
 rocm-core
 rocm-llvm
 rocprofiler-register
+rpcbind
 rtmpdump
 rubberband
 ruby-kramdown
