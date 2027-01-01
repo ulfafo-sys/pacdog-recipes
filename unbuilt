@@ -800,6 +800,7 @@ qt6-webengine
 qt6-webview
 qt6pas
 quazip
+rapidjson
 raptor
 rasqal
 rdma-core

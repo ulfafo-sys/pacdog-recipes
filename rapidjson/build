@@ -1,0 +1,11 @@
+#!/bin/bash
+# Without this, code that assigns a GenericStringRef doesn't compile with current GCC.
+patch -Np1 -i "$SRCDIR/rapidjson-assignment-operator.patch"
+# The project asks for an older CMake than CMake 4 accepts.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_POLICY_VERSION_MINIMUM=3.5 -D RAPIDJSON_BUILD_DOC=OFF \
+    -D RAPIDJSON_BUILD_EXAMPLES=OFF -D RAPIDJSON_BUILD_TESTS=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# Only the readme and the sources of the examples.
+rm -r "${PKGDIR:?}/usr/share/doc"

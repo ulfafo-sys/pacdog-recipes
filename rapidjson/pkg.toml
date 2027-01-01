@@ -1,0 +1,24 @@
+name     = "rapidjson"
+version  = "1.1.0"
+release  = 1
+summary  = "Reads and writes JSON from C++, as a library of headers only"
+url      = "https://github.com/Tencent/rapidjson"
+license  = ["MIT"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/Tencent/rapidjson/archive/v{version}/rapidjson-{version}.tar.gz"
+sha256 = "bf7ced29704a1e696fbccf2a2b4ea068e7774fa37f6d7dd4039d0787f8bed98e"
+
+# The same commit as Arch's patch. With full_index the file stays the same over time.
+[[source]]
+url     = "https://github.com/Tencent/rapidjson/commit/3b2441b87f99ab65f37b141a7b548ebadb607b96.patch?full_index=1"
+name    = "rapidjson-assignment-operator.patch"
+sha256  = "48baa4311072be1ee5003bbcc7ce7baff1fea1b7301445acf5a7407dd4054a07"
+extract = false
+
+[update]
+source = "github"
+repo   = "Tencent/rapidjson"
+prefix = "v"
