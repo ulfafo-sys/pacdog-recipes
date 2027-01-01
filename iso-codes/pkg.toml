@@ -1,0 +1,18 @@
+name     = "iso-codes"
+version  = "4.20.1"
+release  = 1
+summary  = "Lists of countries, languages, currencies and scripts, with translations"
+url      = "https://salsa.debian.org/iso-codes-team/iso-codes"
+license  = ["LGPL-2.1-only"]
+deps     = []
+makedeps = ["gettext", "meson", "ninja", "python"]
+
+[[source]]
+url    = "https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/v{version}/iso-codes-v{version}.tar.gz"
+sha256 = "2d7d9f6084ab9ce6c534ce71a3dd5144b6e474f3c97616459a88f73f44a64bff"
+
+[update]
+source = "gitlab"
+repo   = "iso-codes-team/iso-codes"
+host   = "salsa.debian.org"
+prefix = "v"
