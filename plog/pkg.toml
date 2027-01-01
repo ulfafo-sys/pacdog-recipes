@@ -1,0 +1,16 @@
+name     = "plog"
+version  = "1.1.11"
+release  = 1
+summary  = "Small logging library for C++ made of header files only"
+url      = "https://github.com/SergiusTheBest/plog"
+license  = ["MIT"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/SergiusTheBest/plog/archive/{version}/plog-{version}.tar.gz"
+sha256 = "d60b8b35f56c7c852b7f00f58cbe9c1c2e9e59566c5b200512d0cdbb6309a7c2"
+
+[update]
+source = "github"
+repo   = "SergiusTheBest/plog"

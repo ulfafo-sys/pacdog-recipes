@@ -895,6 +895,7 @@ plasma-wayland-protocols
 plasma-workspace
 plasma5support
 plocate
+plog
 ply
 plymouth
 polkit-kde-agent

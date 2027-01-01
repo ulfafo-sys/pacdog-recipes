@@ -1,0 +1,6 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D PLOG_BUILD_SAMPLES=OFF -D PLOG_BUILD_TESTS=OFF -D PLOG_INSTALL=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+rm "${PKGDIR:?}/usr/share/doc/plog/LICENSE"
