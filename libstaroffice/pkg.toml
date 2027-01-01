@@ -1,0 +1,16 @@
+name     = "libstaroffice"
+version  = "0.0.8"
+release  = 1
+summary  = "Reads old StarOffice documents"
+url      = "https://github.com/fosnola/libstaroffice"
+license  = ["LGPL-2.1-or-later OR MPL-2.0"]
+deps     = ["librevenge", "zlib"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/fosnola/libstaroffice/releases/download/{version}/libstaroffice-{version}.tar.xz"
+sha256 = "bbca92882e96c55bd1527670866d6bc7529ccb12786da55a2398b60a063378da"
+
+[update]
+source = "github"
+repo   = "fosnola/libstaroffice"
