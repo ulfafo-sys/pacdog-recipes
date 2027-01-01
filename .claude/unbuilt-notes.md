@@ -88,3 +88,6 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **itstool:** needs libxml2's Python module, which our `libxml2` leaves out.
 - **gn:** comes from Debian, which may remove old versions. The number in its build script changes with every version.
 - **fpc:** starts from upstream's own compiler, an unsigned download from SourceForge that is only used while building. The most uncertain one of its batch.
+- **gvfs:** without Google Drive and OneDrive. `gnome-online-accounts` and `msgraph` are there if you want to turn them on.
+- **openblas:** built without Fortran and used by `numpy` and others instead of `lapack`.
+- **dkms:** our `linux` recipe doesn't keep the files that modules are built with, so dkms can't do anything yet.

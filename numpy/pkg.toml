@@ -4,7 +4,7 @@ release  = 1
 summary  = "Fast arrays and numerical computing for Python"
 url      = "https://www.numpy.org/"
 license  = ["BSD-3-Clause", "0BSD", "MIT", "CC0-1.0"]
-deps     = ["lapack", "python"]
+deps     = ["openblas", "python"]
 makedeps = ["cython", "meson-python", "ninja", "pkgconf"]
 
 [[source]]

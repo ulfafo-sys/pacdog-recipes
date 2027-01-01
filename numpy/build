@@ -3,8 +3,8 @@
 # No minimum CPU level, faster code is chosen when the program runs.
 pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps \
     -C compile-args=-j"$JOBS" \
-    -C setup-args=-Dblas=cblas \
-    -C setup-args=-Dlapack=lapack \
+    -C setup-args=-Dblas=openblas \
+    -C setup-args=-Dlapack=openblas \
     -C setup-args=-Dallow-noblas=false \
     -C setup-args=-Denable-openmp=true \
     -C setup-args=-Dcpu-baseline=none \

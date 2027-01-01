@@ -5,7 +5,6 @@ summary = "Numerical and scientific computing library for C and C++"
 url     = "https://www.gnu.org/software/gsl/gsl.html"
 license = ["GPL-3.0-only"]
 deps    = ["bash"]
-makedeps = ["autoconf", "automake", "libtool"]
 
 [[source]]
 url    = "https://ftp.gnu.org/gnu/gsl/gsl-{version}.tar.gz"
