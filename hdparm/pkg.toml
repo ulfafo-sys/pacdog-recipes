@@ -1,0 +1,16 @@
+name    = "hdparm"
+version = "9.65"
+release = 1
+summary = "Show and change the settings of ATA and SATA drives"
+url     = "https://sourceforge.net/projects/hdparm/"
+license = ["LicenseRef-BSD", "GPL-3.0-or-later"]
+deps    = []
+
+[[source]]
+url    = "https://downloads.sourceforge.net/sourceforge/hdparm/hdparm-{version}.tar.gz"
+sha256 = "d14929f910d060932e717e9382425d47c2e7144235a53713d55a94f7de535a4b"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/hdparm/best_release.json"
+regex  = 'hdparm-([\d.]+).tar'

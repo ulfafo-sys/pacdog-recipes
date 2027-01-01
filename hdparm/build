@@ -1,0 +1,5 @@
+#!/bin/bash
+make STRIP=true
+make STRIP=true DESTDIR="$PKGDIR" binprefix=/usr install
+install -m755 wiper/wiper.sh "$PKGDIR/usr/sbin/wiper.sh"
+install -Dm644 wiper/README.txt "$PKGDIR/usr/share/doc/hdparm/README.wiper"
