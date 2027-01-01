@@ -1,0 +1,17 @@
+name    = "libmatio"
+version = "1.5.30"
+release = 1
+summary = "Reads and writes MATLAB MAT files from C"
+url     = "https://sourceforge.net/projects/matio"
+license = ["BSD-2-Clause"]
+deps     = ["hdf5", "zlib"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/tbeu/matio/archive/v{version}/matio-{version}.tar.gz"
+sha256 = "cd514c42e13bb39477e7d8fdeaa1502014c552a6a53f0678809cce6951db2bc1"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/matio/files/matio/"
+regex  = 'matio/([\d.]+)/'

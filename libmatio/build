@@ -1,0 +1,7 @@
+#!/bin/bash
+autoreconf -fi
+./configure --prefix=/usr --disable-static --enable-shared --enable-mat73 --enable-extended-sparse \
+    --with-hdf5=/usr --with-zlib=/usr
+make
+make DESTDIR="$PKGDIR" install
+rm -f "${PKGDIR:?}/usr/share/info/dir"
