@@ -1,4 +1,6 @@
 #!/bin/bash
+# pacdog doesn't unpack zip files.
+bsdtar -xf "$SRCDIR"/clit18src.zip
 for patch in "$RECIPEDIR"/patches/*; do
     patch -Np1 -i "$patch"
 done

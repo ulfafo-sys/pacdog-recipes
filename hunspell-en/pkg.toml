@@ -5,7 +5,7 @@ summary  = "English hunspell dictionaries"
 url      = "http://wordlist.aspell.net/dicts/"
 license  = ["LGPL-2.1-or-later", "LGPL-2.1-only", "BSD-3-Clause-Modification"]
 deps     = []
-makedeps = []
+makedeps = ["libarchive"]
 
 [[source]]
 url    = "https://downloads.sourceforge.net/project/wordlist/speller/{version}/hunspell-en_US-large-{version}.zip"

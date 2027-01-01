@@ -1,5 +1,9 @@
 #!/bin/bash
 # No .bdic files for Qt WebEngine: converting them needs all of qt6-webengine.
+# pacdog doesn't unpack zip files.
+for zip in "$SRCDIR"/*.zip; do
+    bsdtar -xf "$zip" -C "$SRCDIR"
+done
 dir="$PKGDIR/usr/share/hunspell"
 for lang in en_US en_AU en_CA en_GB; do
     for ext in aff dic; do

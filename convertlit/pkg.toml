@@ -1,10 +1,11 @@
-name    = "convertlit"
-version = "1.8"
-release = 1
-summary = "Convert and unpack Microsoft Reader .lit e-books"
-url     = "http://www.convertlit.com/"
-license = ["GPL-2.0-or-later"]
-deps    = ["libtommath"]
+name     = "convertlit"
+version  = "1.8"
+release  = 1
+summary  = "Convert and unpack Microsoft Reader .lit e-books"
+url      = "http://www.convertlit.com/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["libtommath"]
+makedeps = ["libarchive"]
 
 [[source]]
 url    = "http://www.convertlit.com/clit18src.zip"
