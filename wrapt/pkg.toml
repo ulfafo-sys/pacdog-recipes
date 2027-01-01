@@ -1,0 +1,17 @@
+name     = "wrapt"
+version  = "2.5.2"
+release  = 1
+summary  = "Decorators, wrappers and monkey patching for Python"
+url      = "https://github.com/GrahamDumpleton/wrapt"
+license  = ["BSD-2-Clause"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/GrahamDumpleton/wrapt/archive/{version}/wrapt-{version}.tar.gz"
+sha256 = "f924e6bd81893846724808c4752e3e67a04abff0a7003fd0c8f4908fb7054a04"
+
+[update]
+source = "github"
+repo   = "GrahamDumpleton/wrapt"
+ignore = ["alpha", "beta", "rc", "dev"]
