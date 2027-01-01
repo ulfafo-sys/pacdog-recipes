@@ -1,0 +1,6 @@
+#!/bin/bash
+./configure --prefix=/usr --enable-programs
+# the default target also runs a test
+make sdk plugins host rdfgen
+make DESTDIR="$PKGDIR" install
+rm "${PKGDIR:?}"/usr/lib/libvamp-*.a

@@ -604,6 +604,7 @@ union
 unixodbc
 unzip
 v4l-utils
+vamp-plugin-sdk
 vdf
 vlc
 webkitgtk-6.0

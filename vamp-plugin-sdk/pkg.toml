@@ -1,0 +1,17 @@
+name     = "vamp-plugin-sdk"
+version  = "2.10"
+release  = 1
+summary  = "Libraries and host for Vamp audio analysis plug-ins"
+url      = "https://github.com/vamp-plugins/vamp-plugin-sdk"
+license  = ["BSD-3-Clause", "MIT"]
+deps     = ["libsndfile"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/vamp-plugins/vamp-plugin-sdk/archive/refs/tags/vamp-plugin-sdk-v{version}.tar.gz"
+sha256 = "b552bc91817294c7f90ea07d70938642ebf15d5e3bafc81cf7d55efab9995399"
+
+[update]
+source = "github"
+repo   = "vamp-plugins/vamp-plugin-sdk"
+prefix = "vamp-plugin-sdk-v"
