@@ -1,0 +1,7 @@
+#!/bin/bash
+autoreconf -fi
+# The code is older than C23.
+export CFLAGS="$CFLAGS -std=gnu17"
+./configure --prefix=/usr --disable-static
+make
+make DESTDIR="$PKGDIR" install
