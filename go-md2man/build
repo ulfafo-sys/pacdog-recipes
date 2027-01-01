@@ -1,0 +1,5 @@
+#!/bin/bash
+go build -trimpath -ldflags="-s" -o go-md2man .
+./go-md2man -in=go-md2man.1.md -out=go-md2man.1
+install -Dm755 go-md2man -t "$PKGDIR/usr/bin"
+install -Dm644 go-md2man.1 -t "$PKGDIR/usr/share/man/man1"

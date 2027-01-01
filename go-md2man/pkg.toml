@@ -1,0 +1,19 @@
+name     = "go-md2man"
+version  = "2.0.7"
+release  = 1
+summary  = "Turns Markdown into man pages"
+url      = "https://github.com/cpuguy83/go-md2man"
+license  = ["MIT"]
+deps     = []
+makedeps = ["go"]
+modules  = "go.modules"
+
+[[source]]
+url    = "https://github.com/cpuguy83/go-md2man/archive/v{version}.tar.gz"
+name   = "go-md2man-{version}.tar.gz"
+sha256 = "ca3a5b57e2c01759f5a00ad2a578d034c5370fae9aa7a6c3af5648b2fc802a92"
+
+[update]
+source = "github"
+repo   = "cpuguy83/go-md2man"
+prefix = "v"
