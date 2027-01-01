@@ -1,0 +1,16 @@
+name     = "pyqt6-networkauth"
+version  = "6.12.1"
+release  = 1
+summary  = "Python bindings for Qt Network Authorization, for OAuth sign-in"
+url      = "https://www.riverbankcomputing.com/software/pyqtnetworkauth/intro"
+license  = ["GPL-3.0-only"]
+deps     = ["pyqt6", "python", "qt6-base", "qt6-networkauth"]
+makedeps = ["pyqt-builder", "sip"]
+
+[[source]]
+url    = "https://pypi.python.org/packages/source/P/PyQt6-NetworkAuth/pyqt6_networkauth-{version}.tar.gz"
+sha256 = "a96a227f933a80ef02c5ac029b3955d1f01c3a222059d4390d32e96aa6200262"
+
+[update]
+source  = "pypi"
+package = "PyQt6-NetworkAuth"
