@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --disable-ldconfig-at-install --disable-libjte \
+    --enable-pkg-check-modules
+make
+make DESTDIR="$PKGDIR" install
