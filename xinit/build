@@ -1,0 +1,10 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+autoreconf -vfi
+# startx calls mcookie from util-linux.
+MCOOKIE=/usr/bin/mcookie ./configure --prefix=/usr --sysconfdir=/etc --with-xinitdir=/etc/X11/xinit --with-launchd=no
+make
+make DESTDIR="$PKGDIR" install
+install -m644 "$RECIPEDIR/xserverrc" "$PKGDIR/etc/X11/xinit/xserverrc"

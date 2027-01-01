@@ -1,0 +1,20 @@
+name     = "xinit"
+version  = "1.4.4"
+release  = 1
+summary  = "Starts the X server by hand, with the startx and xinit commands"
+url      = "https://xorg.freedesktop.org/"
+license  = ["X11-distribute-modifications-variant", "MIT-open-group"]
+deps     = ["bash", "libx11", "util-linux", "xauth", "xmodmap", "xrdb"]
+makedeps = ["pkgconf", "util-macros", "xorgproto"]
+backup   = ["etc/X11/xinit/xinitrc", "etc/X11/xinit/xserverrc"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org//releases/individual/app/xinit-{version}.tar.xz"
+sha256 = "40a47c7a164c7f981ce3787b4b37f7e411fb43231dcde543d70094075dacfef9"
+sig    = "https://xorg.freedesktop.org//releases/individual/app/xinit-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/app/xinit"
+host   = "gitlab.freedesktop.org"
+prefix = "xinit-"

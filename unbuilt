@@ -949,6 +949,7 @@ xdp-tools
 xdpyinfo
 xf86-input-libinput
 xfsprogs
+xinit
 xlib
 xmessage
 xmlsec
