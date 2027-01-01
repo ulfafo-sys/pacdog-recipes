@@ -1,0 +1,16 @@
+name     = "pkgconfig"
+version  = "1.6.0"
+release  = 1
+summary  = "Lets Python programs ask pkg-config about libraries"
+url      = "https://github.com/matze/pkgconfig"
+license  = ["MIT"]
+deps     = ["pkgconf", "python"]
+makedeps = ["poetry-core"]
+
+[[source]]
+url    = "https://github.com/matze/pkgconfig/archive/v{version}/pkgconfig-{version}.tar.gz"
+sha256 = "2a0d7626fcb7ee97713c134a30aeb4bc22d06599fa92a3ed95d55debd5a289ff"
+
+[update]
+source  = "pypi"
+package = "pkgconfig"
