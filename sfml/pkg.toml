@@ -1,0 +1,22 @@
+name     = "sfml"
+version  = "3.1.0"
+release  = 1
+summary  = "C++ library for windows, graphics, sound and networking in games"
+url      = "https://www.sfml-dev.org/"
+license  = ["Zlib"]
+deps     = ["flac", "freetype2", "harfbuzz", "libogg", "libssh2", "libvorbis", "libx11", "libxcursor", "libxi", "libxrandr", "mbedtls3", "mesa", "systemd"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/SFML/SFML/archive/{version}.tar.gz"
+name   = "sfml-{version}.tar.gz"
+sha256 = "91209a112c2bd0bc6f4ce0d5f3e413cfb48b57c0de59f5507dc81f71b1ad7a5c"
+
+[[source]]
+# Built into the graphics module. CMake would fetch it with git.
+url    = "https://github.com/Tehreer/SheenBidi/archive/v3.0.0/SheenBidi-3.0.0.tar.gz"
+sha256 = "86c56014034739ba39a24c23eb00323b0bf6f737354f665786015fca842af786"
+
+[update]
+source = "github"
+repo   = "SFML/SFML"

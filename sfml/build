@@ -1,0 +1,14 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+sheenbidi="$SRCDIR/SheenBidi-3.0.0"
+cmake -D SHEENBIDI_DIR="$sheenbidi" -P tools/sheenbidi/PatchSheenBidi.cmake
+export PKG_CONFIG_PATH=/usr/lib/mbedtls3/pkgconfig
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release -D BUILD_SHARED_LIBS=ON \
+    -D SFML_USE_SYSTEM_DEPS=ON -D SFML_BUILD_EXAMPLES=OFF -D SFML_BUILD_DOC=OFF -D SFML_BUILD_TEST_SUITE=OFF \
+    -D SFML_USE_DRM=OFF -D SFML_OPENGL_ES=OFF -D SFML_INSTALL_PKGCONFIG_FILES=ON \
+    -D SFML_PKGCONFIG_INSTALL_DIR=/usr/lib/pkgconfig -D CURL_USE_PKGCONFIG=ON \
+    -D FETCHCONTENT_FULLY_DISCONNECTED=ON -D FETCHCONTENT_SOURCE_DIR_SHEENBIDI="$sheenbidi"
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
