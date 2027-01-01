@@ -1,0 +1,10 @@
+#!/bin/bash
+# The library is not in a workspace with the program, whose Cargo.lock we have.
+# Its benchmarks are removed, because their dependencies are not in that file.
+cp Cargo.lock dolby_vision/
+cd dolby_vision
+sed -i '/^criterion/d; /^\[\[bench\]\]/,/^harness/d' Cargo.toml
+export CARGO_PROFILE_RELEASE_LTO=true CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
+cargo cbuild --release --offline --prefix=/usr --libdir=/usr/lib --library-type=cdylib
+cargo cinstall --release --offline --prefix=/usr --libdir=/usr/lib --library-type=cdylib \
+    --destdir="$PKGDIR"

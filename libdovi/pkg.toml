@@ -1,0 +1,18 @@
+name     = "libdovi"
+version  = "3.4.0"
+release  = 1
+summary  = "Library to read and write Dolby Vision metadata"
+url      = "https://github.com/quietvoid/dovi_tool/tree/main/dolby_vision"
+license  = ["MIT"]
+deps     = []
+makedeps = ["cargo-c", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/quietvoid/dovi_tool/archive/libdovi-{version}/dovi_tool-libdovi-{version}.tar.gz"
+sha256 = "8eac4d1c3134f53e8eb216db6450307a737425844113e480d1e9713c142a9fa2"
+
+[update]
+source = "github"
+repo   = "quietvoid/dovi_tool"
+prefix = "libdovi-"
