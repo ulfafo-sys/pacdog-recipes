@@ -1,0 +1,16 @@
+name    = "perl-path-tiny"
+version = "0.152"
+release = 1
+summary = "Small and easy handling of file paths in Perl"
+url     = "https://github.com/dagolden/Path-Tiny"
+license = ["Apache-2.0"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://github.com/dagolden/Path-Tiny/archive/release-{version}/Path-Tiny-release-{version}.tar.gz"
+sha256 = "ff3239b01fd4a064eb2a062660e18a0dcaada5408a727ea67beb3dbd8a6498c5"
+
+[update]
+source = "github"
+repo   = "dagolden/Path-Tiny"
+prefix = "release-"

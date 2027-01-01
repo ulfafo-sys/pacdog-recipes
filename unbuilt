@@ -777,6 +777,7 @@ perl-mime-base32
 perl-module-build-tiny
 perl-net-http
 perl-parse-yapp
+perl-path-tiny
 perl-term-readkey
 perl-timedate
 perl-try-tiny
