@@ -1,0 +1,7 @@
+#!/bin/bash
+# sdl12-compat is only needed for its m4 macro. The player, which needs GTK 1, is off.
+autoreconf -fiv
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static \
+    --disable-gtk --disable-xv --disable-sdl --without-debug
+make
+make DESTDIR="$PKGDIR" install
