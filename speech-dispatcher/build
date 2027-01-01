@@ -1,0 +1,18 @@
+#!/bin/bash
+# To use the system-wide service: systemctl enable speech-dispatcherd
+./configure --prefix=/usr --sysconfdir=/etc --disable-static \
+    --libexecdir=/usr/lib/speech-dispatcher \
+    --disable-doc --enable-python --enable-ltdl \
+    --with-pulse --with-alsa --with-libao --with-pipewire --with-oss --without-nas \
+    --with-espeak-ng --without-espeak --without-flite --without-pico \
+    --without-ibmtts --without-ivona --without-kali --without-baratinoo --without-voxin \
+    --with-systemdsystemunitdir=/usr/lib/systemd/system \
+    --with-systemduserunitdir=/usr/lib/systemd/user
+make
+make DESTDIR="$PKGDIR" install
+
+# Modules for programs that aren't built or no longer exist.
+rm -f "${PKGDIR:?}"/etc/speech-dispatcher/modules/{cicero,espeak,espeak-mbrola-generic,flite}.conf
+rm -f "${PKGDIR:?}/usr/lib/speech-dispatcher/speech-dispatcher-modules/sd_cicero"
+# The headers are in their own folder.
+sed -i 's|^includedir=.*|includedir=${prefix}/include/speech-dispatcher|' "$PKGDIR/usr/lib/pkgconfig/speech-dispatcher.pc"

@@ -1,0 +1,17 @@
+name     = "speech-dispatcher"
+version  = "0.12.1"
+release  = 1
+summary  = "Common interface that lets programs speak through speech synthesizers"
+url      = "http://www.freebsoft.org/speechd"
+license  = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+deps     = ["alsa-lib", "dotconf", "espeak-ng", "glib2", "libao", "libpulse", "libsndfile", "libtool", "pipewire", "python", "pyxdg", "systemd"]
+makedeps = ["gettext", "help2man"]
+backup   = ["etc/speech-dispatcher/clients/emacs.conf", "etc/speech-dispatcher/modules/dtk-generic.conf", "etc/speech-dispatcher/modules/epos-generic.conf", "etc/speech-dispatcher/modules/espeak-ng-mbrola-generic.conf", "etc/speech-dispatcher/modules/espeak-ng-mbrola.conf", "etc/speech-dispatcher/modules/espeak-ng.conf", "etc/speech-dispatcher/modules/festival.conf", "etc/speech-dispatcher/modules/llia_phon-generic.conf", "etc/speech-dispatcher/modules/mary-generic.conf", "etc/speech-dispatcher/modules/swift-generic.conf", "etc/speech-dispatcher/speechd.conf"]
+
+[[source]]
+url    = "https://github.com/brailcom/speechd/releases/download/{version}/speech-dispatcher-{version}.tar.gz"
+sha256 = "b14a5238d287d2dcce4dd42bbd66ca65fa228e7e683708267f7b34036f7ba4b4"
+
+[update]
+source = "github"
+repo   = "brailcom/speechd"
