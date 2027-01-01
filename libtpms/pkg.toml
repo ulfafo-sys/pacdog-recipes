@@ -1,0 +1,18 @@
+name    = "libtpms"
+version = "0.10.2"
+release = 1
+summary = "Emulates a Trusted Platform Module in software, for virtual machines"
+url     = "https://github.com/stefanberger/libtpms"
+license = ["BSD-3-Clause"]
+deps    = ["openssl"]
+makedeps = ["autoconf", "automake", "libtool", "perl", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/stefanberger/libtpms/archive/v{version}/libtpms-{version}.tar.gz"
+sha256 = "edac03680f8a4a1c5c1d609a10e3f41e1a129e38ff5158f0c8deaedc719fb127"
+
+[update]
+source = "github"
+repo   = "stefanberger/libtpms"
+prefix = "v"
+ignore = ["rc"]

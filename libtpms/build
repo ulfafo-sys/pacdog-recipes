@@ -1,0 +1,8 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+autoreconf --install --force
+./configure --prefix=/usr --disable-static --with-openssl --with-tpm2
+make
+make DESTDIR="$PKGDIR" install
