@@ -1,0 +1,17 @@
+name     = "jaraco.context"
+version  = "6.1.2"
+release  = 1
+summary  = "Useful context managers and decorators for Python"
+url      = "https://github.com/jaraco/jaraco.context"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["setuptools", "setuptools-scm"]
+
+[[source]]
+url    = "https://github.com/jaraco/jaraco.context/archive/v{version}/jaraco.context-{version}.tar.gz"
+sha256 = "a9b0fce2dbaecbe1d238f71cb1a5a2b6128ffd098be39bfb95d28f38cacaa609"
+
+[update]
+source = "github"
+repo   = "jaraco/jaraco.context"
+prefix = "v"
