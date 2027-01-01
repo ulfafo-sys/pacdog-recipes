@@ -1,0 +1,16 @@
+name     = "jeepney"
+version  = "0.9.0"
+release  = 1
+summary  = "D-Bus protocol in pure Python"
+url      = "https://gitlab.com/takluyver/jeepney"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["flit-core"]
+
+[[source]]
+url    = "https://gitlab.com/takluyver/jeepney/-/archive/{major_minor}/jeepney-0.9.tar.gz"
+sha256 = "bf212cab06312a6fa007faaf69b02b2376c737b4711513416601868f713f5b2d"
+
+[update]
+source  = "pypi"
+package = "jeepney"
