@@ -1,0 +1,19 @@
+name    = "nano"
+version = "9.4"
+release = 1
+summary = "A small and easy text editor for the terminal"
+url     = "https://www.nano-editor.org"
+license = ["GPL-3.0-or-later"]
+deps    = ["file", "ncurses"]
+makedeps = ["pkgconf"]
+backup  = ["etc/nanorc"]
+
+[[source]]
+url    = "https://www.nano-editor.org/dist/v9/nano-{version}.tar.xz"
+sha256 = "f3b688f50d7458cd6cfcea1200a8dad7405fe92da7036200eb7ecf42480c99be"
+sig    = "https://www.nano-editor.org/dist/v9/nano-{version}.tar.xz.asc"
+
+[update]
+source = "git"
+url    = "https://git.savannah.gnu.org/git/nano.git"
+prefix = "v"

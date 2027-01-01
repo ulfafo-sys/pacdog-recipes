@@ -1,0 +1,6 @@
+#!/bin/bash
+./configure --prefix=/usr --sysconfdir=/etc --enable-color --enable-nanorc --enable-multibuffer \
+    --enable-libmagic --enable-utf8
+make
+make DESTDIR="$PKGDIR" install
+install -Dm644 doc/sample.nanorc "$PKGDIR/etc/nanorc"
