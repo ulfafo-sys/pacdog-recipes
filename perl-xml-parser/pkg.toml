@@ -1,0 +1,17 @@
+name     = "perl-xml-parser"
+version  = "2.61"
+release  = 1
+summary  = "Perl module that parses XML with expat"
+url      = "https://github.com/cpan-authors/XML-Parser"
+license  = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps     = ["expat", "perl", "perl-file-sharedir", "perl-libwww"]
+makedeps = ["perl-file-sharedir-install"]
+
+[[source]]
+url    = "https://github.com/cpan-authors/XML-Parser/archive/{version}/XML-Parser-{version}.tar.gz"
+sha256 = "9caac56325ebbb8ff070a2ba484f7630418f2eece51f6d953adf527aa01db7ab"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/XML-Parser"
+regex  = '"archive"\s*:\s*"XML-Parser-v?([\d.]+)\.t'
