@@ -1,0 +1,15 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_SHARED_LIBS=ON -D TREE_SITTER_FEATURE_WASM=OFF -D AMALGAMATED=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+
+# The command line tool. Its JavaScript engine needs libclang to build.
+cargo build --release --locked -p tree-sitter-cli
+install -Dm755 target/release/tree-sitter -t "$PKGDIR/usr/bin"
+for shell in bash:bash-completion/completions/tree-sitter elvish:elvish/lib/tree-sitter.elv \
+    fish:fish/vendor_completions.d/tree-sitter.fish \
+    nushell:nushell/vendor/autoload/tree-sitter.nu zsh:zsh/site-functions/_tree-sitter; do
+    target/release/tree-sitter complete --shell "${shell%%:*}" |
+        install -Dm644 /dev/stdin "$PKGDIR/usr/share/${shell#*:}"
+done

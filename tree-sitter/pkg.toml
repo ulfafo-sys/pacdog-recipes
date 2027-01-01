@@ -1,0 +1,19 @@
+name     = "tree-sitter"
+version  = "0.26.9"
+release  = 1
+summary  = "Parsing library for editors, with the tool that builds grammars"
+url      = "https://github.com/tree-sitter/tree-sitter"
+license  = ["MIT"]
+deps     = []
+makedeps = ["cmake", "llvm", "ninja", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/tree-sitter/tree-sitter/archive/v{version}/tree-sitter-{version}.tar.gz"
+sha256 = "8e14780500933f43d86662fcaa1b0ce99ebe9c220f4680bc929dce09a0e0cfc6"
+
+[update]
+source = "github"
+repo   = "tree-sitter/tree-sitter"
+prefix = "v"
+ignore = ["alpha", "beta", "pre", "rc"]
