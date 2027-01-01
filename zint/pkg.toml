@@ -1,0 +1,16 @@
+name     = "zint"
+version  = "2.16.0"
+release  = 1
+summary  = "Barcode generator and library for over 50 symbologies"
+url      = "https://zint.org.uk/"
+license  = ["BSD-3-Clause", "GPL-3.0-or-later"]
+deps     = ["libpng"]
+makedeps = ["cmake"]
+
+[[source]]
+url    = "https://github.com/zint/zint/archive/{version}/zint-{version}.tar.gz"
+sha256 = "e1077fd5846bdd0128fef3ab8c3c28e93e450d2efaf1424d0aa96e0c9e514591"
+
+[update]
+source = "github"
+repo   = "zint/zint"
