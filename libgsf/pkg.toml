@@ -1,0 +1,20 @@
+name     = "libgsf"
+version  = "1.14.62"
+release  = 1
+summary  = "Reading and writing structured files such as ZIP and old MS Office files"
+url      = "https://gitlab.gnome.org/GNOME/libgsf"
+license  = ["LGPL-2.1-only"]
+deps     = ["bzip2", "gdk-pixbuf", "glib2", "libxml2", "zlib"]
+makedeps = ["autoconf-archive", "gettext", "gobject-introspection", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/libgsf/-/archive/LIBGSF_{version_}/libgsf-LIBGSF_{version_}.tar.gz"
+sha256 = "384a76bc673af7dbb5b87481eb56d76165c9120d3877b4e0637eb6c2f3d7ad10"
+
+[update]
+source       = "gitlab"
+host         = "gitlab.gnome.org"
+repo         = "GNOME/libgsf"
+prefix       = "LIBGSF_"
+from_pattern = "_"
+to_pattern   = "."

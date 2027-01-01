@@ -1,0 +1,10 @@
+#!/bin/bash
+# The API documentation and the tests are cut out, so that gtk-doc is not needed.
+sed -i '/^GTK_DOC_CHECK/d; /GTK_DOC_INSTALLED/d; /^[[:space:]]*doc\/Makefile/d' configure.ac
+sed -i '/^SUBDIRS/s/ doc / /; /^SUBDIRS/s/ tests / /' Makefile.am
+# autogen.sh would call gtkdocize.
+autoreconf -fiv
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static \
+    --enable-introspection=yes --with-zlib --with-bz2 --with-gdk_pixbuf
+make
+make DESTDIR="$PKGDIR" install

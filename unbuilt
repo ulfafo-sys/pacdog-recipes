@@ -388,6 +388,7 @@ libglib-testing
 libgme
 libgoom2
 libgphoto2
+libgsf
 libgsystemservice
 libhandy
 libheif
