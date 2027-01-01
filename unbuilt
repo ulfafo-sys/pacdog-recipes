@@ -85,6 +85,7 @@ dbus-python
 ddcutil
 debugedit
 default-cursors
+defusedxml
 deno
 distro
 dkms
