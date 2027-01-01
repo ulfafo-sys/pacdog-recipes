@@ -1,0 +1,17 @@
+name     = "libopenmpt"
+version  = "0.8.11"
+release  = 1
+summary  = "Plays tracker music such as MOD, S3M, XM and IT, with the openmpt123 player"
+url      = "https://lib.openmpt.org/libopenmpt/"
+license  = ["BSD-3-Clause"]
+deps     = ["flac", "libogg", "libpulse", "libsndfile", "libvorbis", "mpg123", "portaudio", "zlib"]
+
+[[source]]
+url    = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-{version}+release.autotools.tar.gz"
+name   = "libopenmpt-{version}.tar.gz"
+sha256 = "8cb9e1952fa7dc362a31cce97a6c4586de22edf042de427121a8d4919d77e724"
+
+[update]
+source = "github"
+repo   = "OpenMPT/openmpt"
+prefix = "libopenmpt-"

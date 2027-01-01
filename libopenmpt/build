@@ -1,0 +1,6 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --disable-examples --disable-tests \
+    --with-zlib --with-mpg123 --with-ogg --with-vorbis --with-vorbisfile --with-pulseaudio \
+    --with-portaudio --with-sndfile --with-flac --without-portaudiocpp --without-sdl2
+make
+make DESTDIR="$PKGDIR" install

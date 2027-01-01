@@ -328,6 +328,7 @@ libngtcp2
 libnice
 libnumbertext
 libodfgen
+libopenmpt
 liborcus
 libpagemaker
 libpanel
