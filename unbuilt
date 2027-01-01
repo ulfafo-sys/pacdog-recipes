@@ -18,6 +18,7 @@ curl-impersonate
 dbus-python
 ddcutil
 drbl
+ebook-tools
 ecryptfs-utils
 enchant
 extra-cmake-modules

@@ -1,0 +1,17 @@
+name     = "ebook-tools"
+version  = "0.2.2"
+release  = 1
+summary  = "Library and tools for reading EPUB e-books"
+url      = "https://sourceforge.net/projects/ebook-tools/"
+license  = ["MIT"]
+deps     = ["bash", "convertlit", "libxml2", "libzip"]
+makedeps = ["cmake"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/ebook-tools/ebook-tools-{version}.tar.gz"
+sha256 = "cbc35996e911144fa62925366ad6a6212d6af2588f1e39075954973bbee627ae"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/ebook-tools/files/"
+regex  = 'ebook-tools/([\d.]+)/'
