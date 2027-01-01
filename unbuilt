@@ -1060,6 +1060,7 @@ txt2man
 typeguard
 typing-inspection
 typing_extensions
+tzlocal
 uchardet
 ufw
 unibilium

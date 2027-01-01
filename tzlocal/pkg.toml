@@ -1,0 +1,16 @@
+name     = "tzlocal"
+version  = "5.4.5"
+release  = 1
+summary  = "Finds the local time zone from Python"
+url      = "https://github.com/regebro/tzlocal"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/regebro/tzlocal/archive/{version}/tzlocal-{version}.tar.gz"
+sha256 = "56d590468e696320bce2bfa653ff65283cbebc044c1224d4ccf00a2044a772b5"
+
+[update]
+source = "github"
+repo   = "regebro/tzlocal"
