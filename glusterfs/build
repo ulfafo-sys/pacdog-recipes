@@ -1,0 +1,13 @@
+#!/bin/bash
+# Nothing is turned on after installing. A server is started with:
+#   systemctl enable --now glusterd.service
+autoreconf -fi
+./configure --prefix=/usr --sbindir=/usr/sbin --sysconfdir=/etc --localstatedir=/var \
+    --mandir=/usr/share/man --libexecdir=/usr/lib/glusterfs --with-mountutildir=/usr/sbin \
+    --with-systemddir=/usr/lib/systemd/system --with-tmpfilesdir=/usr/lib/tmpfiles.d --enable-gnfs \
+    --with-tcmalloc --with-libtirpc --enable-linux-io_uring --disable-selinux --disable-firewalld \
+    --disable-cmocka LEXLIB=
+make
+make -j1 DESTDIR="$PKGDIR" install
+install -Dm644 "$RECIPEDIR/glusterfs.sysusers" "$PKGDIR/usr/lib/sysusers.d/glusterfs.conf"
+rm -rf "${PKGDIR:?}/var/run"
