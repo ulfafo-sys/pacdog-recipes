@@ -1,0 +1,22 @@
+#!/bin/bash
+patch -p1 < "$SRCDIR/0001-52468-read-tty-fix.patch"
+sed -i 's#/usr/share/keymaps#/usr/share/kbd/keymaps#g' Completion/Unix/Command/_loadkeys
+sed -i 's#/usr/share/misc/usb.ids#/usr/share/hwdata/usb.ids#g' Completion/Linux/Command/_lsusb
+# Completions for other systems.
+for dir in AIX BSD Cygwin Darwin Debian Mandriva openSUSE Redhat Solaris; do
+    rm -rf "Completion/$dir"
+    sed -i "s#\s*Completion/$dir/\*/\*##g" Src/Zle/complete.mdd
+done
+rm Completion/Linux/Command/_pkgtool
+
+./configure --prefix=/usr \
+    --enable-etcdir=/etc/zsh --enable-zshenv=/etc/zsh/zshenv --enable-zshrc=/etc/zsh/zshrc \
+    --enable-zprofile=/etc/zsh/zprofile --enable-zlogin=/etc/zsh/zlogin --enable-zlogout=/etc/zsh/zlogout \
+    --enable-fndir=/usr/share/zsh/functions --enable-scriptdir=/usr/share/zsh/scripts \
+    --enable-function-subdirs --enable-maildir-support --enable-multibyte --with-tcsetpgrp \
+    --with-term-lib=ncursesw --enable-pcre --enable-gdbm --enable-cap --enable-zsh-secure-free
+make
+make DESTDIR="$PKGDIR" install
+# Without this, a zsh login shell would not read /etc/profile.
+install -Dm644 "$RECIPEDIR/zprofile" "$PKGDIR/etc/zsh/zprofile"
+install -Dm644 "$RECIPEDIR/shells.toml" "$PKGDIR/etc/pacdog/hooks/zsh-shells.toml"

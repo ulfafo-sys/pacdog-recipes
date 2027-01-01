@@ -1,0 +1,3 @@
+description = "Adding zsh to the list of login shells"
+paths = ["usr/bin/zsh"]
+command = ["/usr/bin/bash", "-c", "grep -qx /usr/bin/zsh /etc/shells || echo /usr/bin/zsh >> /etc/shells"]

@@ -1,0 +1,24 @@
+name     = "zsh"
+version  = "5.9.3"
+release  = 1
+summary  = "Shell with powerful completion, globbing and scripting"
+url      = "https://www.zsh.org/"
+license  = ["LicenseRef-zsh"]
+deps     = ["gdbm", "libcap", "ncurses", "pcre2"]
+makedeps = ["pkgconf"]
+backup   = ["etc/zsh/zprofile"]
+
+[[source]]
+url    = "https://www.zsh.org/pub/zsh-{version}.tar.xz"
+sha256 = "460a07591097aab196da8befad6941e9495bd8412d1470e2fc3fac6b74d40c26"
+
+[[source]]
+url    = "https://github.com/zsh-users/zsh/commit/1be86953a1db5146967b016b016d77033fbc66ca.patch"
+name   = "0001-52468-read-tty-fix.patch"
+sha256 = "0a3df7d2daa0c7ce9041e39643b66272345ac719e5a349527c47b4b6af89bdb2"
+extract = false
+
+[update]
+source = "regex"
+url    = "https://www.zsh.org/pub/"
+regex  = 'href="zsh-([\d.]+).tar.xz">'
