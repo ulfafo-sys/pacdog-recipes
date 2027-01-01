@@ -1,0 +1,17 @@
+name     = "ddcutil"
+version  = "3.0.2"
+release  = 1
+summary  = "Changes the brightness of external screens"
+url      = "https://www.ddcutil.com"
+license  = ["GPL-2.0-or-later"]
+deps     = ["glib2", "jansson", "kmod", "libdrm", "libusb", "libx11", "libxrandr", "systemd"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/rockowitz/ddcutil/archive/v{version}/ddcutil-{version}.tar.gz"
+sha256 = "d6b2a42378233aaff6188a0a5ff9fa0e959cb95742367e2cdfa2c6a023c7fe26"
+
+[update]
+source = "github"
+repo   = "rockowitz/ddcutil"
+prefix = "v"
