@@ -1,0 +1,7 @@
+#!/bin/bash
+# Without this, a program can crash where the tray is not available.
+patch -Np1 -i "$SRCDIR/1683edad.patch"
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

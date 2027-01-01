@@ -1,0 +1,25 @@
+name     = "knotifications5"
+version  = "5.116.0"
+release  = 1
+summary  = "Desktop notifications and tray icons for Qt 5 programs"
+url      = "https://community.kde.org/Frameworks"
+license  = ["LGPL"]
+deps     = ["kconfig5", "kcoreaddons5", "kwindowsystem5", "libcanberra", "libdbusmenu-qt", "libx11", "libxtst", "qt5-base", "qt5-declarative", "qt5-speech", "qt5-x11extras"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt5-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/knotifications-{version}.tar.xz"
+sha256 = "485930001af56d647825cb5b99a7693b70a3270b1b270b32224a5f81dc69b44b"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/knotifications-{version}.tar.xz.sig"
+
+[[source]]
+url    = "https://invent.kde.org/frameworks/knotifications/-/commit/1683edad.patch"
+sha256 = "e6c78181c178d2d6395bc8175daf60a22276cfb956a3d092124eaa4f78f520cd"
+extract = false
+
+[update]
+# Only version 5: the repository also has the tags of version 6 and of its test versions 5.24x.
+source = "git"
+url    = "https://invent.kde.org/frameworks/knotifications.git"
+prefix = "v"
+ignore = ["v6.", "5.24", "-rc", "-beta"]
