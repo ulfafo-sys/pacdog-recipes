@@ -1,0 +1,7 @@
+#!/bin/bash
+# The Makefiles would use /sbin, /lib and lib64.
+opts=(LIB=lib bindir=/usr/sbin syslibdir=/usr/lib plugindir=/usr/lib/multipath
+    READLINE=libreadline EXTRAVERSION= WARN_ONLY=1)
+# multipathd stays off. To turn it on: systemctl enable --now multipathd.service
+make "${opts[@]}"
+make -j1 "${opts[@]}" DESTDIR="$PKGDIR" install

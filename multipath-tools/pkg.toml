@@ -1,0 +1,15 @@
+name    = "multipath-tools"
+version = "0.15.1"
+release = 1
+summary = "Combines several paths to one disk, and maps partitions with kpartx"
+url     = "https://github.com/opensvc/multipath-tools"
+license = ["GPL-2.0-or-later", "GPL-3.0-or-later", "LGPL-2.0-or-later", "LGPL-2.1-or-later"]
+deps    = ["device-mapper", "json-c", "libaio", "liburcu", "readline", "systemd", "util-linux"]
+
+[[source]]
+url    = "https://github.com/opensvc/multipath-tools/archive/{version}/multipath-tools-{version}.tar.gz"
+sha256 = "99e4a4b8c245479dd5c5d473a031acb67d752b94dcd76be172279cd445845421"
+
+[update]
+source = "github"
+repo   = "opensvc/multipath-tools"
