@@ -87,3 +87,4 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **rutabaga-ffi:** 23 extra Rust crates, which change with every new version.
 - **itstool:** needs libxml2's Python module, which our `libxml2` leaves out.
 - **gn:** comes from Debian, which may remove old versions. The number in its build script changes with every version.
+- **fpc:** starts from upstream's own compiler, an unsigned download from SourceForge that is only used while building. The most uncertain one of its batch.
