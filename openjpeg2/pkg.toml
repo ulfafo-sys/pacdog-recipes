@@ -1,0 +1,18 @@
+name     = "openjpeg2"
+version  = "2.5.4"
+release  = 1
+summary  = "JPEG 2000 image library and conversion tools"
+url      = "https://github.com/uclouvain/openjpeg"
+license  = ["BSD-2-Clause", "MIT"]
+deps     = ["lcms2", "libpng", "libtiff", "zlib"]
+makedeps = ["cmake"]
+
+[[source]]
+url    = "https://github.com/uclouvain/openjpeg/archive/v{version}.tar.gz"
+name   = "openjpeg2-{version}.tar.gz"
+sha256 = "a695fbe19c0165f295a8531b1e4e855cd94d0875d2f88ec4b61080677e27188a"
+
+[update]
+source = "github"
+repo   = "uclouvain/openjpeg"
+prefix = "v"

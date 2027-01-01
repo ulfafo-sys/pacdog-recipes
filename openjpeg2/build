@@ -1,0 +1,6 @@
+#!/bin/bash
+# BUILD_DOC installs the man pages. Without Doxygen it builds nothing else.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_STATIC_LIBS=OFF -D BUILD_TESTING=OFF -D BUILD_DOC=ON -D CMAKE_DISABLE_FIND_PACKAGE_Doxygen=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
