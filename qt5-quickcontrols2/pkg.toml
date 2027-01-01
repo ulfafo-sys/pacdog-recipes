@@ -1,0 +1,19 @@
+name     = "qt5-quickcontrols2"
+version  = "5.15.19+kde+r5"
+release  = 1
+summary  = "Buttons, menus and other controls for Qt Quick in Qt 5"
+url      = "https://www.qt.io"
+license  = ["LGPL-3.0-only", "GPL-3.0-only"]
+deps     = ["qt5-base", "qt5-declarative"]
+makedeps = ["perl", "pkgconf"]
+
+[[source]]
+url    = "https://invent.kde.org/qt/qt/qtquickcontrols2/-/archive/5b808e0995d018c6de9f075d4a61f58d3641c11b/qtquickcontrols2-5b808e0995d018c6de9f075d4a61f58d3641c11b.tar.gz"
+sha256 = "4fbc132cc2a35c542ddee10e6adeb9c1118384085fbab6f01f9b0387a1d4e25b"
+
+[update]
+source       = "git"
+url          = "git://code.qt.io/qt/qtquickcontrols2.git"
+from_pattern = 'v(\d.+)-lts-lgpl'
+to_pattern   = '\1'
+ignore       = ["v6.", "6.", "-alpha", "-beta", "-rc"]
