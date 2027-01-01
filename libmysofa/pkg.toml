@@ -1,0 +1,17 @@
+name     = "libmysofa"
+version  = "1.3.5"
+release  = 1
+summary  = "Reads SOFA files with HRTFs, used for spatial sound"
+url      = "https://github.com/hoene/libmysofa/"
+license  = ["BSD-3-Clause"]
+deps     = ["zlib"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/hoene/libmysofa/archive/v{version}/libmysofa-{version}.tar.gz"
+sha256 = "f29508c335c83d8703f943ffc9ca783ac39aca84e851357f13a55af0f8143137"
+
+[update]
+source = "github"
+repo   = "hoene/libmysofa"
+prefix = "v"
