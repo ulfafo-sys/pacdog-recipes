@@ -1,0 +1,17 @@
+name     = "python-xxhash"
+version  = "4.1.0"
+release  = 1
+summary  = "Fast xxHash checksums from Python"
+url      = "https://github.com/ifduyue/python-xxhash"
+license  = ["BSD-2-Clause"]
+deps     = ["python", "xxhash"]
+makedeps = ["setuptools"]
+
+[[source]]
+url    = "https://github.com/ifduyue/python-xxhash/archive/v{version}/python-xxhash-{version}.tar.gz"
+sha256 = "d9d3758e4f9a67af5188e1cb0b49c621402907827ace1f60c5c98d8ccd234918"
+
+[update]
+source = "github"
+repo   = "ifduyue/python-xxhash"
+prefix = "v"
