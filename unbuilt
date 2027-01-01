@@ -21,6 +21,7 @@ capstone
 cava
 cdparanoia
 cffi
+cfitsio
 cifs-utils
 clonezilla
 clucene

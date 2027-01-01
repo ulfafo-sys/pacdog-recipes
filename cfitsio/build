@@ -1,0 +1,13 @@
+#!/bin/bash
+cmake -B build -G Ninja \
+    -D CMAKE_INSTALL_PREFIX=/usr \
+    -D CMAKE_INSTALL_LIBDIR=lib \
+    -D CMAKE_BUILD_TYPE=Release \
+    -D USE_CURL=ON -D USE_PTHREADS=ON -D USE_BZIP2=OFF \
+    -D TESTS=OFF -D UTILS=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# These names are too general.
+for bin in imcopy smem speed; do
+    mv "$PKGDIR"/usr/bin/{,cfitsio-}$bin
+done

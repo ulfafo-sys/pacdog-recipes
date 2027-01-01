@@ -1,0 +1,17 @@
+name     = "cfitsio"
+version  = "4.8.0"
+release  = 1
+summary  = "Library for reading and writing FITS scientific data files"
+url      = "https://heasarc.gsfc.nasa.gov/fitsio/"
+license  = ["LicenseRef-cfitsio"]
+deps     = ["curl", "zlib"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/HEASARC/cfitsio/archive/cfitsio-{version}/cfitsio-cfitsio-{version}.tar.gz"
+sha256 = "956128d7e0dc1af20d57170be255e7de47e5942858ef5c0662b2240628cfc225"
+
+[update]
+source = "github"
+repo   = "HEASARC/cfitsio"
+prefix = "cfitsio-"
