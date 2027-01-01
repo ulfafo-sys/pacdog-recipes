@@ -1,0 +1,5 @@
+#!/bin/bash
+autoreconf -fi
+./configure --prefix=/usr --disable-static --with-blkid --with-lz4 --without-lzo2 --without-selinux
+make
+make DESTDIR="$PKGDIR" install

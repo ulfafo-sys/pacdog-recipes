@@ -172,6 +172,7 @@ exiv2
 exo
 expandvars
 extra-cmake-modules
+f2fs-tools
 faac
 faad2
 fast_float
