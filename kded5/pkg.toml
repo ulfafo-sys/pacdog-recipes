@@ -1,0 +1,20 @@
+name     = "kded5"
+version  = "5.116.0"
+release  = 1
+summary  = "Background service that runs the system modules of KDE Frameworks 5"
+url      = "https://community.kde.org/Frameworks"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kconfig5", "kcoreaddons5", "kcrash5", "kdbusaddons5", "kservice5", "qt5-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kded-{version}.tar.xz"
+sha256 = "5cb67255f866ad765a88a091ad864e4fa83c7bd8b59fa96717817f448e6fa03d"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kded-{version}.tar.xz.sig"
+
+[update]
+source = "git"
+url    = "https://invent.kde.org/frameworks/kded.git"
+prefix = "v"
+# Only version 5: the repository also has the tags of version 6, and 5.240 to 5.249 were its test versions.
+ignore = ["rc", "beta", "v6.", "v5.24"]
