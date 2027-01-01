@@ -1,0 +1,16 @@
+#!/bin/bash
+# The services are off. For a client, put NAME.conf in /etc/openvpn/client and enable
+# openvpn-client@NAME; servers work the same with openvpn-server@NAME.
+autoreconf -fi
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --libexecdir=/usr/lib \
+    --disable-static --enable-dco --enable-lz4 --enable-lzo --enable-pkcs11 --enable-plugins \
+    --enable-plugin-auth-pam --enable-plugin-down-root --enable-systemd \
+    --disable-selinux
+make
+make DESTDIR="$PKGDIR" install
+
+install -Dm644 "$RECIPEDIR/openvpn.sysusers" "$PKGDIR/usr/lib/sysusers.d/openvpn.conf"
+install -Dm644 "$RECIPEDIR/openvpn.tmpfiles" "$PKGDIR/usr/lib/tmpfiles.d/openvpn.conf"
+install -d "$PKGDIR/usr/share/openvpn"
+cp -r sample/sample-config-files "$PKGDIR/usr/share/openvpn/examples"
+cp -r contrib "$PKGDIR/usr/share/openvpn/contrib"
