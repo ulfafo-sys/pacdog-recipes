@@ -1,0 +1,17 @@
+name     = "cssselect"
+version  = "1.6.0"
+release  = 1
+summary  = "Turns CSS3 selectors into XPath expressions, for Python"
+url      = "https://pypi.python.org/pypi/cssselect"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+makedeps = ["hatchling"]
+
+[[source]]
+url    = "https://github.com/scrapy/cssselect/archive/v{version}/cssselect-{version}.tar.gz"
+sha256 = "6aed77939c9d59467ab408d0b9f198a44167f9797688ce03e2c977801081f562"
+
+[update]
+source = "github"
+repo   = "scrapy/cssselect"
+prefix = "v"
