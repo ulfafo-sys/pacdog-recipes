@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr --without-dga --without-dmx --without-xf86misc
+make
+make DESTDIR="$PKGDIR" install
