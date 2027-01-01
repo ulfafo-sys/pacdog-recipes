@@ -1,0 +1,19 @@
+name     = "cxx-rust-cssparser"
+version  = "1.1.0"
+release  = 1
+summary  = "CSS parser for C++ programs, built on the Rust cssparser crate"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.1-only", "LGPL-3.0-only"]
+deps     = []
+makedeps = ["cmake", "corrosion", "extra-cmake-modules", "ninja", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://download.kde.org/stable/cxx-rust-cssparser/cxx-rust-cssparser-{version}.tar.xz"
+sha256 = "c88f883f67d132240f7ef5c8b8fe4f743a79c448b98ac88f2be3b68264840358"
+
+[update]
+source = "gitlab"
+repo   = "libraries/cxx-rust-cssparser"
+host   = "invent.kde.org"
+prefix = "v"
