@@ -1,0 +1,16 @@
+name    = "perl-extutils-config"
+version = "0.010"
+release = 1
+summary = "Wrapper for the configuration of Perl, used by module builders"
+url     = "https://metacpan.org/release/ExtUtils-Config"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/L/LE/LEONT/ExtUtils-Config-{version}.tar.gz"
+sha256 = "82e7e4e90cbe380e152f5de6e3e403746982d502dd30197a123652e46610c66d"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/ExtUtils-Config"
+regex  = '"archive"\s*:\s*"ExtUtils-Config-v?([\d.]+)\.t'

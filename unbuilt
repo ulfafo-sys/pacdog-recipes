@@ -548,6 +548,7 @@ perl-dbi
 perl-devel-checklib
 perl-encode-locale
 perl-error
+perl-extutils-config
 perl-file-listing
 perl-file-sharedir
 perl-file-sharedir-install
