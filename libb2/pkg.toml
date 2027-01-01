@@ -1,0 +1,17 @@
+name     = "libb2"
+version  = "0.98.1"
+release  = 1
+summary  = "BLAKE2 hash functions for C"
+url      = "https://blake2.net/"
+license  = ["CC0-1.0"]
+deps     = []
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/BLAKE2/libb2/archive/v{version}/libb2-{version}.tar.gz"
+sha256 = "10053dbc2fa342516b780a6bbf6e7b2a2360b8d49c5ac426936bf3df82526732"
+
+[update]
+source = "github"
+repo   = "BLAKE2/libb2"
+prefix = "v"

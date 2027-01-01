@@ -1,0 +1,6 @@
+#!/bin/bash
+autoreconf -fi
+# A fat build picks the code for the CPU when it runs.
+./configure --prefix=/usr --disable-static --enable-fat --disable-native
+make
+make DESTDIR="$PKGDIR" install
