@@ -45,5 +45,6 @@ qt6-positioning
 qt6-wayland
 quickshell
 syntax-highlighting
+talloc
 tslib
 unixodbc

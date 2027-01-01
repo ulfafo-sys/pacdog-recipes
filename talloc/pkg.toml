@@ -1,0 +1,18 @@
+name     = "talloc"
+version  = "2.6.0"
+release  = 1
+summary  = "Memory allocator with a tree of owners and destructors"
+url      = "https://talloc.samba.org/"
+license  = ["GPL-3.0-or-later"]
+deps     = ["libbsd", "libxcrypt", "python"]
+makedeps = ["docbook", "libxslt"]
+
+[[source]]
+url    = "https://www.samba.org/ftp/talloc/talloc-{version}.tar.gz"
+sha256 = "26e4cfaaf37ef924b453079fcc08ef5deb612caf6579b11fe29ebedd6f60d93d"
+sig    = "https://www.samba.org/ftp/talloc/talloc-{version}.tar.asc"
+
+[update]
+source = "regex"
+url    = "https://www.samba.org/ftp/talloc/"
+regex  = 'talloc-([\d.]+).tar'
