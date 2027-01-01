@@ -9,6 +9,7 @@ extra-cmake-modules
 gpgmepp
 kirigami
 krb5
+libcupsfilters
 libdaemon
 libproxy
 libsasl

@@ -1,0 +1,18 @@
+name     = "libcupsfilters"
+version  = "2.2.1.r108.g3bf18925"
+release  = 1
+summary  = "Library of the filters that convert print jobs for CUPS"
+url      = "https://github.com/OpenPrinting/libcupsfilters"
+license  = ["Apache-2.0 WITH LLVM-exception"]
+deps     = ["cups", "dbus", "fontconfig", "ghostscript", "lcms2", "libexif", "libjpeg-turbo", "libjxl", "libpng", "libtiff", "pdfio", "poppler"]
+makedeps = ["autoconf", "automake", "gettext", "libtool", "pkgconf"]
+
+# The commit Arch builds, 108 after the 2.2.1 release.
+[[source]]
+url    = "https://github.com/OpenPrinting/libcupsfilters/archive/3bf18925e58adffe008a155733708e26481640fc/libcupsfilters-3bf18925e58adffe008a155733708e26481640fc.tar.gz"
+sha256 = "69aef23d3d127e9988314d6769e6b3a3ac7d2b8ebd1036d6eed27185da627a6a"
+
+[update]
+source = "github"
+repo   = "OpenPrinting/libcupsfilters"
+ignore = ["2.0b", "2.1b", "rc", "beta", "alpha"]

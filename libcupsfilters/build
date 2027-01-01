@@ -1,0 +1,9 @@
+#!/bin/bash
+# A git snapshot, so configure has to be generated.
+autoreconf -vfi
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static \
+    --with-cups-rundir=/run/cups --with-gs-path=/usr/bin/gs --with-pdftoppm-path=/usr/bin/pdftoppm \
+    --disable-mutool --enable-ghostscript --enable-imagefilters --enable-texttopdf --enable-exif --enable-dbus \
+    --with-jpeg --with-jpegxl --with-png --with-tiff --with-fontconfig
+make
+make DESTDIR="$PKGDIR" install
