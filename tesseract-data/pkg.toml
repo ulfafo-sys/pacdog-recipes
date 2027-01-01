@@ -1,0 +1,15 @@
+name    = "tesseract-data"
+version = "4.1.0"
+release = 1
+summary = "Models for text recognition in all other languages"
+url     = "https://github.com/tesseract-ocr/tessdata"
+license = ["Apache-2.0"]
+deps    = ["tesseract"]
+
+[[source]]
+url    = "https://github.com/tesseract-ocr/tessdata/archive/{version}/tessdata-{version}.tar.gz"
+sha256 = "990fffb9b7a9b52dc9a2d053a9ef6852ca2b72bd8dfb22988b0b990a700fd3c7"
+
+[update]
+source = "github"
+repo   = "tesseract-ocr/tessdata"

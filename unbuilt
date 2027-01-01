@@ -445,6 +445,7 @@ sysprof
 taglib
 talloc
 tdb
+tesseract-data
 tevent
 tinysparql
 tslib

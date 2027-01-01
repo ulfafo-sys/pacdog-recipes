@@ -1,0 +1,6 @@
+#!/bin/bash
+# English, Norwegian and the orientation model come with tesseract.
+for model in *.traineddata; do
+    case $model in eng.traineddata|nor.traineddata|osd.traineddata) continue ;; esac
+    install -Dm644 "$model" -t "$PKGDIR/usr/share/tessdata"
+done
