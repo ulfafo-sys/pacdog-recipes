@@ -1,0 +1,22 @@
+#!/bin/bash
+# The archives have no top folder, so each one gets its own.
+install_fonts() {
+    kind=$1 dir=$2
+    shift 2
+    for font; do
+        mkdir "$SRCDIR/$font"
+        tar -xf "$SRCDIR/$font-$VERSION.tar.xz" -C "$SRCDIR/$font"
+        install -Dm644 "$SRCDIR/$font"/*."$kind" -t "$PKGDIR/usr/share/fonts/$dir"
+    done
+}
+install_fonts ttf TTF \
+    0xproto 3270 adwaitamono agave annotationmono anonymouspro arimo bigblueterminal \
+    bitstreamveramono cascadiacode cascadiamono cousine daddytimemono d2coding dejavu \
+    envycoder fantasque fira go gohu googlesanscode hack heavydata iawriter ibmplexmono \
+    inconsolata inconsolatago inconsolatalgc intone iosevka iosevkaterm iosevkatermslab \
+    jetbrainsmono lekton liberationmono lilex martianmono meslo monofur monoid mononoki mplus \
+    noto profont proggyclean recursive robotomono sharetechmono sourcecodepro spacemono \
+    terminus tinos ubuntu ubuntumono victormono zedmono
+install_fonts otf OTF \
+    atkinsonhyperlegiblemono aurulent codenewroman comicshanns commitmono droid firamono \
+    geistmono hasklig hermit monaspace opendyslexic overpass
