@@ -1,0 +1,7 @@
+#!/bin/bash
+cmake -B build -S . -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_INSTALL_LIBDIR=lib -D WANT_ALSA=ON -D WANT_OSS=OFF -D WANT_OPENAL=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# Some programs look for the name in this spelling.
+ln -s wildmidi.pc "$PKGDIR/usr/lib/pkgconfig/WildMIDI.pc"

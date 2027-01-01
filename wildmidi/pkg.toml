@@ -1,0 +1,17 @@
+name     = "wildmidi"
+version  = "0.5.2"
+release  = 1
+summary  = "Plays MIDI files, with a software synthesizer library"
+url      = "https://github.com/Mindwerks/wildmidi"
+license  = ["GPL-3.0-or-later AND LGPL-3.0-or-later"]
+deps     = ["alsa-lib"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/Mindwerks/wildmidi/archive/wildmidi-{version}/wildmidi-wildmidi-{version}.tar.gz"
+sha256 = "7a8e1948419ab53bca5f4e1c39f8e52ec1f9159fa77021d576b9abb6d6e452a6"
+
+[update]
+source = "github"
+repo   = "Mindwerks/wildmidi"
+prefix = "wildmidi-"
