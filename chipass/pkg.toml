@@ -1,0 +1,18 @@
+name     = "chipass"
+version  = "2026.11.2"
+release  = 1
+summary  = "Password manager that keeps everything in an encrypted local database"
+url      = "https://chipass.org"
+license  = ["GPL-2.0-only OR GPL-3.0-only"]
+deps     = ["argon2", "botan", "hicolor-icon-theme", "libusb", "libx11", "libxtst", "minizip", "pcsclite", "qrencode", "qt6-5compat", "qt6-base", "qt6-svg", "qt6-translations", "readline", "zlib"]
+makedeps = ["appstream", "asciidoctor", "cmake", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://codeberg.org/ChiPass/ChiPass/archive/v{version}.tar.gz"
+name   = "ChiPass-{version}.tar.gz"
+sha256 = "9c2fcfa288c93ead9f65f13140043dd1e5d44e835bb7b846f1c8c00402a1614b"
+
+[update]
+source = "git"
+url    = "https://codeberg.org/ChiPass/ChiPass.git"
+prefix = "v"

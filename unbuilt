@@ -37,6 +37,7 @@ certifi
 cffi
 cfitsio
 charset-normalizer
+chipass
 chromaprint
 cifs-utils
 clonezilla
