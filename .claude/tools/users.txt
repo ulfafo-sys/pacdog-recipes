@@ -63,3 +63,4 @@ wheel - 97
 anonymous 98 -
 nobody 65534 -
 nogroup - 65534
+locate - 95

@@ -95,3 +95,5 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **djvulibre:** the checker says its patch doesn't apply, because of a stray file in the archive. It does apply.
 - **opencv, suitesparse:** use `openblas`. Long builds.
 - **vtk, opencv:** many options, so a first build may need some changes.
+- **texlive-bin:** only the programs. TeX needs its packages and fonts as well, and there is no recipe for those yet.
+- **pydantic, pydantic-core:** belong to each other, update both together.
