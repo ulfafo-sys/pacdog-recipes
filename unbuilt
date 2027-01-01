@@ -36,6 +36,7 @@ cdparanoia
 certifi
 cffi
 cfitsio
+charset-normalizer
 chromaprint
 cifs-utils
 clonezilla

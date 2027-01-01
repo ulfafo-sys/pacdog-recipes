@@ -1,0 +1,16 @@
+name     = "charset-normalizer"
+version  = "3.5.1"
+release  = 1
+summary  = "Guesses the character encoding of text, from Python"
+url      = "https://github.com/jawah/charset_normalizer"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["cython", "setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/Ousret/charset_normalizer/archive/{version}/charset_normalizer-{version}.tar.gz"
+sha256 = "2cd0eac49a78e250f728c9f9d33de206e8137571c3a4cc4dada5c677840d031d"
+
+[update]
+source = "github"
+repo   = "Ousret/charset_normalizer"
