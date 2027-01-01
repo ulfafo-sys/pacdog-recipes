@@ -1,0 +1,19 @@
+name     = "libpathrs"
+version  = "0.2.7"
+release  = 1
+summary  = "Library for resolving file paths safely inside a directory tree"
+url      = "https://github.com/cyphar/libpathrs"
+license  = ["MPL-2.0 OR LGPL-3.0-or-later"]
+deps     = []
+makedeps = ["lld", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/cyphar/libpathrs/releases/download/v{version}/libpathrs-{version}.tar.xz"
+sha256 = "a9ea171854601347b9472394ee003313a6b765e304843b37e05ddfef9ae1a595"
+sig    = "https://github.com/cyphar/libpathrs/releases/download/v{version}/libpathrs-{version}.tar.xz.asc"
+
+[update]
+source = "github"
+repo   = "cyphar/libpathrs"
+prefix = "v"

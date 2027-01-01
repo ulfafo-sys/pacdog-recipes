@@ -1,0 +1,7 @@
+#!/bin/bash
+# Only the shared library, as upstream's Makefile builds it. The variable makes
+# build.rs add the soname and symbol versions, which it links with lld.
+sed -i '/^crate-type/ s/=.*/= ["cdylib"]/' Cargo.toml
+LIBPATHRS_CAPI_BUILDMODE=cdylib RUSTFLAGS="-C panic=abort" \
+    cargo build --release --locked --features=capi
+DESTDIR="$PKGDIR" ./install.sh --prefix=/usr --libdir=/usr/lib --disable-static
