@@ -1,0 +1,16 @@
+name     = "pyqt6-charts"
+version  = "6.12.1"
+release  = 1
+summary  = "Python bindings for Qt Charts, for charts in Qt programs"
+url      = "https://www.riverbankcomputing.com/software/pyqtchart/intro"
+license  = ["GPL-3.0-only"]
+deps     = ["pyqt6", "python", "qt6-base", "qt6-charts"]
+makedeps = ["pyqt-builder", "sip"]
+
+[[source]]
+url    = "https://pypi.python.org/packages/source/P/PyQt6-Charts/pyqt6_charts-{version}.tar.gz"
+sha256 = "ec36de59ef4806d6140ed2f7670c8d769f8cedf88bbcda911753c3accae05216"
+
+[update]
+source  = "pypi"
+package = "PyQt6-Charts"
