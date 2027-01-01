@@ -717,6 +717,7 @@ unixodbc
 unzip
 urllib3
 usbredir
+utf8cpp
 uv
 v4l-utils
 vamp-plugin-sdk

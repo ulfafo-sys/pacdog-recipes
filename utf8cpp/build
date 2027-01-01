@@ -1,0 +1,4 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D UTF8CPP_ENABLE_TESTS=OFF -D UTF8CPP_ENABLE_BENCHMARKS=OFF
+DESTDIR="$PKGDIR" ninja -C build install

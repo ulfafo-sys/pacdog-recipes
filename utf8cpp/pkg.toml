@@ -1,0 +1,17 @@
+name     = "utf8cpp"
+version  = "4.2.1"
+release  = 1
+summary  = "Header-only C++ library for working with UTF-8 text"
+url      = "https://github.com/nemtrif/utfcpp"
+license  = ["BSL-1.0"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/nemtrif/utfcpp/archive/v{version}/utf8cpp-{version}.tar.gz"
+sha256 = "6d6a5493a111884cc085ee31babfe6d9960c8fb08fc80a64852eaeea8323dbc1"
+
+[update]
+source = "github"
+repo   = "nemtrif/utfcpp"
+prefix = "v"
