@@ -1,0 +1,16 @@
+name     = "gast"
+version  = "0.7.0"
+release  = 1
+summary  = "Same syntax tree for Python code, whatever the Python version"
+url      = "https://github.com/serge-sans-paille/gast"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://pypi.io/packages/source/g/gast/gast-{version}.tar.gz"
+sha256 = "0bb14cd1b806722e91ddbab6fb86bba148c22b40e7ff11e248974e04c8adfdae"
+
+[update]
+source  = "pypi"
+package = "gast"
