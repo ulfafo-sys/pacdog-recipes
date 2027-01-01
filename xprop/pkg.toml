@@ -1,0 +1,19 @@
+name     = "xprop"
+version  = "1.2.8"
+release  = 1
+summary  = "Shows the properties of windows and fonts on an X server"
+url      = "https://gitlab.freedesktop.org/xorg/app/xprop"
+license  = ["MIT-open-group"]
+deps     = ["libx11"]
+makedeps = ["pkgconf", "xorgproto"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/archive/individual/app/xprop-{version}.tar.xz"
+sha256 = "d689e2adb7ef7b439f6469b51cda8a7daefc83243854c2a3b8f84d0f029d67ee"
+sig    = "https://xorg.freedesktop.org/archive/individual/app/xprop-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/app/xprop"
+host   = "gitlab.freedesktop.org"
+prefix = "xprop-"
