@@ -1,0 +1,20 @@
+name     = "blueprint-compiler"
+version  = "0.22.2"
+release  = 1
+summary  = "Markup language and compiler for GTK 4 user interfaces"
+url      = "https://gnome.pages.gitlab.gnome.org/blueprint-compiler/"
+license  = ["LGPL-3.0-or-later"]
+deps     = ["glib2", "gobject-introspection", "pygobject", "python"]
+makedeps = ["meson", "ninja"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/blueprint-compiler/-/archive/v{version}/blueprint-compiler-v{version}.tar.gz"
+sha256 = "ba4dddeb22a1929ed5987e74cb69c592e22bc74f0c04cfdb9028b907cf688af6"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/blueprint-compiler"
+prefix = "v"
+# Odd minor numbers are development versions.
+ignore = ["alpha", "beta", "rc", "0.23.", "0.25.", "0.27.", "0.29."]
