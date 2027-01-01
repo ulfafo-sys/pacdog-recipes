@@ -37,6 +37,7 @@ ebook-tools
 ecryptfs-utils
 editorconfig-core-c
 enchant
+espeak-ng
 exiv2
 extra-cmake-modules
 filelock

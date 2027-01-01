@@ -1,0 +1,9 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_SHARED_LIBS=ON -D BUILD_TESTING=OFF -D FETCHCONTENT_FULLY_DISCONNECTED=ON \
+    -D ESPEAK_COMPAT=ON -D ESPEAK_BUILD_MANPAGES=ON -D USE_LIBSONIC=ON -D USE_LIBPCAUDIO=ON \
+    -D USE_MBROLA=OFF -D USE_KLATT=ON -D USE_SPEECHPLAYER=ON -D USE_ASYNC=ON -Wno-dev
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# Headers of the old espeak interface, which Arch leaves out too.
+rm -r "${PKGDIR:?}/usr/include/espeak"
