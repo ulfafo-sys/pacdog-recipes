@@ -1,0 +1,12 @@
+#!/bin/bash
+# It finds Java on the system, or downloads one itself.
+cp -a "$SRCDIR"/libnbtplusplus-*/. libraries/libnbtplusplus/
+# Java 27 may no longer compile for Java 7.
+sed -i 's/-target 7 -source 7/-target 8 -source 8/' libraries/{javacheck,launcher}/CMakeLists.txt
+export JAVA_HOME=/usr/lib/jvm/default
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D CMAKE_SYSTEM_VERSION= -D QT_GENERATE_SBOM=OFF \
+    -D Launcher_BUILD_PLATFORM=langhund -D Launcher_ENABLE_JAVA_DOWNLOADER=ON \
+    -D Launcher_ENABLE_GAMEMODE=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
