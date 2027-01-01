@@ -1,0 +1,17 @@
+name     = "nodejs"
+version  = "26.15.1"
+release  = 1
+summary  = "Runs JavaScript. Firefox needs it to build"
+url      = "https://nodejs.org"
+license  = ["MIT"]
+deps     = ["brotli", "icu", "libuv", "nghttp2", "openssl", "zlib", "zstd"]
+makedeps = ["ninja", "pkgconf", "python", "which"]
+
+[[source]]
+url    = "https://nodejs.org/dist/v{version}/node-v{version}.tar.xz"
+sha256 = "d8c56403ffefb6540335541eb03261a3bb107ada6f4f5798b39890f35556e1f7"
+
+[update]
+source = "regex"
+url    = "https://nodejs.org/dist/latest-v26.x/"
+regex  = 'node-v(\d[\d.]*)\.tar\.xz'
