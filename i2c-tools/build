@@ -1,0 +1,10 @@
+#!/bin/bash
+opts=(PREFIX=/usr sbindir=/usr/sbin libdir=/usr/lib BUILD_STATIC_LIB=0 EXTRA=eeprog)
+make "${opts[@]}"
+(cd py-smbus && pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps "$PWD")
+make "${opts[@]}" DESTDIR="$PKGDIR" install
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps --find-links py-smbus/dist smbus
+# The group i2c may use the buses. Add a user to it with: usermod -aG i2c NAME
+install -Dm644 "$RECIPEDIR/i2c-tools.sysusers" "$PKGDIR/usr/lib/sysusers.d/i2c-tools.conf"
+install -Dm644 "$RECIPEDIR/45-i2c-tools.rules" "$PKGDIR/usr/lib/udev/rules.d/45-i2c-tools.rules"
+install -Dm644 "$RECIPEDIR/i2c-tools.conf" "$PKGDIR/usr/lib/modules-load.d/i2c-tools.conf"

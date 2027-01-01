@@ -1,0 +1,18 @@
+name     = "i2c-tools"
+version  = "4.4"
+release  = 1
+summary  = "Reading and writing devices on I2C and SMBus, and memory module data"
+url      = "https://i2c.wiki.kernel.org/index.php/I2C_Tools"
+license  = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+deps     = ["perl", "python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://www.kernel.org/pub/software/utils/i2c-tools/i2c-tools-{version}.tar.xz"
+sha256 = "8b15f0a880ab87280c40cfd7235cfff28134bf14d5646c07518b1ff6642a2473"
+sig    = "https://www.kernel.org/pub/software/utils/i2c-tools/i2c-tools-{version}.tar.sign"
+
+[update]
+source = "git"
+url    = "https://git.kernel.org/pub/scm/utils/i2c-tools/i2c-tools.git/"
+prefix = "v"
