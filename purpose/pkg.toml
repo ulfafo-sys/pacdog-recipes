@@ -1,0 +1,20 @@
+name     = "purpose"
+version  = "6.33.0"
+release  = 1
+summary  = "Share menus that send files and text to other programs and services"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["hicolor-icon-theme", "kaccounts-integration", "kcmutils", "kconfig", "kcoreaddons", "ki18n", "kio", "kirigami", "kitemmodels", "knotifications", "kservice", "libaccounts-qt", "prison", "qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "intltool", "ninja", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/purpose-{version}.tar.xz"
+sha256 = "f43b68c81cc788fc660d0722f0027ab6ae5b1f67068477730dcfc3ebb108aa51"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/purpose-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/purpose"
+prefix = "v"
+ignore = ["rc", "beta"]
