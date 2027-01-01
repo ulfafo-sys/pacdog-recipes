@@ -959,6 +959,7 @@ pysocks
 pystring
 pytest
 python-discovery
+python-docopt
 python-systemd
 python-xxhash
 pythran
