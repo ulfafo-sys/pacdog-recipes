@@ -40,6 +40,18 @@ def patches(name, R):
             r = subprocess.run(['patch', '-d', d, '-Rp1' if 'revert' in os.path.basename(p) else '-Np1', '--batch', '-i', p], capture_output=True, text=True, errors='replace')
             if r.returncode: out.append(f'does not apply: {os.path.basename(p)}: {" ".join(r.stdout.split())[-160:]}')
     return out
+def scm(n, t, b):
+    """setuptools-scm and hatch-vcs read the version from git, which an archive from GitHub doesn't have."""
+    if not {'setuptools-scm', 'hatch-vcs'} & set(t.get('makedeps', [])) or 'PRETEND_VERSION' in b: return []
+    for f in peek.archives(n):
+        try:
+            with tarfile.open(f) as a:
+                for m in a:
+                    if m.name.count('/') == 1 and m.name.endswith('/PKG-INFO'): return []
+                    if m.name.endswith('.git_archival.txt') and re.search(rb'describe-name: [^$\s]', a.extractfile(m).read()): return []
+        except tarfile.ReadError: continue
+        return ['the sources carry no version: build needs export SETUPTOOLS_SCM_PRETEND_VERSION=$VERSION']
+    return []
 def one(n):
     R, out, info = f'{c.REPO}/{n}', [], []
     try: t = c.toml(n)
@@ -50,6 +62,7 @@ def one(n):
     if b and not os.access(f'{R}/build', os.X_OK): out.append('build is not executable')
     r = subprocess.run(['bash', '-n', f'{R}/build'], capture_output=True, text=True) if b else None
     if r and r.returncode: out.append('build: ' + r.stderr.strip()[-200:])
+    out += scm(n, t, b)
     for i, l in enumerate(b.splitlines(), 1):
         for w, why in WRONG:
             if re.search(w, l) and not (l.strip().startswith('#') and 'DRAFT' not in l and not l.startswith('#---')): out.append(f'build:{i}: {why}: {l.strip()[:80]}')

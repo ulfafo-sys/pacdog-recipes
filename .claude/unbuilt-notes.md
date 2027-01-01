@@ -102,3 +102,4 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **glusterfs:** an old version that may not compile with the current gcc.
 - **dvisvgm:** like `texlive-bin`, of little use before TeX's own packages and fonts have a recipe.
 - **inkscape:** its submodules are pinned by commit, so update them together with the version.
+- **discord:** a finished program from its maker. It downloads the real client when first started.
