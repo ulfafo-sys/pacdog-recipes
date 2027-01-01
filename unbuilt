@@ -154,6 +154,7 @@ enchant
 espeak-ng
 ethtool
 evdev
+eventlet
 exempi
 exiv2
 extra-cmake-modules

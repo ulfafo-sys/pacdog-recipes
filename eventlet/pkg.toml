@@ -1,0 +1,17 @@
+name     = "eventlet"
+version  = "0.41.4"
+release  = 1
+summary  = "Concurrent networking for Python with green threads"
+url      = "https://eventlet.net"
+license  = ["MIT"]
+deps     = ["dnspython", "greenlet", "python"]
+makedeps = ["hatch-vcs", "hatchling"]
+
+[[source]]
+url    = "https://github.com/eventlet/eventlet/archive/{version}/eventlet-{version}.tar.gz"
+sha256 = "4892f5d2ac3d32cb5fa79c1005f51e4adc84a6ec72fea1ba9111a85ef13a7fc9"
+
+[update]
+source = "github"
+repo   = "eventlet/eventlet"
+prefix = "v"
