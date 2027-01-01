@@ -323,6 +323,7 @@ parted
 partimage
 partitionmanager
 pbzip2
+pcaudiolib
 pcsclite
 pdfio
 perl-dbd-mariadb

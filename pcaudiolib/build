@@ -1,0 +1,6 @@
+#!/bin/bash
+./autogen.sh
+./configure --prefix=/usr --disable-static --with-alsa --with-pulseaudio --with-oss \
+    --without-qsa --without-coreaudio
+make
+make DESTDIR="$PKGDIR" install
