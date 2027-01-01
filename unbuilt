@@ -23,6 +23,7 @@ openjpeg2
 openldap
 openssl-3
 partclone
+parted
 pdfio
 poppler
 qt6-5compat

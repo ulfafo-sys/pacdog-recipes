@@ -1,0 +1,17 @@
+name     = "parted"
+version  = "3.8"
+release  = 1
+summary  = "Creates, resizes and removes disk partitions"
+url      = "https://www.gnu.org/software/parted/parted.html"
+license  = ["GPL-3.0-or-later"]
+deps     = ["device-mapper", "ncurses", "readline", "util-linux"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://ftp.gnu.org/gnu/parted/parted-{version}.tar.xz"
+sha256 = "a2b7811f47b0ddb1f7b1d0aa456f7c1270da70708ce231c2fe054c7199eafa63"
+sig    = "https://ftp.gnu.org/gnu/parted/parted-{version}.tar.xz.sig"
+
+[update]
+source  = "gnu-ftp"
+package = "parted"

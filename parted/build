@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --disable-rpath --with-readline --enable-device-mapper
+make
+make DESTDIR="$PKGDIR" install
