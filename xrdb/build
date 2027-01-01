@@ -1,0 +1,5 @@
+#!/bin/bash
+# xrdb runs cpp while it works. gcc is always there.
+./configure --prefix=/usr --with-cpp=/usr/bin/cpp
+make
+make DESTDIR="$PKGDIR" install

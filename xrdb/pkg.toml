@@ -1,0 +1,19 @@
+name     = "xrdb"
+version  = "1.2.3"
+release  = 1
+summary  = "Loads and shows the settings of X programs (.Xresources)"
+url      = "https://xorg.freedesktop.org/"
+license  = ["MIT-open-group"]
+deps     = ["libx11", "libxmu"]
+makedeps = ["pkgconf", "xorgproto"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/archive/individual/app/xrdb-{version}.tar.xz"
+sha256 = "c88f560243278c896ce4fc92ae5a45a2b505a316ffa427fe55b02e5d5914c4e4"
+sig    = "https://xorg.freedesktop.org/archive/individual/app/xrdb-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/app/xrdb"
+host   = "gitlab.freedesktop.org"
+prefix = "xrdb-"
