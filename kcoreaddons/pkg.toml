@@ -1,0 +1,20 @@
+name     = "kcoreaddons"
+version  = "6.33.0"
+release  = 1
+summary  = "Extra classes for QtCore: jobs, plugins, file watching and user information"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["qt6-base", "qt6-declarative", "shared-mime-info", "systemd", "util-linux"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kcoreaddons-{version}.tar.xz"
+sha256 = "911158054cc15842fdef00f6777c8de3365fd2e730b4c7470242032c5fa64e02"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kcoreaddons-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kcoreaddons"
+prefix = "v"
+ignore = ["rc", "beta"]
