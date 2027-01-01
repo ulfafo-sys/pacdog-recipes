@@ -1,0 +1,12 @@
+#!/bin/bash
+# criu is optional and only needed for "runc checkpoint" and "runc restore".
+export CGO_CPPFLAGS="${CPPFLAGS}"
+export CGO_CFLAGS="${CFLAGS}"
+export CGO_CXXFLAGS="${CXXFLAGS}"
+export CGO_LDFLAGS="${LDFLAGS}"
+# The Go modules come with the sources.
+export GOFLAGS="-trimpath -mod=vendor"
+make runc man COMMIT="v$VERSION"
+install -Dm755 runc "$PKGDIR/usr/bin/runc"
+install -Dm644 contrib/completions/bash/runc "$PKGDIR/usr/share/bash-completion/completions/runc"
+install -Dm644 man/man8/*.8 -t "$PKGDIR/usr/share/man/man8"
