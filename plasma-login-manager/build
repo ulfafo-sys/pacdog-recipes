@@ -1,0 +1,10 @@
+#!/bin/bash
+# The login files are ours, so the ones of the sources are not installed.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib -D BUILD_PYTHON_BINDINGS=OFF -D QT_GENERATE_SBOM=OFF \
+    -D INSTALL_PAM_CONFIGURATION=OFF -D DBUS_CONFIG_FILENAME=plasma_org.freedesktop.DisplayManager.conf
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm644 "$RECIPEDIR"/pam.d/* -t "$PKGDIR/etc/pam.d"
+
+# The service stays off. Turn it on with: systemctl enable plasmalogin
