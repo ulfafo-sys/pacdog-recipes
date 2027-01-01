@@ -1,0 +1,21 @@
+name     = "librewolf"
+version  = "162.0.1"
+release  = 1
+summary  = "Firefox without telemetry, set up for privacy and security"
+url      = "https://librewolf.net/"
+license  = ["MPL-2.0"]
+deps     = ["alsa-lib", "at-spi2-core", "cairo", "dbus", "dejavu-fonts", "ffmpeg", "fontconfig", "freetype2", "gdk-pixbuf", "glib2", "gtk3", "harfbuzz", "hicolor-icon-theme", "icu", "libffi", "libice", "libjpeg-turbo", "libpulse", "libsm", "libwebp", "libx11", "libxcb", "libxcomposite", "libxcursor", "libxdamage", "libxext", "libxfixes", "libxi", "libxrandr", "libxrender", "mailcap", "nspr", "nss", "pango", "pixman", "shared-mime-info", "zlib"]
+makedeps = ["cbindgen", "llvm", "m4", "nasm", "nodejs", "perl", "pkgconf", "python", "rust", "which", "xorgproto"]
+
+[[source]]
+url    = "https://librewolf.dev/api/packages/librewolf/generic/librewolf-source/{version}-1/librewolf-{version}-1.source.tar.gz"
+sha256 = "bd73aa4af5a317a8a138e7a7ae0930f410aabf562993be4729a4ad62ecef13a3"
+sig    = "https://librewolf.dev/api/packages/librewolf/generic/librewolf-source/{version}-1/librewolf-{version}-1.source.tar.gz.sig"
+# The "-1" in the URLs is LibreWolf's own release number. A "-2" of the same Firefox version isn't
+# noticed by the version check and has to be changed by hand.
+[update]
+source       = "git"
+url          = "https://codeberg.org/librewolf/source.git"
+from_pattern = '-\d+$'
+to_pattern   = ""
+ignore       = ["v"]

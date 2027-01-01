@@ -1,0 +1,16 @@
+#!/bin/bash
+cat "$RECIPEDIR/mozconfig" >> mozconfig
+export MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=none MOZBUILD_STATE_PATH=$SRCDIR/mozbuild MOZ_NOSPAM=1
+# LibreWolf's mozconfig adds its own flags to these.
+export CFLAGS= CXXFLAGS=
+unset LDFLAGS
+./mach build --priority normal
+DESTDIR="$PKGDIR" ./mach install
+app=$PKGDIR/usr/lib/librewolf
+install -Dm644 "$RECIPEDIR/vendor.js" -t "$app/browser/defaults/preferences"
+for size in 16 32 48 64 128; do
+    icon=$PKGDIR/usr/share/icons/hicolor/${size}x$size/apps
+    mkdir -p "$icon"
+    ln -s "../../../../../lib/librewolf/browser/chrome/icons/default/default$size.png" "$icon/librewolf.png"
+done
+install -Dm644 "$RECIPEDIR/librewolf.desktop" -t "$PKGDIR/usr/share/applications"
