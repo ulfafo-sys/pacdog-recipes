@@ -1,0 +1,17 @@
+name     = "cycler"
+version  = "0.12.1"
+release  = 1
+summary  = "Combines lists of plot styles that repeat in turn, from Python"
+url      = "https://github.com/matplotlib/cycler"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/matplotlib/cycler/archive/v{version}/python-cycler-{version}.tar.gz"
+sha256 = "e83c1956b154ceb252c32e079ac7a95860a76c9ce894858dd082cc881008cae0"
+
+[update]
+source = "github"
+repo   = "matplotlib/cycler"
+prefix = "v"

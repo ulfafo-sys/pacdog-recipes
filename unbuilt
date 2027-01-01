@@ -50,6 +50,7 @@ cups
 cups-filters
 curl-impersonate
 cxx-rust-cssparser
+cycler
 db5.3
 dbus-broker
 dbus-glib
