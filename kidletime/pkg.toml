@@ -1,0 +1,20 @@
+name     = "kidletime"
+version  = "6.33.0"
+release  = 1
+summary  = "Noticing how long the user has been away, on X11 and Wayland"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["libx11", "libxcb", "libxext", "libxss", "qt6-base", "wayland"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "plasma-wayland-protocols", "qt6-tools", "wayland-protocols", "xorgproto"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kidletime-{version}.tar.xz"
+sha256 = "13ec00752dd3c04bf4e3edf72a7b5644513d6c3faadba57820edb9919c959659"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kidletime-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kidletime"
+prefix = "v"
+ignore = ["rc", "beta"]
