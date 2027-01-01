@@ -1,0 +1,13 @@
+#!/bin/bash
+# Cython comes from the system, not from pip.
+sed 's|.install-cython ||' -i Makefile
+# The compiled reader does not accept these Final annotations.
+sed -e '/^from typing import Final$/d' \
+    -e 's/: Final\[\(int\|str\)\] =/: \1 =/' \
+    -i aiohttp/_websocket/reader_py.py
+# The archive lacks this file, and a newer setuptools stops at that.
+sed -i "/vendor.llhttp.LICENSE/d" pyproject.toml
+export AIOHTTP_USE_SYSTEM_DEPS=1
+make cythonize
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps "$PWD"
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps --find-links dist aiohttp

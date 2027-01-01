@@ -1,0 +1,18 @@
+name     = "aiohttp"
+version  = "3.14.5"
+release  = 1
+summary  = "Asynchronous HTTP client and server for Python"
+url      = "https://aiohttp.readthedocs.io"
+license  = ["Apache-2.0"]
+deps     = ["aiohappyeyeballs", "aiosignal", "attrs", "frozenlist", "llhttp", "multidict", "propcache", "python", "yarl"]
+makedeps = ["cython", "pkgconf", "pkgconfig", "setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/aio-libs/aiohttp/archive/v{version}/aiohttp-{version}.tar.gz"
+sha256 = "d9c48765b6349f2f370d7bc459c44329758b17376837b1899a3cf944d9eb9b82"
+
+[update]
+source = "github"
+repo   = "aio-libs/aiohttp"
+prefix = "v"
+ignore = ["a0", "a1", "a2", "a3", "a4", "b", "rc"]
