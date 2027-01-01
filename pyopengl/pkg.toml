@@ -1,0 +1,16 @@
+name     = "pyopengl"
+version  = "3.1.10"
+release  = 1
+summary  = "The cross platform Python binding to OpenGL and related APIs"
+url      = "https://github.com/mcfletch/pyopengl"
+license  = ["BSD-3-Clause"]
+deps     = ["freeglut", "mesa", "python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://pypi.python.org/packages/source/P/PyOpenGL/pyopengl-{version}.tar.gz"
+sha256 = "c4a02d6866b54eb119c8e9b3fb04fa835a95ab802dd96607ab4cdb0012df8335"
+
+[update]
+source  = "pypi"
+package = "PyOpenGL"

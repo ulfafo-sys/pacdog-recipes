@@ -885,6 +885,7 @@ pyelftools
 pygdbmi
 pygments
 pynacl
+pyopengl
 pyopenssl
 pyproject-hooks
 pyproject-metadata
