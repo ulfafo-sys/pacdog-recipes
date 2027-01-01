@@ -1,0 +1,20 @@
+name     = "plasma-systemmonitor"
+version  = "6.8.4"
+release  = 1
+summary  = "Shows processes, system load and sensors in Plasma"
+url      = "https://apps.kde.org/plasma-systemmonitor/"
+license  = ["GPL-2.0-or-later", "LGPL-2.0-or-later"]
+deps     = ["kconfig", "kcoreaddons", "kcrash", "kdbusaddons", "kdeclarative", "kglobalaccel", "ki18n", "kiconthemes", "kio", "kpackage", "kirigami", "kirigami-addons", "kitemmodels", "knewstuff", "kquickcharts", "kservice", "ksystemstats", "kwindowsystem", "libksysguard", "python", "qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/plasma-systemmonitor-{version}.tar.xz"
+sha256 = "754807bb2b8a365b9362d1a2af1d3acba96b97be3cd78073830118da7e795541"
+sig    = "https://download.kde.org/stable/plasma/{version}/plasma-systemmonitor-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/plasma-systemmonitor"
+prefix = "v"
+ignore = ["rc", "beta"]
