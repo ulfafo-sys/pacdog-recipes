@@ -1,0 +1,16 @@
+name     = "zope-interface"
+version  = "8.7"
+release  = 1
+summary  = "Declares and checks interfaces of Python objects"
+url      = "https://github.com/zopefoundation/zope.interface"
+license  = ["ZPL-2.1"]
+deps     = ["python"]
+makedeps = ["setuptools"]
+
+[[source]]
+url    = "https://github.com/zopefoundation/zope.interface/archive/{version}/zope.interface-{version}.tar.gz"
+sha256 = "35d72b099a1653dde528c2d3c8b3728551c2d1ec1e62711c45e725a6bc237f31"
+
+[update]
+source  = "pypi"
+package = "zope.interface"
