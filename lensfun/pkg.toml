@@ -1,0 +1,18 @@
+name     = "lensfun"
+version  = "0.3.4"
+release  = 1
+summary  = "Corrects lens distortion in photos, with a database of cameras and lenses"
+url      = "https://lensfun.github.io/"
+license  = ["LGPL-3.0-only", "GPL-3.0-only", "CC-BY-SA-3.0"]
+deps     = ["glib2", "python"]
+makedeps = ["cmake", "ninja", "setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/lensfun/lensfun/archive/v{version}/lensfun-{version}.tar.gz"
+sha256 = "dafb39c08ef24a0e2abd00d05d7341b1bf1f0c38bfcd5a4c69cf5f0ecb6db112"
+
+[update]
+source = "github"
+repo   = "lensfun/lensfun"
+prefix = "v"
+ignore = ["0.3.9"]
