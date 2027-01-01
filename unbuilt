@@ -431,6 +431,7 @@ libieee1284
 libimagequant
 libimobiledevice
 libimobiledevice-glue
+libiptcdata
 libiscsi
 libisl
 libixion

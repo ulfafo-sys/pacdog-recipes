@@ -1,0 +1,17 @@
+name     = "libiptcdata"
+version  = "1.0.5"
+release  = 1
+summary  = "Library and tool for the IPTC metadata in photos"
+url      = "https://libiptcdata.sourceforge.net/"
+license  = ["LGPL-2.0-or-later"]
+deps     = []
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/ianw/libiptcdata/archive/release_{version_}/libiptcdata-release_{version_}.tar.gz"
+sha256 = "78a5c49b646cb610c84bc4dfc730caad9a06e9b4e295600908782f4abb25316e"
+
+[update]
+source = "github"
+repo   = "ianw/libiptcdata"
+prefix = "release_"

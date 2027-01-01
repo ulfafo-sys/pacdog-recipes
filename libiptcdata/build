@@ -1,0 +1,8 @@
+#!/bin/bash
+# Without gtk-doc the documentation folders stop autoreconf.
+sed -i '/^GTK_DOC_CHECK/d; /^ *docs\/.*/d' configure.ac
+sed -i 's/ docs win / win /' Makefile.am
+autoreconf -fi
+./configure --prefix=/usr --disable-static --disable-python
+make
+make DESTDIR="$PKGDIR" install
