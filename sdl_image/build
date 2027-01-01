@@ -1,0 +1,7 @@
+#!/bin/bash
+AUTOMAKE='automake --foreign' autoreconf --force --install
+# The -shared options would load the libraries at run time instead of linking them.
+./configure --prefix=/usr --disable-static --enable-jpg --enable-png --enable-tif --disable-webp \
+    --disable-jpg-shared --disable-png-shared --disable-tif-shared
+make
+make DESTDIR="$PKGDIR" install

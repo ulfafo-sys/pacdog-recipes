@@ -415,6 +415,7 @@ sassc
 screen
 sdl12-compat
 sdl2-compat
+sdl_image
 setxkbmap
 shaderc
 signon-kwallet-extension
