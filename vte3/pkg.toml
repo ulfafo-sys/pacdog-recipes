@@ -1,0 +1,18 @@
+name     = "vte3"
+version  = "0.84.3"
+release  = 1
+summary  = "Terminal widget for GTK 3 and GTK 4 programs"
+url      = "https://gitlab.gnome.org/GNOME/vte"
+license  = ["LGPL-3.0-or-later", "GPL-3.0-or-later"]
+deps     = ["at-spi2-core", "cairo", "fribidi", "gdk-pixbuf", "glib2", "gnutls", "graphene", "gtk3", "gtk4", "icu", "lz4", "pango", "pcre2", "simdutf", "systemd"]
+makedeps = ["fast_float", "fmt", "gobject-introspection", "gperf", "meson", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/vte/-/archive/{version}/vte-{version}.tar.gz"
+sha256 = "4f6ead5a2ec41ac2cbd2a46d4b4e6765e180a310748a6bcc81b00be101e17aed"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/vte"
+ignore = ["0.79.", "0.81.", "0.83.", "0.85.", "0.87.", "0.89.", "0.91.", "0.93.", "0.95.", "0.97.", "0.99."]
