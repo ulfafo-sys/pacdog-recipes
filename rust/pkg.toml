@@ -2,12 +2,12 @@
 # date, the version and the checksums of those three from src/stage0 in the new source.
 name     = "rust"
 version  = "1.100.0"
-release  = 1
+release  = 2
 summary  = "Compiler for Rust"
 url      = "https://www.rust-lang.org"
 license  = ["MIT OR Apache-2.0"]
 deps     = ["curl", "libssh2", "llvm", "openssl", "sqlite", "zlib"]
-makedeps = ["cmake", "ninja", "pkgconf", "python"]
+makedeps = ["cmake", "musl", "ninja", "pkgconf", "python"]
 
 [[source]]
 url    = "https://static.rust-lang.org/dist/rustc-{version}-src.tar.xz"

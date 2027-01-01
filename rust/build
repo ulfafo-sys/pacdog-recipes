@@ -13,6 +13,7 @@ description = "pacdog"
 docs = false
 extended = true
 jobs = $JOBS
+target = ["x86_64-unknown-linux-gnu", "x86_64-unknown-linux-musl"]
 tools = ["cargo", "clippy", "rustdoc", "rustfmt"]
 vendor = true
 
@@ -29,6 +30,11 @@ lto = "thin"
 
 [target.x86_64-unknown-linux-gnu]
 llvm-config = "/usr/bin/llvm-config"
+
+# For static programs: cargo build --target x86_64-unknown-linux-musl
+[target.x86_64-unknown-linux-musl]
+cc = "musl-gcc"
+musl-root = "/usr/lib/musl"
 EOF
 export LIBSSH2_SYS_USE_PKG_CONFIG=1 LIBSQLITE3_SYS_USE_PKG_CONFIG=1
 python3 x.py build
