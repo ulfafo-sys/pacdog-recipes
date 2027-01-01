@@ -1,0 +1,7 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib -D BUILD_PYTHON_BINDINGS=OFF -D QT_GENERATE_SBOM=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# Arch's files, with the system-* files of linux-pam in place of system-local-login.
+install -Dm644 "$RECIPEDIR"/pam.d/* -t "$PKGDIR/etc/pam.d"
