@@ -1,0 +1,16 @@
+name    = "jbigkit"
+version = "2.2"
+release = 1
+summary = "Lossless compression of black and white images, as used by fax"
+url     = "https://www.cl.cam.ac.uk/~mgk25/jbigkit/"
+license = ["GPL-2.0-or-later"]
+deps    = []
+
+[[source]]
+url    = "https://www.cl.cam.ac.uk/~mgk25/jbigkit/download/jbigkit-{version}.tar.gz"
+sha256 = "3302109c93b7befbffa3cfe8bceb4355f19dea0ee7dcb5f33710b1648bf6645c"
+
+[update]
+source = "regex"
+url    = "https://www.cl.cam.ac.uk/~mgk25/jbigkit/download/"
+regex  = 'jbigkit-([0-9.]+)\.tar\.gz'

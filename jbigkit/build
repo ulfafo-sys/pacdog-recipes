@@ -1,0 +1,14 @@
+#!/bin/bash
+# Upstream only builds static libraries.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+make -j"$JOBS" EXTRA_CFLAGS="$CFLAGS" lib
+make -C pbmtools EXTRA_CFLAGS="$CFLAGS" pbmtojbg jbgtopbm pbmtojbg85 jbgtopbm85
+install -Dm644 -t "$PKGDIR/usr/include" libjbig/{jbig,jbig85,jbig_ar}.h
+install -Dm755 -t "$PKGDIR/usr/lib" libjbig/{libjbig,libjbig85}.so."$VERSION"
+for lib in libjbig.so libjbig85.so; do
+    ln -s "$lib.$VERSION" "$PKGDIR/usr/lib/$lib"
+done
+install -Dm755 -t "$PKGDIR/usr/bin" pbmtools/{jbgtopbm,jbgtopbm85,pbmtojbg,pbmtojbg85}
+install -Dm644 -t "$PKGDIR/usr/share/man/man1" pbmtools/*.1
