@@ -1,0 +1,18 @@
+name     = "libcdio"
+version  = "2.4.0"
+release  = 1
+summary  = "Reads and controls CD drives and disc images"
+url      = "https://www.gnu.org/software/libcdio/"
+license  = ["GPL-3.0-or-later"]
+deps     = ["ncurses"]
+makedeps = ["autoconf", "automake", "libtool", "help2man", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/libcdio/libcdio/archive/{version}/libcdio-{version}.tar.gz"
+sha256 = "d1c75894d44f448f6dc838bad19bb85c24fcd8a0ef68bfc892eb3720cda71cdb"
+
+[update]
+source       = "github"
+repo         = "libcdio/libcdio"
+from_pattern = '\.([a-z])'
+to_pattern   = '\1'
