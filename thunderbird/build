@@ -1,0 +1,44 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# https://bugzilla.mozilla.org/show_bug.cgi?id=2041134
+sed -i 's/log\.warn(/log.warning(/' comm/build/moz.configure/gecko_source.configure
+# The icon gets a transparent background.
+sed -i '/^<rect/d' comm/mail/branding/thunderbird/TB-symbolic.svg
+# The build doesn't find out the version of the system's Botan by itself.
+botan=$(pkg-config --modversion botan-3)
+sed -i "s|crypto_backend_version = CONFIG\[\"BOTAN_VERSION\"\]|crypto_backend_version = CONFIG[\"BOTAN_VERSION\"] or \"$botan\"|" \
+    comm/third_party/rnp/moz.build
+
+cp "$RECIPEDIR/mozconfig" .
+export MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=none MOZBUILD_STATE_PATH=$SRCDIR/mozbuild MOZ_NOSPAM=1
+# Thunderbird sets its own flags.
+unset CFLAGS CXXFLAGS LDFLAGS
+./mach build --priority normal
+DESTDIR="$PKGDIR" ./mach install
+
+app=$PKGDIR/usr/lib/thunderbird
+install -Dm644 "$RECIPEDIR/vendor-prefs.js" -t "$app/defaults/pref"
+# The language packs. Thunderbird picks the one that fits the system's language.
+for xpi in "$SRCDIR/thunderbird-i18n-$VERSION-"*.xpi; do
+    lang=${xpi##*/thunderbird-i18n-"$VERSION"-}
+    install -Dm644 "$xpi" "$app/extensions/langpack-${lang%.xpi}@thunderbird.mozilla.org.xpi"
+done
+install -Dm644 "$RECIPEDIR/org.mozilla.Thunderbird.desktop" -t "$PKGDIR/usr/share/applications"
+install -Dm644 comm/mail/branding/thunderbird/net.thunderbird.Thunderbird.appdata.xml \
+    -t "$PKGDIR/usr/share/metainfo"
+for size in 16 22 24 32 48 64 128 256; do
+    install -Dm644 "comm/mail/branding/thunderbird/default$size.png" \
+        "$PKGDIR/usr/share/icons/hicolor/${size}x$size/apps/org.mozilla.Thunderbird.png"
+done
+install -Dm644 comm/mail/branding/thunderbird/TB-symbolic.svg \
+    "$PKGDIR/usr/share/icons/hicolor/symbolic/apps/thunderbird-symbolic.svg"
+ln -Ts /usr/share/hunspell "$app/dictionaries"
+ln -Ts /usr/share/hyphen "$app/hyphenation"
+install -Dm755 /dev/stdin "$PKGDIR/usr/bin/thunderbird" <<'END'
+#!/bin/sh
+exec /usr/lib/thunderbird/thunderbird "$@"
+END
+# One copy of the program is enough: https://bugzilla.mozilla.org/show_bug.cgi?id=658850
+ln -srf "$PKGDIR/usr/bin/thunderbird" "$app/thunderbird-bin"

@@ -1,0 +1,395 @@
+name     = "thunderbird"
+version  = "162.0"
+release  = 1
+summary  = "Mail, calendar, news and chat program from Mozilla"
+url      = "https://www.thunderbird.net/"
+license  = ["MPL-2.0", "GPL-2.0-only", "LGPL-2.1-only"]
+deps     = ["alsa-lib", "at-spi2-core", "botan", "bzip2", "cairo", "dbus", "dejavu-fonts", "ffmpeg", "fontconfig", "freetype2", "gdk-pixbuf", "glib2", "gnupg", "gtk3", "hicolor-icon-theme", "hunspell", "json-c", "libcanberra", "libevent", "libffi", "libice", "libjpeg-turbo", "libpulse", "libsm", "libvpx", "libwebp", "libx11", "libxcb", "libxcomposite", "libxcursor", "libxdamage", "libxext", "libxfixes", "libxi", "libxrandr", "libxrender", "mailcap", "nspr", "nss", "pango", "pixman", "shared-mime-info", "zlib"]
+makedeps = ["cbindgen", "llvm", "m4", "nasm", "nodejs", "perl", "pkgconf", "python", "rust", "unzip", "which", "xorgproto", "zip"]
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/source/thunderbird-{version}.source.tar.xz"
+sha256 = "8c3971db493d1e2dc9df325b5a28c0562ef756d773eb6e4dad38186b2ccd5792"
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/af.xpi"
+name   = "thunderbird-i18n-{version}-af.xpi"
+sha256 = "9804fa9c9a972480a14d922c8ed59aea856ef2e99644794046315960b471d167"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/ar.xpi"
+name   = "thunderbird-i18n-{version}-ar.xpi"
+sha256 = "8dddfddb094c91046cec87d8775c064ee8f78579318d4ef48c16264a287d8ea1"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/ast.xpi"
+name   = "thunderbird-i18n-{version}-ast.xpi"
+sha256 = "dd035b61b835dcf5867d1cf6afac874faf31509e547e415352b59004a8f2348e"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/be.xpi"
+name   = "thunderbird-i18n-{version}-be.xpi"
+sha256 = "63bfae476fa002c9c09421ab103ecdb730c36b19c46fd37c55a4763af4ab07db"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/bg.xpi"
+name   = "thunderbird-i18n-{version}-bg.xpi"
+sha256 = "3b9e3d577813671214ca3a2d629f14cb2ec03784476c236dd747cee253b2f5d7"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/br.xpi"
+name   = "thunderbird-i18n-{version}-br.xpi"
+sha256 = "457675e5f4de6451974e0614c1cfc91a4ee6ce0ae563e5cd01be2e41a2dc9926"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/ca.xpi"
+name   = "thunderbird-i18n-{version}-ca.xpi"
+sha256 = "b1857a5a8aa1525fdc64a43e6e8f6345b52e02efad40160020e4df98644db2e7"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/cak.xpi"
+name   = "thunderbird-i18n-{version}-cak.xpi"
+sha256 = "91ea536a485958eb23fd53ebd473d8370fe6c580e4eaa019053fb0b7f8f272fb"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/cs.xpi"
+name   = "thunderbird-i18n-{version}-cs.xpi"
+sha256 = "7ca54565833558389881d7ad47edaf2b45e09e077f120da7e57c91ae006b8c83"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/cy.xpi"
+name   = "thunderbird-i18n-{version}-cy.xpi"
+sha256 = "a1d357b24bc2752f59b8ef3d9f2251b70fd1325cda4c74c79fae7b8abc35997e"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/da.xpi"
+name   = "thunderbird-i18n-{version}-da.xpi"
+sha256 = "fec67435cc232c56d21cd7fb82f2beda3fdb4c6af9023737e77063742ca9fb1b"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/de.xpi"
+name   = "thunderbird-i18n-{version}-de.xpi"
+sha256 = "1828044edd14a4ae7b39e42e0d26e7c7eedb6fc57146a83cba2895eb359a0bef"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/dsb.xpi"
+name   = "thunderbird-i18n-{version}-dsb.xpi"
+sha256 = "9885b1d1630b090564d3c804b2d3d512ede72464e99cc4d01f9227893e4dc7d0"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/el.xpi"
+name   = "thunderbird-i18n-{version}-el.xpi"
+sha256 = "57a57eaf186e5b686487f0230da053dda3561da560408812fb9c0af966aefdef"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/en-GB.xpi"
+name   = "thunderbird-i18n-{version}-en-GB.xpi"
+sha256 = "e05944c8986051268b3d06af265bcc6a98613180ca7c734c361570429aee7f7e"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/en-US.xpi"
+name   = "thunderbird-i18n-{version}-en-US.xpi"
+sha256 = "06565bf940198bb26da176f70fcf3eefca0589f6836c2df4130bc98c3597aa0c"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/es-AR.xpi"
+name   = "thunderbird-i18n-{version}-es-AR.xpi"
+sha256 = "0be551df82938f4b49f742ecb6817c7296b5699abd1858a0650ee5d71efbee02"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/es-ES.xpi"
+name   = "thunderbird-i18n-{version}-es-ES.xpi"
+sha256 = "ca5c70a1bb5ce81506c04a2cb14319afdd7a7e60ad81d815d7bb451983bc8f13"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/et.xpi"
+name   = "thunderbird-i18n-{version}-et.xpi"
+sha256 = "e735635755aed9b2c36909be49c7c8e859637c7c6427773d1ef24c700429d23f"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/eu.xpi"
+name   = "thunderbird-i18n-{version}-eu.xpi"
+sha256 = "c1c41df164b219f7ebe42768f61c9456697fdf3ac1eb704b3c40bcacac1817de"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/fi.xpi"
+name   = "thunderbird-i18n-{version}-fi.xpi"
+sha256 = "c902e110201e3c582aaca52c3affb30080236b1a24c3c2c002b142996cecfb64"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/fr.xpi"
+name   = "thunderbird-i18n-{version}-fr.xpi"
+sha256 = "543abe9b97554df13ecfac2d82bee95df6d7a857710710d820d3f30dda2a9acf"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/fy-NL.xpi"
+name   = "thunderbird-i18n-{version}-fy-NL.xpi"
+sha256 = "bc038304a844ade98dfd317880556497fb32d5b6aca9cbdee6e1c3b74a8154c4"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/ga-IE.xpi"
+name   = "thunderbird-i18n-{version}-ga-IE.xpi"
+sha256 = "5aac794f0129432c63521b8fae461228ee4763d00d6de6905fa9f632ecceefc6"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/gd.xpi"
+name   = "thunderbird-i18n-{version}-gd.xpi"
+sha256 = "69a4a9cbfc4c3b3d081f0b3745454d88fb2b953f3ebd177d41a5a87f3466a4bf"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/gl.xpi"
+name   = "thunderbird-i18n-{version}-gl.xpi"
+sha256 = "4c4228b907f549e294346992238ebdc38856ac8734e6bc3f008c2aad3451bebd"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/he.xpi"
+name   = "thunderbird-i18n-{version}-he.xpi"
+sha256 = "2eafb99541cfd163ba1cae8b84651339f2cb329ca4be72e7ed1b4ac631735e9c"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/hr.xpi"
+name   = "thunderbird-i18n-{version}-hr.xpi"
+sha256 = "25d55555b6d8e6a852506bafdd41a15fce47d66de101d8f2c2a0f1d78a1a0488"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/hsb.xpi"
+name   = "thunderbird-i18n-{version}-hsb.xpi"
+sha256 = "e29ea5fee9eb82f80c31e1dc12afe7e9041d6cfd844a487507b8d8e94b813ea9"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/hu.xpi"
+name   = "thunderbird-i18n-{version}-hu.xpi"
+sha256 = "566ec1bd0be862b4bfe7e3dbf8546310d907a0a392cdd73da86efd4b7b22736e"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/hy-AM.xpi"
+name   = "thunderbird-i18n-{version}-hy-AM.xpi"
+sha256 = "d0bc35ee0cddfd214754b602efd1264f66264efb426b77991aed8b2fe99c2652"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/id.xpi"
+name   = "thunderbird-i18n-{version}-id.xpi"
+sha256 = "867470ad47671e98c28f0da5ef3be306d0e3e785598c97b0912df1e2dfadbe4f"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/is.xpi"
+name   = "thunderbird-i18n-{version}-is.xpi"
+sha256 = "46aa9b18836d98bfe6833bcc45d9b75cc65ebfff428d915d4538147ac3c2a40a"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/it.xpi"
+name   = "thunderbird-i18n-{version}-it.xpi"
+sha256 = "ef694f755fb98352abb417c01d5e6e6ad9a16dcee99b2afd7c4862a2e475366e"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/ja.xpi"
+name   = "thunderbird-i18n-{version}-ja.xpi"
+sha256 = "e3c7a92543783d10aab1d03fe4fc08684eadc230eb4701d1d76f71524bf680eb"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/ka.xpi"
+name   = "thunderbird-i18n-{version}-ka.xpi"
+sha256 = "da54f271e3b91acd7c080d6da64a2b899a41044351df9d00680ff5683df1b4ec"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/kab.xpi"
+name   = "thunderbird-i18n-{version}-kab.xpi"
+sha256 = "8bf29c17b51f65848c994a738a78d6884126b3526e2ff0b4862b1d3b3a28617b"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/kk.xpi"
+name   = "thunderbird-i18n-{version}-kk.xpi"
+sha256 = "00f7f39509e79dc7094e683c4e3281cba2c39b7024faffba0e67535616687eb4"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/ko.xpi"
+name   = "thunderbird-i18n-{version}-ko.xpi"
+sha256 = "8eb75e79cb7986562340325f340a5f0e3dcca53be1bc9c214def381006042cc4"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/lt.xpi"
+name   = "thunderbird-i18n-{version}-lt.xpi"
+sha256 = "3c9d623c3125b6fde5a47306147f59bc90d4caf0d8dbf14bd979afded04efb1e"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/ms.xpi"
+name   = "thunderbird-i18n-{version}-ms.xpi"
+sha256 = "b3e1b3ba9deca0006abbb84ec19eed11d4cffe46528147071af309d655e1089d"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/nb-NO.xpi"
+name   = "thunderbird-i18n-{version}-nb-NO.xpi"
+sha256 = "e59172cdf3a2cd0d9bba74cc8d551ee74d9f21757695a0a8215232cd46a3bcd7"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/nl.xpi"
+name   = "thunderbird-i18n-{version}-nl.xpi"
+sha256 = "f824356c6815be8f21d929a7281f0740810a1a80462a79a4b9e6fe8465a382fd"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/nn-NO.xpi"
+name   = "thunderbird-i18n-{version}-nn-NO.xpi"
+sha256 = "15dd260d82bc01099cbf05a956acd3951173551f4922de295274e859a32ea8a5"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/pa-IN.xpi"
+name   = "thunderbird-i18n-{version}-pa-IN.xpi"
+sha256 = "6d5d63115dbbadc2418e8ebd4dfddb4889fa89120abfb2a37e157af43009131e"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/pl.xpi"
+name   = "thunderbird-i18n-{version}-pl.xpi"
+sha256 = "ff1429ea3c0e10dbcf1faf0bb437c4cdab1d709ec6452b77c4129a72e6a28453"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/pt-BR.xpi"
+name   = "thunderbird-i18n-{version}-pt-BR.xpi"
+sha256 = "25e33d2226187d17a47d5dc282ce1b65c2b120fcc82acbbf5b6cddb74dc6aebe"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/pt-PT.xpi"
+name   = "thunderbird-i18n-{version}-pt-PT.xpi"
+sha256 = "fefaae20706bbb1ec1aa3eef057353bb4d2a9c048102ff758b562a64a8e6e203"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/rm.xpi"
+name   = "thunderbird-i18n-{version}-rm.xpi"
+sha256 = "267904cc558369cec0bcd58a07136ab535a6d08b93553f02e57825e7853602e7"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/ro.xpi"
+name   = "thunderbird-i18n-{version}-ro.xpi"
+sha256 = "d64060be7bf2ceb0cead8709d0a864b79f2aa3a2bc4caed92ee19a4ce5252644"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/ru.xpi"
+name   = "thunderbird-i18n-{version}-ru.xpi"
+sha256 = "6aded3c680998629e1a8f2422e8665b64e23afa38533a7bda2fba84e985061c1"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/sk.xpi"
+name   = "thunderbird-i18n-{version}-sk.xpi"
+sha256 = "8776d40ad5a66d762e3e89f3e8c0ac8b42b2ffd626245e5d38dbc26c3b8df08b"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/sl.xpi"
+name   = "thunderbird-i18n-{version}-sl.xpi"
+sha256 = "1ddd1aad5ee2f6a08c1f0673c07c57893155e8c668ff1b2a1d2e50b50e56d340"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/sq.xpi"
+name   = "thunderbird-i18n-{version}-sq.xpi"
+sha256 = "64961a1fe8c6867656c3bce69e843513234b1af5731b39278dd1ec647738cf7f"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/sr.xpi"
+name   = "thunderbird-i18n-{version}-sr.xpi"
+sha256 = "dbf14bccf234c7d66771bf89c0000b0faefb1defe4d777c8ed668fbc79cd6aa5"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/sv-SE.xpi"
+name   = "thunderbird-i18n-{version}-sv-SE.xpi"
+sha256 = "f429a8f69de0fe6198b1f0f26344876461cf1efb03b54553808569ce0ee54637"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/th.xpi"
+name   = "thunderbird-i18n-{version}-th.xpi"
+sha256 = "ea8433e393b21594076a8f2c1e00641149622e1ee9b7e26b9857fc1eabc03160"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/tr.xpi"
+name   = "thunderbird-i18n-{version}-tr.xpi"
+sha256 = "7a4577d64506d9762d8510ebf2fbc8a253ac8cd6a35a1f23d5198d686db2abdb"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/uk.xpi"
+name   = "thunderbird-i18n-{version}-uk.xpi"
+sha256 = "ed225de19fa7c8b6c3a3401f8c05d4356eff25e81dfb79efacf1198e59c825c2"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/uz.xpi"
+name   = "thunderbird-i18n-{version}-uz.xpi"
+sha256 = "5302459515423d29791b6216955a180e943ad6e152e66be30e7357f371065a18"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/vi.xpi"
+name   = "thunderbird-i18n-{version}-vi.xpi"
+sha256 = "40c8593975ed2b8e0b2054593b363cc13a7ebc16050456eacb9fc6d60e5349cd"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/zh-CN.xpi"
+name   = "thunderbird-i18n-{version}-zh-CN.xpi"
+sha256 = "e9d7e98b91a355716b0041571b2d830c72b1ab3f0df04ffd229156e1e7162713"
+extract = false
+
+[[source]]
+url    = "https://archive.mozilla.org/pub/thunderbird/releases/{version}/linux-x86_64/xpi/zh-TW.xpi"
+name   = "thunderbird-i18n-{version}-zh-TW.xpi"
+sha256 = "7fdb76f6c1c407285d86f7c9cf4775c68a9bea98783d713cd46e482b8217bc07"
+extract = false
+
+[update]
+source = "regex"
+url    = "https://product-details.mozilla.org/1.0/thunderbird_versions.json"
+regex  = '"LATEST_THUNDERBIRD_VERSION": "([\d.]+)'
