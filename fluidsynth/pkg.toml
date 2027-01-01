@@ -1,0 +1,26 @@
+name     = "fluidsynth"
+version  = "2.6.4"
+release  = 1
+summary  = "Software synthesizer that plays MIDI using SoundFont files"
+url      = "https://www.fluidsynth.org/"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["alsa-lib", "dbus", "jack2", "libpulse", "libsndfile", "pipewire", "portaudio", "readline", "sdl3", "systemd"]
+makedeps = ["cmake", "ladspa", "ninja", "pkgconf"]
+backup   = ["etc/conf.d/fluidsynth"]
+
+[[source]]
+url    = "https://github.com/fluidsynth/fluidsynth/archive/v{version}.tar.gz"
+name   = "fluidsynth-{version}.tar.gz"
+sha256 = "ee31ce876b17ab2d0e65f8f53269e99994e9b0621bf870dfdd1d2da750a10f9f"
+
+# The release archive leaves out this submodule.
+[[source]]
+url    = "https://github.com/kthohr/gcem/archive/012ae73c6d0a2cb09ffe86475f5c6fba3926e200.tar.gz"
+name   = "gcem-012ae73c6d0a2cb09ffe86475f5c6fba3926e200.tar.gz"
+sha256 = "34ab0ee87a9eb26d3087fa9b49c2572ea8ee03db0c9705b83648301a3a3fc172"
+
+[update]
+source = "github"
+repo   = "fluidsynth/fluidsynth"
+prefix = "v"
+ignore = ["dev", "rc", "RC", "alpha", "beta", "bp"]

@@ -35,6 +35,7 @@ enchant
 exiv2
 extra-cmake-modules
 filelock
+fluidsynth
 foliate
 frameworkintegration
 frameworkintegration5

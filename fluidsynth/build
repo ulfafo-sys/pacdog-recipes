@@ -1,0 +1,26 @@
+#!/bin/bash
+# To start the synthesizer with your session: systemctl --user enable --now fluidsynth
+# The Signalsmith limiter and reverb are off, their build downloads more sources.
+cmake -B build -G Ninja \
+    -D CMAKE_INSTALL_PREFIX=/usr \
+    -D CMAKE_INSTALL_LIBDIR=lib \
+    -D CMAKE_BUILD_TYPE=Release \
+    -D FLUID_DAEMON_ENV_FILE=/etc/conf.d/fluidsynth \
+    -D GCEM_INCLUDE_DIR="$SRCDIR/gcem-012ae73c6d0a2cb09ffe86475f5c6fba3926e200/include" \
+    -D enable-alsa=ON \
+    -D enable-dbus=ON \
+    -D enable-jack=ON \
+    -D enable-ladspa=ON \
+    -D enable-libsndfile=ON \
+    -D enable-midishare=OFF \
+    -D enable-pipewire=ON \
+    -D enable-portaudio=ON \
+    -D enable-pulseaudio=ON \
+    -D enable-readline=ON \
+    -D enable-sdl3=ON \
+    -D enable-signalsmith=OFF \
+    -D enable-systemd=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm644 build/fluidsynth.service -t "$PKGDIR/usr/lib/systemd/user/"
+install -Dm644 build/fluidsynth.conf "$PKGDIR/etc/conf.d/fluidsynth"
