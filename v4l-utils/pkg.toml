@@ -1,0 +1,19 @@
+name     = "v4l-utils"
+version  = "1.32.0"
+release  = 1
+summary  = "Tools and a library for webcams, TV cards and remote controls"
+url      = "https://linuxtv.org/"
+license  = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+deps     = ["alsa-lib", "bash", "json-c", "libjpeg-turbo", "perl", "systemd"]
+makedeps = ["meson", "ninja", "pkgconf"]
+backup   = ["etc/rc_maps.cfg"]
+
+[[source]]
+url    = "https://linuxtv.org/downloads/v4l-utils/v4l-utils-{version}.tar.xz"
+sha256 = "6828828a17775526eb93fb258a9294d1d1073d633c344dd71ecd4e7a1ffb7dfc"
+sig    = "https://linuxtv.org/downloads/v4l-utils/v4l-utils-{version}.tar.xz.asc"
+
+[update]
+source = "regex"
+url    = "https://linuxtv.org/downloads/v4l-utils/"
+regex  = 'v4l-utils-(\d[\d.]*)\.tar\.xz'

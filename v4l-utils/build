@@ -1,0 +1,6 @@
+#!/bin/bash
+# No BPF decoders for remotes: our clang has no BPF target. No Qt programs.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D bpf=disabled -D gconv=disabled -D qv4l2=disabled -D qvidcap=disabled -D doxygen-doc=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
