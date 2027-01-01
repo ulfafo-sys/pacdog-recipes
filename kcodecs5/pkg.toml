@@ -1,0 +1,20 @@
+name     = "kcodecs5"
+version  = "5.116.0"
+release  = 1
+summary  = "Text encodings and character set detection for Qt 5 programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["qt5-base"]
+makedeps = ["cmake", "extra-cmake-modules", "gperf", "ninja", "pkgconf", "qt5-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kcodecs-{version}.tar.xz"
+sha256 = "a489d22e91cafcb60854c6e914969e1f3f8270b403baf2ec3a1d76ae2bd3680e"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kcodecs-{version}.tar.xz.sig"
+
+[update]
+source = "git"
+url    = "https://invent.kde.org/frameworks/kcodecs.git"
+prefix = "v"
+# Only version 5: the repository also has the tags of version 6, and 5.240 to 5.249 were its test versions.
+ignore = ["rc", "beta", "v6.", "v5.24"]
