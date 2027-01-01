@@ -1,0 +1,19 @@
+name     = "sord"
+version  = "0.16.22"
+release  = 1
+summary  = "Library for storing RDF data in memory"
+url      = "https://drobilla.net/software/sord.html"
+license  = ["ISC"]
+deps     = ["pcre2", "serd", "zix"]
+makedeps = ["meson"]
+
+[[source]]
+url    = "https://download.drobilla.net/sord-{version}.tar.xz"
+sha256 = "bb23b34b216579136795d518cffa73d91cf205594ce9accebfd408afb839173f"
+sig    = "https://download.drobilla.net/sord-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "gitlab.com"
+repo   = "drobilla/sord"
+prefix = "v"
