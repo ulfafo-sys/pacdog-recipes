@@ -1,0 +1,17 @@
+name     = "idna"
+version  = "3.22"
+release  = 1
+summary  = "Encodes and decodes domain names with non-ASCII characters in Python"
+url      = "https://github.com/kjd/idna"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+makedeps = ["flit-core"]
+
+[[source]]
+url    = "https://github.com/kjd/idna/archive/v{version}/idna-{version}.tar.gz"
+sha256 = "d543a81872bd6193153969ff40d2c23bd6b13bc3e9393dcde2723689b801fbe9"
+
+[update]
+source = "github"
+repo   = "kjd/idna"
+prefix = "v"
