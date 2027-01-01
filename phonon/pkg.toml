@@ -1,0 +1,19 @@
+name     = "phonon"
+version  = "4.12.0"
+release  = 1
+summary  = "Lets KDE and Qt programs play sound and video"
+url      = "https://community.kde.org/Phonon"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "libpulse", "qt6-5compat", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/phonon/{version}/phonon-{version}.tar.xz"
+sha256 = "3287ffe0fbcc2d4aa1363f9e15747302d0b080090fe76e5f211d809ecb43f39a"
+sig    = "https://download.kde.org/stable/phonon/{version}/phonon-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "libraries/phonon"
+host   = "invent.kde.org"
+prefix = "v"
