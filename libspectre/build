@@ -1,0 +1,5 @@
+#!/bin/bash
+# The test program is the only thing that wants cairo.
+./configure --prefix=/usr --disable-static --disable-test
+make
+make DESTDIR="$PKGDIR" install
