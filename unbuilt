@@ -609,6 +609,7 @@ pybind11
 pycairo
 pycparser
 pygments
+pyproject-metadata
 pyqt-builder
 pyqt6
 pyqt6-3d
