@@ -1,0 +1,18 @@
+name     = "poppler"
+version  = "26.12.0"
+release  = 1
+summary  = "PDF rendering library and command line tools"
+url      = "https://poppler.freedesktop.org/"
+license  = ["GPL-2.0-only", "GPL-3.0-or-later", "LGPL-2.0-or-later", "LGPL-2.1-or-later", "MIT", "HPND-sell-variant"]
+deps     = ["brotli", "cairo", "curl", "fontconfig", "freetype2", "glib2", "gpgmepp", "harfbuzz", "lcms2", "libjpeg-turbo", "libpng", "libtiff", "nspr", "nss", "openjpeg2", "zlib"]
+makedeps = ["boost", "cmake", "gobject-introspection", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/poppler/poppler/-/archive/poppler-{version}/poppler-poppler-{version}.tar.gz"
+sha256 = "88623cd47a7b0072d69f7c1d387e044de9a79a8e9ababbce07d2936bd107b38b"
+
+[update]
+source = "gitlab"
+repo   = "poppler/poppler"
+host   = "gitlab.freedesktop.org"
+prefix = "poppler-"

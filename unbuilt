@@ -20,6 +20,7 @@ openjpeg2
 openldap
 openssl-3
 pdfio
+poppler
 qt6-5compat
 qt6-declarative
 qt6-imageformats
