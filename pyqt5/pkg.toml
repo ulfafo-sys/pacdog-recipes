@@ -1,0 +1,16 @@
+name     = "pyqt5"
+version  = "5.15.13"
+release  = 1
+summary  = "Python bindings for the Qt 5 toolkit"
+url      = "https://riverbankcomputing.com/software/pyqt/intro"
+license  = ["GPL-3.0-only"]
+deps     = ["dbus", "pyqt5-sip", "python", "qt5-base"]
+makedeps = ["dbus-python", "pyqt-builder", "qt5-declarative", "qt5-multimedia", "qt5-speech", "qt5-svg", "qt5-tools", "qt5-x11extras", "sip"]
+
+[[source]]
+url    = "https://files.pythonhosted.org/packages/source/p/pyqt5/pyqt5-{version}.tar.gz"
+sha256 = "8a39f40d294488a9ad1d0a482f92a6a581a444ae5c746ef07fe4c27d51052a5f"
+
+[update]
+source  = "pypi"
+package = "PyQt5"

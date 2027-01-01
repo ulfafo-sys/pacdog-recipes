@@ -1,0 +1,10 @@
+#!/bin/bash
+# A module is built for each Qt module in makedeps. It loads only where that Qt module is installed.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+sip-build --confirm-license --no-make --qmake=/usr/bin/qmake --pep484-pyi
+make -C build
+make -C build INSTALL_ROOT="$PKGDIR" install
+# Code for Python 2, which Python 3 can't read.
+rm -r "${PKGDIR:?}"/usr/lib/python*/site-packages/PyQt5/uic/port_v2
