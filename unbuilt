@@ -490,6 +490,7 @@ libwpd
 libwpg
 libwps
 libxaw
+libxml2-python
 libxmu
 libxpm
 libxpresent
