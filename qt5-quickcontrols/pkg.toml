@@ -1,0 +1,19 @@
+name    = "qt5-quickcontrols"
+version = "5.15.19"
+release = 1
+summary = "Desktop-style controls for Qt Quick programs that use Qt 5"
+url     = "https://www.qt.io"
+license = ["LGPL-3.0-only", "GPL-3.0-only"]
+deps    = ["qt5-base", "qt5-declarative"]
+makedeps = ["perl", "pkgconf"]
+
+[[source]]
+url    = "https://invent.kde.org/qt/qt/qtquickcontrols/-/archive/af7fc486c8910b51733e1c7e758d50ca1a158b36/qtquickcontrols-af7fc486c8910b51733e1c7e758d50ca1a158b36.tar.gz"
+sha256 = "6e9f18cdb26ec7a8e4ae741289d27fa2f6171a53f72db6412902c8670e19da1e"
+
+[update]
+source       = "git"
+url          = "git://code.qt.io/qt/qtquickcontrols.git"
+from_pattern = 'v(\d.+)-lts-lgpl'
+to_pattern   = '\1'
+ignore       = ["v6.", "6.", "-alpha", "-beta", "-rc"]
