@@ -1,0 +1,17 @@
+name     = "adwaita-icon-theme-legacy"
+version  = "46.2"
+release  = 1
+summary  = "Fallback icons of GNOME for older programs"
+url      = "https://gitlab.gnome.org/GNOME/adwaita-icon-theme-legacy"
+license  = ["CC-BY-SA-3.0 OR LGPL-3.0-only"]
+deps     = ["hicolor-icon-theme"]
+makedeps = ["git", "gtk4", "meson", "ninja"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/adwaita-icon-theme-legacy/-/archive/{version}/adwaita-icon-theme-legacy-{version}.tar.gz"
+sha256 = "f14b219bc10e5e13155b34ba5e660b1c41244c6d7f8413b4c519ef218fd365be"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/adwaita-icon-theme-legacy"
