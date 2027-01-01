@@ -1,0 +1,20 @@
+name     = "plasma-integration"
+version  = "6.8.4"
+release  = 1
+summary  = "Makes Qt 5 and Qt 6 programs look and behave like Plasma ones"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["hack-fonts", "kcolorscheme", "kconfig", "kconfig5", "kconfigwidgets5", "kcoreaddons", "kcoreaddons5", "kguiaddons", "ki18n", "ki18n5", "kiconthemes", "kiconthemes5", "kio", "kio5", "kjobwidgets", "kjobwidgets5", "knotifications", "knotifications5", "kservice", "kservice5", "kstatusnotifieritem", "kwayland5", "kwidgetsaddons", "kwidgetsaddons5", "kwindowsystem", "kwindowsystem5", "libxcb", "libxcursor", "noto-fonts", "qqc2-breeze-style", "qqc2-desktop-style", "qt5-base", "qt5-declarative", "qt5-quickcontrols2", "qt5-wayland", "qt5-x11extras", "qt6-base", "qt6-declarative", "wayland", "xdg-desktop-portal-kde"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "plasma-wayland-protocols"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/plasma-integration-{version}.tar.xz"
+sha256 = "5e276ef81c74d4dc3202e6b36f9080d8a2eb44408ec5a7f8f77fc116ca6c8c67"
+sig    = "https://download.kde.org/stable/plasma/{version}/plasma-integration-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/plasma-integration"
+prefix = "v"
+ignore = ["rc", "beta"]
