@@ -1075,6 +1075,7 @@ xprop
 xrandr
 xrdb
 xset
+xsetroot
 xsettingsd
 xvidcore
 yaml-cpp

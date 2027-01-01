@@ -1,0 +1,19 @@
+name     = "xsetroot"
+version  = "1.1.4"
+release  = 1
+summary  = "Sets the colour or pattern of the X root window"
+url      = "https://xorg.freedesktop.org/"
+license  = ["MIT-open-group"]
+deps     = ["libx11", "libxcursor", "libxmu"]
+makedeps = ["pkgconf", "xbitmaps", "xorgproto"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/archive/individual/app/xsetroot-{version}.tar.xz"
+sha256 = "1315a3f7e9abe06357363b93461e272601f67225ce0bc075c430cce35073362b"
+sig    = "https://xorg.freedesktop.org/archive/individual/app/xsetroot-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/app/xsetroot"
+host   = "gitlab.freedesktop.org"
+prefix = "xsetroot-"
