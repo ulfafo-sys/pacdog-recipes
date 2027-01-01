@@ -1,0 +1,5 @@
+#!/bin/bash
+install -d "$PKGDIR/usr/lib/firmware/intel-ucode"
+# The file "list" only serves Intel's releases and is not microcode.
+rm -f intel-ucode/list
+install -m644 intel-ucode/* "$PKGDIR/usr/lib/firmware/intel-ucode"

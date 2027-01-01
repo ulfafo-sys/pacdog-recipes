@@ -201,6 +201,7 @@ imath
 intel-gmmlib
 intel-media-driver
 intel-media-sdk
+intel-ucode
 intltool
 iputils
 iso-codes

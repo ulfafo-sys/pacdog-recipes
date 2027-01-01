@@ -1,0 +1,20 @@
+# LangHund has no initramfs. To have the updates loaded early in the boot, build the file for your
+# processor from /usr/lib/firmware/intel-ucode into the kernel with CONFIG_EXTRA_FIRMWARE.
+name     = "intel-ucode"
+version  = "20261110"
+release  = 1
+summary  = "Processor microcode updates from Intel"
+url      = "https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files"
+license  = ["LicenseRef-Intel"]
+deps     = []
+makedeps = []
+strip    = false
+
+[[source]]
+url    = "https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/archive/refs/tags/microcode-{version}.tar.gz"
+sha256 = "989a5cd345808babee491da69ed80ae5741697bc87743a71d0ba611f3fd6afa5"
+
+[update]
+source = "github"
+repo   = "intel/Intel-Linux-Processor-Microcode-Data-Files"
+prefix = "microcode-"
