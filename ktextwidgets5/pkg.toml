@@ -1,0 +1,20 @@
+name     = "ktextwidgets5"
+version  = "5.116.0"
+release  = 1
+summary  = "Text editing widgets with search, replace and spell checking for Qt 5"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kcompletion5", "kconfig5", "kconfigwidgets5", "ki18n5", "kwidgetsaddons5", "qt5-base", "qt5-speech", "sonnet5"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "gettext", "qt5-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/ktextwidgets-{version}.tar.xz"
+sha256 = "34807e502cc0dbb984661c9569e9dfcfb1f005c451c9f3a5afdbb016de117552"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/ktextwidgets-{version}.tar.xz.sig"
+
+[update]
+source = "git"
+url    = "https://invent.kde.org/frameworks/ktextwidgets.git"
+prefix = "v"
+# Only version 5: the repository also has the tags of version 6, and 5.240 to 5.249 were its test versions.
+ignore = ["rc", "beta", "v6.", "v5.24"]
