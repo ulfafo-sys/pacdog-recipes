@@ -1,0 +1,20 @@
+name     = "kwrited"
+version  = "6.8.4"
+release  = 1
+summary  = "Shows messages sent with wall and write as desktop notifications"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["kcoreaddons", "kdbusaddons", "ki18n", "knotifications", "kpty", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/kwrited-{version}.tar.xz"
+sha256 = "6e5140351320135d70257474e52b3d994a22bf52148b19c686c9f4510c63fbb4"
+sig    = "https://download.kde.org/stable/plasma/{version}/kwrited-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/kwrited"
+prefix = "v"
+ignore = ["rc", "beta"]
