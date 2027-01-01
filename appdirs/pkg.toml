@@ -1,0 +1,17 @@
+name     = "appdirs"
+version  = "1.4.4"
+release  = 1
+summary  = "Finds the right folders for data, settings and caches from Python"
+url      = "https://github.com/ActiveState/appdirs"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/ActiveState/appdirs/archive/refs/tags/{version}.tar.gz"
+name   = "appdirs-{version}.tar.gz"
+sha256 = "6db10570b4f0176a05924c20745ff73385497e57829634fb3e756e15636ff408"
+
+[update]
+source = "github"
+repo   = "ActiveState/appdirs"
