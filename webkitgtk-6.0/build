@@ -1,0 +1,16 @@
+#!/bin/bash
+# Built with clang as Arch does, without control flow protection and with the weaker fortify level:
+# https://gitlab.archlinux.org/archlinux/packaging/packages/webkitgtk-6.0/-/issues/4
+export CC=clang CXX=clang++
+export LDFLAGS="${LDFLAGS-} -fuse-ld=lld"
+CFLAGS="${CFLAGS-} -fcf-protection=none"
+CXXFLAGS="${CXXFLAGS-} -fcf-protection=none"
+export CFLAGS="${CFLAGS/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=2}"
+export CXXFLAGS="${CXXFLAGS/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=2}"
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_INSTALL_LIBEXECDIR=lib -D CMAKE_SKIP_RPATH=ON \
+    -D PORT=GTK -D USE_GTK4=ON -D ENABLE_DOCUMENTATION=OFF -D ENABLE_INTROSPECTION=ON \
+    -D ENABLE_MINIBROWSER=ON -D ENABLE_WEB_RTC=ON -D ENABLE_SPEECH_SYNTHESIS=OFF \
+    -D USE_FLITE=OFF -D USE_LIBBACKTRACE=OFF -D USE_SYSPROF_CAPTURE=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
