@@ -1,0 +1,18 @@
+name    = "libmng"
+version = "2.0.3"
+release = 1
+summary = "Reads and writes MNG and JNG images, the animated relatives of PNG"
+url     = "https://www.libmng.com/"
+license = ["LicenseRef-libmng"]
+deps    = ["lcms2", "libjpeg-turbo", "zlib"]
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/sourceforge/libmng/libmng-{version}.tar.xz"
+sha256 = "4a462fdd48d4bc82c1d7a21106c8a18b62f8cc0042454323058e6da0dbb57dd3"
+sig    = "https://downloads.sourceforge.net/sourceforge/libmng/libmng-{version}.tar.xz.asc"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/libmng/files/libmng-devel/"
+regex  = 'libmng(?:-devel|)/([\d.]+)/'

@@ -1,0 +1,6 @@
+#!/bin/bash
+# The release comes with leftovers of a build and an old configure.
+autoreconf -fi
+./configure --prefix=/usr --disable-static --with-zlib --with-jpeg --with-lcms2
+make
+make DESTDIR="$PKGDIR" install
