@@ -1,0 +1,10 @@
+#!/bin/bash
+# https://gitlab.freedesktop.org/spice/spice-gtk/-/work_items/204
+patch -Np1 -i "$SRCDIR/3f85c575b0fc7acd0c024ae0f331e09aa7ae0813.patch"
+# The build has no right to set the capability; the hook does it after installing.
+sed -i '/setcap-or-suid/d' src/meson.build
+meson setup build --prefix=/usr --libexecdir=lib --buildtype=release --wrap-mode=nofallback \
+    --auto-features=enabled -D gtk_doc=disabled -D usb-ids-path=/usr/share/hwdata/usb.ids
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm644 "$RECIPEDIR/usb-acl-helper.toml" "$PKGDIR/etc/pacdog/hooks/spice-gtk-usb-acl-helper.toml"

@@ -1,0 +1,3 @@
+description = "Allowing the USB helper to give users access to redirected devices"
+paths = ["usr/lib/spice-client-glib-usb-acl-helper"]
+command = ["/usr/sbin/setcap", "cap_fowner+ep", "/usr/lib/spice-client-glib-usb-acl-helper"]

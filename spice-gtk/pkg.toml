@@ -1,0 +1,24 @@
+name     = "spice-gtk"
+version  = "0.43"
+release  = 1
+summary  = "GTK widget and libraries that show a virtual computer through SPICE"
+url      = "https://www.spice-space.org/"
+license  = ["LGPL-2.1-only"]
+deps     = ["acl", "cairo", "gdk-pixbuf", "glib2", "gst-plugins-base", "gst-plugins-good", "gstreamer", "gtk3", "hwdata", "json-glib", "libcacard", "libcap", "libcap-ng", "libepoxy", "libjpeg-turbo", "libsasl", "libsoup3", "libusb", "libva", "libx11", "lz4", "mesa", "openssl", "opus", "phodav", "pixman", "polkit", "spice-protocol", "usbredir", "wayland", "zlib"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf", "pyparsing", "vala", "wayland-protocols"]
+
+[[source]]
+url    = "https://www.spice-space.org/download/gtk/spice-gtk-{version}.tar.xz"
+sha256 = "cee26e5b2d22909f35b40a94398d1e863ca3962ee46494ca97aab206abc3203b"
+sig    = "https://www.spice-space.org/download/gtk/spice-gtk-{version}.tar.xz.asc"
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/spice/spice-gtk/-/commit/3f85c575b0fc7acd0c024ae0f331e09aa7ae0813.patch"
+sha256 = "1612a6e3795b0e2620ed8e6f4dd5c1057f1753a1e506a5764a545f7a3f5bd8e2"
+extract = false
+
+[update]
+source = "gitlab"
+repo   = "spice/spice-gtk"
+host   = "gitlab.freedesktop.org"
+prefix = "v"
