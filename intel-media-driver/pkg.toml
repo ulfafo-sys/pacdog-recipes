@@ -1,0 +1,18 @@
+name     = "intel-media-driver"
+version  = "26.3.5"
+release  = 1
+summary  = "VA-API video acceleration for Intel graphics from Broadwell on"
+url      = "https://github.com/intel/media-driver/"
+license  = ["BSD-3-Clause", "MIT"]
+deps     = ["intel-gmmlib", "libva"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/intel/media-driver/archive/intel-media-{version}/intel-media-driver-{version}.tar.gz"
+sha256 = "76f41c06cefc91d57e0b7d366b7a91b8420ec77939326491795f9fb26afca7e7"
+
+[update]
+source = "github"
+repo   = "intel/media-driver"
+prefix = "intel-media-"
+ignore = ["500.", "600."]

@@ -1,0 +1,9 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_INSTALL_LIBDIR=lib \
+    -D INSTALL_DRIVER_SYSCONF=OFF \
+    -D MEDIA_RUN_TEST_SUITE=OFF \
+    -D MEDIA_BUILD_FATAL_WARNINGS=OFF \
+    -D CMAKE_DISABLE_FIND_PACKAGE_X11=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
