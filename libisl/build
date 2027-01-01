@@ -1,0 +1,7 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --with-int=gmp --with-clang=no
+make
+make DESTDIR="$PKGDIR" install
+# The gdb helper is installed next to the library, where it doesn't belong.
+install -d "$PKGDIR/usr/share/gdb/auto-load/usr/lib"
+mv "$PKGDIR"/usr/lib/libisl.so.*-gdb.py "$PKGDIR/usr/share/gdb/auto-load/usr/lib/"
