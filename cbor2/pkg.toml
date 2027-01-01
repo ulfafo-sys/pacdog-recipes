@@ -1,0 +1,18 @@
+name     = "cbor2"
+version  = "6.4.0"
+release  = 1
+summary  = "Reads and writes CBOR, a binary data format, from Python"
+url      = "https://github.com/agronholm/cbor2"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["rust", "setuptools", "setuptools-rust", "setuptools-scm", "wheel"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/agronholm/cbor2/archive/refs/tags/{version}/cbor2-{version}.tar.gz"
+sha256 = "c39fdedde0fd2313ed9edecd0729c256e478d825f58a4acf40918226a941d429"
+
+[update]
+source = "github"
+repo   = "agronholm/cbor2"
+ignore = ["alpha", "beta", "pre", "rc"]
