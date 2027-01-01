@@ -1,0 +1,18 @@
+name     = "dbus-python"
+version  = "1.5.1"
+release  = 1
+summary  = "Python bindings for D-Bus"
+url      = "https://www.freedesktop.org/wiki/Software/dbus/"
+license  = ["MIT"]
+deps     = ["dbus", "glib2", "python"]
+makedeps = ["meson"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/dbus/dbus-python/-/archive/dbus-python-{version}/dbus-python-dbus-python-{version}.tar.gz"
+sha256 = "cab33626c4c2f69f9400eaa5a1b70b58f82c1220373258e45c3fe07a1958b544"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "dbus/dbus-python"
+prefix = "dbus-python-"
