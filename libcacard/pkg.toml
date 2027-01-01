@@ -1,0 +1,18 @@
+name     = "libcacard"
+version  = "2.8.1"
+release  = 1
+summary  = "Emulates smart cards for virtual machines"
+url      = "https://gitlab.freedesktop.org/spice/libcacard"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "nspr", "nss", "pcsclite"]
+makedeps = ["meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://www.spice-space.org/download/libcacard/libcacard-{version}.tar.xz"
+sha256 = "fbbf4de8cb7db5bdff5ecb672ff0dbe6939fb9f344b900d51ba6295329a332e7"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "spice/libcacard"
+prefix = "v"

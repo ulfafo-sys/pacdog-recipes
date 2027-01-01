@@ -246,6 +246,7 @@ libbpf
 libbs2b
 libbsd
 libcaca
+libcacard
 libcddb
 libcdr
 libcloudproviders
