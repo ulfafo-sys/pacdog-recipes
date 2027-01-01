@@ -15,6 +15,7 @@ dbus-python
 ddcutil
 drbl
 ecryptfs-utils
+enchant
 extra-cmake-modules
 gd
 gpgmepp

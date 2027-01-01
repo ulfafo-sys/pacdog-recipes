@@ -1,0 +1,19 @@
+name     = "enchant"
+version  = "2.8.23"
+release  = 1
+summary  = "One interface to spell checking libraries"
+url      = "https://rrthomas.github.io/enchant/"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "hunspell"]
+makedeps = ["pkgconf", "vala"]
+
+[[source]]
+# The release archive, because the tag archive lacks the gnulib submodules.
+url    = "https://github.com/rrthomas/enchant/releases/download/v{version}/enchant-{version}.tar.gz"
+name   = "enchant-{version}-release.tar.gz"
+sha256 = "aa9a4947d0eba335424ac8ea8710c233dd72de0c4c8bceaec59de2a12389e7fc"
+
+[update]
+source = "github"
+repo   = "rrthomas/enchant"
+prefix = "v"

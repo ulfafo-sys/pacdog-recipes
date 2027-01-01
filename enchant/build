@@ -1,0 +1,7 @@
+#!/bin/bash
+# Hunspell is the only provider. The others have no recipe.
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static \
+    --enable-relocatable --with-hunspell --without-aspell --without-hspell --without-nuspell \
+    --without-voikko
+make
+make DESTDIR="$PKGDIR" install
