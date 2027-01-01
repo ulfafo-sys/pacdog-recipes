@@ -14,6 +14,7 @@ libproxy
 libsasl
 libsodium
 liburcu
+libutempter
 libverto
 lmdb
 md4c

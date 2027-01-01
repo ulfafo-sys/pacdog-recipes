@@ -1,0 +1,4 @@
+#!/bin/bash
+cd libutempter
+make
+make DESTDIR="$PKGDIR" install

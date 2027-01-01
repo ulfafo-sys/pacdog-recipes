@@ -1,0 +1,20 @@
+name     = "libutempter"
+version  = "1.2.3"
+release  = 1
+summary  = "Lets terminal emulators record logins in utmp and wtmp"
+url      = "https://github.com/altlinux/libutempter"
+license  = ["LGPL-2.1-or-later"]
+deps     = []
+
+[[source]]
+url    = "https://github.com/altlinux/libutempter/archive/{version}-alt1/libutempter-{version}-alt1.tar.gz"
+sha256 = "52809c75af9b0e13249521177def85787f457888cbcee5511bf96fe06e146711"
+
+[perms]
+"usr/lib/utempter/utempter" = { mode = "2755", group = 13 }
+
+[update]
+source       = "github"
+repo         = "altlinux/libutempter"
+from_pattern = "-alt1"
+to_pattern   = ""
