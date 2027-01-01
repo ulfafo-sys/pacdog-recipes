@@ -1,0 +1,11 @@
+#!/bin/bash
+patch -Np1 -i "$RECIPEDIR/patches/01-libappindicator-fix-unfallback.patch"
+# The documentation needs gtk-doc even to run autoreconf, so it is taken out.
+sed -i -e '/^GTK_DOC_CHECK/d' -e '/^docs\//d' configure.ac
+sed -i '/^[[:space:]]*docs$/d' Makefile.am
+sed -i 's/bindings[[:space:]]*\\$/bindings/' Makefile.am
+autoreconf -fiv
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --with-gtk=3 \
+    --enable-introspection=yes --disable-tests --disable-mono-test
+make -j1
+make -j1 DESTDIR="$PKGDIR" install

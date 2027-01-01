@@ -1,0 +1,17 @@
+name     = "libappindicator"
+version  = "12.10.1"
+release  = 1
+summary  = "Lets GTK 3 programs put an icon with a menu in the tray"
+url      = "https://launchpad.net/libappindicator"
+license  = ["GPL-3.0-only"]
+deps     = ["glib2", "gtk3", "libdbusmenu"]
+makedeps = ["autoconf", "automake", "dbus-glib", "gobject-introspection", "libtool", "vala"]
+
+[[source]]
+url    = "https://old-releases.ubuntu.com/ubuntu/pool/universe/liba/libappindicator/libappindicator_{version}+20.10.20200706.1.orig.tar.gz"
+sha256 = "94e7096a49c400628ecddcafe313d63bf917d95a90ab994930909de724604e0a"
+
+[update]
+source = "regex"
+url    = "https://old-releases.ubuntu.com/ubuntu/pool/universe/liba/libappindicator/"
+regex  = 'libappindicator_([\d.]+)'

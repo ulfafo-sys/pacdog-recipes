@@ -315,6 +315,7 @@ libaec
 libaemu
 libaio
 libao
+libappindicator
 libasyncns
 libatomic_ops
 libavc1394
