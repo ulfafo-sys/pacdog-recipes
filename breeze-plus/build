@@ -1,0 +1,3 @@
+#!/bin/bash
+mkdir -p "$PKGDIR/usr/share/icons"
+cp -dr --no-preserve=ownership src/breeze-plus* "$PKGDIR/usr/share/icons"

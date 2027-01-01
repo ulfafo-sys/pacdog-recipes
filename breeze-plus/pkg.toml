@@ -1,0 +1,15 @@
+name    = "breeze-plus"
+version = "6.28.0"
+release = 1
+summary = "More icons in the style of KDE's Breeze"
+url     = "https://github.com/mjkim0727/breeze-plus"
+license = ["LGPL-2.1-only"]
+deps    = ["breeze-icons"]
+
+[[source]]
+url    = "https://github.com/mjkim0727/breeze-plus/archive/{version}/breeze-plus-{version}.tar.gz"
+sha256 = "2462371450507e224aa04404666919e16dcebc4ef120b1349f21cef316d21a73"
+
+[update]
+source = "github"
+repo   = "mjkim0727/breeze-plus"
