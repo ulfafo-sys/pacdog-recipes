@@ -731,6 +731,7 @@ perl-extutils-installpaths
 perl-file-listing
 perl-file-sharedir
 perl-file-sharedir-install
+perl-file-which
 perl-html-parser
 perl-html-tagset
 perl-http-cookiejar
