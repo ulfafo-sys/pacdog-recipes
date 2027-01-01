@@ -1,0 +1,10 @@
+#!/bin/bash
+# Don't install the static library.
+sed -i 's/aom aom_static/aom/' cmake/aom_install.cmake
+# Upstream wants no fortify.
+export CFLAGS="${CFLAGS/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=0}"
+export CXXFLAGS="${CXXFLAGS/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=0}"
+cmake -B aom-build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_SHARED_LIBS=1 -D ENABLE_TESTS=0 -D ENABLE_DOCS=0 -D ENABLE_NASM=1
+ninja -C aom-build
+DESTDIR="$PKGDIR" ninja -C aom-build install
