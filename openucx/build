@@ -1,0 +1,13 @@
+#!/bin/bash
+# InfiniBand (verbs) and graphics card support are off.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+export CFLAGS="$CFLAGS -Wno-error=discarded-qualifiers -Wno-error=deprecated-openmp"
+./autogen.sh
+./configure --prefix=/usr --sysconfdir=/etc --disable-static --enable-mt --with-bfd \
+    --without-cuda --without-rocm --without-ze --without-gdrcopy \
+    --without-verbs --without-rdmacm --without-knem --without-xpmem --without-ugni \
+    --without-java --without-go --without-mpi --without-fuse3 --without-mad --without-valgrind
+make
+make DESTDIR="$PKGDIR" install

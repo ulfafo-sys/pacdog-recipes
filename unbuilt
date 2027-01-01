@@ -391,6 +391,7 @@ openjpeg2
 openldap
 openpmix
 openssl-3
+openucx
 openxr
 partclone
 parted

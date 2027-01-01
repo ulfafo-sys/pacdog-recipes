@@ -1,0 +1,19 @@
+name     = "openucx"
+version  = "1.20.1"
+release  = 1
+summary  = "Communication framework for data-centric and high-performance applications"
+url      = "https://openucx.org/"
+license  = ["BSD-3-Clause"]
+deps     = ["zlib", "zstd"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/openucx/ucx/archive/refs/tags/v{version}.tar.gz"
+name   = "openucx-{version}.tar.gz"
+sha256 = "4732aab444ab1fc9cf49da8d2e2d0a5e7ac89ceac12c38fd52d542bc7ae1d8d2"
+
+[update]
+source = "github"
+repo   = "openucx/ucx"
+prefix = "v"
+ignore = ["pre", "rc", "alpha", "beta"]
