@@ -1,0 +1,7 @@
+#!/bin/bash
+# meson.build sets an older fortify level than the compiler flags do.
+sed -i '/FORTIFY_SOURCE=2/d' meson.build
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D tests=disabled -D fuzzing=disabled -D tools=enabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

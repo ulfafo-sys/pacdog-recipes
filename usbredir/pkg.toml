@@ -1,0 +1,18 @@
+name     = "usbredir"
+version  = "0.15.0"
+release  = 1
+summary  = "Forwards USB devices over a network, as used by SPICE and QEMU"
+url      = "https://www.spice-space.org/usbredir.html"
+license  = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+deps     = ["glib2", "libusb"]
+makedeps = ["meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/spice/usbredir/-/archive/usbredir-{version}/usbredir-usbredir-{version}.tar.gz"
+sha256 = "82ae882fcd273e800f3141bf8c820d08aa4e5193e85878575b3721c64f7234fe"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "spice/usbredir"
+prefix = "usbredir-"
