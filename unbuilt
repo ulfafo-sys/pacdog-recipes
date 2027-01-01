@@ -164,6 +164,7 @@ openssl-3
 partclone
 parted
 partimage
+partitionmanager
 pbzip2
 pcsclite
 pdfio

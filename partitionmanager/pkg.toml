@@ -1,0 +1,18 @@
+name     = "partitionmanager"
+version  = "26.12.0"
+release  = 1
+summary  = "Managing disks, partitions and file systems in a graphical window"
+url      = "https://apps.kde.org/partitionmanager/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["kcolorscheme", "kconfig", "kconfigwidgets", "kcoreaddons", "kcrash", "kdbusaddons", "ki18n", "kio", "kjobwidgets", "kpmcore", "kwidgetsaddons", "kwindowsystem", "kxmlgui", "polkit-qt", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "kdoctools", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/release-service/{version}/src/partitionmanager-{version}.tar.xz"
+sha256 = "90f29cf091c38b344a63ad249ac67d1c37ecd50d554bce0e129e43c0c9dec1b6"
+sig    = "https://download.kde.org/stable/release-service/{version}/src/partitionmanager-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.kde.org/stable/release-service/"
+regex  = 'href="(\d\d\.\d\d\.\d)/"'
