@@ -1,0 +1,19 @@
+name     = "qt5-speech"
+version  = "5.15.19+kde+r1"
+release  = 1
+summary  = "Text to speech for Qt 5 programs"
+url      = "https://www.qt.io"
+license  = ["LGPL-3.0-only", "GPL-3.0-only"]
+deps     = ["qt5-base", "speech-dispatcher"]
+makedeps = ["perl", "pkgconf"]
+
+[[source]]
+url    = "https://invent.kde.org/qt/qt/qtspeech/-/archive/a384f0d4fb8a2d0743d5dfdf12e40f6d76f8714c/qtspeech-a384f0d4fb8a2d0743d5dfdf12e40f6d76f8714c.tar.gz"
+sha256 = "e69260e45e0aca2f9503a051833a390dc705fd71520a7f6e147c53418da2e690"
+
+[update]
+source       = "git"
+url          = "git://code.qt.io/qt/qtspeech.git"
+from_pattern = 'v(\d.+)-lts-lgpl'
+to_pattern   = '\1'
+ignore       = ["v6.", "6.", "-alpha", "-beta", "-rc"]
