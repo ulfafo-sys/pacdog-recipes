@@ -1,0 +1,6 @@
+#!/bin/bash
+./autogen.sh
+./configure --prefix=/usr --disable-static --enable-cplusplus --with-libatomic-ops=none
+make
+make DESTDIR="$PKGDIR" install
+sed 's|GC_MALLOC 1L|gc 3|g' doc/gc.man | install -Dm644 /dev/stdin "$PKGDIR/usr/share/man/man3/gc.3"

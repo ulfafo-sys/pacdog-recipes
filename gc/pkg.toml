@@ -1,0 +1,17 @@
+name    = "gc"
+version = "8.2.12"
+release = 1
+summary = "Garbage collector for C and C++ programs"
+url     = "https://www.hboehm.info/gc/"
+license = ["LicenseRef-GC", "MIT"]
+deps    = []
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/ivmai/bdwgc/archive/v{version}/bdwgc-{version}.tar.gz"
+sha256 = "d09001f45dabf1c29a5df3e63020a4bab5ad4aad69137bb07100c717e2ecba0b"
+
+[update]
+source = "github"
+repo   = "ivmai/bdwgc"
+prefix = "v"
