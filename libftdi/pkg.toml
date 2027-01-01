@@ -1,0 +1,23 @@
+name     = "libftdi"
+version  = "1.5"
+release  = 1
+summary  = "Talk to FTDI USB chips, and program their EEPROM"
+url      = "https://www.intra2net.com/en/developer/libftdi/"
+license  = ["GPL-2.0-only", "LGPL-2.1-only"]
+deps     = ["bash", "confuse", "libusb", "python"]
+makedeps = ["boost", "cmake", "ninja", "python", "setuptools", "swig"]
+
+[[source]]
+url    = "https://www.intra2net.com/en/developer/libftdi/download/libftdi1-{version}.tar.bz2"
+sha256 = "7c7091e9c86196148bd41177b4590dccb1510bfe6cea5bf7407ff194482eb049"
+sig    = "https://www.intra2net.com/en/developer/libftdi/download/libftdi1-{version}.tar.bz2.sig"
+
+[[source]]
+url    = "https://src.fedoraproject.org/rpms/libftdi/raw/rawhide/f/libftdi-{version}-swig-4.3.patch"
+sha256 = "78d434d4aa1d38ab6b71f7cbd60b9be44afa59bf434a57be556ef820bfa13c3d"
+extract = false
+
+[update]
+source = "regex"
+url    = "https://www.intra2net.com/en/developer/libftdi/download.php"
+regex  = 'libftdi1-([\d\.]+).tar.bz2.sig'

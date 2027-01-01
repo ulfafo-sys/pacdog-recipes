@@ -1,0 +1,14 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+patch -Np1 -i "$SRCDIR/libftdi-$VERSION-swig-4.3.patch"
+# Give the devices to whoever is logged in, there is no plugdev group.
+sed -i 's|MODE="0664", GROUP="plugdev"|TAG+="uaccess"|g' packages/99-libftdi.rules
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_POLICY_VERSION_MINIMUM=3.5 -D CMAKE_SKIP_BUILD_RPATH=ON -D LIB_SUFFIX= \
+    -D STATICLIBS=OFF -D BUILD_TESTS=OFF -D DOCUMENTATION=OFF -D EXAMPLES=OFF \
+    -D FTDI_EEPROM=ON -D FTDIPP=ON -D PYTHON_BINDINGS=ON -D LINK_PYTHON_LIBRARY=ON -W no-dev
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm644 packages/99-libftdi.rules "$PKGDIR/usr/lib/udev/rules.d/69-libftdi.rules"
