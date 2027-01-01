@@ -1,0 +1,6 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release -D QT_GENERATE_SBOM=OFF \
+    -D KDDockWidgets_QT6=ON -D "KDDockWidgets_FRONTENDS=qtwidgets;qtquick" -D KDDockWidgets_EXAMPLES=OFF \
+    -D KDDockWidgets_PYTHON_BINDINGS=OFF -D KDDockWidgets_NO_SPDLOG=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

@@ -1,0 +1,18 @@
+name     = "kddockwidgets"
+version  = "2.5.1"
+release  = 1
+summary  = "Panels that can be docked, tabbed and floated, for Qt 6 programs"
+url      = "https://github.com/KDAB/KDDockWidgets"
+license  = ["GPL-2.0-only", "GPL-3.0-only"]
+deps     = ["fmt", "qt6-base", "qt6-declarative", "spdlog"]
+makedeps = ["cmake", "ninja", "nlohmann-json", "qt6-tools"]
+
+[[source]]
+url    = "https://github.com/KDAB/KDDockWidgets/releases/download/v{version}/kddockwidgets-{version}.tar.gz"
+sha256 = "d86c86c7a186a16400e08f78da2c6d0ac792d45822ced5cba29e3537edee952a"
+sig    = "https://github.com/KDAB/KDDockWidgets/releases/download/v{version}/kddockwidgets-{version}.tar.gz.asc"
+
+[update]
+source = "github"
+repo   = "KDAB/KDDockWidgets"
+prefix = "v"
