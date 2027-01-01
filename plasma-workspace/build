@@ -1,0 +1,8 @@
+#!/bin/bash
+# There is no locale-gen here, and no X11 session, as KWin is for Wayland only.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib -D BUILD_PYTHON_BINDINGS=OFF -D QT_GENERATE_SBOM=OFF \
+    -D GLIBC_LOCALE_GEN=OFF -D WITH_X11=ON -D WITH_X11_SESSION=OFF -D BUILD_CAMERAINDICATOR=ON \
+    -D CMAKE_DISABLE_FIND_PACKAGE_PackageKitQt6=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

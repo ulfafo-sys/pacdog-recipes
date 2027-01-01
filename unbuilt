@@ -267,6 +267,7 @@ plasma-activities
 plasma-activities-stats
 plasma-integration
 plasma-wayland-protocols
+plasma-workspace
 polkit-qt
 poppler
 postgresql

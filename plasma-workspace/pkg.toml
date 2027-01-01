@@ -1,0 +1,20 @@
+name     = "plasma-workspace"
+version  = "6.8.4"
+release  = 1
+summary  = "The Plasma desktop itself: panels, widgets, notifications and session"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["accountsservice", "appstream", "baloo", "bash", "dbus", "flatpak", "fontconfig", "freetype2", "icu", "iso-codes", "kactivitymanagerd", "karchive", "kauth", "kbookmarks", "kcmutils", "kcolorscheme", "kcompletion", "kconfig", "kconfigwidgets", "kcoreaddons", "kcrash", "kdbusaddons", "kde-cli-tools", "kdeclarative", "kded", "kglobalaccel", "kguiaddons", "kholidays", "ki18n", "kiconthemes", "kidletime", "kio", "kio-extras", "kio-fuse", "kirigami", "kirigami-addons", "kitemmodels", "kjobwidgets", "knewstuff", "knighttime", "knotifications", "kpackage", "kparts", "kpipewire", "kquickcharts", "krunner", "kscreenlocker", "kservice", "kstatusnotifieritem", "ksvg", "ksystemstats", "ktexteditor", "ktextwidgets", "kuserfeedback", "kwallet", "kwayland", "kwidgetsaddons", "kwin", "kwindowsystem", "kxmlgui", "layer-shell-qt", "libcanberra", "libice", "libkexiv2", "libkscreen", "libksysguard", "libplasma", "libqalculate", "libsm", "libx11", "libxau", "libxcb", "libxcrypt", "libxft", "libxtst", "milou", "networkmanager-qt", "ocean-sound-theme", "pipewire", "plasma-activities", "plasma-activities-stats", "plasma-integration", "prison", "qcoro", "qt6-5compat", "qt6-base", "qt6-declarative", "qt6-location", "qt6-positioning", "qt6-svg", "qt6-tools", "qt6-virtualkeyboard", "solid", "systemd", "union", "wayland", "xcb-util", "xcb-util-cursor", "xcb-util-image", "xcb-util-wm", "xmessage", "xrdb", "xwayland", "zlib"]
+makedeps = ["cmake", "extra-cmake-modules", "kdoctools", "ninja", "pkgconf", "plasma-wayland-protocols"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/plasma-workspace-{version}.tar.xz"
+sha256 = "3e2038802b7317ffdd11d43282e92447dd8586bb564561b95e3273879d27f918"
+sig    = "https://download.kde.org/stable/plasma/{version}/plasma-workspace-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/plasma-workspace"
+prefix = "v"
+ignore = ["rc", "beta"]
