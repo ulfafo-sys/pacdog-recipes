@@ -1,0 +1,20 @@
+name     = "ncdu"
+version  = "1.22"
+release  = 1
+summary  = "Disk usage analyzer with an ncurses interface"
+url      = "https://dev.yorhel.nl/ncdu"
+license  = ["MIT"]
+deps     = ["ncurses"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://dev.yorhel.nl/download/ncdu-{version}.tar.gz"
+sha256 = "0ad6c096dc04d5120581104760c01b8f4e97d4191d6c9ef79654fa3c691a176b"
+sig    = "https://dev.yorhel.nl/download/ncdu-{version}.tar.gz.asc"
+
+[update]
+source = "git"
+url    = "https://code.blicky.net/yorhel/ncdu.git"
+prefix = "v"
+# 2.x is written in Zig. 1.x is the C version, still maintained.
+ignore = ["2.", "3."]
