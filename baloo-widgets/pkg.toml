@@ -1,0 +1,18 @@
+name     = "baloo-widgets"
+version  = "26.12.0"
+release  = 1
+summary  = "Shows and edits file tags, ratings and details in KDE programs"
+url      = "https://www.kde.org/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["baloo", "kconfig", "kcoreaddons", "kfilemetadata", "ki18n", "kio", "kservice", "kwidgetsaddons", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/release-service/{version}/src/baloo-widgets-{version}.tar.xz"
+sha256 = "3f300afcdf28a365760449ddadc41551c6882d4df8ed2afe0ee6622468b66748"
+sig    = "https://download.kde.org/stable/release-service/{version}/src/baloo-widgets-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.kde.org/stable/release-service/"
+regex  = 'href="(\d\d\.\d\d\.\d)/"'
