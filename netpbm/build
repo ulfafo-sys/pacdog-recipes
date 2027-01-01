@@ -1,0 +1,23 @@
+#!/bin/bash
+# The manual pages are made from the user guide, which only exists in Subversion, so there are none.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+cp config.mk.in config.mk
+cat >> config.mk <<'END'
+CFLAGS_SHLIB = -fPIC
+NETPBM_DOCURL = https://netpbm.sourceforge.net/doc/
+TIFFLIB = libtiff.so
+JPEGLIB = libjpeg.so
+PNGLIB = libpng.so
+ZLIB = libz.so
+JBIGLIB = libjbig.so
+END
+sed -i 's|misc|share/netpbm|' common.mk
+sed -e 's|/sharedlink|/lib|' -e 's|/staticlink|/lib|' -i lib/Makefile
+export CFLAGS="$CFLAGS -std=gnu17"
+make
+make pkgdir="$PKGDIR/usr" PKGMANDIR=share/man install-run install-dev
+rm -f "${PKGDIR:?}"/usr/lib/*.a
+printf '#!/bin/sh\npamditherbw "$@" | pamtopnm\n' > "$PKGDIR/usr/bin/pgmtopbm"
+chmod 755 "$PKGDIR/usr/bin/pgmtopbm"

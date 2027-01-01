@@ -1,0 +1,17 @@
+name     = "netpbm"
+version  = "10.86.51"
+release  = 1
+summary  = "Tools for converting and editing images in many formats"
+url      = "https://netpbm.sourceforge.net/"
+license  = ["Artistic-1.0", "GPL-2.0-only", "LGPL-2.0-only", "MIT"]
+deps     = ["bash", "jbigkit", "libjpeg-turbo", "libpng", "libtiff", "libxml2", "perl", "zlib"]
+makedeps = ["flex", "perl", "pkgconf"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/project/netpbm/super_stable/{version}/netpbm-{version}.tgz"
+sha256 = "17d41387e7343da10925690b813ba91c6bd901b417e51500ba4272556a4e5302"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/netpbm/files/super_stable/"
+regex  = 'files/super_stable/(10\.\d+\.\d+)/'
