@@ -1,0 +1,20 @@
+name     = "karchive5"
+version  = "5.116.0"
+release  = 1
+summary  = "Reading and writing zip, tar and other archives from Qt 5 programs"
+url      = "https://community.kde.org/Frameworks"
+license  = ["LGPL"]
+deps     = ["bzip2", "qt5-base", "xz", "zlib", "zstd"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt5-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/karchive-{version}.tar.xz"
+sha256 = "1663e3c970b84063ece7f28548a87c97bc7592e79da0a0afaa4f6354f8dea30a"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/karchive-{version}.tar.xz.sig"
+
+[update]
+# Only version 5: the repository also has the tags of version 6 and of its test versions 5.24x.
+source = "git"
+url    = "https://invent.kde.org/frameworks/karchive.git"
+prefix = "v"
+ignore = ["v6.", "5.24", "-rc", "-beta"]
