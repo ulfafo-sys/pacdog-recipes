@@ -1,0 +1,7 @@
+#!/bin/bash
+# The sources have no build system of their own; the second source adds one.
+cp -r "$SRCDIR/qrcodegen-cmake-$VERSION-cmake3"/{cmake,CMakeLists.txt} .
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_INSTALL_LIBDIR=lib -D BUILD_SHARED_LIBS=ON -D BUILD_EXAMPLES=OFF -D BUILD_TESTS=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

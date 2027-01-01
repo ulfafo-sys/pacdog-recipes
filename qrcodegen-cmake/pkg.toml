@@ -1,0 +1,23 @@
+name     = "qrcodegen-cmake"
+version  = "1.8.0"
+release  = 1
+summary  = "Makes QR codes, as a C and a C++ library"
+url      = "https://github.com/nayuki/QR-Code-generator"
+license  = ["MIT"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/nayuki/QR-Code-generator/archive/refs/tags/v{version}.tar.gz"
+name   = "QR-Code-generator-{version}.tar.gz"
+sha256 = "2ec0a4d33d6f521c942eeaf473d42d5fe139abcfa57d2beffe10c5cf7d34ae60"
+
+[[source]]
+url    = "https://github.com/EasyCoding/qrcodegen-cmake/archive/refs/tags/v{version}-cmake3.tar.gz"
+name   = "qrcodegen-cmake-{version}.tar.gz"
+sha256 = "2037b0596e5651ce020f4d36e958d24672dbee75631bdb09ae8a45659121f4d0"
+
+[update]
+source = "github"
+repo   = "nayuki/QR-Code-generator"
+prefix = "v"

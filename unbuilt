@@ -731,6 +731,7 @@ qflipper
 qhull
 qqc2-breeze-style
 qqc2-desktop-style
+qrcodegen-cmake
 qrencode
 qt5-base
 qt5-declarative
