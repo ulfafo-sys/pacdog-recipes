@@ -1253,6 +1253,7 @@ winetricks
 wireguard-tools
 wireless_tools
 wireshark
+wlogout
 woff2
 wolfssl
 wrapt

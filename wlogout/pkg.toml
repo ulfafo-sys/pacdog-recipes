@@ -1,0 +1,19 @@
+name     = "wlogout"
+version  = "1.2.2"
+release  = 1
+summary  = "Logout menu for Wayland"
+url      = "https://github.com/ArtsyMacaw/wlogout"
+license  = ["MIT"]
+deps     = ["glib2", "gtk-layer-shell", "gtk3"]
+makedeps = ["meson", "ninja", "pkgconf", "scdoc"]
+backup   = ["etc/wlogout/layout", "etc/wlogout/style.css"]
+
+[[source]]
+url    = "https://github.com/ArtsyMacaw/wlogout/releases/download/{version}/wlogout.tar.gz"
+name   = "wlogout-{version}.tar.gz"
+sha256 = "70742b32479ae34ed544ce1fe5b6d92845857d4c4dfe55fccd4eb993f0dd0d9e"
+sig    = "https://github.com/ArtsyMacaw/wlogout/releases/download/{version}/wlogout.tar.gz.sig"
+
+[update]
+source = "github"
+repo   = "ArtsyMacaw/wlogout"
