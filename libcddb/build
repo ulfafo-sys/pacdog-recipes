@@ -1,0 +1,9 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+patch -Np1 -i "$SRCDIR/libcddb-pointer-types.patch"
+autoreconf -fiv
+./configure --prefix=/usr --disable-static --without-cdio --with-iconv
+make
+make DESTDIR="$PKGDIR" install
