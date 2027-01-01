@@ -1,0 +1,13 @@
+#!/bin/bash
+cat "$RECIPEDIR/prte-mca-params.conf" >> src/etc/prte-mca-params.conf
+export HOSTNAME=buildhost USER=builduser
+./configure --prefix=/usr --sysconfdir=/etc/prrte --disable-static --disable-sphinx \
+    --without-libev --without-libnl_route --without-lsf --without-tm
+make
+make DESTDIR="$PKGDIR" install
+rm -rf "${PKGDIR:?}/usr/share/doc" "${PKGDIR:?}/usr/share/prte/rst"
+# PuTTY has a pterm too.
+mv "$PKGDIR"/usr/bin/{,prrte-}pterm
+mv "$PKGDIR"/usr/share/man/man1/{,prrte-}pterm.1
+# Runs ssh if it is there: prrte wants a launch agent even for local jobs.
+install -Dm755 "$RECIPEDIR/prrte-ssh" -t "$PKGDIR/usr/bin"

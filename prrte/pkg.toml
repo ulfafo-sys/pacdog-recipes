@@ -1,0 +1,19 @@
+name     = "prrte"
+version  = "3.0.14"
+release  = 1
+summary  = "PMIx Reference RunTime Environment"
+url      = "https://github.com/openpmix/prrte"
+license  = ["BSD-3-Clause"]
+deps     = ["hwloc", "libevent", "openpmix"]
+makedeps = ["perl"]
+backup   = ["etc/prrte/prte-default-hostfile", "etc/prrte/prte-mca-params.conf", "etc/prrte/prte.conf"]
+
+[[source]]
+url    = "https://github.com/openpmix/prrte/releases/download/v{version}/prrte-{version}.tar.gz"
+sha256 = "f732a2e50c46865f3da6a11b567b0be81fdb3015e751e2250aedf87cf89d23aa"
+
+[update]
+source = "github"
+repo   = "openpmix/prrte"
+prefix = "v"
+ignore = ["pre", "rc", "alpha", "beta", "v4"]
