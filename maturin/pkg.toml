@@ -1,0 +1,19 @@
+name     = "maturin"
+version  = "1.17.3"
+release  = 1
+summary  = "Builds and publishes Python packages written in Rust"
+url      = "https://github.com/PyO3/maturin"
+license  = ["Apache-2.0 OR MIT"]
+deps     = ["python", "rust", "xz"]
+makedeps = ["pkgconf", "setuptools", "setuptools-rust", "wheel"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/PyO3/maturin/archive/v{version}/maturin-{version}.tar.gz"
+sha256 = "d5ba11e9c549415fb8997c5d3cc2576d13a3d0f6c1293d1c330f080abed63d23"
+
+[update]
+source = "github"
+repo   = "PyO3/maturin"
+prefix = "v"
+ignore = ["dev", "rc", "RC", "alpha", "beta", "bp", "pre"]
