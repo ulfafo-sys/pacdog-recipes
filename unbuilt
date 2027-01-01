@@ -417,6 +417,7 @@ live-media
 llhttp
 lm_sensors
 lmdb
+lpeg
 lpsolve
 lrzip
 lsb-release

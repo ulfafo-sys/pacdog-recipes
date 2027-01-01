@@ -1,0 +1,10 @@
+#!/bin/bash
+# One module for each Lua version here. LuaJIT uses the one for 5.1.
+for v in 5.1 5.2 5.3 5.4 5.5; do
+    inc=/usr/include/lua$v
+    [[ $v == 5.5 ]] && inc=/usr/include
+    make clean
+    make lpeg.so LUADIR="$inc" COPT="-O2 -DNDEBUG $CFLAGS" DLLFLAGS="-shared -fPIC $LDFLAGS"
+    install -Dm755 lpeg.so "$PKGDIR/usr/lib/lua/$v/lpeg.so"
+    install -Dm644 re.lua "$PKGDIR/usr/share/lua/$v/re.lua"
+done
