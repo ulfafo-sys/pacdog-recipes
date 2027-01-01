@@ -806,6 +806,7 @@ sdl_image
 seabios
 semantic-version
 serd
+setproctitle
 setuptools-rust
 setxkbmap
 sfml
