@@ -1,0 +1,19 @@
+name     = "cairomm-1.16"
+version  = "1.18.1"
+release  = 1
+summary  = "Cairo for C++ programs, the version for gtkmm 4"
+url      = "https://www.cairographics.org/cairomm/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["cairo", "libsigc++-3.0"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+# The release archive has the generated files, so mm-common isn't needed.
+[[source]]
+url    = "https://www.cairographics.org/releases/cairomm-{version}.tar.xz"
+sha256 = "e0e996a979ee52c840dca3ee74f5d005e3259b94ddce58f255d3b6f47c8cb41d"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "cairo/cairomm"
+ignore = ["1.17.", "1.19.", "1.21."]
