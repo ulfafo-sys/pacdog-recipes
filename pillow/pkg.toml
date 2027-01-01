@@ -1,0 +1,16 @@
+name     = "pillow"
+version  = "13.0.0"
+release  = 1
+summary  = "Reads, changes and writes images from Python"
+url      = "https://pillow.readthedocs.io"
+license  = ["MIT-CMU"]
+deps     = ["freetype2", "lcms2", "libavif", "libimagequant", "libjpeg-turbo", "libraqm", "libtiff", "libwebp", "libxcb", "openjpeg2", "packaging", "python", "zlib"]
+makedeps = ["pkgconf", "pybind11", "setuptools"]
+
+[[source]]
+url    = "https://github.com/python-pillow/Pillow/archive/{version}/Pillow-{version}.tar.gz"
+sha256 = "edf59ba26a21ea6d7e6a3755fe139a57297704591c4113ad470dac9ac2ccaf5e"
+
+[update]
+source = "github"
+repo   = "python-pillow/Pillow"

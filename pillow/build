@@ -1,0 +1,11 @@
+#!/bin/bash
+export MAX_CONCURRENCY="$JOBS"
+# Every feature has to be found, so that none goes missing without notice.
+config=()
+for f in zlib jpeg tiff freetype raqm lcms webp jpeg2000 imagequant xcb avif; do
+    config+=(-C "$f=enable")
+done
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps "${config[@]}" "$PWD"
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps --find-links dist pillow
+python_version=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
+install -Dm644 -t "$PKGDIR/usr/include/python$python_version" src/libImaging/*.h
