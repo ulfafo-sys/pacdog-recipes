@@ -1,0 +1,17 @@
+name    = "logrotate"
+version = "3.22.0"
+release = 1
+summary = "Rotates, compresses and removes old log files"
+url     = "https://github.com/logrotate/logrotate"
+license = ["GPL-2.0-or-later"]
+deps    = ["acl", "gzip", "popt"]
+backup  = ["etc/logrotate.conf"]
+
+[[source]]
+url    = "https://github.com/logrotate/logrotate/releases/download/{version}/logrotate-{version}.tar.xz"
+sha256 = "42b4080ee99c9fb6a7d12d8e787637d057a635194e25971997eebbe8d5e57618"
+sig    = "https://github.com/logrotate/logrotate/releases/download/{version}/logrotate-{version}.tar.xz.asc"
+
+[update]
+source = "github"
+repo   = "logrotate/logrotate"

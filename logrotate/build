@@ -1,0 +1,10 @@
+#!/bin/bash
+# The daily timer is off. Turn it on with: systemctl enable --now logrotate.timer
+./configure --prefix=/usr --mandir=/usr/share/man --with-acl --without-selinux \
+    --with-compress-command=/usr/bin/gzip --with-uncompress-command=/usr/bin/gunzip \
+    --with-default-mail-command=/usr/bin/mail
+make
+make DESTDIR="$PKGDIR" install
+install -dm755 "$PKGDIR/etc/logrotate.d"
+install -Dm644 "$RECIPEDIR/logrotate.conf" "$PKGDIR/etc/logrotate.conf"
+install -Dm644 -t "$PKGDIR/usr/lib/systemd/system" examples/logrotate.timer examples/logrotate.service

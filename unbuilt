@@ -529,6 +529,7 @@ live-media
 llhttp
 lm_sensors
 lmdb
+logrotate
 lpeg
 lpsolve
 lrzip
