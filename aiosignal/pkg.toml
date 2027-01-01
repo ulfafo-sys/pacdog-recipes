@@ -1,0 +1,17 @@
+name     = "aiosignal"
+version  = "1.4.0"
+release  = 1
+summary  = "Lists of asynchronous callbacks for asyncio programs"
+url      = "https://github.com/aio-libs/aiosignal"
+license  = ["Apache-2.0"]
+deps     = ["frozenlist", "python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/aio-libs/aiosignal/archive/v{version}/python-aiosignal-{version}.tar.gz"
+sha256 = "8a4a00e1de14f628567c4af233278cdd418848c9a3109b342cc57c039a0ca6ef"
+
+[update]
+source = "github"
+repo   = "aio-libs/aiosignal"
+prefix = "v"
