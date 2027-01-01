@@ -1,0 +1,18 @@
+name    = "openbsd-netcat"
+version = "1.239_1"
+release = 1
+summary = "Read and write data over TCP and UDP connections, OpenBSD's netcat"
+url     = "https://salsa.debian.org/debian/netcat-openbsd"
+license = ["BSD-2-Clause", "BSD-3-Clause"]
+deps    = ["libbsd"]
+
+[[source]]
+url    = "https://salsa.debian.org/debian/netcat-openbsd/-/archive/debian/1.239-1/netcat-openbsd-debian-1.239-1.tar.gz"
+sha256 = "2a5c1304047a69a680a45834756136bde6fb1f73f9e8610b18e9c1dbff09259f"
+
+[update]
+source       = "regex"
+url          = "https://deb.debian.org/debian/pool/main/n/netcat-openbsd/"
+regex        = 'netcat-openbsd_(\d[\d.]*-\d+)\.debian\.tar\.xz'
+from_pattern = "-"
+to_pattern   = "_"

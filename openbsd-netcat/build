@@ -1,0 +1,9 @@
+#!/bin/bash
+# Debian's port of OpenBSD's netcat to Linux.
+while read -r p; do
+    patch -Np1 -i "debian/patches/$p"
+done < debian/patches/series
+make CFLAGS="-O2 $CFLAGS -DDEBIAN_VERSION=\\\"${VERSION/_/-}\\\" -I/usr/include/libbsd" LDFLAGS="$LDFLAGS -lbsd"
+install -Dm755 nc "$PKGDIR/usr/bin/nc"
+ln -s nc "$PKGDIR/usr/bin/netcat"
+install -Dm644 nc.1 "$PKGDIR/usr/share/man/man1/nc.1"

@@ -743,6 +743,7 @@ onetbb
 oniguruma
 openal
 openblas
+openbsd-netcat
 opencl-headers
 opencore-amr
 opencv
