@@ -59,6 +59,7 @@ dolphin
 dotconf
 dracut
 drbl
+dtc
 ebook-tools
 ecryptfs-utils
 editorconfig-core-c

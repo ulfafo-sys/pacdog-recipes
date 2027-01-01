@@ -1,0 +1,17 @@
+name     = "dtc"
+version  = "1.8.1"
+release  = 1
+summary  = "Compiles device trees, and the libfdt library for reading them"
+url      = "https://www.devicetree.org/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["bash", "libyaml", "python"]
+makedeps = ["bison", "flex", "meson", "ninja", "pkgconf", "swig"]
+
+[[source]]
+url    = "https://git.kernel.org/pub/scm/utils/dtc/dtc.git/snapshot/dtc-v{version}.tar.gz"
+sha256 = "c25a3426feab8d6cf57f54a6f02a358cc95a574ad91a4f76601074e633bd1bd8"
+
+[update]
+source = "git"
+url    = "https://git.kernel.org/pub/scm/utils/dtc/dtc.git"
+prefix = "v"
