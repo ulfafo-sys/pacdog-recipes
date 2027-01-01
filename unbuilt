@@ -37,6 +37,7 @@ baloo
 baloo-widgets
 beautifulsoup4
 bind
+blosc
 bluedevil
 blueprint-compiler
 bluez-qt

@@ -1,0 +1,17 @@
+name     = "blosc"
+version  = "1.21.7"
+release  = 1
+summary  = "A blocking, shuffling and loss-less compression library"
+url      = "https://www.blosc.org"
+license  = ["BSD-3-Clause"]
+deps     = ["lz4", "snappy", "zlib", "zstd"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/Blosc/c-blosc/archive/v{version}/c-blosc-{version}.tar.gz"
+sha256 = "3c81252accfeeabd236fa219a8bf564c4feed9feb7a3291c227b03a00adb976f"
+
+[update]
+source = "github"
+repo   = "Blosc/c-blosc"
+prefix = "v"
