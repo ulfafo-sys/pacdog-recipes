@@ -1,0 +1,18 @@
+name     = "perl-http-daemon"
+version  = "6.17"
+release  = 1
+summary  = "Perl class for a simple HTTP server"
+url      = "https://metacpan.org/release/HTTP-Daemon"
+license  = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps     = ["perl", "perl-http-date", "perl-http-message", "perl-lwp-mediatypes"]
+makedeps = ["perl-module-build-tiny"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/HTTP-Daemon-{version}.tar.gz"
+name   = "perl-http-daemon-{version}.tar.gz"
+sha256 = "16281580c40e23108d028434698b5d7d53637bf904c9df822481e253cbec920c"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/HTTP-Daemon"
+regex  = '"archive"\s*:\s*"HTTP-Daemon-v?([\d.]+)\.t'

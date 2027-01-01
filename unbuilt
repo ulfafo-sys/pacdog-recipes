@@ -500,6 +500,7 @@ perl-html-parser
 perl-html-tagset
 perl-http-cookiejar
 perl-http-cookies
+perl-http-daemon
 perl-http-date
 perl-http-message
 perl-io-html
