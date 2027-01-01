@@ -91,7 +91,7 @@ def one(n):
         if s.get('sig'):
             g = f + '.sig'
             if not c.curl(c.expand(s['sig'], v), g): out.append('signature cannot be downloaded'); continue
-            if not verify(f, g, keys): out.append(f'signature of {os.path.basename(f)} is not by a key in keys/')
+            if not verify(f, g, keys): out.append(f'signature of {os.path.basename(f)} is not by a key in keys/, or the key there had expired')
     if keys and not any('sig' in s for s in t.get('source', [])): out.append('keys without a signature')
     out += [f'the sources know no such option: {x}' for x in options(n, b)]
     p = patches(n, R); info += [x for x in p if x == 'patches not tried']; out += [x for x in p if x != 'patches not tried']

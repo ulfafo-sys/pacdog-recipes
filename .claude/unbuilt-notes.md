@@ -116,3 +116,4 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **darkly:** without window decorations and the KWin effect.
 - **microtex:** built against gtksourceviewmm 4 instead of 3, as the dotfiles do.
 - **ttf-twemoji:** the font file is built by the maintainer of the AUR package. Its settings are not turned on.
+- **xf86-video-amdgpu:** signed after its key expired, and no renewed key is to be found, so pacdog refuses it. Wayland doesn't need it.

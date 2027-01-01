@@ -71,6 +71,9 @@ def verify(data, sig, keys):
                 with open(d, 'wb') as f: subprocess.run([tool, '-dc', data], stdout=f, stderr=subprocess.DEVNULL)
             r = subprocess.run(['gpgv', '--homedir', h, '--keyring', ring, '--status-fd', '1', sig, d], capture_output=True, text=True, errors='replace')
             m = re.search(r'VALIDSIG (?:\S+ ){9}([0-9A-F]{40})', r.stdout)
+            # pacdog takes an expired key only for what was signed before it expired.
+            e = re.search(r'KEYEXPIRED (\d+)', r.stdout); w = re.search(r'VALIDSIG \S+ \S+ (\d+)', r.stdout)
+            if m and ('REVKEYSIG' in r.stdout or 'EXPKEYSIG' in r.stdout and e and int(w[1]) >= int(e[1])): m = None
             if r.returncode == 0 and m: return m[1]
     return None
 
