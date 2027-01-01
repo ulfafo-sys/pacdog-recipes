@@ -85,3 +85,5 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **perl-libwww:** https needs the Perl modules LWP::Protocol::https and IO::Socket::SSL, which have no recipes yet.
 - **qtkeychain:** saves passwords only when KWallet or another keyring service is installed.
 - **rutabaga-ffi:** 23 extra Rust crates, which change with every new version.
+- **itstool:** needs libxml2's Python module, which our `libxml2` leaves out.
+- **gn:** comes from Debian, which may remove old versions. The number in its build script changes with every version.
