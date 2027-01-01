@@ -1,0 +1,16 @@
+name     = "pyqt6-pdf"
+version  = "6.140.1"
+release  = 1
+summary  = "Python bindings for Qt PDF, for showing PDF documents"
+url      = "https://www.riverbankcomputing.com/software/pyqtpdf/intro"
+license  = ["GPL-3.0-only"]
+deps     = ["pyqt6", "python", "qt6-base", "qt6-webengine"]
+makedeps = ["pyqt-builder", "sip"]
+
+[[source]]
+url    = "https://pypi.python.org/packages/source/P/PyQt6-Pdf/pyqt6_pdf-{version}.tar.gz"
+sha256 = "5d942e2663d6f7a1c1cc7322ffc9f2339ee3b43ebd1cda4caaf6bb4ce6ac9fe8"
+
+[update]
+source  = "pypi"
+package = "PyQt6-Pdf"
