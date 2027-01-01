@@ -1,0 +1,11 @@
+#!/bin/bash
+# The build with 64-bit integers (liblapack64 and so on) goes in first, so that
+# headers shared by both come from the normal build.
+for int64 in ON OFF; do
+    cmake -B build-$int64 -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+        -D CMAKE_Fortran_COMPILER=gfortran -D CMAKE_SKIP_RPATH=ON -D BUILD_SHARED_LIBS=ON \
+        -D BUILD_TESTING=OFF -D CBLAS=ON -D LAPACKE=ON -D LAPACKE_WITH_TMG=ON \
+        -D BUILD_INDEX64=$int64
+    ninja -C build-$int64
+    DESTDIR="$PKGDIR" ninja -C build-$int64 install
+done

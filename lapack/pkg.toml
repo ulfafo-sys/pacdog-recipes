@@ -1,0 +1,17 @@
+name     = "lapack"
+version  = "3.12.1"
+release  = 1
+summary  = "Linear algebra routines, with BLAS and their C interfaces"
+url      = "https://www.netlib.org/lapack"
+license  = ["BSD-3-Clause"]
+deps     = []
+makedeps = ["cmake", "gcc-fortran", "ninja"]
+
+[[source]]
+url    = "https://github.com/Reference-LAPACK/lapack/archive/v{version}/lapack-{version}.tar.gz"
+sha256 = "2ca6407a001a474d4d4d35f3a61550156050c48016d949f0da0529c0aa052422"
+
+[update]
+source = "github"
+repo   = "Reference-LAPACK/lapack"
+prefix = "v"
