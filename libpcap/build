@@ -1,0 +1,7 @@
+#!/bin/bash
+autoreconf -fiv
+./configure --prefix=/usr --enable-bluetooth --enable-usb --enable-dbus --with-libnl \
+    --disable-rdma --disable-remote --disable-netmap --without-dag --without-snf
+make
+make DESTDIR="$PKGDIR" install
+rm -f "${PKGDIR:?}/usr/lib/libpcap.a"

@@ -43,6 +43,7 @@ libheif
 libieee1284
 libmd
 libpaper
+libpcap
 libppd
 libproxy
 libsasl

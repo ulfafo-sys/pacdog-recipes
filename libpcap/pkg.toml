@@ -1,0 +1,17 @@
+name     = "libpcap"
+version  = "1.11.1"
+release  = 1
+summary  = "Captures network packets, as tcpdump and Wireshark do"
+url      = "https://www.tcpdump.org/"
+license  = ["BSD-3-Clause"]
+deps     = ["bash", "bluez", "dbus", "libnl"]
+makedeps = ["autoconf", "automake", "bison", "flex", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/the-tcpdump-group/libpcap/archive/libpcap-{version}/libpcap-libpcap-{version}.tar.gz"
+sha256 = "4fb439513073b4f33c7b7f5fe0a6c48d4d381f1272b22088dedd5f60e501d984"
+
+[update]
+source = "github"
+repo   = "the-tcpdump-group/libpcap"
+prefix = "libpcap-"
