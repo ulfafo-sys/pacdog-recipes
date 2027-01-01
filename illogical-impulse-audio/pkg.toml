@@ -1,0 +1,8 @@
+# Installs nothing itself. It has no [update], because its version comes from the dotfiles.
+name    = "illogical-impulse-audio"
+version = "1.0"
+release = 3
+summary = "Sound programs for the illogical-impulse dotfiles"
+url     = "https://github.com/end-4/dots-hyprland"
+license = ["GPL-3.0-only"]
+deps    = ["cava", "libdbusmenu", "pavucontrol-qt", "pipewire", "playerctl", "wireplumber"]
