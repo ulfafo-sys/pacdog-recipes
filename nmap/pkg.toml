@@ -1,0 +1,18 @@
+name     = "nmap"
+version  = "7.993"
+release  = 1
+summary  = "Scan networks for hosts, open ports and services"
+url      = "https://nmap.org/"
+license  = ["LicenseRef-Nmap-Public-Source-License-Version-0.95"]
+deps     = ["libpcap", "libssh2", "lua54", "openssl", "pcre2", "python", "zlib"]
+makedeps = ["pkgconf", "setuptools", "wheel"]
+
+[[source]]
+url    = "https://nmap.org/dist/nmap-{version}.tar.bz2"
+sha256 = "270e55f04915bfcecb5db8feb959d4c5ba86a48c094520a4f1c07571e1c79c59"
+sig    = "https://nmap.org/dist/sigs/nmap-{version}.tar.bz2.asc"
+
+[update]
+source = "regex"
+url    = "https://nmap.org/dist/"
+regex  = 'nmap-([0-9\.]+).tar.bz2'
