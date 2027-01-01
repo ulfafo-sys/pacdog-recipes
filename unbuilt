@@ -774,6 +774,7 @@ pycparser
 pydantic
 pydantic-core
 pygments
+pyopenssl
 pyproject-hooks
 pyproject-metadata
 pyqt-builder

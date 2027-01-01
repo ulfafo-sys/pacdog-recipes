@@ -1,0 +1,16 @@
+name     = "pyopenssl"
+version  = "26.5.1"
+release  = 1
+summary  = "OpenSSL for Python: certificates and TLS connections"
+url      = "https://pyopenssl.org/"
+license  = ["Apache-2.0"]
+deps     = ["cryptography", "python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/pyca/pyopenssl/archive/{version}/pyopenssl-{version}.tar.gz"
+sha256 = "4a1bc08187af624540c8ecd67b2544d50abdb6211e954e17032c0d803a802cdc"
+
+[update]
+source = "github"
+repo   = "pyca/pyopenssl"
