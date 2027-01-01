@@ -1,0 +1,21 @@
+name     = "kdeplasma-addons"
+version  = "6.8.4"
+release  = 1
+summary  = "Extra widgets, wallpapers and search plugins for KDE Plasma"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["icu", "kauth", "kcmutils", "kconfig", "kcoreaddons", "kdbusaddons", "kdeclarative", "kglobalaccel", "kguiaddons", "kholidays", "ki18n", "kiconthemes", "kio", "kirigami", "kirigami-addons", "kitemmodels", "kjobwidgets", "knewstuff", "knotifications", "kpackage", "krunner", "kservice", "ksvg", "kunitconversion", "kwidgetsaddons", "kwin", "kwindowsystem", "kxmlgui", "libplasma", "plasma-workspace", "qt6-5compat", "qt6-base", "qt6-declarative", "qt6-quick3d", "sonnet", "systemd"]
+makedeps = ["cmake", "corrosion", "extra-cmake-modules", "ninja", "pkgconf", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/kdeplasma-addons-{version}.tar.xz"
+sha256 = "56b541a68fac34f218453178dba08dc604da32daaa77caf978f16819f8ac86cb"
+sig    = "https://download.kde.org/stable/plasma/{version}/kdeplasma-addons-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/kdeplasma-addons"
+prefix = "v"
+ignore = ["rc", "beta"]
