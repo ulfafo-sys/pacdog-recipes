@@ -1,0 +1,17 @@
+name     = "passim"
+version  = "0.1.13"
+release  = 1
+summary  = "Shares cached files with other machines on the local network"
+url      = "https://github.com/hughsie/passim"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["avahi", "glib2", "gnutls", "hicolor-icon-theme", "libsoup3"]
+makedeps = ["gettext", "gobject-introspection", "meson", "ninja", "pkgconf", "python", "systemd"]
+backup   = ["etc/passim.conf"]
+
+[[source]]
+url    = "https://github.com/hughsie/passim/archive/{version}/passim-{version}.tar.gz"
+sha256 = "5dd4c46b6f183a92908604e4eedf850e1b7da5c66bf5bbdecd214e780266cf22"
+
+[update]
+source = "github"
+repo   = "hughsie/passim"

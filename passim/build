@@ -1,0 +1,8 @@
+#!/bin/bash
+# The service is started over D-Bus when something asks for it.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D installed_tests=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# A sample file that would otherwise be shared with the network.
+rm "${PKGDIR:?}"/var/lib/passim/data/*
