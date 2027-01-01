@@ -189,6 +189,7 @@ pixz
 plasma-activities
 plasma-wayland-protocols
 poppler
+postgresql
 ppp
 pulseaudio-qt
 pycairo

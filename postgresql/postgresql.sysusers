@@ -1,0 +1,1 @@
+u! postgres 41 "PostgreSQL user" /var/lib/postgres /usr/bin/bash

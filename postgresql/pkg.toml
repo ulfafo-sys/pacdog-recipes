@@ -1,0 +1,18 @@
+name     = "postgresql"
+version  = "18.7"
+release  = 1
+summary  = "SQL database server and its client library"
+url      = "https://www.postgresql.org/"
+license  = ["PostgreSQL"]
+deps     = ["bash", "curl", "icu", "krb5", "liburing", "libxml2", "libxslt", "linux-pam", "lz4", "numactl", "openldap", "openssl", "perl", "python", "readline", "systemd", "util-linux", "zlib", "zstd"]
+makedeps = ["docbook", "pkgconf"]
+backup   = ["etc/pam.d/postgresql"]
+
+[[source]]
+url    = "https://ftp.postgresql.org/pub/source/v{version}/postgresql-{version}.tar.bz2"
+sha256 = "441dfae4280cae3e0425e5f876f80559fb0731c140f1aae22b3e5a54d0411bfd"
+
+[update]
+source = "regex"
+url    = "https://ftp.postgresql.org/pub/source/"
+regex  = 'href="v(\d+(?:\.\d+)*)/"'
