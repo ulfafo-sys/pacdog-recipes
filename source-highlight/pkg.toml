@@ -1,0 +1,18 @@
+name     = "source-highlight"
+version  = "3.1.9"
+release  = 1
+summary  = "Colours source code, as HTML, LaTeX or for the terminal"
+url      = "https://www.gnu.org/software/src-highlite/"
+license  = ["GPL-3.0-or-later"]
+deps     = ["bash", "boost"]
+makedeps = ["ctags"]
+
+[[source]]
+url    = "https://ftp.gnu.org/gnu/src-highlite/source-highlight-{version}.tar.gz"
+sha256 = "3a7fd28378cb5416f8de2c9e77196ec915145d44e30ff4e0ee8beb3fe6211c91"
+sig    = "https://ftp.gnu.org/gnu/src-highlite/source-highlight-{version}.tar.gz.sig"
+
+[update]
+source = "regex"
+url    = "https://ftp.gnu.org/gnu/src-highlite/"
+regex  = 'source-highlight-([0-9.]+)\.tar\.gz'
