@@ -1,0 +1,34 @@
+name     = "babel"
+version  = "2.19.0"
+release  = 1
+summary  = "Translates Python programs and formats dates and numbers for each language"
+url      = "http://babel.pocoo.org/"
+license  = ["BSD-3-Clause"]
+deps     = ["python", "tzdata"]
+makedeps = ["hatchling", "setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/python-babel/babel/archive/v{version}.tar.gz"
+name   = "python-babel-{version}.tar.gz"
+sha256 = "68f863ec6d7335f6df133f4aa94e0fd284489224c1b5f600d64fde403079c2df"
+
+[[source]]
+url    = "https://github.com/python-babel/babel/commit/b778b94e19ddda2d63717855e368ccf3127c6b5d.patch"
+name   = "babel-hatchling-version.patch"
+sha256 = "c70122a5f16d97a7eddea021c537e6f1d9d4e03617ca82a19baf6b076b17e3c7"
+extract = false
+
+# The CLDR release and its files are named in scripts/download_import_cldr.py; change them with the version.
+[[source]]
+url    = "https://unicode.org/Public/cldr/49/cldr-common-49.zip"
+sha256 = "78403d8d6fb1fed6e208bf9001bf5be00bb5abfd9f8110dae062bf49309d6a89"
+extract = false
+
+[[source]]
+url    = "https://unicode.org/Public/cldr/49/cldr-exemplars-delta-49.zip"
+sha256 = "431005849467937da777c8ee70009a8d45042fcd5a25e9e5b432b50d081d8c67"
+extract = false
+
+[update]
+source  = "pypi"
+package = "babel"
