@@ -78,6 +78,7 @@ debugedit
 default-cursors
 deno
 dmidecode
+dnssec-anchors
 dolphin
 dotconf
 dracut

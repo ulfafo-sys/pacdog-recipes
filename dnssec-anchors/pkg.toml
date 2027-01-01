@@ -1,0 +1,9 @@
+name     = "dnssec-anchors"
+version  = "20250524"
+release  = 1
+summary  = "The keys that DNSSEC checks of the root zone start from"
+url      = "https://data.iana.org/root-anchors/"
+license  = ["LicenseRef-none"]
+deps     = []
+# No [update]: the keys are files of this recipe. IANA rolls them every few years.
+backup   = ["etc/trusted-key.key"]

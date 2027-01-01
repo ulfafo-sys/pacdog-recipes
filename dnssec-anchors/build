@@ -1,0 +1,2 @@
+#!/bin/bash
+install -Dm644 "$RECIPEDIR"/*.notkey "$PKGDIR/etc/trusted-key.key"
