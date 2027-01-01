@@ -22,6 +22,4 @@ extract = false
 source = "github"
 repo   = "flatpak/flatpak"
 # Odd ones are for testing.
-prefix       = ""
-from_pattern = '^1\.\d*[13579]\..*'
-to_pattern   = '0'
+ignore = ["1.19.", "1.21.", "1.23."]
