@@ -1,0 +1,5 @@
+#!/bin/bash
+# Without git history the version would end in .0.
+echo "$VERSION" > VERSION
+make prefix=/usr CARGOFLAGS=--locked ENABLE_STATIC=0
+make DESTDIR="$PKGDIR" prefix=/usr CARGOFLAGS=--locked ENABLE_STATIC=0 install

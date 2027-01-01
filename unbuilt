@@ -295,6 +295,7 @@ importlib-metadata
 inflect
 iniconfig
 inkscape
+inotify-tools
 installer
 intel-gmmlib
 intel-media-driver

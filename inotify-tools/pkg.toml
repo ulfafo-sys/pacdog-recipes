@@ -1,0 +1,19 @@
+name     = "inotify-tools"
+version  = "4.26.334"
+release  = 1
+summary  = "Programs and a C library that wait for changes to files"
+url      = "https://github.com/inotify-tools/inotify-tools"
+license  = ["GPL-2.0-only"]
+deps     = []
+makedeps = ["rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/inotify-tools/inotify-tools/archive/refs/tags/{version}.tar.gz"
+name   = "inotify-tools-{version}.tar.gz"
+sha256 = "4c27d27f9ff26a302106cb1c037a5dcda871b4c9cb42748ea9aec28d5f1b0eaf"
+
+[update]
+source = "github"
+repo   = "inotify-tools/inotify-tools"
+prefix = "v"
