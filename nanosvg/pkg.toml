@@ -1,0 +1,19 @@
+name     = "nanosvg"
+version  = "0.1.0.git1.9da543e"
+release  = 1
+summary  = "Small C library that reads SVG files and rasterizes them"
+url      = "https://github.com/memononen/nanosvg"
+license  = ["Zlib"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+# No [update]: the project has no releases or tags, so the commit is picked by hand.
+[[source]]
+url    = "https://github.com/memononen/nanosvg/archive/9da543e/nanosvg-9da543e.tar.gz"
+sha256 = "b6011f334ac48c25dbe3d81bf44564a5d4fa3b848f928acf5516052ce25f9b58"
+
+[[source]]
+url    = "https://github.com/fltk/nanosvg/commit/abcd277ea45e9098bed752cf9c6875b533c0892f.patch?full_index=1"
+sha256 = "2777d143113bebaa11d7426ba5098ee9644fa7cc6f285e6db7363bb28d0cf857"
+name    = "nanosvg-nonsquare-scaling.patch"
+extract = false
