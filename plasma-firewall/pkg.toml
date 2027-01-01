@@ -1,0 +1,20 @@
+name     = "plasma-firewall"
+version  = "6.8.4"
+release  = 1
+summary  = "Firewall settings in Plasma's System Settings, for firewalld or ufw"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["GPL-2.0-or-later", "LGPL-2.0-or-later"]
+deps     = ["iproute2", "kauth", "kcmutils", "kconfig", "kcoreaddons", "ki18n", "kirigami", "python", "qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/plasma-firewall-{version}.tar.xz"
+sha256 = "cccb7a3746935f84c5c4c711677af8431c363805ae81d5f31abd11e9cb4d16b2"
+sig    = "https://download.kde.org/stable/plasma/{version}/plasma-firewall-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/plasma-firewall"
+prefix = "v"
+ignore = ["rc", "beta"]
