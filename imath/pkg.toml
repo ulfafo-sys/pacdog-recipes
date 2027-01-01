@@ -1,0 +1,18 @@
+name     = "imath"
+version  = "3.2.3"
+release  = 1
+summary  = "Vector, matrix and half-float math for computer graphics, for C++"
+url      = "https://www.openexr.com/"
+license  = ["BSD-3-Clause"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/AcademySoftwareFoundation/Imath/archive/v{version}/Imath-{version}.tar.gz"
+sha256 = "e10c12b3f21f45bf08e09d4215d9c7691368d747beebd840de0b6fefed2df9f8"
+
+[update]
+source = "github"
+repo   = "AcademySoftwareFoundation/Imath"
+prefix = "v"
+ignore = ["rc"]
