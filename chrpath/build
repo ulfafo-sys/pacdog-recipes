@@ -1,0 +1,7 @@
+#!/bin/bash
+autoreconf -fi
+./configure --prefix=/usr --mandir=/usr/share/man
+make
+make DESTDIR="$PKGDIR" docdir=/usr/share/doc/chrpath install
+# Only the licence and notes about the release.
+rm -r "${PKGDIR:?}/usr/share/doc"

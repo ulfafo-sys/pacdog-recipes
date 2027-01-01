@@ -44,6 +44,7 @@ cfitsio
 charset-normalizer
 chipass
 chromaprint
+chrpath
 cifs-utils
 clonezilla
 clucene
