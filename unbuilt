@@ -500,6 +500,7 @@ liburcu
 libusb-compat
 libusbmuxd
 libutempter
+libva-utils
 libvdpau
 libverto
 libvips

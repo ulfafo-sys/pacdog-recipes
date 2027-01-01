@@ -1,0 +1,5 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback \
+    -D drm=true -D x11=true -D wayland=true -D win32=false -D tests=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
