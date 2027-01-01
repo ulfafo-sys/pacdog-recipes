@@ -1,0 +1,8 @@
+#!/bin/bash
+# ImageMagick and OpenSlide loaders are left out.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D cpp-docs=false -D docs=false -D examples=false -D tests=false -D vapi=true -D magick=disabled \
+    -D nifti=disabled -D openslide=disabled -D orc=disabled -D pdfium=disabled -D quantizr=disabled \
+    -D spng=disabled -D uhdr=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
