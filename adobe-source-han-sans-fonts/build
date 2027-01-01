@@ -1,0 +1,4 @@
+#!/bin/bash
+# The single collection file holds every language and weight.
+python3 -m zipfile -e SuperOTC/SourceHanSans.ttc.zip unpacked
+install -Dm644 unpacked/SourceHanSans.ttc -t "$PKGDIR/usr/share/fonts/adobe-source-han-sans"

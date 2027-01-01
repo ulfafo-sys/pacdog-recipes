@@ -1,0 +1,17 @@
+name    = "adobe-source-han-sans-fonts"
+version = "2.005"
+release = 1
+summary = "Sans serif font family for Chinese, Japanese and Korean text"
+url     = "https://github.com/adobe-fonts/source-han-sans"
+license = ["OFL-1.1-RFN"]
+deps    = []
+makedeps = ["python"]
+
+[[source]]
+url    = "https://github.com/adobe-fonts/source-han-sans/archive/{version}R.tar.gz"
+name   = "adobe-source-han-sans-fonts-{version}.tar.gz"
+sha256 = "b4ae6f889def92f33ba9759dad288fb395c5fd398a83a550a2f68d408f0451e3"
+
+[update]
+source = "github"
+repo   = "adobe-fonts/source-han-sans"
