@@ -84,6 +84,7 @@ ddcutil
 debugedit
 default-cursors
 deno
+distro
 dkms
 dmidecode
 dnsmasq
