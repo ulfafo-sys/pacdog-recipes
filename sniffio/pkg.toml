@@ -1,0 +1,17 @@
+name     = "sniffio"
+version  = "1.3.1"
+release  = 1
+summary  = "Tells which async library Python code is running under"
+url      = "https://github.com/python-trio/sniffio"
+license  = ["MIT", "Apache-2.0"]
+deps     = ["python"]
+makedeps = ["setuptools", "setuptools-scm", "wheel"]
+
+[[source]]
+url    = "https://github.com/python-trio/sniffio/archive/v{version}/sniffio-{version}.tar.gz"
+sha256 = "eaaf93c6b263537535e4df0e070586e2ccae467153bb5eb7d588b8af98f24504"
+
+[update]
+source = "github"
+repo   = "python-trio/sniffio"
+prefix = "v"
