@@ -1,0 +1,17 @@
+name     = "pcsclite"
+version  = "2.5.6"
+release  = 1
+summary  = "Lets programs use smart cards and card readers (PC/SC)"
+url      = "https://pcsclite.apdu.fr/"
+license  = ["BSD-3-Clause", "GPL-3.0-or-later", "BSD-2-Clause", "0BSD"]
+deps     = ["polkit", "systemd"]
+makedeps = ["flex", "meson", "ninja", "pkgconf"]
+backup   = ["etc/default/pcscd"]
+
+[[source]]
+url    = "https://github.com/LudovicRousseau/PCSC/archive/{version}/PCSC-{version}.tar.gz"
+sha256 = "ccbe68fc345f1cc5d2565d1db9e85f1901e31f05885320c14db8bb54d254e0dc"
+
+[update]
+source = "github"
+repo   = "LudovicRousseau/PCSC"
