@@ -1,0 +1,19 @@
+name     = "libxaw"
+version  = "1.0.16"
+release  = 1
+summary  = "The Athena widget library for X programs"
+url      = "https://gitlab.freedesktop.org/xorg/lib/libxaw"
+license  = ["MIT-open-group", "X11", "HPND", "HPND-sell-variant", "SMLNJ", "NTP"]
+deps     = ["libx11", "libxext", "libxmu", "libxpm", "libxt", "xorgproto"]
+makedeps = ["util-macros"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org//releases/individual/lib/libXaw-{version}.tar.xz"
+sha256 = "731d572b54c708f81e197a6afa8016918e2e06dfd3025e066ca642a5b8c39c8f"
+sig    = "https://xorg.freedesktop.org//releases/individual/lib/libXaw-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/lib/libXaw"
+host   = "gitlab.freedesktop.org"
+prefix = "libXaw-"
