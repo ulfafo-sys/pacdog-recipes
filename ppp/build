@@ -1,0 +1,22 @@
+#!/bin/bash
+autoreconf -i
+./configure --prefix=/usr --sysconfdir=/etc --runstatedir=/run --disable-static \
+    --enable-systemd --enable-cbcp --enable-multilink --enable-plugins \
+    --with-pcap --without-pam --without-srp
+make
+make DESTDIR="$PKGDIR" install
+
+etc="$PKGDIR/etc/ppp"
+install -Dm644 "$RECIPEDIR/options" -t "$etc"
+install -m600 /dev/null "$etc/chap-secrets"
+install -m600 /dev/null "$etc/pap-secrets"
+install -m755 "$RECIPEDIR"/{ip-up,ip-down,ipv6-up,ipv6-down} -t "$etc"
+install -Dm755 "$RECIPEDIR/ip-up.d.dns.sh" "$etc/ip-up.d/00-dns.sh"
+install -Dm755 "$RECIPEDIR/ip-down.d.dns.sh" "$etc/ip-down.d/00-dns.sh"
+install -Dm755 "$RECIPEDIR/ipv6-up.d.iface-config.sh" "$etc/ipv6-up.d/00-iface-config.sh"
+install -d "$etc/ipv6-down.d" "$etc/peers"
+install -Dm755 scripts/{pon,poff,plog,lcp_rtt_dump,lcp_rtt_exporter} -t "$PKGDIR/usr/bin"
+install -Dm644 scripts/pon.1 -t "$PKGDIR/usr/share/man/man1"
+chmod 755 "$PKGDIR/usr/lib/pppd/$VERSION"/*.so
+# Nothing starts by itself: systemctl enable --now ppp@PEER, for /etc/ppp/peers/PEER.
+install -Dm644 "$RECIPEDIR/ppp.systemd" "$PKGDIR/usr/lib/systemd/system/ppp@.service"
