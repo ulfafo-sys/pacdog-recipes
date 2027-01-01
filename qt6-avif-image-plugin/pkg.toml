@@ -1,0 +1,17 @@
+name     = "qt6-avif-image-plugin"
+version  = "0.10.9"
+release  = 1
+summary  = "Lets Qt 6 programs read and write AVIF pictures"
+url      = "https://github.com/novomesk/qt-avif-image-plugin"
+license  = ["BSD-2-Clause"]
+deps     = ["libavif", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "vulkan-headers"]
+
+[[source]]
+url    = "https://github.com/novomesk/qt-avif-image-plugin/archive/v{version}/qt-avif-image-plugin-{version}.tar.gz"
+sha256 = "a92b13476ac91a2fea4b5b07627f53c900f583282da9e17bad5fe3c2ed635aad"
+
+[update]
+source = "github"
+repo   = "novomesk/qt-avif-image-plugin"
+prefix = "v"

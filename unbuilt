@@ -1024,6 +1024,7 @@ qt5-x11extras
 qt5pas
 qt6-3d
 qt6-5compat
+qt6-avif-image-plugin
 qt6-canvaspainter
 qt6-charts
 qt6-connectivity
