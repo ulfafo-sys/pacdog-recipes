@@ -1,0 +1,9 @@
+#!/bin/bash
+# Only the two C libraries. rice-proto uses OpenSSL and not Rustls.
+proto=(-p rice-proto --no-default-features --features openssl)
+cargo cbuild --release --locked --prefix=/usr --libdir=/usr/lib --library-type=cdylib "${proto[@]}"
+cargo cbuild --release --locked --prefix=/usr --libdir=/usr/lib --library-type=cdylib -p rice-io
+cargo cinstall --release --locked --prefix=/usr --libdir=/usr/lib --library-type=cdylib \
+    --destdir="$PKGDIR" "${proto[@]}"
+cargo cinstall --release --locked --prefix=/usr --libdir=/usr/lib --library-type=cdylib \
+    --destdir="$PKGDIR" -p rice-io

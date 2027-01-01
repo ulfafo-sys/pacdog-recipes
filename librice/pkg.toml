@@ -1,0 +1,18 @@
+name     = "librice"
+version  = "0.4.3"
+release  = 1
+summary  = "Finds network paths between peers (ICE), for WebRTC"
+url      = "https://github.com/ystreet/librice"
+license  = ["Apache-2.0 OR MIT"]
+deps     = ["openssl"]
+makedeps = ["cargo-c", "pkgconf", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/ystreet/librice/archive/v{version}/librice-{version}.tar.gz"
+sha256 = "4671e1835f9ab0f8d87e8d9e22b6bfb06f928aeae442841ab81881dff61e3f4b"
+
+[update]
+source = "github"
+repo   = "ystreet/librice"
+prefix = "v"

@@ -53,6 +53,7 @@ libpaper
 libpcap
 libppd
 libproxy
+librice
 libsasl
 libsodium
 libtorrent-rasterbar
