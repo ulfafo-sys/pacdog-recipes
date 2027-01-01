@@ -1,0 +1,16 @@
+name    = "itstool"
+version = "2.0.7"
+release = 1
+summary = "Translates XML documents with PO files"
+url     = "https://itstool.org/"
+license = ["GPL-3.0-only"]
+deps    = ["libxml2", "python"]
+makedeps = ["autoconf", "automake"]
+
+[[source]]
+url    = "https://github.com/itstool/itstool/archive/{version}/itstool-{version}.tar.gz"
+sha256 = "fba78a37dc3535e4686c7f57407b97d03c676e3a57beac5fb2315162b0cc3176"
+
+[update]
+source = "github"
+repo   = "itstool/itstool"

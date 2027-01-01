@@ -147,6 +147,7 @@ iio-sensor-proxy
 imath
 iputils
 iso-codes
+itstool
 jack2
 jaraco.collections
 jaraco.context

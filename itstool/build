@@ -1,0 +1,9 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# Needs the Python bindings of libxml2.
+autoreconf -fi
+./configure --prefix=/usr
+make
+make DESTDIR="$PKGDIR" install
