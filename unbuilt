@@ -39,6 +39,7 @@ libtorrent-rasterbar
 liburcu
 libutempter
 libverto
+libyuv
 lmdb
 lrzip
 lzop

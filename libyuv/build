@@ -1,0 +1,7 @@
+#!/bin/bash
+# yuvconvert would otherwise link to the static library, without libjpeg.
+sed -i 's|yuvconvert ${ly_lib_static}|yuvconvert ${ly_lib_shared} ${JPEG_LIBRARY}|' CMakeLists.txt
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+rm "${PKGDIR:?}/usr/lib/libyuv.a"

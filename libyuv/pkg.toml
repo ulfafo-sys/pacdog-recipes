@@ -1,0 +1,18 @@
+name     = "libyuv"
+version  = "0.0.1991.20261209"
+release  = 1
+summary  = "Converts and scales YUV images"
+url      = "https://chromium.googlesource.com/libyuv/libyuv/"
+license  = ["BSD-3-Clause"]
+deps     = ["libjpeg-turbo"]
+makedeps = ["cmake", "ninja"]
+
+# Upstream has no releases, and its archives differ with every download. This is Debian's copy.
+[[source]]
+url    = "https://deb.debian.org/debian/pool/main/liby/libyuv/libyuv_{version}.orig.tar.xz"
+sha256 = "5e8ecc7318701d292da96084392fee951660cd3f5249f29d321e9f46a44de34b"
+
+[update]
+source = "regex"
+url    = "https://deb.debian.org/debian/pool/main/liby/libyuv/"
+regex  = 'libyuv_(0\.0\.\d+\.\d{8})\.orig\.tar\.xz'
