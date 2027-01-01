@@ -1,0 +1,17 @@
+name    = "libmpeg2"
+version = "0.5.1"
+release = 1
+summary = "Library for decoding MPEG-1 and MPEG-2 video streams"
+url     = "https://libmpeg2.sourceforge.io/"
+license = ["GPL-2.0-or-later"]
+deps    = []
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://download.videolan.org/contrib/libmpeg2/libmpeg2-{version}.tar.gz"
+sha256 = "dee22e893cb5fc2b2b6ebd60b88478ab8556cb3b93f9a0d7ce8f3b61851871d4"
+
+[update]
+source = "regex"
+url    = "https://libmpeg2.sourceforge.io/downloads.html"
+regex  = "libmpeg2-([^\"]*).tar.gz"
