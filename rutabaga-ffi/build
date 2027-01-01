@@ -1,0 +1,17 @@
+#!/bin/bash
+# The Rust crates are put where meson looks before it would download them.
+mkdir -p subprojects/packagecache
+for crate in anstyle-1.0.11.tar.gz bitflags-2.9.1.tar.gz cfg-if-1.0.0.tar.gz errno-0.3.12.tar.gz \
+itoa-1.0.9.tar.gz libc-0.2.185.tar.gz log-0.4.27.tar.gz memchr-2.7.5.tar.gz \
+proc-macro2-1.0.86.tar.gz quote-1.0.35.tar.gz remain-0.2.12.tar.gz rustix-1.1.4.tar.gz \
+ryu-1.0.15.tar.gz serde-1.0.226.tar.gz serde_core-1.0.226.tar.gz serde_derive-1.0.226.tar.gz \
+serde_json-1.0.145.tar.gz syn-2.0.87.tar.gz thiserror-2.0.11.tar.gz thiserror-impl-2.0.11.tar.gz \
+unicode-ident-1.0.12.tar.gz zerocopy-0.8.13.tar.gz zerocopy-derive-0.8.13.tar.gz; do
+    cp "$SRCDIR/$crate" subprojects/packagecache/
+done
+# Only these come from the crates, everything else from the system.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    --force-fallback-for=anstyle-1-rs,bitflags-2-rs,cfg-if-1-rs,errno-0.3-rs,itoa-1-rs,libc-0.2-rs,log-0.4-rs,memchr-2-rs,proc-macro2-1-rs,quote-1-rs,remain-0.2-rs,rustix-1-rs,ryu-1-rs,serde-1-rs,serde_core-1-rs,serde_derive-1-rs,serde_json-1-rs,syn-2-rs,thiserror-2-rs,thiserror-impl-2-rs,unicode-ident-1-rs,zerocopy-0.8-rs,zerocopy-derive-0.8-rs \
+    -D features=gfxstream -D ffi=true -D kumquat=false -D build-tests=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

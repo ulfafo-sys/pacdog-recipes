@@ -1,0 +1,157 @@
+name     = "rutabaga-ffi"
+version  = "0.1.85"
+release  = 1
+summary  = "GPU paravirtualization library for virtual machines, with C interface"
+url      = "https://github.com/magma-gpu/rutabaga_gfx"
+license  = ["BSD-3-Clause"]
+deps     = ["gfxstream"]
+makedeps = ["llvm", "meson", "ninja", "pkgconf", "rust", "rust-bindgen"]
+
+[[source]]
+url    = "https://github.com/magma-gpu/rutabaga_gfx/archive/refs/tags/v{version}.tar.gz"
+name   = "rutabaga-ffi-{version}.tar.gz"
+sha256 = "ad71947f028786eb33f3248ea91a427b2b0a2e5f539182e03b690abf939a64ab"
+
+# The crates that subprojects/*.wrap name. Take them over anew with each version.
+[[source]]
+url     = "https://crates.io/api/v1/crates/anstyle/1.0.11/download"
+name    = "anstyle-1.0.11.tar.gz"
+sha256  = "862ed96ca487e809f1c8e5a8447f6ee2cf102f846893800b20cebdf541fc6bbd"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/bitflags/2.9.1/download"
+name    = "bitflags-2.9.1.tar.gz"
+sha256  = "1b8e56985ec62d17e9c1001dc89c88ecd7dc08e47eba5ec7c29c7b5eeecde967"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/cfg-if/1.0.0/download"
+name    = "cfg-if-1.0.0.tar.gz"
+sha256  = "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/errno/0.3.12/download"
+name    = "errno-0.3.12.tar.gz"
+sha256  = "cea14ef9355e3beab063703aa9dab15afd25f0667c341310c1e5274bb1d0da18"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/itoa/1.0.9/download"
+name    = "itoa-1.0.9.tar.gz"
+sha256  = "af150ab688ff2122fcef229be89cb50dd66af9e01a4ff320cc137eecc9bacc38"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/libc/0.2.185/download"
+name    = "libc-0.2.185.tar.gz"
+sha256  = "52ff2c0fe9bc6cb6b14a0592c2ff4fa9ceb83eea9db979b0487cd054946a2b8f"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/log/0.4.27/download"
+name    = "log-0.4.27.tar.gz"
+sha256  = "13dc2df351e3202783a1fe0d44375f7295ffb4049267b0f3018346dc122a1d94"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/memchr/2.7.5/download"
+name    = "memchr-2.7.5.tar.gz"
+sha256  = "32a282da65faaf38286cf3be983213fcf1d2e2a58700e808f83f4ea9a4804bc0"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/proc-macro2/1.0.86/download"
+name    = "proc-macro2-1.0.86.tar.gz"
+sha256  = "5e719e8df665df0d1c8fbfd238015744736151d4445ec0836b8e628aae103b77"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/quote/1.0.35/download"
+name    = "quote-1.0.35.tar.gz"
+sha256  = "291ec9ab5efd934aaf503a6466c5d5251535d108ee747472c3977cc5acc868ef"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/remain/0.2.12/download"
+name    = "remain-0.2.12.tar.gz"
+sha256  = "1ad5e011230cad274d0532460c5ab69828ea47ae75681b42a841663efffaf794"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/rustix/1.1.4/download"
+name    = "rustix-1.1.4.tar.gz"
+sha256  = "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/ryu/1.0.15/download"
+name    = "ryu-1.0.15.tar.gz"
+sha256  = "1ad4cc8da4ef723ed60bced201181d83791ad433213d8c24efffda1eec85d741"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/serde/1.0.226/download"
+name    = "serde-1.0.226.tar.gz"
+sha256  = "0dca6411025b24b60bfa7ec1fe1f8e710ac09782dca409ee8237ba74b51295fd"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/serde_core/1.0.226/download"
+name    = "serde_core-1.0.226.tar.gz"
+sha256  = "ba2ba63999edb9dac981fb34b3e5c0d111a69b0924e253ed29d83f7c99e966a4"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/serde_derive/1.0.226/download"
+name    = "serde_derive-1.0.226.tar.gz"
+sha256  = "8db53ae22f34573731bafa1db20f04027b2d25e02d8205921b569171699cdb33"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/serde_json/1.0.145/download"
+name    = "serde_json-1.0.145.tar.gz"
+sha256  = "402a6f66d8c709116cf22f558eab210f5a50187f702eb4d7e5ef38d9a7f1c79c"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/syn/2.0.87/download"
+name    = "syn-2.0.87.tar.gz"
+sha256  = "25aa4ce346d03a6dcd68dd8b4010bcb74e54e62c90c573f394c46eae99aba32d"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/thiserror/2.0.11/download"
+name    = "thiserror-2.0.11.tar.gz"
+sha256  = "d452f284b73e6d76dd36758a0c8684b1d5be31f92b89d07fd5822175732206fc"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/thiserror-impl/2.0.11/download"
+name    = "thiserror-impl-2.0.11.tar.gz"
+sha256  = "26afc1baea8a989337eeb52b6e72a039780ce45c3edfcc9c5b9d112feeb173c2"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/unicode-ident/1.0.12/download"
+name    = "unicode-ident-1.0.12.tar.gz"
+sha256  = "3354b9ac3fae1ff6755cb6db53683adb661634f67557942dea4facebec0fee4b"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/zerocopy/0.8.13/download"
+name    = "zerocopy-0.8.13.tar.gz"
+sha256  = "67914ab451f3bfd2e69e5e9d2ef3858484e7074d63f204fd166ec391b54de21d"
+extract = false
+
+[[source]]
+url     = "https://crates.io/api/v1/crates/zerocopy-derive/0.8.13/download"
+name    = "zerocopy-derive-0.8.13.tar.gz"
+sha256  = "7988d73a4303ca289df03316bc490e934accf371af6bc745393cf3c2c5c4f25d"
+extract = false
+
+[update]
+source = "github"
+repo   = "magma-gpu/rutabaga_gfx"
+prefix = "v"
