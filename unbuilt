@@ -264,6 +264,7 @@ perl-term-readkey
 pigz
 pixz
 plasma-activities
+plasma-activities-stats
 plasma-wayland-protocols
 polkit-qt
 poppler

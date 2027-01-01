@@ -1,0 +1,20 @@
+name     = "plasma-activities-stats"
+version  = "6.8.4"
+release  = 1
+summary  = "Which files and programs were used in each Plasma activity"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["kconfig", "plasma-activities", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/plasma-activities-stats-{version}.tar.xz"
+sha256 = "3b5b8f8e2812bfb8144fcb4fc00a4180b24586760e8d58b619a9daf3a4bbb594"
+sig    = "https://download.kde.org/stable/plasma/{version}/plasma-activities-stats-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/plasma-activities-stats"
+prefix = "v"
+ignore = ["rc", "beta"]
