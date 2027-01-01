@@ -1,0 +1,16 @@
+name    = "xmltoman"
+version = "0.4"
+release = 1
+summary = "Turns XML descriptions into man pages or HTML"
+url     = "https://sourceforge.net/projects/xmltoman/"
+license = ["GPL-2.0-or-later"]
+deps    = ["perl", "perl-xml-parser"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/project/xmltoman/xmltoman/xmltoman-{version}.tar.gz/xmltoman-{version}.tar.gz"
+sha256 = "948794a316aaecd13add60e17e476beae86644d066cb60171fc6b779f2df14b0"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/xmltoman/rss?path=/xmltoman"
+regex  = 'xmltoman-([\d\.]*).tar.gz'

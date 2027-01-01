@@ -1,0 +1,4 @@
+#!/bin/bash
+make PREFIX=/usr
+make PREFIX=/usr DESTDIR="$PKGDIR" install
+install -Dm644 -t "$PKGDIR/usr/share/man/man1" xmltoman.1 xmlmantohtml.1
