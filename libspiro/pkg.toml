@@ -1,0 +1,16 @@
+name    = "libspiro"
+version = "20261231"
+release = 1
+summary = "Draws smooth curves from a few control points, for font and vector editors"
+url     = "https://github.com/fontforge/libspiro"
+license = ["GPL-3.0-or-later"]
+deps    = []
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://github.com/fontforge/libspiro/archive/{version}/libspiro-{version}.tar.gz"
+sha256 = "4d741ac6974fca01891e0ef0057081dd51a861be9a01cf36adc069580ce82ce8"
+
+[update]
+source = "github"
+repo   = "fontforge/libspiro"
