@@ -1,0 +1,16 @@
+name     = "ruby-paint"
+version  = "2.3.0"
+release  = 1
+summary  = "Colors and effects for terminal text in Ruby programs"
+url      = "https://github.com/janlelis/paint"
+license  = ["MIT"]
+deps     = ["ruby"]
+
+[[source]]
+url    = "https://github.com/janlelis/paint/archive/v{version}/ruby-paint-{version}.tar.gz"
+sha256 = "61be9f998b41000350179867ca10034c6dbc4c3f85e8268687da771594324f9f"
+
+[update]
+source = "github"
+repo   = "janlelis/paint"
+prefix = "v"

@@ -1,0 +1,8 @@
+#!/bin/bash
+# The gemspec lists a file that the archive does not have.
+sed -i '/\.travis\.yml/d' paint.gemspec
+gem build paint.gemspec
+gems=$(gem env gemdir)
+gem install --local --ignore-dependencies --no-document --no-user-install \
+    --install-dir "$PKGDIR$gems" --bindir "$PKGDIR/usr/bin" "paint-$VERSION.gem"
+rm -rf "${PKGDIR:?}$gems"/{cache,build_info,doc}
