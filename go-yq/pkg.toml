@@ -1,0 +1,18 @@
+name     = "go-yq"
+version  = "4.54.1"
+release  = 1
+summary  = "Command-line processor for YAML, JSON and XML files"
+url      = "https://github.com/mikefarah/yq"
+license  = ["MIT"]
+deps     = []
+makedeps = ["go"]
+modules  = "go.modules"
+
+[[source]]
+url    = "https://github.com/mikefarah/yq/archive/v{version}/yq-{version}.tar.gz"
+sha256 = "0cec36e7035dd56c508bda56245cbd71e4495d2317bc2528165c4162bce79335"
+
+[update]
+source = "github"
+repo   = "mikefarah/yq"
+prefix = "v"
