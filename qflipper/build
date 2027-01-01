@@ -1,0 +1,13 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+cp -a "$SRCDIR"/nanopb-13666952914f3cf43a70c6b9738a7dc0dd06a6dc/. 3rdparty/nanopb/
+# There is no git checkout to ask for the version.
+sed -i "/^DEFINES += APP_NAME/i GIT_VERSION = $VERSION" qflipper_common.pri
+mkdir build
+cd build
+qmake6 ../qFlipper.pro -spec linux-g++ CONFIG+=qtquickcompiler DEFINES+=DISABLE_APPLICATION_UPDATES PREFIX=/usr
+make qmake_all
+make
+make INSTALL_ROOT="$PKGDIR" install
