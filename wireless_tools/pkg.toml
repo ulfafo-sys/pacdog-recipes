@@ -1,0 +1,16 @@
+name    = "wireless_tools"
+version = "30.pre9"
+release = 1
+summary = "Set up wireless network cards with iwconfig, iwlist and friends"
+url     = "https://hewlettpackard.github.io/wireless-tools/Tools.html"
+license = ["GPL-2.0-only"]
+deps    = []
+
+[[source]]
+url    = "https://hewlettpackard.github.io/wireless-tools/wireless_tools.{version}.tar.gz"
+sha256 = "abd9c5c98abf1fdd11892ac2f8a56737544fe101e1be27c6241a564948f34c63"
+
+[update]
+source = "regex"
+url    = "https://hewlettpackard.github.io/wireless-tools/Tools.html"
+regex  = 'wireless_tools.([\w.]+).tar'

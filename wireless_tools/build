@@ -1,0 +1,12 @@
+#!/bin/bash
+# Without this the tools link to a static libiw and no shared library is made.
+sed -i '/BUILD_STATIC =/d' Makefile
+make CFLAGS="${CFLAGS} -I." LDFLAGS="${LDFLAGS}"
+# LDCONFIG=true keeps the install step from running ldconfig on this system.
+make \
+    INSTALL_DIR="$PKGDIR/usr/sbin" \
+    INSTALL_LIB="$PKGDIR/usr/lib" \
+    INSTALL_INC="$PKGDIR/usr/include" \
+    INSTALL_MAN="$PKGDIR/usr/share/man" \
+    LDCONFIG=true \
+    install
