@@ -1,0 +1,20 @@
+name    = "brave-origin"
+version = "1.101.68"
+release = 1
+summary = "Web browser from the makers of Brave, without the extra features"
+url     = "https://brave.com/origin/download"
+license = ["MPL-2.0"]
+deps    = ["alsa-lib", "at-spi2-core", "bash", "cairo", "cups", "dbus", "dejavu-fonts", "expat", "glib2", "gtk3", "hicolor-icon-theme", "libx11", "libxcb", "libxcomposite", "libxdamage", "libxext", "libxfixes", "libxkbcommon", "libxrandr", "libxss", "mesa", "nspr", "nss", "pango", "systemd", "xdg-utils"]
+makedeps = ["libarchive"]
+strip   = false
+
+[[source]]
+url    = "https://github.com/brave/brave-browser/releases/download/v{version}/brave-origin-{version}-linux-amd64.zip"
+name   = "brave-origin-bin-{version}-x86_64.zip"
+sha256 = "32ceec792f30572b810dd1d7976fa3039e01117ec94e25af6a665c211812177f"
+
+# The GitHub releases mix in test versions, so the stable channel's package list is read.
+[update]
+source = "regex"
+url    = "https://brave-browser-apt-release.s3.brave.com/dists/stable/main/binary-amd64/Packages"
+regex  = "brave-origin_([0-9.]+)_amd64\\.deb"

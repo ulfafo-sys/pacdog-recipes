@@ -1,0 +1,17 @@
+#!/bin/bash
+# The release is Brave's finished browser. Building Chromium takes far too long.
+app="$PKGDIR/usr/lib/brave-origin"
+mkdir -p "$app"
+bsdtar -xf "$SRCDIR/brave-origin-bin-$VERSION-x86_64.zip" -C "$app"
+chmod 755 "$app/brave" "$app/chrome_crashpad_handler"
+# Not wanted: the setuid sandbox helper (user namespaces do it), the daily job that adds
+# Brave's package repository, Ubuntu's AppArmor profile, the Qt looks and upstream's start script.
+rm -r "${PKGDIR:?}/usr/lib/brave-origin/cron" "${PKGDIR:?}/usr/lib/brave-origin/apparmor.d"
+rm "${PKGDIR:?}/usr/lib/brave-origin/chrome-sandbox" "${PKGDIR:?}/usr/lib/brave-origin/LICENSE" \
+    "${PKGDIR:?}/usr/lib/brave-origin/libqt5_shim.so" "${PKGDIR:?}/usr/lib/brave-origin/libqt6_shim.so" \
+    "${PKGDIR:?}/usr/lib/brave-origin/brave-origin"
+install -Dm755 "$RECIPEDIR/brave-origin.sh" "$PKGDIR/usr/bin/brave-origin"
+install -Dm644 "$RECIPEDIR/brave-origin.desktop" -t "$PKGDIR/usr/share/applications"
+for size in 16 24 32 48 64 128 256; do
+    install -Dm644 "$app/product_logo_$size.png" "$PKGDIR/usr/share/icons/hicolor/${size}x$size/apps/brave-origin.png"
+done
