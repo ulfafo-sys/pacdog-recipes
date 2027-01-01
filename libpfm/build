@@ -1,0 +1,8 @@
+#!/bin/bash
+for p in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$p"
+done
+# Without DBG the build would use -Werror.
+make PREFIX=/usr DBG=-Wall
+make DESTDIR="$PKGDIR" PREFIX=/usr LDCONFIG=true DBG=-Wall install
+rm "${PKGDIR:?}/usr/lib/libpfm.a"
