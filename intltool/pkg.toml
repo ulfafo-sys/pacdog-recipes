@@ -1,0 +1,17 @@
+name    = "intltool"
+version = "0.51.0"
+release = 1
+summary = "Tools for translating strings in data files with gettext"
+url     = "https://launchpad.net/intltool"
+license = ["GPL-2.0-or-later"]
+deps    = ["gettext", "perl", "perl-xml-parser"]
+
+[[source]]
+url    = "https://launchpad.net/intltool/trunk/{version}/+download/intltool-{version}.tar.gz"
+sha256 = "67c74d94196b153b774ab9f89b2fa6c6ba79352407037c8c14d5aeb334e959cd"
+sig    = "https://launchpad.net/intltool/trunk/{version}/+download/intltool-{version}.tar.gz.asc"
+
+[update]
+source = "regex"
+url    = "https://launchpad.net/intltool/+download"
+regex  = 'intltool-([\d.]+).tar'
