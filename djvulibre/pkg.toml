@@ -1,0 +1,17 @@
+name     = "djvulibre"
+version  = "3.5.30"
+release  = 1
+summary  = "Viewer tools and library for DjVu scanned documents"
+url      = "https://djvu.sourceforge.net/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["bash", "hicolor-icon-theme", "libjpeg-turbo", "libtiff"]
+
+# The patch is what 3.5.30.1 added. That version has a git tag but no release archive.
+[[source]]
+url    = "https://downloads.sourceforge.net/djvu/djvulibre-{version}.tar.gz"
+sha256 = "ee5e457d4cfebe566f94b99e5e3d3cc7f5c79ddb741c2ac2ba2e456f00329644"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/djvu/rss?path=/DjVuLibre"
+regex  = 'djvulibre-([\d.]+)\.tar\.gz'

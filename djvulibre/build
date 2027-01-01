@@ -1,0 +1,11 @@
+#!/bin/bash
+# The archive has a stray macOS file next to its folder.
+[ -f configure ] || cd "djvulibre-$VERSION"
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# Without these the icons that come with the sources are installed.
+RSVG=false INKSCAPE=false CONVERT=false ./configure --prefix=/usr --sysconfdir=/etc \
+    --localstatedir=/var --disable-static
+make
+make DESTDIR="$PKGDIR" install
