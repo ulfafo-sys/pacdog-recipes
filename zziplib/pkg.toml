@@ -1,0 +1,18 @@
+name     = "zziplib"
+version  = "0.13.81"
+release  = 1
+summary  = "Library for reading files stored inside ZIP archives"
+url      = "https://github.com/gdraheim/zziplib"
+license  = ["LGPL-2.0-or-later OR MPL-1.1"]
+deps     = ["zlib"]
+makedeps = ["cmake", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/gdraheim/zziplib/archive/v{version}.tar.gz"
+name   = "zziplib-{version}.tar.gz"
+sha256 = "264f3d07d66fa32b2d18918c85de702242913970f3bdfaa349d13b0ebf9b3976"
+
+[update]
+source = "github"
+repo   = "gdraheim/zziplib"
+prefix = "v"
