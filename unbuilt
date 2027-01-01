@@ -45,6 +45,7 @@ kcodecs
 kcolorscheme
 kcompletion
 kconfig
+kconfigwidgets
 kcontacts
 kcoreaddons
 kcrash
