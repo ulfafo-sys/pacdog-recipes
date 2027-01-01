@@ -1,0 +1,16 @@
+name     = "distlib"
+version  = "0.4.5"
+release  = 1
+summary  = "Building blocks for packaging and distributing Python software"
+url      = "https://distlib.readthedocs.io"
+license  = ["PSF-2.0"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/pypa/distlib/archive/{version}/distlib-{version}.tar.gz"
+sha256 = "2a47f64470fd02dd0540a0ac52915ede39fcf057a9051c680d5956930760bfb0"
+
+[update]
+source  = "pypi"
+package = "distlib"
