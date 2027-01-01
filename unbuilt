@@ -878,6 +878,7 @@ xprop
 xrandr
 xrdb
 xvidcore
+yaml-cpp
 yelp-tools
 yelp-xsl
 zbar
