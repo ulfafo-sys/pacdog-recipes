@@ -1,0 +1,20 @@
+name     = "kauth"
+version  = "6.33.0"
+release  = 1
+summary  = "Letting KDE programs do single tasks as root after polkit allows it"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kcoreaddons", "kwindowsystem", "polkit-qt", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kauth-{version}.tar.xz"
+sha256 = "bdef2e3f79429fd9003b06c186c778c1b686a3e93208556c9aa308f5ed371a81"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kauth-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kauth"
+prefix = "v"
+ignore = ["rc", "beta"]
