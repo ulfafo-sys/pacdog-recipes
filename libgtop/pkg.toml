@@ -1,0 +1,17 @@
+name     = "libgtop"
+version  = "2.41.5"
+release  = 1
+summary  = "Reading processor, memory, disk and process figures of the system"
+url      = "https://gitlab.gnome.org/GNOME/libgtop"
+license  = ["GPL-2.0-or-later"]
+deps     = ["glib2", "libxau"]
+makedeps = ["autoconf", "automake", "gettext", "gobject-introspection", "libtool", "pkgconf", "xorgproto"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/libgtop/-/archive/{version}/libgtop-{version}.tar.gz"
+sha256 = "068a9ff230b79b79bd374bf9252369d12c18f04fa0d5953269ae94b9135f8bc8"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/libgtop"

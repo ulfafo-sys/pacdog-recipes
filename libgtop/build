@@ -1,0 +1,9 @@
+#!/bin/bash
+# The documentation needs gtk-doc even to run autoreconf, so it is taken out.
+sed -i -e '/^GTK_DOC_CHECK/d' -e '/^[[:space:]]*doc\//d' configure.ac
+sed -i '/^SUBDIRS/s/ doc$//' Makefile.am
+autoreconf -fiv
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --libexecdir=/usr/lib --disable-static \
+    --enable-introspection=yes --without-examples
+make
+make DESTDIR="$PKGDIR" install
