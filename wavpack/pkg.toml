@@ -1,0 +1,15 @@
+name    = "wavpack"
+version = "5.9.0"
+release = 1
+summary = "Compresses audio without loss or with a chosen loss"
+url     = "https://www.wavpack.com/"
+license = ["BSD-3-Clause"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/dbry/WavPack/releases/download/{version}/wavpack-{version}.tar.xz"
+sha256 = "b5291bc4e6d69ebbd3da3800c5bf4a70f19bb92679b23e09b3b612c1e648d1ff"
+
+[update]
+source = "github"
+repo   = "dbry/WavPack"
