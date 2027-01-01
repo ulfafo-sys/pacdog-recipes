@@ -1,0 +1,18 @@
+name     = "vala"
+version  = "0.56.19"
+release  = 1
+summary  = "Compiler for the Vala language"
+url      = "https://vala.dev"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2"]
+makedeps = ["bison", "flex", "pkgconf"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/vala/{major_minor}/vala-{version}.tar.xz"
+sha256 = "5ad7cbbfcc0de61b403d6797c9ef60455bfbebd8e162aec33b5b0b097adfb9d5"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/vala"
+ignore = ["0.57", "VALA"]
