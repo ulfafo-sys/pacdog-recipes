@@ -516,6 +516,7 @@ perl-class-inspector
 perl-clone
 perl-dbd-mariadb
 perl-dbi
+perl-devel-checklib
 perl-encode-locale
 perl-error
 perl-file-listing
