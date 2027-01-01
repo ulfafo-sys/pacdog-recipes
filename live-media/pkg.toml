@@ -1,0 +1,16 @@
+name    = "live-media"
+version = "2026.12.29"
+release = 1
+summary = "LIVE555 C++ libraries and tools for RTSP and RTP media streaming"
+url     = "http://live555.com/liveMedia/"
+license = ["LGPL-3.0-or-later"]
+deps    = ["openssl"]
+
+[[source]]
+url    = "https://download.live555.com/live.{version}.tar.gz"
+sha256 = "be952cbae8c7dc50eb31487ddccc122fb8acfc5dc5039e404f2a0bdf3495cb16"
+
+[update]
+source = "regex"
+url    = "https://download.live555.com/"
+regex  = 'live\.([\d.]+)\.tar'

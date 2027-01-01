@@ -1,0 +1,9 @@
+#!/bin/bash
+find . -name Makefile.head -exec sed -i 's|/local||g' {} +
+# make asks the project's server whether the version is still the newest.
+sed -i '/liveMedia_versionInt/d' Makefile.tail
+sed -i 's|-DSOCKLEN_T=socklen_t|& -fPIC -DRTSPCLIENT_SYNCHRONOUS_INTERFACE=1|' config.linux-with-shared-libraries
+sed -i 's|-I/local/include||;s|/local/include|/include|' config.linux-with-shared-libraries
+./genMakefiles linux-with-shared-libraries
+CXXFLAGS="$CXXFLAGS -std=c++20" make
+make DESTDIR="$PKGDIR" install
