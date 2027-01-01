@@ -1,0 +1,16 @@
+name     = "h11"
+version  = "0.16.0"
+release  = 1
+summary  = "HTTP/1.1 protocol library for Python that leaves the networking to you"
+url      = "https://github.com/python-hyper/h11"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/python-hyper/h11/archive/v{version}/h11-{version}.tar.gz"
+sha256 = "d164114d09552ea887b5c9ed206d5a8e5bc0bf07d33e07a32622f91f102182c2"
+
+[update]
+source  = "pypi"
+package = "h11"
