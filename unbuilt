@@ -659,6 +659,7 @@ rocm-llvm
 rocprofiler-register
 rtmpdump
 rubberband
+ruby-kramdown
 ruby-manpages
 ruby-optimist
 ruby-paint

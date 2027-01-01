@@ -1,0 +1,11 @@
+#!/bin/bash
+# The archive has no gemspec. This task writes it, and the manual page.
+export LANG=C.UTF-8
+rake dev:gemspec
+gem build kramdown.gemspec
+gems=$(gem env gemdir)
+gem install --local --ignore-dependencies --no-document --no-user-install \
+    --install-dir "$PKGDIR$gems" --bindir "$PKGDIR/usr/bin" "kramdown-$VERSION.gem"
+rm -rf "${PKGDIR:?}$gems"/{cache,build_info,doc}
+rm -r "${PKGDIR:?}$gems/gems/kramdown-$VERSION/test"
+install -Dm644 man/man1/kramdown.1 -t "$PKGDIR/usr/share/man/man1"

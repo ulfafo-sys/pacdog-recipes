@@ -1,0 +1,17 @@
+name     = "ruby-kramdown"
+version  = "2.5.0"
+release  = 1
+summary  = "Converts Markdown to HTML and other formats, written in Ruby"
+url      = "https://kramdown.gettalong.org/"
+license  = ["MIT"]
+deps     = ["ruby"]
+
+[[source]]
+url    = "https://github.com/gettalong/kramdown/archive/REL_{version_}.tar.gz"
+name   = "ruby-kramdown-{version}.tar.gz"
+sha256 = "d968cd468baac909eba5f3fe3ac36d2f2635542ce324e435a5917d575b4148b1"
+
+[update]
+source = "regex"
+url    = "https://rubygems.org/api/v1/versions/kramdown/latest.json"
+regex  = '"version"\s*:\s*"([\d.]+)"'
