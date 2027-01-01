@@ -1,0 +1,19 @@
+name    = "libxv"
+version = "1.0.13"
+release = 1
+summary = "X11 library for the video extension (Xv)"
+url     = "https://xorg.freedesktop.org/"
+license = ["SMLNJ", "HPND-sell-variant"]
+deps    = ["libx11", "libxext", "xorgproto"]
+makedeps = ["pkgconf", "util-macros"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/releases/individual/lib/libXv-{version}.tar.xz"
+sha256 = "7d34910958e1c1f8d193d828fea1b7da192297280a35437af0692f003ba03755"
+sig    = "https://xorg.freedesktop.org/releases/individual/lib/libXv-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/lib/libXv"
+host   = "gitlab.freedesktop.org"
+prefix = "libXv-"
