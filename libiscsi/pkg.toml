@@ -1,0 +1,15 @@
+name    = "libiscsi"
+version = "1.20.3"
+release = 1
+summary = "Client library and tools for reaching iSCSI storage"
+url     = "https://github.com/sahlberg/libiscsi"
+license = ["LGPL-2.1-or-later"]
+deps    = ["gnutls"]
+
+[[source]]
+url    = "https://github.com/sahlberg/libiscsi/archive/{version}/libiscsi-{version}.tar.gz"
+sha256 = "212f6e1fd8e7ddb4b02208aafc6de600f6f330f40359babeefdd83b0c79d47a1"
+
+[update]
+source = "github"
+repo   = "sahlberg/libiscsi"

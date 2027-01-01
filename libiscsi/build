@@ -1,0 +1,9 @@
+#!/bin/bash
+./autogen.sh
+# iSER stays off, so that an installed rdma-core is not picked up.
+./configure --prefix=/usr --disable-static --disable-werror --disable-tests --disable-test-tool \
+    --disable-examples --with-gnutls --without-libgcrypt libiscsi_cv_HAVE_LINUX_ISER=no
+make
+make DESTDIR="$PKGDIR" install
+# The page of a test program that is not built.
+rm "${PKGDIR:?}/usr/share/man/man1/iscsi-test-cu.1"
