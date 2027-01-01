@@ -162,6 +162,7 @@ extra-cmake-modules
 faac
 faad2
 fast_float
+fastbencode
 fastjsonschema
 ffcall
 ffmpeg4.4

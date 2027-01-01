@@ -1,0 +1,17 @@
+name     = "fastbencode"
+version  = "0.3.12"
+release  = 1
+summary  = "Reads and writes bencode, the encoding used by BitTorrent and Bazaar"
+url      = "https://github.com/breezy-team/fastbencode"
+license  = ["Apache-2.0", "GPL-2.0-or-later"]
+deps     = ["python"]
+makedeps = ["rust", "setuptools", "setuptools-rust", "wheel"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/breezy-team/fastbencode/archive/v{version}/python-fastbencode-{version}.tar.gz"
+sha256 = "567fc3860f1c81e8fc08a8c6a9de51464af6458913a7c12bedee2ea06c8371b8"
+
+[update]
+source  = "pypi"
+package = "fastbencode"
