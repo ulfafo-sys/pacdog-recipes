@@ -1,0 +1,18 @@
+name     = "lirc"
+version  = "0.10.2"
+release  = 1
+summary  = "Receive and send signals of infrared remote controls"
+url      = "https://www.lirc.org/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["alsa-lib", "bash", "libftdi", "libusb-compat", "libx11", "python", "pyyaml", "systemd"]
+makedeps = ["help2man", "kmod", "libxslt", "pkgconf", "python", "pyyaml", "setuptools", "systemd"]
+backup   = ["etc/lirc/lirc_options.conf", "etc/lirc/lircd.conf", "etc/lirc/lircmd.conf"]
+
+[[source]]
+url    = "https://prdownloads.sourceforge.net/lirc/lirc-{version}.tar.bz2"
+sha256 = "3d44ec8274881cf262f160805641f0827ffcc20ade0d85e7e6f3b90e0d3d222a"
+
+[update]
+source = "git"
+url    = "https://git.code.sf.net/p/lirc/git"
+prefix = "lirc-"

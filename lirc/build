@@ -1,0 +1,15 @@
+#!/bin/bash
+# The services are off. Turn on with: systemctl enable --now lircd
+# Don't let the machine that builds decide what is in the package.
+sed -i -e 's|test -e "/dev/input"|true|' \
+    -e 's|return access("/dev/input", R_OK) == 0 ? 0 : 1;|return 0;|' \
+    -e 's|portaudio-2\.0|portaudio-disabled|g' \
+    -e 's|man2html_cmd="man2html |man2html_cmd="false |' configure
+DOXYGEN=no ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --runstatedir=/run \
+    --disable-static --enable-devinput --enable-uinput --with-x --with-lockdir=/var/lock \
+    --with-systemdsystemunitdir=/usr/lib/systemd/system
+make
+make DESTDIR="$PKGDIR" install
+install -Dm644 "$RECIPEDIR/lirc.tmpfiles" "$PKGDIR/usr/lib/tmpfiles.d/lirc.conf"
+install -Dm644 "$RECIPEDIR/lirc.logrotate" "$PKGDIR/etc/logrotate.d/lirc"
+rm -rf "${PKGDIR:?}/var/run"
