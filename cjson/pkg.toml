@@ -1,0 +1,18 @@
+name     = "cjson"
+version  = "1.7.19"
+release  = 1
+summary  = "Reads and writes JSON, for C programs"
+url      = "https://github.com/DaveGamble/cJSON"
+license  = ["MIT"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/DaveGamble/cJSON/archive/v{version}.tar.gz"
+name   = "cjson-{version}.tar.gz"
+sha256 = "7fa616e3046edfa7a28a32d5f9eacfd23f92900fe1f8ccd988c1662f30454562"
+
+[update]
+source = "github"
+repo   = "DaveGamble/cJSON"
+prefix = "v"
