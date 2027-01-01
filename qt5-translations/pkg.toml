@@ -1,0 +1,19 @@
+name     = "qt5-translations"
+version  = "5.15.19"
+release  = 1
+summary  = "Translated texts of Qt 5 programs"
+url      = "https://www.qt.io"
+license  = ["LGPL-3.0-only", "GPL-3.0-only"]
+deps     = []
+makedeps = ["qt5-base", "qt5-tools"]
+
+[[source]]
+url    = "https://invent.kde.org/qt/qt/qttranslations/-/archive/388e4f32ed4b28d92bd61b917ba0e6b910e2784d/qttranslations-388e4f32ed4b28d92bd61b917ba0e6b910e2784d.tar.gz"
+sha256 = "8dc8c888512aa59e8abb8ec281f2dc85ababadec61f67c1617690adcddafdd5e"
+
+[update]
+source       = "git"
+url          = "git://code.qt.io/qt/qttranslations.git"
+from_pattern = 'v(\d.+)-lts-lgpl'
+to_pattern   = '\1'
+ignore       = ["v6.", "6.", "-alpha", "-beta", "-rc"]
