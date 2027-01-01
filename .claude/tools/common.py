@@ -37,6 +37,8 @@ NAMES = {
     'bash-completion': 'bash', 'ca-certificates-utils': 'ca-certificates', 'zlib-ng': 'zlib', 'cargo': 'rust', 'lib32-gcc-libs': '',
     'libxcrypt-compat': 'libxcrypt', 'adw-gtk-theme': 'adw-gtk3', 'qemu-full': 'qemu', 'gettext': 'gettext', 'git': 'git', 'ncurses': 'ncurses',
     'rubygems': 'ruby', 'ruby-erb': 'ruby', 'ruby-rdoc': 'ruby', 'ruby-rexml': 'ruby', 'ruby-racc': 'ruby', 'ruby-bundled-gems': 'ruby', 'ruby-default-gems': 'ruby', 'ruby-stdlib': 'ruby',
+    # Come with Ruby itself.
+    **dict.fromkeys(('ruby-abbrev', 'ruby-base64', 'ruby-benchmark', 'ruby-bigdecimal', 'ruby-bundler', 'ruby-csv', 'ruby-debug', 'ruby-drb', 'ruby-getoptlong', 'ruby-irb', 'ruby-logger', 'ruby-matrix', 'ruby-minitest', 'ruby-mutex_m', 'ruby-net-imap', 'ruby-net-smtp', 'ruby-nkf', 'ruby-observer', 'ruby-ostruct', 'ruby-power_assert', 'ruby-prime', 'ruby-pstore', 'ruby-rake', 'ruby-rbs', 'ruby-readline', 'ruby-reline', 'ruby-repl_type_completor', 'ruby-resolv-replace', 'ruby-rinda', 'ruby-rss', 'ruby-syslog', 'ruby-test-unit', 'ruby-typeprof'), 'ruby'),
     'libmpc': 'mpc', 'npm': 'nodejs', 'semver': 'nodejs', 'node-gyp': 'nodejs', 'nodejs-nopt': 'nodejs', 'libblake3': 'b3sum', 'licenses': '', 'pambase': 'linux-pam', 'libmakepkg-dropins': '',
     'dbus-units': 'dbus', 'xorg-server': 'xorg-server', 'xorg-server-common': 'xorg-server', 'python-cairo': 'pycairo', 'kmod': 'kmod', 'iptables-nft': 'iptables', 'xorg-server-devel': 'xorg-server', 'phonon-qt6-backend': '', 'ttf-hack': 'hack-fonts',
 }
