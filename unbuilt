@@ -34,6 +34,7 @@ editorconfig-core-c
 enchant
 exiv2
 extra-cmake-modules
+filelock
 foliate
 frameworkintegration
 frameworkintegration5

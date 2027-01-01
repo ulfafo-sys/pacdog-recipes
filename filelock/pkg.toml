@@ -1,0 +1,16 @@
+name     = "filelock"
+version  = "4.5.3"
+release  = 1
+summary  = "File locks for Python that work across platforms"
+url      = "https://github.com/tox-dev/filelock"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["hatch-fancy-pypi-readme", "hatch-vcs", "hatchling", "sbom"]
+
+[[source]]
+url    = "https://github.com/tox-dev/filelock/archive/{version}/filelock-{version}.tar.gz"
+sha256 = "1d59e78068bf8be14a7afbbc03c5262384cc1c79c965aef5d438aec6c5985e83"
+
+[update]
+source = "github"
+repo   = "tox-dev/filelock"
