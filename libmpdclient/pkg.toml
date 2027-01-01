@@ -1,0 +1,17 @@
+name     = "libmpdclient"
+version  = "2.28"
+release  = 1
+summary  = "C library to implement a MPD client"
+url      = "https://www.musicpd.org/libs/libmpdclient/"
+license  = ["BSD-2-Clause", "BSD-3-Clause"]
+deps     = []
+makedeps = ["meson"]
+
+[[source]]
+url    = "https://github.com/MusicPlayerDaemon/libmpdclient/archive/v{version}/libmpdclient-{version}.tar.gz"
+sha256 = "493f51f771c3d514424defe49cf77e3f15769eb8b81e6dcb2bed3225d2ea352f"
+
+[update]
+source = "github"
+repo   = "MusicPlayerDaemon/libmpdclient"
+prefix = "v"
