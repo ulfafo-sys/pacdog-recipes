@@ -1,0 +1,20 @@
+name     = "kdoctools"
+version  = "6.33.0"
+release  = 1
+summary  = "Making manuals and man pages from DocBook for KDE programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["docbook", "karchive", "libxml2", "libxslt", "perl", "perl-uri", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ki18n", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kdoctools-{version}.tar.xz"
+sha256 = "ef36b2a0ab0f158f8311d45f89dccc0b68db69295857044711cc6c3c9ebf2d73"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kdoctools-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kdoctools"
+prefix = "v"
+ignore = ["rc", "beta"]
