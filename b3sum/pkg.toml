@@ -1,0 +1,17 @@
+name     = "b3sum"
+version  = "1.8.7"
+release  = 1
+summary  = "Computes BLAKE3 checksums, with the BLAKE3 C library"
+url      = "https://github.com/BLAKE3-team/BLAKE3"
+license  = ["CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception"]
+deps     = ["onetbb"]
+makedeps = ["cmake", "ninja", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/BLAKE3-team/BLAKE3/archive/{version}/BLAKE3-{version}.tar.gz"
+sha256 = "c6782a28842b1c0478524ac06a4f2ede784038ee298d6e2162c0b089c4306a3c"
+
+[update]
+source = "github"
+repo   = "BLAKE3-team/BLAKE3"

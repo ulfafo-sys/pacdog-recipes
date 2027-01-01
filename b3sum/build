@@ -1,0 +1,11 @@
+#!/bin/bash
+cmake -B build -S c -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_INSTALL_LIBDIR=lib \
+    -D BUILD_SHARED_LIBS=ON -D BLAKE3_USE_TBB=ON -D BLAKE3_FETCH_TBB=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# cmake only warns when it does not find oneTBB.
+grep -q BLAKE3_USE_TBB "$PKGDIR/usr/lib/pkgconfig/libblake3.pc"
+cd b3sum
+cargo build --release --locked
+install -Dm755 target/release/b3sum -t "$PKGDIR/usr/bin"
