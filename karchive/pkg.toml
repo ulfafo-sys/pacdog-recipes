@@ -1,0 +1,20 @@
+name     = "karchive"
+version  = "6.33.0"
+release  = 1
+summary  = "Reading and writing zip, tar, 7z and compressed files from Qt programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["bzip2", "openssl", "qt6-base", "xz", "zlib", "zstd"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/karchive-{version}.tar.xz"
+sha256 = "0d084f20f3977f3cb94aa2cceb49204178fe65bd273ac0339e784b66cec5ef59"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/karchive-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/karchive"
+prefix = "v"
+ignore = ["rc", "beta"]

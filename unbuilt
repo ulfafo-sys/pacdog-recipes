@@ -13,6 +13,7 @@ ecryptfs-utils
 extra-cmake-modules
 gpgmepp
 gptfdisk
+karchive
 kconfig
 kcoreaddons
 kcrash
