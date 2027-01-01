@@ -1,6 +1,6 @@
 # To use it: systemctl enable --now tailscaled, then tailscale up.
 name     = "tailscale"
-version  = "1.106.6"
+version  = "1.106.8"
 release  = 1
 summary  = "Private network between your own devices"
 url      = "https://tailscale.com"
@@ -12,7 +12,7 @@ modules  = "go.modules"
 
 [[source]]
 url    = "https://github.com/tailscale/tailscale/archive/v{version}/tailscale-{version}.tar.gz"
-sha256 = "cf9175a76c7167d0bd11d95b084cd896925ed04c48536df7031004345362e18d"
+sha256 = "03f7b9839044999983fdf4fa7e81136c8e7c4c192506fba1dc46b6dfcc71e662"
 
 [update]
 source = "github"
