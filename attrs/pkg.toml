@@ -1,0 +1,16 @@
+name     = "attrs"
+version  = "26.2.0"
+release  = 1
+summary  = "Python classes without the boilerplate"
+url      = "https://www.attrs.org"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["hatch-fancy-pypi-readme", "hatch-vcs", "hatchling"]
+
+[[source]]
+url    = "https://github.com/python-attrs/attrs/archive/{version}/attrs-{version}.tar.gz"
+sha256 = "9f8a2c1e6742b33589836838d7c302ff4a7602a1346d08b7e153321bebcf9f83"
+
+[update]
+source = "github"
+repo   = "python-attrs/attrs"
