@@ -1,0 +1,9 @@
+#!/bin/bash
+# Only the Qt 6 libraries. Nothing here needs the Qt 5 ones.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D QT_MAJOR_VERSION=6 \
+    -D QT_GENERATE_SBOM=OFF \
+    -D BUILD_EXAMPLES=OFF \
+    -D BUILD_TEST=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
