@@ -1,0 +1,18 @@
+name     = "ffmpegthumbs"
+version  = "26.12.0"
+release  = 1
+summary  = "Preview pictures of video files in KDE file managers"
+url      = "https://apps.kde.org/ffmpegthumbs/"
+license  = ["GPL-2.0-or-later", "LGPL-2.0-or-later"]
+deps     = ["ffmpeg", "kconfig", "kcoreaddons", "kio", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/release-service/{version}/src/ffmpegthumbs-{version}.tar.xz"
+sha256 = "7a5fb3aeec3c7345f6bce57921da610d104f4c36f6ec8101be11fba1e4ad0741"
+sig    = "https://download.kde.org/stable/release-service/{version}/src/ffmpegthumbs-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.kde.org/stable/release-service/"
+regex  = 'href="(\d\d\.\d\d\.\d)/"'
