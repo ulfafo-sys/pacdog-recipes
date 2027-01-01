@@ -1,0 +1,17 @@
+name     = "pycryptodome"
+version  = "4.8.1"
+release  = 1
+summary  = "Cryptographic algorithms and protocols for Python"
+url      = "https://www.pycryptodome.org/"
+license  = ["BSD-2-Clause", "Unlicense", "MIT"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/Legrandin/pycryptodome/archive/v{version}/pycryptodome-{version}.tar.gz"
+sha256 = "5f5cc6f3466a970cf89f980aaab8fd5055ab933c9c10b4ce03e75a117cde7a67"
+
+[update]
+source = "github"
+repo   = "Legrandin/pycryptodome"
+prefix = "v"

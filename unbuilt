@@ -865,6 +865,7 @@ py3c
 pybind11
 pycairo
 pycparser
+pycryptodome
 pycryptodomex
 pydantic
 pydantic-core
