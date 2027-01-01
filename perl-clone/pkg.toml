@@ -1,0 +1,16 @@
+name    = "perl-clone"
+version = "0.53"
+release = 1
+summary = "Perl module for deep copies of nested data"
+url     = "https://metacpan.org/release/Clone"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/Clone-{version}.tar.gz"
+sha256 = "2ca900d6806fa5df15d3a90cfe4c3551378cc6789fb272d51a8e5d527c89ea26"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/Clone"
+regex  = '"archive"\s*:\s*"Clone-v?([\d.]+)\.t'

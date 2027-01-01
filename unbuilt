@@ -488,6 +488,7 @@ pcaudiolib
 pcsclite
 pdfio
 perl-class-inspector
+perl-clone
 perl-dbd-mariadb
 perl-dbi
 perl-term-readkey
