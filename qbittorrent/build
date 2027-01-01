@@ -1,0 +1,14 @@
+#!/bin/bash
+# The search for torrents in the program needs python when it is used.
+# The service stays off. To use it: systemctl enable --now qbittorrent-nox
+# It prints a temporary password for the web page (port 8080) in the journal.
+options=(-G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release -D QT_GENERATE_SBOM=OFF)
+cmake -B build "${options[@]}" -D GUI=ON -D DBUS=ON
+ninja -C build
+cmake -B build-nox "${options[@]}" -D GUI=OFF -D SYSTEMD=ON -D SYSTEMD_SERVICES_INSTALL_DIR=/usr/lib/systemd/system
+ninja -C build-nox
+DESTDIR="$PKGDIR" ninja -C build install
+DESTDIR="$PKGDIR" ninja -C build-nox install
+install -Dm644 "$RECIPEDIR/qbittorrent.sysusers" "$PKGDIR/usr/lib/sysusers.d/qbittorrent.conf"
+install -Dm644 "$RECIPEDIR/qbittorrent.tmpfiles" "$PKGDIR/usr/lib/tmpfiles.d/qbittorrent.conf"
+install -Dm644 "$RECIPEDIR/qbittorrent-nox.service" "$PKGDIR/usr/lib/systemd/system/qbittorrent-nox.service"
