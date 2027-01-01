@@ -16,6 +16,7 @@ extra-cmake-modules
 gd
 gpgmepp
 gptfdisk
+graphene
 karchive
 kconfig
 kcoreaddons

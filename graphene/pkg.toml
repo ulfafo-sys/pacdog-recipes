@@ -1,0 +1,16 @@
+name     = "graphene"
+version  = "1.10.8"
+release  = 1
+summary  = "Vector and matrix types for graphics libraries such as GTK"
+url      = "https://ebassi.github.io/graphene/"
+license  = ["MIT"]
+deps     = ["glib2"]
+makedeps = ["gobject-introspection", "meson"]
+
+[[source]]
+url    = "https://github.com/ebassi/graphene/archive/{version}/graphene-{version}.tar.gz"
+sha256 = "922dc109d2dc5dc56617a29bd716c79dd84db31721a8493a13a5f79109a4a4ed"
+
+[update]
+source = "github"
+repo   = "ebassi/graphene"
