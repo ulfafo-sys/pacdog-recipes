@@ -1,0 +1,16 @@
+name     = "contourpy"
+version  = "1.4.0"
+release  = 1
+summary  = "Calculates contour lines of 2D grids, from Python"
+url      = "https://github.com/contourpy/contourpy"
+license  = ["BSD-3-Clause"]
+deps     = ["numpy", "python"]
+makedeps = ["meson", "meson-python", "ninja", "pkgconf", "pybind11"]
+
+[[source]]
+url    = "https://github.com/contourpy/contourpy/archive/v{version}/contourpy-{version}.tar.gz"
+sha256 = "1d40b8032984dab608eb438a4fa1b075be39209cc02e762458da106082568d95"
+
+[update]
+source  = "pypi"
+package = "contourpy"
