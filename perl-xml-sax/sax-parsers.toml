@@ -1,0 +1,7 @@
+description = "Registering Perl's XML parser"
+paths = ["usr/lib/perl5/*/vendor_perl/XML/SAX.pm"]
+# A file that is there already stays as it is: other parsers may be listed in it.
+command = [
+    "/usr/bin/perl", "-MXML::SAX", "-e",
+    'XML::SAX->add_parser(q(XML::SAX::PurePerl))->save_parsers() unless -e $INC{q(XML/SAX.pm)} =~ s/SAX[.]pm$/SAX\/ParserDetails.ini/r',
+]

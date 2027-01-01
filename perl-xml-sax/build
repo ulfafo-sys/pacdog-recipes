@@ -1,0 +1,8 @@
+#!/bin/bash
+PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor
+make
+# Installing also registers the parser in ParserDetails.ini. PERLLIB makes that happen in blib.
+PERLLIB=blib/lib make DESTDIR="$PKGDIR" install
+find "${PKGDIR:?}" \( -name perllocal.pod -o -name .packlist -o -name ParserDetails.ini \) -delete
+# Other parsers add themselves to ParserDetails.ini, so no package owns it. The hook makes it.
+install -Dm644 "$RECIPEDIR/sax-parsers.toml" "$PKGDIR/etc/pacdog/hooks/perl-xml-sax.toml"
