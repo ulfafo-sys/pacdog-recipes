@@ -1,0 +1,27 @@
+#!/bin/bash
+sed -e "s:freetype_config='':freetype_config='/usr/bin/pkg-config freetype2':g" -i configure
+./configure \
+    --prefix=/usr \
+    --sysconfdir=/etc \
+    --enable-shared \
+    --disable-static \
+    --with-modules \
+    --with-perl \
+    --with-quantum-depth=16 \
+    --with-magick-plus-plus \
+    --with-threads \
+    --with-x \
+    --with-bzlib --with-jpeg --with-png --with-tiff --with-ttf --with-webp --with-zlib --with-zstd \
+    --with-lcms2 --with-lzma --with-heif --with-jxl --with-xml \
+    --without-jp2 --without-jbig --without-wmf --without-libzip --without-fpx --without-trio \
+    --without-tcmalloc --without-umem --without-mtmalloc
+make
+make DESTDIR="$PKGDIR" install
+cd PerlMagick
+sed -i -e "s:'LDDLFLAGS'  => \"\(.*\)\":'LDDLFLAGS'  => \"-L$PKGDIR/usr/lib \1\":" Makefile.PL
+perl Makefile.PL INSTALLDIRS=vendor PREFIX=/usr DESTDIR="$PKGDIR"
+sed -i -e "s/LDLOADLIBS =/LDLOADLIBS = -lGraphicsMagick/" Makefile
+make
+make install
+find "${PKGDIR:?}/usr/lib" \( -name perllocal.pod -o -name .packlist \) -delete
+find "${PKGDIR:?}/usr/lib/perl5" -type d -empty -delete

@@ -1,0 +1,16 @@
+name     = "graphicsmagick"
+version  = "1.3.50"
+release  = 1
+summary  = "Tools and libraries to convert and edit images"
+url      = "http://www.graphicsmagick.org/"
+license  = ["MIT"]
+deps     = ["bzip2", "freetype2", "lcms2", "libheif", "libice", "libjpeg-turbo", "libjxl", "libpng", "libsm", "libtiff", "libtool", "libwebp", "libx11", "libxext", "libxml2", "perl", "xz", "zlib", "zstd"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/project/graphicsmagick/graphicsmagick/{version}/GraphicsMagick-{version}.tar.xz"
+sha256 = "86d0e17c428ca8fbd7a313879831a2d3cd8f62ff436ab906fdec0b9b83a13d8f"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/graphicsmagick/rss?path=/graphicsmagick"
+regex  = 'GraphicsMagick-([\d.]+)\.tar\.xz'
