@@ -550,6 +550,7 @@ perl-encode-locale
 perl-error
 perl-extutils-config
 perl-extutils-helpers
+perl-extutils-installpaths
 perl-file-listing
 perl-file-sharedir
 perl-file-sharedir-install

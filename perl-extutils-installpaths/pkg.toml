@@ -1,0 +1,16 @@
+name    = "perl-extutils-installpaths"
+version = "0.015"
+release = 1
+summary = "Works out where Build.PL should install a Perl module"
+url     = "https://metacpan.org/release/ExtUtils-InstallPaths"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl", "perl-extutils-config"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/L/LE/LEONT/ExtUtils-InstallPaths-{version}.tar.gz"
+sha256 = "7d64eb2dfa87ead010cdf55c8a1bdfde50b7b5852d7cb8cf2304f55bea2eb007"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/ExtUtils-InstallPaths"
+regex  = '"archive"\s*:\s*"ExtUtils-InstallPaths-v?([\d.]+)\.t'
