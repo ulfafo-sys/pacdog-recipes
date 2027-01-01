@@ -223,6 +223,7 @@ kxmlgui5
 lapack
 layer-shell-qt
 lbzip2
+leancrypto
 libabw
 libaccounts-glib
 libaccounts-qt

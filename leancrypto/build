@@ -1,0 +1,9 @@
+#!/bin/bash
+# Don't build the API documentation where doxygen happens to be installed.
+printf "[binaries]\ndoxygen = 'no-doxygen'\n" > native.ini
+meson setup build --prefix=/usr --libexecdir=lib --buildtype=release --wrap-mode=nofallback \
+    --auto-features=enabled --native-file native.ini \
+    -D tests=disabled -D apps=enabled -D efi=disabled -D sbsigntools=disabled -D secure_execution=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+find "${PKGDIR:?}/usr/lib" -name '*.a' -delete
