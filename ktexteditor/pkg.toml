@@ -1,0 +1,20 @@
+name     = "ktexteditor"
+version  = "6.33.0"
+release  = 1
+summary  = "Text editor component with highlighting, used by Kate and KWrite"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["editorconfig-core-c", "karchive", "kauth", "kcodecs", "kcolorscheme", "kcompletion", "kconfig", "kconfigwidgets", "kcoreaddons", "kguiaddons", "ki18n", "kio", "kitemviews", "kparts", "kwidgetsaddons", "kxmlgui", "qt6-base", "qt6-declarative", "qt6-speech", "sonnet", "syntax-highlighting"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/ktexteditor-{version}.tar.xz"
+sha256 = "9614ac436394e15703ca84278a062a74d4e167b7c9b044fe592ebc986c1dcba7"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/ktexteditor-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/ktexteditor"
+prefix = "v"
+ignore = ["rc", "beta"]
