@@ -83,6 +83,7 @@ libproxy
 librice
 libsasl
 libsodium
+libtatsu
 libtorrent-rasterbar
 libunwind
 liburcu

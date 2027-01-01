@@ -1,0 +1,16 @@
+name    = "libtatsu"
+version = "1.0.5"
+release = 1
+summary = "Talks to Apple's signing server, which approves firmware for iOS devices"
+url     = "https://libimobiledevice.org/"
+license = ["LGPL-2.1-or-later"]
+deps    = ["curl", "libplist"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/libimobiledevice/libtatsu/archive/{version}/libtatsu-{version}.tar.gz"
+sha256 = "d98e973747b3a03c1befb1875fa43b1a109b1b332ae2252d8d471b4cfb91df6d"
+
+[update]
+source = "github"
+repo   = "libimobiledevice/libtatsu"
