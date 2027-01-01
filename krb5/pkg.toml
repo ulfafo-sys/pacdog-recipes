@@ -1,0 +1,19 @@
+name     = "krb5"
+version  = "1.22.5"
+release  = 1
+summary  = "The Kerberos network authentication system"
+url      = "https://web.mit.edu/kerberos/"
+license  = ["custom"]
+deps     = ["bash", "e2fsprogs", "keyutils", "libverto", "lmdb", "openldap", "openssl"]
+makedeps = ["perl"]
+backup   = ["etc/krb5.conf", "var/lib/krb5kdc/kdc.conf"]
+
+[[source]]
+url    = "https://web.mit.edu/kerberos/dist/krb5/{major_minor}/krb5-{version}.tar.gz"
+sha256 = "b46a99a5e56ea8f027e9315dd0a149f37b72257d56c61d415d6293d43674f43d"
+sig    = "https://web.mit.edu/kerberos/dist/krb5/{major_minor}/krb5-{version}.tar.gz.asc"
+
+[update]
+source = "regex"
+url    = "https://api.github.com/repos/krb5/krb5/git/matching-refs/tags/krb5-1."
+regex  = 'refs/tags/krb5-(1\.[\d.]+)-final"'

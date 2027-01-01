@@ -1,0 +1,21 @@
+#!/bin/bash
+# The services are off. Write /etc/krb5.conf and create a database with kdb5_util, then:
+# systemctl enable --now krb5-kdc krb5-kadmind
+sed -i "/KRB5ROOT=/s/\/local//" src/util/ac_check_krb5.m4
+
+cd src
+export CFLAGS+=" -fPIC -fno-strict-aliasing -fstack-protector-all -std=gnu17"
+export WARN_CFLAGS=""
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var/lib \
+    --enable-shared --with-system-et --with-system-ss --disable-rpath \
+    --enable-dns-for-realm --with-ldap --with-lmdb --with-system-verto --with-keyutils \
+    --with-tls-impl=openssl --enable-pkinit --without-libedit --without-readline
+make
+make DESTDIR="$PKGDIR" EXAMPLEDIR=/usr/share/doc/krb5/examples install
+install -m644 plugins/kdb/ldap/libkdb_ldap/kerberos.{ldif,schema} "$PKGDIR/usr/share/doc/krb5/examples"
+install -Dm644 config-files/krb5.conf -t "$PKGDIR/etc"
+install -Dm644 config-files/kdc.conf -t "$PKGDIR/var/lib/krb5kdc"
+install -Dm644 util/ac_check_krb5.m4 -t "$PKGDIR/usr/share/aclocal"
+for unit in krb5-kadmind.service krb5-kdc.service krb5-kpropd.service krb5-kpropd@.service krb5-kpropd.socket; do
+    install -Dm644 "$RECIPEDIR/$unit" -t "$PKGDIR/usr/lib/systemd/system"
+done
