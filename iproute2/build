@@ -2,6 +2,8 @@
 # arpd needs Berkeley DB.
 sed -i /ARPD/d Makefile
 rm man/man8/arpd.8
+# configure uses every library it can find, so turn off the ones that aren't dependencies.
+sed -i -E 's/\$\{PKG_CONFIG\} (libbpf|libbsd|libmnl|libselinux|libtirpc|xtables) --exists/false/' configure
 make NETNS_RUN_DIR=/run/netns
 make SBINDIR=/usr/sbin DESTDIR="$PKGDIR" install
 install -Dm644 COPYING README* -t "$PKGDIR/usr/share/doc/iproute2-$VERSION"
