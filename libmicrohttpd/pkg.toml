@@ -1,0 +1,18 @@
+name    = "libmicrohttpd"
+version = "1.0.11"
+release = 1
+summary = "Small C library for running an HTTP server inside a program"
+url     = "https://www.gnu.org/software/libmicrohttpd/"
+license = ["LGPL-2.1-or-later"]
+deps    = ["gnutls"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-{version}.tar.gz"
+sha256 = "f227a044b75688e449b58ddedf0582255cc562899ff69f173a8ef76439744b4e"
+sig    = "https://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-{version}.tar.gz.sig"
+
+[update]
+source = "regex"
+url    = "https://ftp.gnu.org/gnu/libmicrohttpd/"
+regex  = 'libmicrohttpd-([\d\.]+).tar'

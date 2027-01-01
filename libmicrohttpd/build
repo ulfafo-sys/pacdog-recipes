@@ -1,0 +1,7 @@
+#!/bin/bash
+# The release forgot to raise the version number in the header.
+sed -i "/^#define MHD_VERSION/c#define MHD_VERSION $(printf 0x%02d%02d%02d00 $(sed 's|\.| |g' <<<"$VERSION"))" src/include/microhttpd.h
+./configure --prefix=/usr --disable-static --disable-examples \
+    --enable-https --enable-messages
+make
+make DESTDIR="$PKGDIR" install

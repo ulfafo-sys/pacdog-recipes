@@ -207,6 +207,7 @@ libmatroska
 libmbim
 libmd
 libmicrodns
+libmicrohttpd
 libmodplug
 libmpeg2
 libmspub
