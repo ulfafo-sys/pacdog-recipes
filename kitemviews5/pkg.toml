@@ -1,0 +1,20 @@
+name     = "kitemviews5"
+version  = "5.116.0"
+release  = 1
+summary  = "Extra classes for the item views of Qt 5, such as filtering and categories"
+url      = "https://community.kde.org/Frameworks"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["qt5-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt5-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kitemviews-{version}.tar.xz"
+sha256 = "6c0efbf408dab60c58bb13bb3a7488827283a5eea947ef3cfd0fbcb4f09e01eb"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kitemviews-{version}.tar.xz.sig"
+
+[update]
+source = "git"
+url    = "https://invent.kde.org/frameworks/kitemviews.git"
+prefix = "v"
+# Only version 5: the repository also has the tags of version 6, and 5.240 to 5.249 were its test versions.
+ignore = ["rc", "beta", "v6.", "v5.24"]
