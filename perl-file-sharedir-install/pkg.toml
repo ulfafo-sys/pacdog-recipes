@@ -1,0 +1,16 @@
+name    = "perl-file-sharedir-install"
+version = "0.14"
+release = 1
+summary = "Installs the read-only data files of a Perl distribution"
+url     = "https://metacpan.org/release/File-ShareDir-Install"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://cpan.org/modules/by-module/File/File-ShareDir-Install-{version}.tar.gz"
+sha256 = "8f9533b198f2d4a9a5288cbc7d224f7679ad05a7a8573745599789428bc5aea0"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/File-ShareDir-Install"
+regex  = '"archive"\s*:\s*"File-ShareDir-Install-v?([\d.]+)\.t'
