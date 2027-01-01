@@ -1,0 +1,9 @@
+# Installs nothing itself. It has no [update], because its version comes from the dotfiles.
+# tesseract comes with the English model.
+name    = "illogical-impulse-screencapture"
+version = "1.0"
+release = 2
+summary = "Screenshots and recording for the illogical-impulse dotfiles"
+url     = "https://github.com/end-4/dots-hyprland"
+license = ["GPL-3.0-only"]
+deps    = ["hyprshot", "slurp", "swappy", "tesseract", "wf-recorder"]
