@@ -1,0 +1,18 @@
+name     = "kdegraphics-mobipocket"
+version  = "26.12.0"
+release  = 1
+summary = "Reads the mobipocket e-book format for KDE programs"
+url      = "https://invent.kde.org/graphics/kdegraphics-mobipocket"
+license  = ["GPL-2.0-or-later", "LGPL-2.0-or-later"]
+deps     = ["qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/release-service/{version}/src/kdegraphics-mobipocket-{version}.tar.xz"
+sha256 = "862137f40ac3daef29fb3cd83065373b70cb55aa42c3153a5b95aeaa4ac8daf7"
+sig    = "https://download.kde.org/stable/release-service/{version}/src/kdegraphics-mobipocket-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.kde.org/stable/release-service/"
+regex  = 'href="(\d\d\.\d\d\.\d)/"'
