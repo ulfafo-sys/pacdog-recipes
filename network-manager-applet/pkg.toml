@@ -1,0 +1,18 @@
+name     = "network-manager-applet"
+version  = "1.36.0"
+release  = 1
+summary  = "Tray icon for network connections and an editor for their settings"
+url      = "https://gitlab.gnome.org/GNOME/network-manager-applet"
+license  = ["GPL-2.0-or-later"]
+deps     = ["glib2", "gtk3", "jansson", "libappindicator", "libdbusmenu", "libnma", "libsecret", "modemmanager", "networkmanager"]
+makedeps = ["gettext", "meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/network-manager-applet/-/archive/{version}/network-manager-applet-{version}.tar.gz"
+sha256 = "75d3ed2e81109b70345ccc4fbb20b291c523dbe2cb5ed5655a3f47116c566776"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/network-manager-applet"
+ignore = ["rc", "dev", "alpha", "beta"]
