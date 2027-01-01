@@ -266,6 +266,7 @@ libdvdread
 libdwarf
 libe-book
 libebml
+libebur128
 libepubgen
 libetonyek
 libexttextcat

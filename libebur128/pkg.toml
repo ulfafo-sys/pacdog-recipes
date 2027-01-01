@@ -1,0 +1,17 @@
+name     = "libebur128"
+version  = "1.2.6"
+release  = 1
+summary  = "Loudness normalisation to the EBU R 128 standard"
+url      = "https://github.com/jiixyj/libebur128"
+license  = ["MIT"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/jiixyj/libebur128/archive/v{version}/libebur128-{version}.tar.gz"
+sha256 = "baa7fc293a3d4651e244d8022ad03ab797ca3c2ad8442c43199afe8059faa613"
+
+[update]
+source = "github"
+repo   = "jiixyj/libebur128"
+prefix = "v"
