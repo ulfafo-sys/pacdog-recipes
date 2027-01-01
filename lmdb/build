@@ -1,0 +1,6 @@
+#!/bin/bash
+cd libraries/liblmdb
+make OPT="$CFLAGS" CPPFLAGS="$CPPFLAGS" LDFLAGS="$LDFLAGS -pthread" prefix=/usr
+make DESTDIR="$PKGDIR" prefix=/usr install
+install -Dm644 lmdb.pc -t "$PKGDIR/usr/lib/pkgconfig"
+rm "${PKGDIR:?}/usr/lib/liblmdb.a"

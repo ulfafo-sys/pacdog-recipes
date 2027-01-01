@@ -1,0 +1,17 @@
+name    = "lmdb"
+version = "1.0.0"
+release = 1
+summary = "Small and fast memory-mapped key-value database library"
+url     = "https://symas.com/lmdb"
+license = ["OLDAP-2.8"]
+deps    = []
+
+[[source]]
+url    = "https://git.openldap.org/openldap/openldap/-/archive/LMDB_{version}/openldap-LMDB_{version}.tar.gz"
+name   = "lmdb-{version}.tar.gz"
+sha256 = "a61ded12bd9c670038b77483dda13b50684a93a111e53421dfb979624ae9f72e"
+
+[update]
+source = "git"
+url    = "https://git.openldap.org/openldap/openldap.git"
+prefix = "LMDB_"
