@@ -14,7 +14,7 @@ def options(name, build):
     if not any(given.values()): return []
     text, mo = io.StringIO(), set()
     for f in peek.archives(name):
-        for p, t in peek.walk(f, lambda p: bool(peek.BUILD.search(p)) or p.endswith(('.cpp.in', '.h.in', '.gradle', '.pri', '.json')) and p.count('/') < 3):
+        for p, t in peek.walk(f, lambda p: bool(peek.BUILD.search(p)) or p.endswith(('.cpp.in', '.h.in', '.gradle', '.pri', '.json')) and p.count('/') < 3 or 'waf' in p and p.endswith('.py')):
             text.write(t); mo |= {k for k, _ in peek.meson_options(t)} if 'meson' in p else set()
     t = text.getvalue(); out = []
     builtin = {'b_lto', 'b_ndebug', 'b_pie', 'b_lundef', 'c_args', 'cpp_args', 'c_std', 'cpp_std', 'c_link_args', 'cpp_link_args', 'default_library', 'werror', 'warning_level', 'optimization', 'debug', 'strip', 'prefix', 'libdir', 'sysconfdir', 'localstatedir', 'sharedstatedir', 'libexecdir', 'sbindir', 'bindir', 'datadir', 'mandir', 'auto_features', 'buildtype', 'pkg_config_path'}
@@ -37,7 +37,7 @@ def patches(name, R):
         with tarfile.open(f) as t: t.extractall(w, filter=lambda m, p: m if (m.isfile() or m.isdir()) and not m.name.startswith('/') and '..' not in m.name.split('/') else None)
         top = [x for x in os.listdir(w)]; d = f'{w}/{top[0]}' if len(top) == 1 else w
         for p in ps:
-            r = subprocess.run(['patch', '-d', d, '-Np1', '--batch', '-i', p], capture_output=True, text=True, errors='replace')
+            r = subprocess.run(['patch', '-d', d, '-Rp1' if 'revert' in os.path.basename(p) else '-Np1', '--batch', '-i', p], capture_output=True, text=True, errors='replace')
             if r.returncode: out.append(f'does not apply: {os.path.basename(p)}: {" ".join(r.stdout.split())[-160:]}')
     return out
 def one(n):
@@ -77,7 +77,7 @@ def one(n):
             if not verify(f, g, keys): out.append(f'signature of {os.path.basename(f)} is not by a key in keys/')
     if keys and not any('sig' in s for s in t.get('source', [])): out.append('keys without a signature')
     out += [f'the sources know no such option: {x}' for x in options(n, b)]
-    out += patches(n, R)
+    p = patches(n, R); info += [x for x in p if x == 'patches not tried']; out += [x for x in p if x != 'patches not tried']
     if t.get('source') and 'update' not in t: info.append('no [update]: say why in a comment')
     return n, out, info
 if __name__ == '__main__':

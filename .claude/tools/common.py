@@ -11,6 +11,15 @@ PACDOG = os.environ.get('PACDOG') or shutil.which('pacdog') or _old
 BUMP = os.environ.get('PACDOG_BUMP') or shutil.which('pacdog-bump') or _old + '-bump'
 for d in (ARCH, SRC): os.makedirs(d, exist_ok=True)
 
+def cool():
+    """Stay off the fastest cores and behind everything else: one busy script is enough to make them hot."""
+    try:
+        f = {n: int(open(f'/sys/devices/system/cpu/cpu{n}/cpufreq/cpuinfo_max_freq').read()) for n in os.sched_getaffinity(0)}
+        if len(set(f.values())) > 1: os.sched_setaffinity(0, {n for n, x in f.items() if x == min(f.values())})
+        os.nice(10)
+    except OSError: pass
+cool()
+
 # Names that follow no rule. An empty name means: everything has it, never list it.
 NAMES = {
     'gcc-libs': '', 'glibc': '', 'gcc': '', 'libgcc': '', 'libstdc++': '', 'binutils': '', 'fakeroot': '', 'base-devel': '',

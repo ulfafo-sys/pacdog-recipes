@@ -5,11 +5,11 @@
 Reads archives without unpacking them, and never runs anything from them."""
 import sys, os, re, tarfile, zipfile
 import common as c
-BUILD = re.compile(r'(^|/)(meson\.options|meson_options\.txt|meson\.build|CMakeLists\.txt|configure(\.ac|\.in)?|[\w.-]+\.(cmake|m4)|Makefile(\.\w+)?|makefile|GNUmakefile|setup\.(py|cfg)|pyproject\.toml|Cargo\.toml|build\.rs)$')
+BUILD = re.compile(r'(^|/)(meson\.options|meson_options\.txt|meson\.build|CMakeLists\.txt|configure(\.ac|\.in)?|[\w.-]+\.(cmake|m4)|Makefile(\.\w+)?|makefile|GNUmakefile|setup\.(py|cfg)|pyproject\.toml|Cargo\.toml|build\.rs|wscript(_\w+)?)$')
 TOP = re.compile(r'^(README|INSTALL|BUILD|HACKING)[\w.]*$', re.I)
 def archives(name):
     d = f'{c.SRC}/{name}'
-    return sorted(f'{d}/{f}' for f in (os.listdir(d) if os.path.isdir(d) else []) if re.search(r'\.(tar(\.\w+)?|tgz|tbz2?|txz|zip|crate)$', f))
+    return sorted(f'{d}/{f}' for f in (os.listdir(d) if os.path.isdir(d) else []) if re.search(r'\.(tar(\.\w+)?|tgz|tbz2?|txz|zip|crate)$', f) and not f.endswith(('.asc', '.sig', '.sign')))
 def walk(f, want):
     """(path without the top folder, text) of the files that are wanted."""
     try:
