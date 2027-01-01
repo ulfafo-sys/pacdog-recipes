@@ -564,6 +564,7 @@ plymouth
 polkit-kde-agent
 polkit-qt
 poppler
+poppler-data
 portaudio
 postgresql
 ppp

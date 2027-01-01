@@ -1,0 +1,7 @@
+#!/bin/bash
+make prefix=/usr DESTDIR="$PKGDIR" install
+cmap="$PKGDIR/usr/share/poppler/cMap"
+cp "$SRCDIR"/poppler-data-0.4.11-2-extra/Identity-* "$cmap"
+# Some programs look for all character maps in this one folder.
+cd "$cmap"
+find ../cMap -mindepth 2 -type f -exec ln -s {} . \;
