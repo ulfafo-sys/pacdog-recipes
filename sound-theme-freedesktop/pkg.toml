@@ -1,0 +1,17 @@
+name     = "sound-theme-freedesktop"
+version  = "0.8"
+release  = 1
+summary  = "Default sounds for desktop events, such as alerts and logins"
+url      = "https://freedesktop.org/wiki/Specifications/sound-theme-spec"
+license  = ["GPL-2.0-only", "GPL-2.0-or-later", "LGPL-2.0-or-later", "CC-BY-SA-3.0", "CC-BY-3.0", "CC-BY-4.0"]
+deps     = []
+makedeps = ["intltool"]
+
+[[source]]
+url    = "https://people.freedesktop.org/~mccann/dist/sound-theme-freedesktop-{version}.tar.bz2"
+sha256 = "cb518b20eef05ec2e82dda1fa89a292c1760dc023aba91b8aa69bafac85e8a14"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "xdg/xdg-sound-theme"
