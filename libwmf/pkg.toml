@@ -1,0 +1,17 @@
+name     = "libwmf"
+version  = "0.2.17"
+release  = 1
+summary  = "Library and tools for Windows Metafile (WMF) pictures"
+url      = "https://github.com/caolanm/libwmf"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["expat", "freetype2", "gsfonts", "libjpeg-turbo", "libpng", "libx11", "zlib"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/caolanm/libwmf/archive/v{version}/libwmf-{version}.tar.gz"
+sha256 = "b4ba7d95297f26341fcdd2595532eaf88026a251630985a3ab2e0443f4ee8d13"
+
+[update]
+source = "github"
+repo   = "caolanm/libwmf"
+prefix = "v"

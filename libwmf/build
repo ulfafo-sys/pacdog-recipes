@@ -1,0 +1,9 @@
+#!/bin/bash
+sed -i '/#include <stdlib.h>/i #include <stdint.h>' src/ipa/ipa.c
+autoreconf -fi
+./configure --prefix=/usr --disable-static --disable-pixbuf --with-expat --without-libxml2 --without-sys-gd \
+    --with-gsfontmap=/usr/share/ghostscript/Resource/Init/Fontmap.GS \
+    --with-gsfontdir=/usr/share/fonts/gsfonts
+make
+make DESTDIR="$PKGDIR" install
+rm -rf "${PKGDIR:?}/usr/share/doc"
