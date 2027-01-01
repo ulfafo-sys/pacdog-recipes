@@ -112,3 +112,7 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **perf:** uses the sources of `linux`, so update both together.
 - **wxpython, audacity:** may not compile against our newer `wxwidgets`.
 - **curl_cffi:** pins versions of curl and curl-impersonate in both `pkg.toml` and `build`.
+- **illogical-impulse-\*:** only pull in other packages. `quickshell-git` needs quickshell 0.3.2, the commit the dotfiles pin.
+- **darkly:** without window decorations and the KWin effect.
+- **microtex:** built against gtksourceviewmm 4 instead of 3, as the dotfiles do.
+- **ttf-twemoji:** the font file is built by the maintainer of the AUR package. Its settings are not turned on.
