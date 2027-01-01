@@ -1,0 +1,16 @@
+name     = "ayatana-ido"
+version  = "0.10.4"
+release  = 1
+summary  = "GTK 3 menu widgets for Ayatana system indicators"
+url      = "https://github.com/AyatanaIndicators/ayatana-ido"
+license  = ["LGPL-2.1-or-later", "LGPL-3.0-or-later"]
+deps     = ["cairo", "gdk-pixbuf", "glib2", "gtk3", "pango"]
+makedeps = ["cmake", "gobject-introspection", "ninja", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://github.com/AyatanaIndicators/ayatana-ido/archive/{version}/ayatana-ido-{version}.tar.gz"
+sha256 = "bd59abd5f1314e411d0d55ce3643e91cef633271f58126be529de5fb71c5ab38"
+
+[update]
+source = "github"
+repo   = "AyatanaIndicators/ayatana-ido"
