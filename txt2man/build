@@ -1,0 +1,5 @@
+#!/bin/bash
+# Making the man pages runs txt2man from here.
+export PATH="$PWD:$PATH"
+make
+make prefix="$PKGDIR/usr" install

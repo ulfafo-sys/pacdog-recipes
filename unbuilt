@@ -744,6 +744,7 @@ tree-sitter-vim
 tree-sitter-vimdoc
 tslib
 twolame
+txt2man
 uchardet
 unibilium
 unifdef

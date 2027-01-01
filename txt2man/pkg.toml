@@ -1,0 +1,16 @@
+name    = "txt2man"
+version = "1.7.1"
+release = 1
+summary = "Converts plain text to man pages"
+url     = "https://github.com/mvertes/txt2man"
+license = ["GPL-2.0-or-later"]
+deps    = ["bash", "gawk"]
+
+[[source]]
+url    = "https://github.com/mvertes/txt2man/archive/txt2man-{version}.tar.gz"
+sha256 = "4d9b1bfa2b7a5265b4e5cb3aebc1078323b029aa961b6836d8f96aba6a9e434d"
+
+[update]
+source = "github"
+repo   = "mvertes/txt2man"
+prefix = "txt2man-"
