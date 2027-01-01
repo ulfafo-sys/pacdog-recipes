@@ -492,6 +492,7 @@ perl-clone
 perl-dbd-mariadb
 perl-dbi
 perl-encode-locale
+perl-error
 perl-term-readkey
 pigz
 pillow

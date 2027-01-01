@@ -1,0 +1,16 @@
+name    = "perl-error"
+version = "0.17032"
+release = 1
+summary = "Perl module for object-style error and exception handling"
+url     = "https://metacpan.org/release/Error"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/S/SH/SHLOMIF/Error-{version}.tar.gz"
+sha256 = "66674dccea5d1eb58366112ccef2bcc2437b0210615968215c6f4de64c6b5871"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/Error"
+regex  = '"archive"\s*:\s*"Error-v?([\d.]+)\.t'
