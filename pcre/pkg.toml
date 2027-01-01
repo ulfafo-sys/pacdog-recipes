@@ -1,0 +1,18 @@
+name    = "pcre"
+version = "8.45"
+release = 1
+summary = "The old Perl-compatible regular expression library, for programs still using it"
+url     = "https://www.pcre.org/"
+license = ["BSD-3-Clause"]
+deps    = ["bash", "bzip2", "readline", "zlib"]
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://sourceforge.net/projects/pcre/files/pcre/{version}/pcre-{version}.tar.bz2"
+sha256 = "4dae6fdcd2bb0bb6c37b5f97c33c2be954da743985369cddac3546e3218bffb8"
+sig    = "https://sourceforge.net/projects/pcre/files/pcre/{version}/pcre-{version}.tar.bz2.sig"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/pcre/best_release.json"
+regex  = 'pcre-([\d.]+).tar'

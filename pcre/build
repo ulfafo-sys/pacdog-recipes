@@ -1,0 +1,11 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+autoreconf -fi
+./configure --prefix=/usr --disable-static --disable-valgrind --disable-coverage \
+    --enable-unicode-properties --enable-pcre16 --enable-pcre32 --enable-jit \
+    --enable-pcregrep-libz --enable-pcregrep-libbz2 --enable-pcretest-libreadline
+make
+make DESTDIR="$PKGDIR" install
+rm -r "${PKGDIR:?}/usr/share/doc"
