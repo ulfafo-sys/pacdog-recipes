@@ -74,3 +74,5 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **iputils:** without `ping`, which comes from `inetutils`.
 - **rocm-llvm:** AMD's own LLVM, as long a build as `llvm`. Its source isn't confirmed by Arch's checksum, and Fortran is off.
 - **openmpi, hdf5:** without Fortran, because `gcc` here has none.
+- **libdovi:** its Cargo.lock is copied from the folder above and cargo runs with `--offline`. Untested.
+- **libpgm:** old code that may not compile with the new gcc.
