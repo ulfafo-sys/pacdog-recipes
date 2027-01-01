@@ -699,6 +699,7 @@ sdl2_image
 sdl_image
 seabios
 serd
+setuptools-rust
 setxkbmap
 sfml
 shaderc

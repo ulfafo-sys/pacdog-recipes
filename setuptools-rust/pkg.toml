@@ -1,0 +1,17 @@
+name     = "setuptools-rust"
+version  = "1.14.0"
+release  = 1
+summary  = "Lets setuptools build Python extensions written in Rust"
+url      = "https://github.com/PyO3/setuptools-rust"
+license  = ["MIT"]
+deps     = ["python", "rust", "semantic-version", "setuptools"]
+makedeps = ["setuptools-scm", "wheel"]
+
+[[source]]
+url    = "https://github.com/PyO3/setuptools-rust/archive/v{version}/setuptools-rust-{version}.tar.gz"
+sha256 = "5f27b0f7bab558b38847d51faa89aac84df40e4c13926696b5fa9318c9711157"
+
+[update]
+source = "github"
+repo   = "PyO3/setuptools-rust"
+prefix = "v"
