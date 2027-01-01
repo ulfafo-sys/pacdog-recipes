@@ -22,6 +22,7 @@ ntfs-3g
 openjpeg2
 openldap
 openssl-3
+partclone
 pdfio
 poppler
 qt6-5compat

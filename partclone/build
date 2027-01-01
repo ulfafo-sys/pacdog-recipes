@@ -1,0 +1,14 @@
+#!/bin/bash
+autoreconf -fi
+./configure --prefix=/usr \
+    --with-bashcompdir=/usr/share/bash-completion/completions \
+    --enable-extfs --enable-fat --enable-hfsp --enable-btrfs --enable-ncursesw \
+    --enable-ntfs --enable-exfat --enable-f2fs --enable-minix --enable-nilfs2 \
+    --enable-xfs --enable-xxhash \
+    --disable-fuse --disable-isal --disable-apfs --disable-jfs --disable-reiserfs \
+    --disable-reiser4 --disable-ufs --disable-vmfs --disable-zfs
+make
+make DESTDIR="$PKGDIR" install
+for program in "$PKGDIR"/usr/sbin/*; do
+    ln -s partclone "$PKGDIR/usr/share/bash-completion/completions/${program##*/}"
+done

@@ -1,0 +1,16 @@
+name     = "partclone"
+version  = "0.3.56"
+release  = 1
+summary  = "Saves and restores only the used blocks of a partition"
+url      = "https://partclone.org"
+license  = ["GPL-2.0-or-later"]
+deps     = ["e2fsprogs", "liburcu", "ncurses", "nilfs-utils", "ntfs-3g", "openssl", "util-linux", "xxhash", "zlib", "zstd"]
+makedeps = ["autoconf", "automake", "docbook", "gettext", "libtool", "libxslt", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/Thomas-Tsai/partclone/archive/{version}/partclone-{version}.tar.gz"
+sha256 = "0604fc855c0a338f9263cb7a0b8530f6e8b041dc453322222839e903c9c5f59a"
+
+[update]
+source = "github"
+repo   = "Thomas-Tsai/partclone"
