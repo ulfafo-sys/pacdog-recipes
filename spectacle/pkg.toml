@@ -1,0 +1,20 @@
+name     = "spectacle"
+version  = "6.8.4"
+release  = 1
+summary  = "Taking screenshots and recording the screen in KDE"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["kconfig", "kconfigwidgets", "kcoreaddons", "kcrash", "kdbusaddons", "kglobalaccel", "kguiaddons", "ki18n", "kio", "kirigami", "kjobwidgets", "knotifications", "kpipewire", "kquickimageeditor", "kservice", "kstatusnotifieritem", "kwidgetsaddons", "kwindowsystem", "kxmlgui", "layer-shell-qt", "libxcb", "prison", "purpose", "qt6-base", "qt6-declarative", "qt6-imageformats", "qt6-multimedia", "tesseract", "wayland", "xcb-util", "xcb-util-cursor", "xcb-util-image"]
+makedeps = ["cmake", "extra-cmake-modules", "kdoctools", "ninja", "pkgconf", "plasma-wayland-protocols"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/spectacle-{version}.tar.xz"
+sha256 = "4418a8b7e0fafcbf3360c9d431804be812abb22ee6f3e5eacba94c5a611db419"
+sig    = "https://download.kde.org/stable/plasma/{version}/spectacle-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/spectacle"
+prefix = "v"
+ignore = ["rc", "beta"]
