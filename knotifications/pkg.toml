@@ -1,0 +1,20 @@
+name     = "knotifications"
+version  = "6.33.0"
+release  = 1
+summary  = "Desktop notifications with sounds for Qt programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kconfig", "libcanberra", "qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/knotifications-{version}.tar.xz"
+sha256 = "829ad19135c82bda43bb5ae7a936e47d9e271091403bba43461cc3e970b9bb9f"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/knotifications-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/knotifications"
+prefix = "v"
+ignore = ["rc", "beta"]
