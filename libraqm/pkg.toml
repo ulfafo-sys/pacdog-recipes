@@ -1,0 +1,17 @@
+name     = "libraqm"
+version  = "0.11.0"
+release  = 1
+summary  = "Lays out text in complex scripts and right-to-left languages"
+url      = "https://github.com/HOST-Oman/libraqm/"
+license  = ["MIT"]
+deps     = ["freetype2", "fribidi", "harfbuzz"]
+makedeps = ["meson", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/HOST-Oman/libraqm/archive/v{version}/libraqm-{version}.tar.gz"
+sha256 = "2ba3521d3f24e9696185a67a16f1a9643429d6c897d89d83dfb2aad3a398732a"
+
+[update]
+source = "github"
+repo   = "HOST-Oman/libraqm"
+prefix = "v"
