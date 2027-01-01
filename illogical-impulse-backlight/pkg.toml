@@ -1,0 +1,8 @@
+# Installs nothing itself. It has no [update], because its version comes from the dotfiles.
+name    = "illogical-impulse-backlight"
+version = "1.0"
+release = 2
+summary = "Brightness and location for the illogical-impulse dotfiles"
+url     = "https://github.com/end-4/dots-hyprland"
+license = ["GPL-3.0-only"]
+deps    = ["brightnessctl", "ddcutil", "geoclue"]

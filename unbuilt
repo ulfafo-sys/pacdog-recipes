@@ -294,6 +294,7 @@ ifaddr
 iio-sensor-proxy
 ijs
 illogical-impulse-audio
+illogical-impulse-backlight
 imath
 importlib-metadata
 inflect
