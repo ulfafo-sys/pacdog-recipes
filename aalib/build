@@ -1,0 +1,10 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+sed -i 's/Gpm_Wgetch(stdscr)/Gpm_Wgetch()/' src/aacurkbd.c
+autoreconf -fi
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static \
+    --with-curses-driver=yes --with-slang-driver=yes --with-x11-driver=yes
+make
+make DESTDIR="$PKGDIR" install
