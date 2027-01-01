@@ -70,6 +70,7 @@ kwindowsystem
 lbzip2
 libabw
 libadwaita
+libatomic_ops
 libavif
 libbpf
 libbsd

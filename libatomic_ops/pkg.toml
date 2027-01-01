@@ -1,0 +1,16 @@
+name    = "libatomic_ops"
+version = "7.8.2"
+release = 1
+summary = "Atomic memory operations for C programs"
+url     = "https://github.com/ivmai/libatomic_ops"
+license = ["GPL-2.0-or-later", "MIT"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/ivmai/libatomic_ops/releases/download/v{version}/libatomic_ops-{version}.tar.gz"
+sha256 = "d305207fe207f2b3fb5cb4c019da12b44ce3fcbc593dfd5080d867b1a2419b51"
+
+[update]
+source = "github"
+repo   = "ivmai/libatomic_ops"
+prefix = "v"
