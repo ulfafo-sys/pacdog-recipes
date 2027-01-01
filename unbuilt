@@ -710,6 +710,7 @@ unixodbc
 unzip
 urllib3
 usbredir
+uv
 v4l-utils
 vamp-plugin-sdk
 vdf

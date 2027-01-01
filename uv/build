@@ -1,0 +1,15 @@
+#!/bin/bash
+export CARGO_PROFILE_RELEASE_LTO=thin
+export ZSTD_SYS_USE_PKG_CONFIG=1
+# Use the system's jemalloc instead of the bundled one.
+export JEMALLOC_OVERRIDE=/usr/lib/libjemalloc.so
+export CARGO_FEATURE_UNPREFIXED_MALLOC_ON_SUPPORTED_PLATFORMS=1
+# Without --all-features, which would turn on the self-updater.
+maturin build --locked --release --strip --compatibility linux
+maturin build --locked --release --strip --compatibility linux -m crates/uv-build/Cargo.toml
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps --find-links target/wheels uv uv_build
+for shell in bash:bash-completion/completions/uv elvish:elvish/lib/uv.elv \
+    fish:fish/vendor_completions.d/uv.fish zsh:zsh/site-functions/_uv; do
+    target/release/uv --generate-shell-completion "${shell%%:*}" |
+        install -Dm644 /dev/stdin "$PKGDIR/usr/share/${shell#*:}"
+done

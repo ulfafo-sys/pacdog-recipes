@@ -1,0 +1,17 @@
+name     = "uv"
+version  = "0.14.0"
+release  = 1
+summary  = "Fast installer and project manager for Python packages"
+url      = "https://github.com/astral-sh/uv"
+license  = ["MIT", "Apache-2.0"]
+deps     = ["bzip2", "jemalloc", "python", "xz", "zstd"]
+makedeps = ["cmake", "maturin", "pkgconf", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/astral-sh/uv/archive/{version}/uv-{version}.tar.gz"
+sha256 = "7104c5c72c4d820f0f17827185eeae6e49130c734ee216d57f9dac8366ec0d45"
+
+[update]
+source = "github"
+repo   = "astral-sh/uv"
