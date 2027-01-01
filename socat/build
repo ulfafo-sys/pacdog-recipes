@@ -1,0 +1,7 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+./configure --prefix=/usr --mandir=/usr/share/man --disable-libwrap
+make
+make DESTDIR="$PKGDIR" install
