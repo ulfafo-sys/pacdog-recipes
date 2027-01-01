@@ -1,0 +1,16 @@
+name     = "cachecontrol"
+version  = "0.15.0"
+release  = 1
+summary  = "HTTP caching for the Python requests library"
+url      = "https://github.com/ionrock/cachecontrol"
+license  = ["Apache-2.0"]
+deps     = ["msgpack", "python", "requests", "urllib3"]
+makedeps = ["uv"]
+
+[[source]]
+url    = "https://github.com/ionrock/cachecontrol/archive/v{version}/cachecontrol-{version}.tar.gz"
+sha256 = "470098c53db146847f8e4d87e11628382d75d4920d37d8f1dfa0d18176a88eba"
+
+[update]
+source  = "pypi"
+package = "cachecontrol"
