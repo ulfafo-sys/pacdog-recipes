@@ -1,0 +1,18 @@
+name     = "libluv"
+version  = "1.53.0.1"
+release  = 1
+summary  = "Lets Lua programs use libuv, as a library and as modules"
+url      = "https://github.com/luvit/luv"
+license  = ["Apache-2.0"]
+deps     = ["libuv", "lua", "lua51", "lua52", "lua53", "lua54", "luajit"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/luvit/luv/releases/download/1.53.0-1/luv-1.53.0-1.tar.gz"
+sha256 = "569b488d5d31609ea466a6c70e008a42661ec773ea1584d3d766d46280ab7cf4"
+
+[update]
+source       = "github"
+repo         = "luvit/luv"
+from_pattern = '^v?([\d.]+)-(\d+)$'
+to_pattern   = '\1.\2'

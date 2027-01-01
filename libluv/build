@@ -1,0 +1,19 @@
+#!/bin/bash
+# The shared library, built against LuaJIT, as Neovim uses it.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D LUA_BUILD_TYPE=System -D WITH_LUA_ENGINE=LuaJIT -D WITH_SHARED_LIBUV=ON \
+    -D BUILD_MODULE=OFF -D BUILD_SHARED_LIBS=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+
+# The module for require("luv"), once for each Lua. LuaJIT loads the one for 5.1.
+for ver in 5.1 5.2 5.3 5.4 5.5; do
+    incdir=/usr/include/lua$ver
+    [[ $ver == 5.5 ]] && incdir=/usr/include
+    cmake -B "build-$ver" -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+        -D LUA_BUILD_TYPE=System -D WITH_LUA_ENGINE=Lua -D WITH_SHARED_LIBUV=ON \
+        -D LUA=/usr/bin/lua$ver -D LUA_INCDIR=$incdir \
+        -D LUADIR=/usr/share/lua/$ver -D LIBDIR=/usr/lib/lua/$ver
+    ninja -C "build-$ver"
+    DESTDIR="$PKGDIR" ninja -C "build-$ver" install
+done
