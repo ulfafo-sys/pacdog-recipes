@@ -1,0 +1,20 @@
+name     = "kded"
+version  = "6.33.0"
+release  = 1
+summary  = "Background service that runs small KDE system modules"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kconfig", "kcoreaddons", "kcrash", "kdbusaddons", "kservice", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "kdoctools", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kded-{version}.tar.xz"
+sha256 = "76a458e8b554707e0b327c65757dabf4183602847ab895df20e530922a29fc1c"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kded-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kded"
+prefix = "v"
+ignore = ["rc", "beta"]
