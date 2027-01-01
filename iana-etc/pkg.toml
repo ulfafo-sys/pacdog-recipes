@@ -1,5 +1,5 @@
 name    = "iana-etc"
-version = "20261124"
+version = "20261224"
 release = 1
 summary = "Names of network services and protocols"
 url     = "https://www.iana.org/protocols"
@@ -7,7 +7,7 @@ license = ["LicenseRef-Public-Domain"]
 
 [[source]]
 url    = "https://github.com/Mic92/iana-etc/releases/download/{version}/iana-etc-{version}.tar.gz"
-sha256 = "33eb4ed9228137b781ae7735e91c6360c9691788194856b7b18c5c4dc1a3c219"
+sha256 = "13d982c67a4f8c2bbea2d33fbddfcdabf006a54c98b0f2cc24256f71cb379d40"
 
 [update]
 source = "github"
