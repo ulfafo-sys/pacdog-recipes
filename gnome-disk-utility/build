@@ -1,0 +1,8 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D logind=libsystemd -D gsd_plugin=true -D man=true
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
