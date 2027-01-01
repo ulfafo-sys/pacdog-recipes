@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --disable-werror --disable-tests --without-docs
+sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
+make
+make DESTDIR="$PKGDIR" install

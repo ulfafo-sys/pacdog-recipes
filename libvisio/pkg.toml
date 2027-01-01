@@ -1,0 +1,17 @@
+name     = "libvisio"
+version  = "0.1.12"
+release  = 1
+summary  = "Reads Microsoft Visio diagrams"
+url      = "https://wiki.documentfoundation.org/DLP/Libraries/libvisio"
+license  = ["MPL-2.0"]
+deps     = ["icu", "librevenge", "libxml2"]
+makedeps = ["boost", "gperf", "pkgconf"]
+
+[[source]]
+url    = "https://dev-www.libreoffice.org/src/libvisio/libvisio-{version}.tar.xz"
+sha256 = "f59fa2e3baf95475256fe84ea0aa1214f43940bae94424f4026b2d633933df01"
+
+[update]
+source = "git"
+url    = "https://git.libreoffice.org/libvisio"
+prefix = "libvisio-"
