@@ -1,0 +1,19 @@
+name    = "qt5-x11extras"
+version = "5.15.19"
+release = 1
+summary = "X11 functions for Qt 5 programs"
+url     = "https://www.qt.io"
+license = ["LGPL-3.0-only", "GPL-3.0-only"]
+deps    = ["libxcb", "qt5-base"]
+makedeps = ["perl", "pkgconf"]
+
+[[source]]
+url    = "https://invent.kde.org/qt/qt/qtx11extras/-/archive/6695a3df4460577b3fcb5546b45a0c5cb3addac4/qtx11extras-6695a3df4460577b3fcb5546b45a0c5cb3addac4.tar.gz"
+sha256 = "45f77306bae1192cf556b9ac0e6674b132e4b0e5d8afe37c1757be83188ed9ad"
+
+[update]
+source       = "git"
+url          = "git://code.qt.io/qt/qtx11extras.git"
+from_pattern = 'v(\d.+)-lts-lgpl'
+to_pattern   = '\1'
+ignore       = ["v6.", "6.", "-alpha", "-beta", "-rc"]
