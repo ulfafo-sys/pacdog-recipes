@@ -103,3 +103,4 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **dvisvgm:** like `texlive-bin`, of little use before TeX's own packages and fonts have a recipe.
 - **inkscape:** its submodules are pinned by commit, so update them together with the version.
 - **discord:** a finished program from its maker. It downloads the real client when first started.
+- **ibus:** its build starts `dbus-launch`. If it fails, look there first.
