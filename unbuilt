@@ -762,6 +762,7 @@ pcaudiolib
 pcre
 pcsclite
 pdfio
+perl-alien-build
 perl-archive-zip
 perl-capture-tiny
 perl-class-inspector

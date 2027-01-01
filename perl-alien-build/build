@@ -1,0 +1,5 @@
+#!/bin/bash
+PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor
+make
+make DESTDIR="$PKGDIR" install
+find "${PKGDIR:?}" \( -name perllocal.pod -o -name .packlist \) -delete
