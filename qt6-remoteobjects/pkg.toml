@@ -1,0 +1,18 @@
+name     = "qt6-remoteobjects"
+version  = "6.12.1"
+release  = 1
+summary  = "Lets Qt programs share objects and signals with other processes"
+url      = "https://www.qt.io"
+license  = ["GPL-3.0-only", "LGPL-3.0-only", "LicenseRef-Qt-Commercial", "Qt-GPL-exception-1.0"]
+deps     = ["qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://download.qt.io/official_releases/qt/{major_minor}/{version}/submodules/qtremoteobjects-everywhere-src-{version}.tar.xz"
+sha256 = "be13ec1de1b9362a1112913871f390abb0bc85a61ff239eea3929264ace10ad8"
+
+[update]
+source = "github"
+repo   = "qt/qtremoteobjects"
+prefix = "v"
+ignore = ["alpha", "beta", "rc"]
