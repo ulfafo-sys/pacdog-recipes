@@ -1,0 +1,18 @@
+name     = "qt6-quick3d"
+version  = "6.12.1"
+release  = 1
+summary  = "3D scenes and VR or AR content in Qt Quick"
+url      = "https://www.qt.io"
+license  = ["GPL-3.0-only", "LGPL-3.0-only", "LicenseRef-Qt-Commercial", "Qt-GPL-exception-1.0"]
+deps     = ["assimp", "mesa", "openxr", "qt6-base", "qt6-declarative", "qt6-quicktimeline", "qt6-shadertools", "zlib"]
+makedeps = ["cmake", "ninja", "vulkan-headers"]
+
+[[source]]
+url    = "https://download.qt.io/official_releases/qt/{major_minor}/{version}/submodules/qtquick3d-everywhere-src-{version}.tar.xz"
+sha256 = "32ba7a637f05ae2e198b215a814a3945b6b9ddd3b5fafff2406436994ccc0843"
+
+[update]
+source = "github"
+repo   = "qt/qtquick3d"
+prefix = "v"
+ignore = ["alpha", "beta", "rc"]
