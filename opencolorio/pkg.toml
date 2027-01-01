@@ -1,0 +1,18 @@
+name     = "opencolorio"
+version  = "2.6.0"
+release  = 1
+summary  = "Colour management for visual effects and animation"
+url      = "https://opencolorio.org"
+license  = ["BSD-3-Clause"]
+deps     = ["expat", "freeglut", "glew", "glu", "imath", "lcms2", "mesa", "minizip-ng", "openexr", "pystring", "python", "yaml-cpp", "zlib"]
+makedeps = ["cmake", "ninja", "pkgconf", "pybind11"]
+
+[[source]]
+url    = "https://github.com/AcademySoftwareFoundation/OpenColorIO/archive/v{version}.tar.gz"
+name   = "opencolorio-{version}.tar.gz"
+sha256 = "784ac37bde5b9c6e5dc15f23d1235bd1452d376cdc03627d6d6dd310f375a735"
+
+[update]
+source = "github"
+repo   = "AcademySoftwareFoundation/OpenColorIO"
+prefix = "v"
