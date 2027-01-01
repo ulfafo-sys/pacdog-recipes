@@ -1,0 +1,18 @@
+name    = "debugedit"
+version = "5.4"
+release = 1
+summary = "Splits off debug information and rewrites the source paths in it"
+url     = "https://sourceware.org/debugedit/"
+license = ["GPL-3.0-or-later", "GPL-2.0-or-later", "LGPL-2.0-or-later"]
+deps    = ["bash", "cpio", "elfutils", "gdb", "libelf", "xxhash", "xz"]
+makedeps = ["autoconf", "automake", "pkgconf"]
+
+[[source]]
+url    = "https://sourceware.org/ftp/debugedit/{version}/debugedit-{version}.tar.xz"
+sha256 = "00e1d74d31df9012913975b76ab0d864f0e2569d29e31271317161187803813a"
+sig    = "https://sourceware.org/ftp/debugedit/{version}/debugedit-{version}.tar.xz.sig"
+
+[update]
+source = "git"
+url    = "https://sourceware.org/git/debugedit.git"
+prefix = "debugedit-"

@@ -1,0 +1,9 @@
+#!/bin/bash
+# The patch lets configure pass without dwz, which only find-debuginfo -m uses.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+autoreconf -fiv
+./configure --prefix=/usr
+make
+make DESTDIR="$PKGDIR" install

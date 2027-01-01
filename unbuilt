@@ -51,6 +51,7 @@ dbus-broker
 dbus-glib
 dbus-python
 ddcutil
+debugedit
 dolphin
 dotconf
 dracut
