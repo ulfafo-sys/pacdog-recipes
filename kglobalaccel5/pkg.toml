@@ -1,0 +1,20 @@
+name     = "kglobalaccel5"
+version  = "5.116.0"
+release  = 1
+summary  = "Keyboard shortcuts for the whole desktop session, for Qt 5 programs"
+url      = "https://community.kde.org/Frameworks"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kconfig5", "kcoreaddons5", "kwindowsystem5", "libx11", "libxcb", "qt5-base", "qt5-x11extras"]
+makedeps = ["cmake", "extra-cmake-modules", "kcrash5", "kdbusaddons5", "ninja", "pkgconf", "qt5-tools", "xcb-util-keysyms"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kglobalaccel-{version}.tar.xz"
+sha256 = "f6dfaa2482c8a4dfc12ed40094fd120bd41c5053899d3f85c2ff6b8215659866"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kglobalaccel-{version}.tar.xz.sig"
+
+[update]
+source = "git"
+url    = "https://invent.kde.org/frameworks/kglobalaccel.git"
+prefix = "v"
+# Only version 5: the repository also has the tags of version 6, and 5.240 to 5.249 were its test versions.
+ignore = ["rc", "beta", "v6.", "v5.24"]
