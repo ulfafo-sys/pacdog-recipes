@@ -1,0 +1,17 @@
+name    = "ntfs-3g"
+version = "2026.11.30"
+release = 1
+summary = "Reads and writes Windows NTFS disks, with tools to make and repair them"
+url     = "https://www.tuxera.com/community/open-source-ntfs-3g/"
+license = ["GPL-2.0-or-later"]
+deps    = ["fuse2", "gnutls", "libgcrypt", "util-linux"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/tuxera/ntfs-3g/archive/{version}/ntfs-3g-{version}.tar.gz"
+sha256 = "3a86ffaac5a10aa7f432de43b30be25777c233ec3108d1b2787ca004f7a467d3"
+
+[update]
+source = "github"
+repo   = "tuxera/ntfs-3g"
+prefix = "v"

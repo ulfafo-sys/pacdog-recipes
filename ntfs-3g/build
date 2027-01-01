@@ -1,0 +1,17 @@
+#!/bin/bash
+autoreconf -fiv
+# The mount helper would install into /sbin, so its links are made below.
+./configure --prefix=/usr --exec-prefix=/usr --disable-static --disable-ldconfig \
+    --with-fuse=external --disable-fuse3 --without-hd --disable-mount-helper \
+    --enable-xattr-mappings --enable-posix-acls --enable-extras --enable-crypto
+make
+make DESTDIR="$PKGDIR" install
+for name in mount.ntfs mount.ntfs-3g; do
+    ln -s ../bin/ntfs-3g "$PKGDIR/usr/sbin/$name"
+done
+ln -s ../bin/lowntfs-3g "$PKGDIR/usr/sbin/mount.lowntfs-3g"
+for name in mount.ntfs-3g mount.lowntfs-3g; do
+    ln -s ntfs-3g.8 "$PKGDIR/usr/share/man/man8/$name.8"
+done
+# The program this page describes is not installed.
+rm -f "${PKGDIR:?}/usr/share/man/man8/ntfsfallocate.8"
