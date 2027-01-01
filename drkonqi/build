@@ -1,0 +1,8 @@
+#!/bin/bash
+# The units come enabled as upstream installs them: they are part of the crash handler and
+# only act when a program has crashed. The Python modules come from their own packages.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib -D BUILD_PYTHON_BINDINGS=OFF -D QT_GENERATE_SBOM=OFF \
+    -D WITH_PYTHON_VENDORING=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

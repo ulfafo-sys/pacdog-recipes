@@ -1,0 +1,20 @@
+name     = "drkonqi"
+version  = "6.8.4"
+release  = 1
+summary  = "Crash handler of KDE, which collects backtraces and reports them"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["elfutils", "gdb", "kconfig", "kcoreaddons", "kcrash", "kdbusaddons", "kguiaddons", "ki18n", "kidletime", "kio", "kirigami", "kitemmodels", "kjobwidgets", "knotifications", "kservice", "kstatusnotifieritem", "kwallet", "kwidgetsaddons", "kwindowsystem", "polkit-qt", "psutil", "pygdbmi", "python", "qt6-base", "qt6-declarative", "sentry_sdk", "syntax-highlighting", "systemd"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/drkonqi-{version}.tar.xz"
+sha256 = "5036cb773a80eb14076843288aa46c6f30abbc17344f0fb326e0a33d0acb6bd3"
+sig    = "https://download.kde.org/stable/plasma/{version}/drkonqi-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/drkonqi"
+prefix = "v"
+ignore = ["rc", "beta"]
