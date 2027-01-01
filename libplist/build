@@ -1,0 +1,7 @@
+#!/bin/bash
+# The archive from GitHub doesn't say its version.
+echo "$VERSION" > .tarball-version
+autoreconf -fi
+./configure --prefix=/usr --disable-static --without-cython --without-tests
+make
+make DESTDIR="$PKGDIR" install

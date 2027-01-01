@@ -1,0 +1,16 @@
+name     = "libplist"
+version  = "2.7.0"
+release  = 1
+summary  = "Reads and writes Apple property list files"
+url      = "https://libimobiledevice.org/"
+license  = ["LGPL-2.1-or-later"]
+deps     = []
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/libimobiledevice/libplist/archive/{version}/libplist-{version}.tar.gz"
+sha256 = "66fa17a29270cb25ceaf189430ea38037c066652c2989b58d7ef6120b1a208d3"
+
+[update]
+source = "github"
+repo   = "libimobiledevice/libplist"

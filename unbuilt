@@ -76,6 +76,7 @@ libmd
 libpanel
 libpaper
 libpcap
+libplist
 libppd
 libproxy
 librice
