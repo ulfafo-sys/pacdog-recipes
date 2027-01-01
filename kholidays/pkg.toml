@@ -1,0 +1,20 @@
+name     = "kholidays"
+version  = "6.33.0"
+release  = 1
+summary  = "Public holidays by region, moon phases and sunrise times for KDE"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["qt6-base", "qt6-declarative"]
+makedeps = ["bison", "cmake", "extra-cmake-modules", "flex", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kholidays-{version}.tar.xz"
+sha256 = "5001dbe25113d409001c293d807f50c27bb6e698769d10037517ea88af2cbc79"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kholidays-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kholidays"
+prefix = "v"
+ignore = ["rc", "beta"]
