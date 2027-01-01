@@ -163,6 +163,7 @@ librevenge
 librice
 libsasl
 libsodium
+libssh
 libstaroffice
 libtatsu
 libtommath

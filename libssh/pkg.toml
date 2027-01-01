@@ -1,0 +1,19 @@
+name     = "libssh"
+version  = "0.12.2"
+release  = 1
+summary  = "Library for SSH clients and servers"
+url      = "https://www.libssh.org/"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["openssl", "zlib"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://www.libssh.org/files/{major_minor}/libssh-{version}.tar.xz"
+sha256 = "49560f677d96e3706a904ac2de1116e25f3680937d51e5c92198fcba4a1c1e9f"
+sig    = "https://www.libssh.org/files/{major_minor}/libssh-{version}.tar.xz.asc"
+
+[update]
+source = "gitlab"
+host   = "gitlab.com"
+repo   = "libssh/libssh-mirror"
+prefix = "libssh-"
