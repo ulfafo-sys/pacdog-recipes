@@ -1,0 +1,8 @@
+#!/bin/bash
+# Installs the PAM module but changes nothing in /etc/pam.d. To have the wallet unlocked at login, add
+# "-auth optional pam_kwallet5.so" and "-session optional pam_kwallet5.so auto_start" to the
+# login manager's file there.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib -D BUILD_PYTHON_BINDINGS=OFF -D QT_GENERATE_SBOM=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

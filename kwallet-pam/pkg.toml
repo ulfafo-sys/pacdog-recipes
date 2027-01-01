@@ -1,0 +1,20 @@
+name     = "kwallet-pam"
+version  = "6.8.4"
+release  = 1
+summary  = "Unlocks the KDE password wallet at login"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["bash", "kwallet", "libgcrypt", "linux-pam", "socat"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/kwallet-pam-{version}.tar.xz"
+sha256 = "bcbb0ae9a6c2b28f79d8b33a656d411d042cf8436046bb0e66779f0695ea8210"
+sig    = "https://download.kde.org/stable/plasma/{version}/kwallet-pam-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/kwallet-pam"
+prefix = "v"
+ignore = ["rc", "beta"]
