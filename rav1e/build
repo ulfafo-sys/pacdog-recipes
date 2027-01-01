@@ -1,0 +1,7 @@
+#!/bin/bash
+# The default features without git_version, which only matters in a git checkout.
+features=(--no-default-features --features binaries,asm,threading,signal_support)
+cargo build --release --locked "${features[@]}"
+cargo cbuild --release --locked "${features[@]}" --prefix=/usr --library-type cdylib
+install -Dm755 target/release/rav1e -t "$PKGDIR/usr/bin"
+cargo cinstall --release --locked "${features[@]}" --prefix=/usr --library-type cdylib --destdir "$PKGDIR"

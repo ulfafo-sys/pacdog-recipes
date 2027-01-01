@@ -1,0 +1,18 @@
+name     = "rav1e"
+version  = "0.8.1"
+release  = 1
+summary  = "AV1 video encoder, program and library"
+url      = "https://github.com/xiph/rav1e/"
+license  = ["BSD-2-Clause"]
+deps     = []
+makedeps = ["cargo-c", "nasm", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/xiph/rav1e/archive/v{version}/rav1e-{version}.tar.gz"
+sha256 = "06d1523955fb6ed9cf9992eace772121067cca7e8926988a1ee16492febbe01e"
+
+[update]
+source = "github"
+repo   = "xiph/rav1e"
+prefix = "v"
