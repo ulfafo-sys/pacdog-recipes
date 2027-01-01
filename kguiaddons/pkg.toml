@@ -1,0 +1,20 @@
+name     = "kguiaddons"
+version  = "6.33.0"
+release  = 1
+summary  = "Extra classes for QtGui: colours, fonts, clipboard and key states"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["libx11", "libxcb", "qt6-base", "qt6-declarative", "wayland"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "plasma-wayland-protocols", "wayland-protocols"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kguiaddons-{version}.tar.xz"
+sha256 = "741ba03a63b8ae9f48aec5e32a1bd5cf4f7a29b040f75d7c863db1aca57124d9"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kguiaddons-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kguiaddons"
+prefix = "v"
+ignore = ["rc", "beta"]
