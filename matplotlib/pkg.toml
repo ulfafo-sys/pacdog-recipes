@@ -1,0 +1,18 @@
+name     = "matplotlib"
+version  = "3.11.2"
+release  = 1
+summary  = "Draws charts and plots from Python"
+url      = "https://matplotlib.org"
+license  = ["PSF-2.0", "MIT", "CC0-1.0", "OFL-1.1", "Bitstream-Vera", "LicenseRef-Public-Domain"]
+deps     = ["contourpy", "cycler", "dateutil", "fonttools", "freetype2", "kiwisolver", "libraqm", "numpy", "packaging", "pillow", "pyparsing", "python", "qhull"]
+makedeps = ["meson", "meson-python", "ninja", "pkgconf", "pybind11", "setuptools-scm"]
+
+[[source]]
+url    = "https://github.com/matplotlib/matplotlib/archive/v{version}/matplotlib-{version}.tar.gz"
+sha256 = "14b555ae7477ff593d842fba9714b5cbc6ea1db9461d2ea9d6da3ec0dc420f1a"
+
+[update]
+source = "github"
+repo   = "matplotlib/matplotlib"
+prefix = "v"
+ignore = ["pre", "rc", "alpha", "beta"]
