@@ -949,6 +949,7 @@ xorg-server
 xprop
 xrandr
 xrdb
+xset
 xvidcore
 yaml-cpp
 yelp-tools

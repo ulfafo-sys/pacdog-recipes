@@ -1,0 +1,19 @@
+name     = "xset"
+version  = "1.2.6"
+release  = 1
+summary  = "Sets X settings such as key repeat, beep and screen blanking"
+url      = "https://xorg.freedesktop.org/"
+license  = ["MIT-open-group"]
+deps     = ["libx11", "libxext", "libxmu"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/archive/individual/app/xset-{version}.tar.xz"
+sha256 = "623837349ea887bc003f01ee2e4b6b8ddd9c2774f632c6d70eead1b56306b695"
+sig    = "https://xorg.freedesktop.org/archive/individual/app/xset-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/app/xset"
+host   = "gitlab.freedesktop.org"
+prefix = "xset-"
