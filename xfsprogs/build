@@ -1,0 +1,15 @@
+#!/bin/bash
+make configure
+# unicrash.c also needs libicuuc.
+sed -r -i 's/\$\(LIBICU_LIBS\)/\0 -licuuc/' scrub/Makefile
+export DEBUG=-DNDEBUG OPTIMIZER=" "
+./configure --prefix=/usr --sbindir=/usr/sbin --libdir=/usr/lib --libexecdir=/usr/lib --enable-lib64=no \
+    --localstatedir=/var --enable-editline=yes --enable-libicu=yes \
+    --with-systemd-unit-dir=/usr/lib/systemd/system \
+    --with-udev-rule-dir=/usr/lib/udev/rules.d \
+    --with-crond-dir=no
+make
+make PKG_USER=root PKG_GROUP=root DIST_ROOT="$PKGDIR" install
+make PKG_USER=root PKG_GROUP=root DIST_ROOT="$PKGDIR" install-dev
+rm -f "${PKGDIR:?}/usr/lib/libhandle.a"
+rm -rf "${PKGDIR:?}/usr/share/doc"

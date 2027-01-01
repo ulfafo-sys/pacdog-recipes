@@ -1,0 +1,17 @@
+name     = "xfsprogs"
+version  = "7.3.0"
+release  = 1
+summary  = "Creates, checks and repairs XFS filesystems"
+url      = "https://xfs.wiki.kernel.org"
+license  = ["GPL-2.0-only", "LGPL-2.1-only"]
+deps     = ["bash", "device-mapper", "icu", "libedit", "libinih", "liburcu", "python", "util-linux"]
+makedeps = ["autoconf", "automake", "gettext", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://git.kernel.org/pub/scm/fs/xfs/xfsprogs-dev.git/snapshot/xfsprogs-dev-v{version}.tar.gz"
+sha256 = "8a6e70708f2a8bbe355880c480bec7fa8a30ef7dc31c5cda4d2151871631017f"
+
+[update]
+source = "git"
+url    = "https://git.kernel.org/pub/scm/fs/xfs/xfsprogs-dev.git"
+prefix = "v"
