@@ -1,0 +1,19 @@
+name     = "glu"
+version  = "9.0.3"
+release  = 1
+summary  = "OpenGL utility functions for drawing and projection"
+url      = "https://gitlab.freedesktop.org/mesa/glu"
+license  = ["SGI-B-2.0", "MIT"]
+deps     = ["mesa"]
+makedeps = ["meson"]
+
+[[source]]
+url    = "https://mesa.freedesktop.org/archive/glu/glu-{version}.tar.xz"
+sha256 = "bd43fe12f374b1192eb15fe20e45ff456b9bc26ab57f0eee919f96ca0f8a330f"
+sig    = "https://mesa.freedesktop.org/archive/glu/glu-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "mesa/glu"
+host   = "gitlab.freedesktop.org"
+prefix = "glu-"
