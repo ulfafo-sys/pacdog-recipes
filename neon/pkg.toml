@@ -1,0 +1,16 @@
+name     = "neon"
+version  = "0.37.1"
+release  = 1
+summary  = "HTTP/1.1 and WebDAV client library"
+url      = "https://notroj.github.io/neon/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["ca-certificates", "expat", "krb5", "openssl", "zlib"]
+makedeps = ["autoconf", "automake", "docbook", "libtool", "pkgconf", "xmlto"]
+
+[[source]]
+url    = "https://github.com/notroj/neon/archive/{version}/neon-{version}.tar.gz"
+sha256 = "2e7a2c22b53bc81e53e99323ce38fec811d962d421c64e06a3d1bcbe599b90ed"
+
+[update]
+source = "github"
+repo   = "notroj/neon"
