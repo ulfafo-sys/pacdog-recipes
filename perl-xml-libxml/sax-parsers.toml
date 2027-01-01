@@ -1,0 +1,7 @@
+description = "Registering the libxml2 parsers for Perl"
+paths = ["usr/lib/perl5/*/vendor_perl/XML/LibXML/SAX.pm"]
+# PurePerl is added first if there is no list yet, so that it is not left out of it.
+command = [
+    "/usr/bin/perl", "-MXML::SAX", "-e",
+    'XML::SAX->add_parser(q(XML::SAX::PurePerl)) unless -e $INC{q(XML/SAX.pm)} =~ s/SAX[.]pm$/SAX\/ParserDetails.ini/r; XML::SAX->add_parser(q(XML::LibXML::SAX::Parser))->add_parser(q(XML::LibXML::SAX))->save_parsers()',
+]

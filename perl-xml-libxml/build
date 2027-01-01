@@ -1,0 +1,7 @@
+#!/bin/bash
+PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor
+make
+# pure_install leaves out registering the parsers, as no package owns ParserDetails.ini. The hook does it.
+make DESTDIR="$PKGDIR" pure_install
+find "${PKGDIR:?}" \( -name perllocal.pod -o -name .packlist \) -delete
+install -Dm644 "$RECIPEDIR/sax-parsers.toml" "$PKGDIR/etc/pacdog/hooks/perl-xml-libxml.toml"

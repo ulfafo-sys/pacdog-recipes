@@ -1,0 +1,16 @@
+name    = "perl-xml-libxml"
+version = "2.0213"
+release = 1
+summary = "Interface to the libxml library"
+url     = "https://search.cpan.org/dist/XML-LibXML"
+license = ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
+deps    = ["libxml2", "perl", "perl-alien-libxml2", "perl-xml-namespacesupport", "perl-xml-sax", "perl-xml-sax-base"]
+
+[[source]]
+url    = "https://www.cpan.org/authors/id/T/TO/TODDR/XML-LibXML-{version}.tar.gz"
+sha256 = "2af21c5d61ac34ea26a5fabf15ba5a5841e648f7189db3e33b6f28b5489802ab"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/XML-LibXML"
+regex  = '"archive"\s*:\s*"XML-LibXML-v?([\d.]+)\.t'
