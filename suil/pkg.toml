@@ -1,0 +1,19 @@
+name     = "suil"
+version  = "0.10.26"
+release  = 1
+summary  = "A lightweight C library for loading and wrapping LV2 plugin UIs"
+url      = "https://drobilla.net/software/suil.html"
+license  = ["0BSD", "ISC"]
+deps     = ["glib2", "gtk3", "libx11", "lv2", "qt5-base", "qt5-x11extras", "qt6-base"]
+makedeps = ["meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.drobilla.net/suil-{version}.tar.xz"
+sha256 = "62808916602c47d201a1ec2d246323a8048243f2bf972f859f0db1db4662ee43"
+sig    = "https://download.drobilla.net/suil-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "gitlab.com"
+repo   = "lv2/suil"
+prefix = "v"
