@@ -1,0 +1,54 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# The sources of the bundled libraries, which the build unpacks itself.
+mkdir "$SRCDIR/ext"
+for file in "$SRCDIR"/*; do
+    [[ ! -f $file ]] || ln -s "$file" "$SRCDIR/ext/"
+done
+# Left out: Java (and with it the SDK, the Java macro languages and the report builder), the KDE and
+# GTK 4 looks, and the PostgreSQL and MariaDB drivers.
+./autogen.sh --prefix=/usr --sysconfdir=/etc --libdir=/usr/lib --mandir=/usr/share/man \
+    --with-vendor=LangHund --with-extra-buildid="$VERSION" --with-parallelism="$JOBS" \
+    --with-external-tar="$SRCDIR/ext" --disable-fetch-external \
+    --enable-release-build --enable-split-app-modules \
+    --with-lang= --with-help=html --without-fonts --without-junit --without-java \
+    --disable-odk --disable-online-update \
+    --enable-gtk3 --disable-gtk4 --disable-qt5 --disable-qt6 --disable-kf5 --disable-kf6 --disable-gtk3-kde5 \
+    --enable-gio --enable-dbus --enable-gstreamer-1-0 --enable-python=system \
+    --disable-avahi --disable-dconf --disable-evolution2 --disable-introspection --disable-sdremote \
+    --disable-coinmp --disable-postgresql-sdbc --disable-mariadb-sdbc \
+    --with-system-libs --with-system-headers --with-system-dicts --without-myspell-dicts \
+    --with-external-dict-dir=/usr/share/hunspell --with-external-hyph-dir=/usr/share/hyphen \
+    --with-external-thes-dir=/usr/share/mythes \
+    --without-system-firebird --without-system-box2d --without-system-dragonbox --without-system-libfixmath \
+    --without-system-frozen --without-system-zxcvbn --without-system-libeot --without-system-afdko
+touch src.downloaded
+make build
+make DESTDIR="$PKGDIR" distro-pack-install
+
+for file in program/bootstraprc program/sofficerc share/psprint/psprint.conf; do
+    install -Dm644 "$PKGDIR/usr/lib/libreoffice/$file" -t "$PKGDIR/etc/libreoffice"
+    ln -sf "/etc/libreoffice/${file##*/}" "$PKGDIR/usr/lib/libreoffice/$file"
+done
+# Let the system's Python import uno.
+site=$PKGDIR$(python3 -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+program=$PKGDIR/usr/lib/libreoffice/program
+mkdir -p "$site"
+{
+    echo "import sys, os"
+    echo "sys.path.append('/usr/lib/libreoffice/program/')"
+    echo "os.putenv('URE_BOOTSTRAP', 'vnd.sun.star.pathname:/usr/lib/libreoffice/program/fundamentalrc')"
+    cat "$program/uno.py"
+} > "$site/uno.py"
+rm "${PKGDIR:?}/usr/lib/libreoffice/program/uno.py"
+mv "$program"/unohelper.py "$program"/officehelper.py "$site/"
+
+install -Dm644 sysui/desktop/appstream-appdata/*.xml -t "$PKGDIR/usr/share/metainfo"
+install -Dm644 extras/source/shellnew/soffice.* -t "$PKGDIR/usr/share/templates/.source"
+for template in Writer:odt:text Calc:ods:spreadsheet Impress:odp:presentation Draw:odg:drawing; do
+    IFS=: read -r app ext type <<<"$template"
+    sed -e "s/@APP@/$app/" -e "s/@EXT@/$ext/" -e "s/@TYPE@/$type/" "$RECIPEDIR/soffice-template.desktop.in" \
+        > "$PKGDIR/usr/share/templates/soffice.$ext.desktop"
+done
