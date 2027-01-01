@@ -1,0 +1,9 @@
+# Installs nothing itself. It has no [update], because its version comes from the dotfiles.
+# clang is in llvm.
+name    = "illogical-impulse-python"
+version = "1.1"
+release = 5
+summary = "What the Python scripts of the illogical-impulse dotfiles need"
+url     = "https://github.com/end-4/dots-hyprland"
+license = ["GPL-3.0-only"]
+deps    = ["gobject-introspection", "gtk4", "libadwaita", "libportal", "libsoup3", "llvm", "uv"]
