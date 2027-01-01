@@ -867,6 +867,7 @@ pyserial
 pyside6
 pysocks
 pytest
+python-discovery
 python-systemd
 python-xxhash
 pytz

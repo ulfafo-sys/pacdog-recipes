@@ -1,0 +1,16 @@
+name     = "python-discovery"
+version  = "1.9.16"
+release  = 1
+summary  = "Finds the Python interpreters installed on a system"
+url      = "https://python-discovery.readthedocs.io"
+license  = ["MIT"]
+deps     = ["filelock", "python"]
+makedeps = ["hatch-fancy-pypi-readme", "hatch-vcs", "hatchling"]
+
+[[source]]
+url    = "https://github.com/tox-dev/python-discovery/archive/{version}/python-discovery-{version}.tar.gz"
+sha256 = "45f906242c4f9e92d7f6916b633aa40815b47a58f3c5e6800e53170e20750093"
+
+[update]
+source = "github"
+repo   = "tox-dev/python-discovery"
