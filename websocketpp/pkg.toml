@@ -1,0 +1,21 @@
+name     = "websocketpp"
+version  = "0.8.2"
+release  = 1
+summary  = "Header library for WebSocket clients and servers in C++"
+url      = "https://www.zaphoyd.com/websocketpp/"
+license  = ["BSD"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/zaphoyd/websocketpp/archive/{version}/websocketpp-{version}.tar.gz"
+sha256 = "6ce889d85ecdc2d8fa07408d6787e7352510750daa66b5ad44aacb47bea76755"
+
+[[source]]
+url    = "https://github.com/zaphoyd/websocketpp/commit/deb0a334471362608958ce59a6b0bcd3e5b73c24.patch"
+sha256 = "a31752f2fd70f1cff945e2849376c9fe0b06103b5592d337a88cf06a8907c362"
+extract = false
+
+[update]
+source = "github"
+repo   = "zaphoyd/websocketpp"

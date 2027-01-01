@@ -1,0 +1,10 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# Lets CMake 4 read the project.
+patch -Np1 -i "$SRCDIR/deb0a334471362608958ce59a6b0bcd3e5b73c24.patch"
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTS=OFF -D BUILD_EXAMPLES=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
