@@ -1,0 +1,16 @@
+name     = "pyqt-builder"
+version  = "1.22.0"
+release  = 1
+summary  = "Build system for Python bindings of Qt libraries"
+url      = "https://pypi.org/project/PyQt-builder/"
+license  = ["BSD-2-Clause"]
+deps     = ["packaging", "python", "sip"]
+makedeps = ["setuptools-scm", "wheel"]
+
+[[source]]
+url    = "https://github.com/Python-PyQt/PyQt-builder/archive/{version}/PyQt-builder-{version}.tar.gz"
+sha256 = "b751cb49b5fb55c9f6f50d707a7fffdc9ea000bf978acca5070df3e4246e696c"
+
+[update]
+source  = "pypi"
+package = "PyQt-builder"
