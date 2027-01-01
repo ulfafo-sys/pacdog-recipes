@@ -1,0 +1,7 @@
+#!/bin/bash
+# automake insists on a README
+ln -sf README.md README
+autoreconf -fi
+./configure --prefix=/usr --disable-static --disable-doc --disable-tests --disable-examples
+make
+make DESTDIR="$PKGDIR" install

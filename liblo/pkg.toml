@@ -1,0 +1,16 @@
+name     = "liblo"
+version  = "0.36"
+release  = 1
+summary  = "Library for the Open Sound Control (OSC) network protocol"
+url      = "http://liblo.sourceforge.net/"
+license  = ["LGPL-2.1-or-later"]
+deps     = []
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://github.com/radarsat1/liblo/archive/{version}/liblo-{version}.tar.gz"
+sha256 = "31b48e5fc61e9fc953c906f5abce97200cde86fba630f755c9fd9d1d7724a6d2"
+
+[update]
+source = "github"
+repo   = "radarsat1/liblo"
