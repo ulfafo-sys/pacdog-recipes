@@ -1,0 +1,19 @@
+name     = "llhttp"
+version  = "9.3.1"
+release  = 1
+summary  = "Parser for HTTP requests and responses"
+url      = "https://llhttp.org"
+license  = ["MIT"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+# The release tags hold the generated C code, so nothing has to come from npm.
+url    = "https://github.com/nodejs/llhttp/archive/refs/tags/release/v{version}/llhttp-{version}.tar.gz"
+name   = "llhttp-release-{version}.tar.gz"
+sha256 = "c14a93f287d3dbd6580d08af968294f8bcc61e1e1e3c34301549d00f3cf09365"
+
+[update]
+source = "github"
+repo   = "nodejs/llhttp"
+prefix = "release/v"
