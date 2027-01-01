@@ -1,0 +1,6 @@
+#!/bin/bash
+# --container keeps the installation from running ldconfig.
+./configure.sh --prefix=/usr --libdir=/usr/lib --mandir=/usr/share/man --shared --pkg-config \
+    --container
+make
+make DESTDIR="$PKGDIR" install.everything

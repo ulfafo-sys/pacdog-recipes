@@ -1,0 +1,18 @@
+name    = "discount"
+version = "3.0.2.0"
+release = 1
+summary = "Turns Markdown into HTML, as a program and a library"
+url     = "https://www.pell.portland.or.us/~orc/Code/discount/"
+license = ["BSD-3-Clause"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/Orc/discount/archive/v{version}/discount-{version}.tar.gz"
+sha256 = "99f6db36d3fff6c99acd21d4c6096176d4ac8785eab319d0faf77ad995b8b7c5"
+
+# The tags that end in a letter are older than the numbered ones.
+[update]
+source = "github"
+repo   = "Orc/discount"
+prefix = "v"
+ignore = ["3.0.0"]
