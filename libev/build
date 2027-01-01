@@ -1,0 +1,8 @@
+#!/bin/bash
+mv "$SRCDIR/libev-$VERSION.tar.gz.signature" "$SRCDIR/libev-$VERSION.tar.gz.sig"
+signify -V -p "$RECIPEDIR/signing-key.pub" -m "$SRCDIR/libev-$VERSION.tar.gz"
+./configure --prefix=/usr --disable-static
+make
+make DESTDIR="$PKGDIR" install
+# libevent has its own event.h
+rm "${PKGDIR:?}/usr/include/event.h"

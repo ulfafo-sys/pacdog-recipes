@@ -281,6 +281,7 @@ libebml
 libebur128
 libepubgen
 libetonyek
+libev
 libexttextcat
 libfabric
 libfreeaptx

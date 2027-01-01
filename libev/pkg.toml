@@ -1,0 +1,23 @@
+name     = "libev"
+version  = "4.33"
+release  = 1
+summary  = "Event loop library for programs that wait on many things at once"
+url      = "https://software.schmorp.de/pkg/libev.html"
+license  = ["BSD-2-Clause"]
+deps     = []
+makedeps = ["signify"]
+
+[[source]]
+url    = "https://dist.schmorp.de/libev/libev-{version}.tar.gz"
+sha256 = "507eb7b8d1015fbec5b935f34ebed15bf346bed04a11ab82b8eee848c4205aea"
+
+[[source]]
+url    = "https://dist.schmorp.de/libev/libev-{version}.tar.gz.sig"
+name   = "libev-{version}.tar.gz.signature"
+sha256 = "0cb6cb0940ea64d9d4a09a3f8c493f3edbc4e52ad570650b9bd67422342fe871"
+extract = false
+
+[update]
+source = "regex"
+url    = "https://dist.schmorp.de/libev/"
+regex  = 'libev-([\d\.]+).tar.gz'
