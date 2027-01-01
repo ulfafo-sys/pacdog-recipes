@@ -1,0 +1,21 @@
+name    = "qt6pas"
+version = "4.8"
+release = 1
+summary  = "Qt 6 bindings for programs written in Free Pascal with Lazarus"
+url     = "https://gitlab.com/freepascal.org/lazarus/lazarus/-/tree/main/lcl/interfaces/qt6/cbindings"
+license = ["LGPL3"]
+deps    = ["qt6-base"]
+
+# The version is that of the Lazarus release the bindings come from.
+[[source]]
+url    = "https://gitlab.com/freepascal.org/lazarus/lazarus/-/archive/lazarus_{version_}/lazarus-lazarus_{version_}.tar.bz2"
+sha256 = "fcdaa4b6c2675bc89d1d9ececa549401c8688f99b61650b1b766b9b3528de490"
+
+[update]
+source = "gitlab"
+host   = "gitlab.com"
+repo   = "freepascal.org/lazarus/lazarus"
+prefix = "lazarus_"
+from_pattern = '(\d+)_(\d+)'
+to_pattern   = '\1.\2'
+ignore = ["RC"]
