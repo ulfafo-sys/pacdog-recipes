@@ -1,0 +1,17 @@
+name     = "ldns"
+version  = "1.9.2"
+release  = 1
+summary  = "DNS library, with the drill lookup tool and DNSSEC programs"
+url      = "https://www.nlnetlabs.nl/projects/ldns/"
+license  = ["BSD-3-Clause"]
+deps     = ["dnssec-anchors", "libpcap", "openssl"]
+makedeps = ["autoconf", "automake", "libtool", "perl"]
+
+[[source]]
+url    = "https://github.com/NLnetLabs/ldns/archive/{version}/ldns-{version}.tar.gz"
+sha256 = "29ed8cf10fb098291cbcbcf1725b480867035b59347ee03ec55d683d47a430f1"
+
+[update]
+source = "github"
+repo   = "NLnetLabs/ldns"
+ignore = ["rc"]

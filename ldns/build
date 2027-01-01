@@ -1,0 +1,8 @@
+#!/bin/bash
+autoreconf -fi
+libtoolize -c --install
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --disable-rpath \
+    --with-drill --with-examples --with-trust-anchor=/etc/trusted-key.key \
+    --without-pyldns --without-pyldnsx --without-p5-dns-ldns
+make
+make DESTDIR="$PKGDIR" install
