@@ -1,0 +1,17 @@
+name     = "libdvdnav"
+version  = "7.0.0"
+release  = 1
+summary  = "Plays video DVDs with their menus and chapters"
+url      = "https://www.videolan.org/developers/libdvdnav.html"
+license  = ["GPL-2.0-or-later"]
+deps     = ["libdvdread"]
+makedeps = ["meson"]
+
+[[source]]
+url    = "https://code.videolan.org/videolan/libdvdnav/-/archive/{version}/libdvdnav-{version}.tar.gz"
+sha256 = "15d28086937647a95c3d6b083f0a86678cd4dd428914e319c64adf52cadec786"
+
+[update]
+source = "gitlab"
+host   = "code.videolan.org"
+repo   = "videolan/libdvdnav"
