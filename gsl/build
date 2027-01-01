@@ -1,0 +1,5 @@
+#!/bin/bash
+# With its own small BLAS, so that it doesn't need lapack and a Fortran compiler.
+./configure --prefix=/usr --disable-static
+make
+make DESTDIR="$PKGDIR" install
