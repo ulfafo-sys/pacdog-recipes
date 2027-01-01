@@ -230,6 +230,7 @@ libaccounts-qt
 libadwaita
 libaec
 libaemu
+libaio
 libao
 libatomic_ops
 libavc1394

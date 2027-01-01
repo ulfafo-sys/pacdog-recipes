@@ -1,0 +1,5 @@
+#!/bin/bash
+make
+make DESTDIR="$PKGDIR" install
+rm "${PKGDIR:?}/usr/lib/libaio.a"
+install -Dm644 -t "$PKGDIR/usr/share/man/man3" man/*.3

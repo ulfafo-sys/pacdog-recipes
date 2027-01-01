@@ -1,0 +1,16 @@
+name    = "libaio"
+version = "0.3.113"
+release = 1
+summary = "Asynchronous disk input and output using the Linux kernel's own interface"
+url     = "https://codeberg.org/jmoyer/libaio"
+license = ["LGPL-2.0-or-later"]
+deps    = []
+
+[[source]]
+url    = "https://codeberg.org/jmoyer/libaio/archive/libaio-{version}.tar.gz"
+sha256 = "bb4807cc5fd5320242e286be2372597851fa0a23e14d4386cf045d3fcef0d8d9"
+
+[update]
+source = "git"
+url    = "https://codeberg.org/jmoyer/libaio"
+prefix = "libaio-"
