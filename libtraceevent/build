@@ -1,0 +1,10 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+options=(prefix=/usr libdir_relative=lib pkgconfig_dir=/usr/lib/pkgconfig)
+make "${options[@]}" EXTRA_CFLAGS="$CFLAGS" -j1
+make "${options[@]}" DESTDIR="$PKGDIR/" install
+make -C Documentation prefix=/usr man -j1
+make -C Documentation prefix=/usr DESTDIR="$PKGDIR/" install-man -j1
+rm -f "${PKGDIR:?}/usr/lib/libtraceevent.a"
