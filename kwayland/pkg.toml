@@ -1,0 +1,20 @@
+name     = "kwayland"
+version  = "6.8.4"
+release  = 1
+summary  = "Wayland protocols of the Plasma desktop as Qt classes"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["mesa", "qt6-base", "wayland"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "plasma-wayland-protocols", "wayland-protocols"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/kwayland-{version}.tar.xz"
+sha256 = "fa2a755774a1682bfb7f3ace23fbfe277b1295518d6c02a90aca75da2382abab"
+sig    = "https://download.kde.org/stable/plasma/{version}/kwayland-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/kwayland"
+prefix = "v"
+ignore = ["rc", "beta"]
