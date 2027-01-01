@@ -1,0 +1,10 @@
+#!/bin/bash
+# The gemspec would put the day of the build into the package.
+sed -i '/s\.date /d' mustache.gemspec
+gem build mustache.gemspec
+gems=$(gem env gemdir)
+gem install --local --ignore-dependencies --no-document --no-user-install \
+    --install-dir "$PKGDIR$gems" --bindir "$PKGDIR/usr/bin" "mustache-$VERSION.gem"
+rm -rf "${PKGDIR:?}$gems"/{cache,build_info,doc}
+install -Dm644 man/mustache.1 -t "$PKGDIR/usr/share/man/man1"
+install -Dm644 man/mustache.5 -t "$PKGDIR/usr/share/man/man5"

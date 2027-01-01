@@ -662,6 +662,7 @@ rubberband
 ruby-kramdown
 ruby-kramdown-parser-gfm
 ruby-manpages
+ruby-mustache
 ruby-optimist
 ruby-paint
 rust-bindgen
