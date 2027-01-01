@@ -1,0 +1,18 @@
+name     = "sddm"
+version  = "0.21.0"
+release  = 1
+summary  = "Login screen for X11 and Wayland sessions, themed with QML"
+url      = "https://github.com/sddm/sddm"
+license  = ["GPL-2.0-or-later"]
+deps     = ["bash", "dejavu-fonts", "libxau", "libxcb", "linux-pam", "qt6-base", "qt6-declarative", "systemd", "xauth", "xorg-server"]
+makedeps = ["cmake", "docutils", "ninja", "pkgconf", "qt6-tools"]
+backup   = ["etc/pam.d/sddm", "etc/pam.d/sddm-autologin", "etc/pam.d/sddm-greeter", "usr/share/sddm/scripts/Xsetup", "usr/share/sddm/scripts/Xstop"]
+
+[[source]]
+url    = "https://github.com/sddm/sddm/archive/v{version}/sddm-{version}.tar.gz"
+sha256 = "f895de2683627e969e4849dbfbbb2b500787481ca5ba0de6d6dfdae5f1549abf"
+
+[update]
+source = "github"
+repo   = "sddm/sddm"
+prefix = "v"

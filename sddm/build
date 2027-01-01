@@ -1,0 +1,22 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# Only the Qt 6 greeter: themes written for Qt 5 don't load.
+# The login files are ours, so the ones of the sources are not installed.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_INSTALL_LIBEXECDIR=/usr/lib/sddm -D BUILD_WITH_QT6=ON -D BUILD_MAN_PAGES=ON \
+    -D INSTALL_PAM_CONFIGURATION=OFF -D DBUS_CONFIG_FILENAME=sddm_org.freedesktop.DisplayManager.conf \
+    -D UID_MIN=1000 -D UID_MAX=60513 -D QT_GENERATE_SBOM=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+
+install -Dm644 "$RECIPEDIR"/pam.d/* -t "$PKGDIR/etc/pam.d"
+sed -i 's/^u     sddm -  /u     sddm 64 /' "$PKGDIR/usr/lib/sysusers.d/sddm.conf"
+
+# The service stays off. Turn it on with: systemctl enable sddm
+install -d "$PKGDIR/usr/lib/sddm/sddm.conf.d"
+conf="$PKGDIR/usr/lib/sddm/sddm.conf.d/default.conf"
+"$PKGDIR/usr/bin/sddm" --example-config > "$conf"
+# The virtual keyboard is not a dependency. https://github.com/sddm/sddm/issues/952
+sed -i '/^InputMethod/s/qtvirtualkeyboard//' "$conf"
