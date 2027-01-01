@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --with-ui --with-readline
+make
+make DESTDIR="$PKGDIR" install
+ln -s "$(cd "$PKGDIR/usr/lib" && echo libhunspell-?.?.so)" "$PKGDIR/usr/lib/libhunspell.so"
