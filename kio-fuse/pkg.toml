@@ -1,0 +1,19 @@
+name     = "kio-fuse"
+version  = "5.1.1"
+release  = 1
+summary  = "Lets programs without KIO open files on remote KDE locations"
+url      = "https://kde.org/"
+license  = ["GPL-3.0-or-later"]
+deps     = ["fuse", "kcoreaddons", "kio", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/kio-fuse/kio-fuse-{version}.tar.xz"
+sha256 = "adf6aa7ce055c0987e716a93ac01f3c0a97c1280421443cd6b21e0e71d763d14"
+sig    = "https://download.kde.org/stable/kio-fuse/kio-fuse-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "system/kio-fuse"
+host   = "invent.kde.org"
+prefix = "v"
