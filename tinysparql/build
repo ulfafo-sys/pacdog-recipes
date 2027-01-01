@@ -1,0 +1,8 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D docs=false -D tests=false -D unicode_support=icu \
+    -D dbus_services_dir=/usr/share/dbus-1/services \
+    -D systemd_user_services_dir=/usr/lib/systemd/user \
+    -D bash_completion_dir=/usr/share/bash-completion/completions
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

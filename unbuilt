@@ -97,6 +97,7 @@ syntax-highlighting
 talloc
 tdb
 tevent
+tinysparql
 tslib
 unixodbc
 v4l-utils
