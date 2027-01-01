@@ -1,0 +1,7 @@
+#!/bin/bash
+# The two OpenCV plugins (face detection and blurring) are left out, OpenCV is large.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D FREI0R_VERSION="$VERSION" -D BUILD_TESTING=OFF \
+    -D WITHOUT_OPENCV=ON -D WITHOUT_CAIRO=OFF -D WITHOUT_GAVL=OFF -D WITHOUT_OPENGL=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

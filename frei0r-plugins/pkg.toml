@@ -1,0 +1,17 @@
+name     = "frei0r-plugins"
+version  = "3.10.0"
+release  = 1
+summary  = "Video effect plugins for video editors"
+url      = "https://frei0r.dyne.org/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["cairo", "gavl", "mesa"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/dyne/frei0r/archive/v{version}/frei0r-{version}.tar.gz"
+sha256 = "9dbd025c90b828aabc20e0ec51fbbf707f3255d42839d826b2ab5273bde40291"
+
+[update]
+source = "github"
+repo   = "dyne/frei0r"
+prefix = "v"
