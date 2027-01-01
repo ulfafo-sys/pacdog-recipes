@@ -1045,6 +1045,7 @@ sassc
 scikit-build-core
 scipy
 scons
+scour
 screen
 sddm
 sdl12-compat
