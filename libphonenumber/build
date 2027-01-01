@@ -3,7 +3,7 @@ for patch in "$RECIPEDIR"/patches/*; do
     patch -Np1 -i "$patch"
 done
 # The metadata in the release is used as it is; making it again needs Java.
-cmake -B build -S cpp -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release -D CMAKE_CXX_STANDARD=17 \
+cmake -B build -S cpp -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release -D CMAKE_CXX_STANDARD=20 \
     -D BUILD_STATIC_LIB=OFF -D BUILD_TESTING=OFF -D BUILD_GEOCODER=ON -D REGENERATE_METADATA=OFF \
     -D USE_BOOST=OFF -D USE_STDMUTEX=ON -D USE_RE2=OFF -D USE_ICU_REGEXP=ON -D USE_PROTOBUF_LITE=OFF
 ninja -C build

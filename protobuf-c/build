@@ -2,6 +2,8 @@
 for patch in "$RECIPEDIR"/patches/*; do
     patch -Np1 -i "$patch"
 done
+# abseil-cpp is built for C++20, and its headers don't work with anything older.
+sed -i 's/ax_cxx_compile_alternatives="17 1z"/ax_cxx_compile_alternatives="20"/' configure
 # The empty value keeps configure from using doxygen.
 ./configure --prefix=/usr --disable-static ac_cv_prog_DOXYGEN=
 make
