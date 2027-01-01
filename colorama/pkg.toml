@@ -1,0 +1,18 @@
+name     = "colorama"
+version  = "0.4.6"
+release  = 1
+summary  = "Coloured terminal text from Python"
+url      = "https://github.com/tartley/colorama"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+makedeps = ["hatchling"]
+
+[[source]]
+url    = "https://github.com/tartley/colorama/archive/{version}.tar.gz"
+name   = "python-colorama-{version}.tar.gz"
+sha256 = "2d0543c3970840160b32656ab83d43b7f3533208c2c5f3ee5b839940d00af0bd"
+
+[update]
+source = "github"
+repo   = "tartley/colorama"
+prefix = "v"
