@@ -1,0 +1,7 @@
+#!/bin/bash
+sed -i 's/gtksourceviewmm-3.0/gtksourceviewmm-4.0/' CMakeLists.txt
+cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D QT=OFF
+ninja -C build
+# The dotfiles look for it here, and it needs its fonts next to it.
+install -Dm755 build/LaTeX -t "$PKGDIR/opt/MicroTeX"
+cp -r --no-preserve=ownership build/res "$PKGDIR/opt/MicroTeX"

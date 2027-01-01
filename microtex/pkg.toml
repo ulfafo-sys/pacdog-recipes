@@ -1,0 +1,13 @@
+# The fork that the dotfiles of illogical-impulse use. The version is the date of the commit in the URL.
+name     = "microtex"
+version  = "20260605"
+release  = 1
+summary  = "Draws LaTeX formulas as pictures"
+url      = "https://github.com/end-4/MicroTeX"
+license  = ["MIT"]
+deps     = ["cairomm", "fontconfig", "gtkmm3", "gtksourceviewmm", "pangomm", "tinyxml2"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/end-4/MicroTeX/archive/e8c6e58b1306119e51297b02f0b449fa7300416d/MicroTeX-{version}.tar.gz"
+sha256 = "c8513c9fc6bc2f8e09fcc7364dd0e8ef3deb9a044bb3b1ba17199998aa249094"
