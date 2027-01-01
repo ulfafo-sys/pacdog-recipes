@@ -1,0 +1,17 @@
+name     = "lbzip2"
+version  = "2.5"
+release  = 1
+summary  = "Compresses and unpacks bzip2 files on all cores"
+url      = "http://lbzip2.org"
+license  = ["GPL-3.0-or-later"]
+deps     = []
+makedeps = ["patch"]
+
+[[source]]
+url    = "https://deb.debian.org/debian/pool/main/l/lbzip2/lbzip2_{version}.orig.tar.bz2"
+sha256 = "eec4ff08376090494fa3710649b73e5412c3687b4b9b758c93f73aa7be27555b"
+
+[update]
+source = "regex"
+url    = "http://ftp.debian.org/debian/pool/main/l/lbzip2/"
+regex  = 'lbzip2_([\d.]+).orig'
