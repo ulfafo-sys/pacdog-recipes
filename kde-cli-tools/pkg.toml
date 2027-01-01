@@ -1,0 +1,20 @@
+name     = "kde-cli-tools"
+version  = "6.8.4"
+release  = 1
+summary  = "Command line helpers for KDE: opening files, starting programs, kdesu"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["kcmutils", "kconfig", "kcoreaddons", "kdesu", "ki18n", "kiconthemes", "kio", "kparts", "kservice", "kwidgetsaddons", "kwindowsystem", "qt6-base", "qt6-svg"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "kdoctools", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/kde-cli-tools-{version}.tar.xz"
+sha256 = "c69c9620ad54b96761a9d2353e1b9895bbb2bda0bc3d90e622aa24b6526b5d4b"
+sig    = "https://download.kde.org/stable/plasma/{version}/kde-cli-tools-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/kde-cli-tools"
+prefix = "v"
+ignore = ["rc", "beta"]
