@@ -1,0 +1,15 @@
+name    = "libmaxminddb"
+version = "1.14.1"
+release = 1
+summary = "Reads MaxMind databases, such as those that locate IP addresses"
+url     = "https://maxmind.github.io/libmaxminddb/"
+license = ["Apache-2.0"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/maxmind/libmaxminddb/releases/download/{version}/libmaxminddb-{version}.tar.gz"
+sha256 = "ca5c87d41339f8bc4daabb53e8a9356b3c995f2d2419b85d7bff823b2ecc252d"
+
+[update]
+source = "github"
+repo   = "maxmind/libmaxminddb"
