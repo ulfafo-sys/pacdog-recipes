@@ -1,0 +1,7 @@
+#!/bin/bash
+patch -p1 -i "$SRCDIR"/bfe5ab6adadda265d575fec9c192e6f53f2ef9f5.patch
+autoreconf -fiv
+./configure --prefix=/usr --disable-static --enable-python --disable-vulkan
+sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
+make
+make DESTDIR="$PKGDIR" install

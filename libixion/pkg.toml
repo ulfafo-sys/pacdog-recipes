@@ -1,0 +1,21 @@
+name     = "libixion"
+version  = "0.20.0"
+release  = 1
+summary  = "Parses and calculates spreadsheet formulas"
+url      = "https://gitlab.com/ixion/ixion"
+license  = ["MPL-2.0"]
+deps     = ["boost", "python"]
+makedeps = ["autoconf", "automake", "libtool", "mdds", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.com/api/v4/projects/ixion%2Fixion/packages/generic/source/{version}/libixion-{version}.tar.xz"
+sha256 = "8466a05f19f60b7568641a449704666308848f7bcaf8335f92ee9474a451e4cd"
+
+[[source]]
+url    = "https://gitlab.com/ixion/ixion/-/commit/bfe5ab6adadda265d575fec9c192e6f53f2ef9f5.patch"
+sha256 = "0fdf9c1e34dfbdf55b4f2f347b9fbb1b8fe6fd35b6a0575d2aa6c58eae160920"
+extract = false
+
+[update]
+source = "gitlab"
+repo   = "ixion/ixion"
