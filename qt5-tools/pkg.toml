@@ -1,0 +1,19 @@
+name     = "qt5-tools"
+version  = "5.15.19+kde+r3"
+release  = 1
+summary  = "Qt 5 Linguist, Designer, Assistant and other tools for developers"
+url      = "https://www.qt.io"
+license  = ["LGPL-3.0-only", "GPL-3.0-only"]
+deps     = ["qt5-base", "qt5-declarative"]
+makedeps = ["perl", "pkgconf", "vulkan-headers"]
+
+[[source]]
+url    = "https://invent.kde.org/qt/qt/qttools/-/archive/3e3ab58b40734a1b9bbb7e72b2969d1f752351b1/qttools-3e3ab58b40734a1b9bbb7e72b2969d1f752351b1.tar.gz"
+sha256 = "c5d5af0ba99f18fb55460cc5fef633aaff46612ecc3e1f5366e1e1ea807b2eac"
+
+[update]
+source       = "git"
+url          = "git://code.qt.io/qt/qttools.git"
+from_pattern = 'v(\d.+)-lts-lgpl'
+to_pattern   = '\1'
+ignore       = ["v6.", "6.", "-alpha", "-beta", "-rc"]
