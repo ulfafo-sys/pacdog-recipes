@@ -1,0 +1,16 @@
+name     = "xcb-imdkit"
+version  = "1.0.11"
+release  = 1
+summary  = "Lets input methods such as fcitx talk to programs over XCB"
+url      = "https://github.com/fcitx/xcb-imdkit"
+license  = ["HPND", "HPND-sell-variant", "LGPL-2.1-only", "X11"]
+deps     = ["xcb-util", "xcb-util-keysyms"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "xorgproto"]
+
+[[source]]
+url    = "https://github.com/fcitx/xcb-imdkit/archive/{version}/xcb-imdkit-{version}.tar.gz"
+sha256 = "c8ba58469f9ed12121ba3b69ef6fb0cdca4c51761c183475958d0ee10d2de36d"
+
+[update]
+source = "github"
+repo   = "fcitx/xcb-imdkit"

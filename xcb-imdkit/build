@@ -1,0 +1,7 @@
+#!/bin/bash
+# The copy of uthash that comes with the sources is used: it is only headers.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_INSTALL_LIBDIR=lib \
+    -D USE_SYSTEM_UTHASH=OFF -D ENABLE_TEST=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
