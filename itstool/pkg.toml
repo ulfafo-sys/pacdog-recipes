@@ -4,7 +4,8 @@ release = 1
 summary = "Translates XML documents with PO files"
 url     = "https://itstool.org/"
 license = ["GPL-3.0-only"]
-deps    = ["libxml2", "python"]
+# itstool cannot run without the Python module of libxml2, and configure looks for it.
+deps    = ["libxml2-python", "python"]
 makedeps = ["autoconf", "automake"]
 
 [[source]]
