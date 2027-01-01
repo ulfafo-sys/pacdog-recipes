@@ -617,6 +617,7 @@ openxr
 opusfile
 orc
 osinfo-db
+osinfo-db-tools
 pahole
 parallel
 partclone

@@ -1,0 +1,18 @@
+name     = "osinfo-db-tools"
+version  = "1.12.0"
+release  = 1
+summary  = "Programs to install and check the database of operating systems"
+url      = "https://libosinfo.org/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["glib2", "json-glib", "libarchive", "libsoup3", "libxml2"]
+makedeps = ["gettext", "meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.com/libosinfo/osinfo-db-tools/-/archive/v{version}/osinfo-db-tools-v{version}.tar.gz"
+sha256 = "5c2ef41e3395be7df090840d171996510c4c87ea8b40763ddf59ab9fb62e0be3"
+
+[update]
+source = "gitlab"
+host   = "gitlab.com"
+repo   = "libosinfo/osinfo-db-tools"
+prefix = "v"
