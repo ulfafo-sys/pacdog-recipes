@@ -20,6 +20,7 @@ clucene
 cmark
 colord
 convertlit
+cryptography
 cups
 cups-filters
 curl-impersonate

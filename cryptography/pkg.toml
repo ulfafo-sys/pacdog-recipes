@@ -1,0 +1,17 @@
+name     = "cryptography"
+version  = "51.0.1"
+release  = 1
+summary  = "Cryptographic algorithms and recipes for Python"
+url      = "https://github.com/pyca/cryptography"
+license  = ["Apache-2.0", "BSD-3-Clause"]
+deps     = ["cffi", "openssl", "python"]
+makedeps = ["maturin", "pkgconf", "rust", "setuptools"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/pyca/cryptography/archive/{version}/cryptography-{version}.tar.gz"
+sha256 = "3fe395796769dbccd432fd17ef95c6771e2c089776359e21ade55243a85170d0"
+
+[update]
+source = "github"
+repo   = "pyca/cryptography"
