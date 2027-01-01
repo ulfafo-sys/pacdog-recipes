@@ -1,0 +1,16 @@
+name     = "wxpython"
+version  = "4.3.2"
+release  = 1
+summary  = "Python bindings for the wxWidgets GUI toolkit"
+url      = "https://www.wxpython.org"
+license  = ["LGPL-2.0-or-later WITH WxWindows-exception-3.1"]
+deps     = ["numpy", "python", "wxwidgets"]
+makedeps = ["cython", "glu", "mesa", "pkgconf", "setuptools", "sip", "waf", "wheel"]
+
+[[source]]
+url    = "https://files.pythonhosted.org/packages/source/w/wxPython/wxpython-{version}.tar.gz"
+sha256 = "5531baa9344488a15081a6b2eaeb67af047d12a814cf657c082360ccc37204fb"
+
+[update]
+source  = "pypi"
+package = "wxpython"
