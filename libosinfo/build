@@ -1,0 +1,12 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+sed -i "s/'-Werror'//" meson.build
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D libsoup-abi=3.0 -D enable-gtk-doc=false -D enable-tests=false \
+    -D enable-introspection=enabled -D enable-vala=enabled \
+    -D with-usb-ids-path=/usr/share/hwdata/usb.ids \
+    -D with-pci-ids-path=/usr/share/hwdata/pci.ids
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
