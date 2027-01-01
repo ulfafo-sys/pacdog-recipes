@@ -1,0 +1,16 @@
+name     = "decorator"
+version  = "5.3.2"
+release  = 1
+summary  = "Writes Python decorators that keep the signature of the function"
+url      = "https://pypi.python.org/pypi/decorator"
+license  = ["BSD-2-Clause"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://pypi.python.org/packages/source/d/decorator/decorator-{version}.tar.gz"
+sha256 = "d9883f1b8259e3bfc42565d0bc6fdc760012008552aa449f75efd2d48319b82b"
+
+[update]
+source  = "pypi"
+package = "decorator"

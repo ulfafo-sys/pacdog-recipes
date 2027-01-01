@@ -121,6 +121,7 @@ dbus-glib
 dbus-python
 ddcutil
 debugedit
+decorator
 default-cursors
 defusedxml
 deno
