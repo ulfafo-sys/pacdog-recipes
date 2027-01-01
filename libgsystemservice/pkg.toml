@@ -1,0 +1,17 @@
+name     = "libgsystemservice"
+version  = "0.3.0"
+release  = 1
+summary  = "Common parts for building D-Bus system services"
+url      = "https://gitlab.gnome.org/pwithnall/libgsystemservice"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "polkit", "systemd"]
+makedeps = ["meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/pwithnall/libgsystemservice/-/archive/{version}/libgsystemservice-{version}.tar.gz"
+sha256 = "06dc0f8533fdfd6fa6acd96c76e2782a97ebbea9bb55fb7b82356dc065a21dcb"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "pwithnall/libgsystemservice"
