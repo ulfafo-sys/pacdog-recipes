@@ -1,0 +1,45 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# The fonts are somewhere else here than Arch has them.
+sed -i 's|/usr/share/fonts/TTF/|/usr/share/fonts/dejavu/|g' modules/visualization/projectm.cpp
+# Qt 5 would be preferred over Qt 6 when it happens to be installed.
+sed -i 's/Qt5Core >= 5\.5\.0/Qt5Core >= 99/' configure.ac
+autoreconf -fiv
+export BUILDCC="gcc -std=c11" LUAC=/usr/bin/luac5.1
+# The same for Lua 5.2: these are used instead of what configure would find.
+LUA_CFLAGS=$(pkg-config --cflags lua5.1)
+LUA_LIBS=$(pkg-config --libs lua5.1)
+export LUA_CFLAGS LUA_LIBS
+./configure --prefix=/usr --sysconfdir=/etc --with-kde-solid=/usr/share/solid/actions/ \
+    --enable-a52 --enable-aa --enable-alsa --enable-aom --enable-archive --enable-aribb25 \
+    --enable-aribcam --enable-aribsub --enable-avahi --enable-avcodec --enable-avformat \
+    --enable-bluray --enable-caca --enable-chromecast --enable-dav1d --enable-dbus --enable-dc1394 \
+    --enable-dca --enable-dvdnav --enable-dvdread --enable-faad \
+    --enable-flac --enable-fluidsynth --enable-fontconfig --enable-freetype --enable-fribidi \
+    --enable-gme --enable-gnutls --enable-goom --enable-gst-decode --enable-harfbuzz --enable-jack \
+    --enable-jpeg --enable-kate --enable-libass --enable-libcddb --enable-libmpeg2 --enable-librist \
+    --enable-libva --enable-libxml2 --enable-lirc --enable-live555 --enable-mad \
+    --enable-matroska --enable-microdns --enable-mod --enable-mpc --enable-mpg123 --enable-mtp \
+    --enable-ncurses --enable-nfs --enable-nls --enable-notify --enable-ogg --enable-oggspots \
+    --enable-opus --enable-png --enable-projectm --enable-pulse --enable-qt --enable-realrtsp \
+    --enable-samplerate --enable-sdl-image --enable-secret --enable-sftp --enable-shout \
+    --enable-skins2 --enable-smbclient --enable-soxr --enable-speex --enable-srt --enable-svg \
+    --enable-taglib --enable-theora --enable-tiger --enable-twolame --enable-udev \
+    --enable-upnp --enable-v4l2 --enable-vcd --enable-vdpau --enable-vlc --enable-vorbis --enable-vpx \
+    --enable-wayland --enable-x264 --enable-x265 --enable-xcb --enable-xvideo --enable-zvbi \
+    --disable-amf-enhancer --disable-amf-frc --disable-amf-scaler --disable-bpg --disable-breakpad \
+    --disable-chromaprint --disable-daala --disable-decklink --disable-evas --disable-fdkaac \
+    --disable-fluidlite --disable-freerdp --disable-kwallet --disable-libgcrypt --disable-libplacebo \
+    --disable-mmal --disable-omxil --disable-openapv --disable-opencv --disable-postproc \
+    --disable-rpath --disable-shine --disable-sid --disable-smb2 --disable-sndio --disable-sparkle \
+    --disable-spatialaudio --disable-update-check --disable-vnc --disable-vsxu --disable-x262
+make
+make DESTDIR="$PKGDIR" install
+rm -f "${PKGDIR:?}/usr/lib/vlc/libcompat.a" "${PKGDIR:?}/usr/share/vlc/utils/gnome-vlc-default.sh" \
+    "${PKGDIR:?}/usr/share/vlc/vlc.ico"
+rm -rf "${PKGDIR:?}/usr/share/doc/vlc/libvlc"
+# The list of plugins is made after installing, by the hook.
+rm -f "${PKGDIR:?}/usr/lib/vlc/plugins/plugins.dat"
+install -Dm644 "$RECIPEDIR/plugin-cache.toml" "$PKGDIR/etc/pacdog/hooks/vlc-plugin-cache.toml"

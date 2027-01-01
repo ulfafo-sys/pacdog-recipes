@@ -1,0 +1,20 @@
+name     = "vlc"
+version  = "3.0.24"
+release  = 1
+summary  = "Plays nearly any video, sound file, disc or network stream"
+url      = "https://www.videolan.org/vlc/"
+license  = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+deps     = ["a52dec", "aalib", "abseil-cpp", "alsa-lib", "aom", "aribb24", "aribb25", "avahi", "bash", "cairo", "dav1d", "dbus", "dejavu-fonts", "faad2", "ffmpeg", "flac", "fluidsynth", "fontconfig", "freetype2", "fribidi", "gdk-pixbuf", "glib2", "gnutls", "gstreamer", "gtk3", "harfbuzz", "hicolor-icon-theme", "jack2", "libarchive", "libass", "libavc1394", "libbluray", "libcaca", "libcddb", "libdc1394", "libdca", "libdvbpsi", "libdvdnav", "libdvdread", "libebml", "libgme", "libgoom2", "libidn", "libjpeg-turbo", "libkate", "libmad", "libmatroska", "libmicrodns", "libmodplug", "libmpeg2", "libmtp", "libnfs", "libnotify", "libogg", "libpng", "libpulse", "libraw1394", "librist", "librsvg", "libsamplerate", "libsecret", "libshout", "libsoxr", "libssh2", "libtheora", "libtiger", "libupnp", "libva", "libvdpau", "libvorbis", "libvpl", "libvpx", "libx11", "libxcb", "libxext", "libxinerama", "libxml2", "libxpm", "lirc", "live-media", "lua51", "mesa", "mpg123", "minizip", "musepack", "ncurses", "opus", "pcsclite", "projectm", "protobuf", "qt6-base", "qt6-svg", "samba", "sdl12-compat", "sdl_image", "speex", "speexdsp", "srt", "systemd", "taglib", "twolame", "wayland", "x264", "x265", "xcb-util-keysyms", "zlib", "zvbi"]
+makedeps = ["autoconf", "automake", "bison", "flex", "gettext", "libtool", "pkgconf", "wayland-protocols"]
+
+[[source]]
+url    = "https://code.videolan.org/videolan/vlc/-/archive/{version}/vlc-{version}.tar.gz"
+sha256 = "0ba29df0211e6fc826654eda3cece53a5d916d45198f137fc8831bb77aae2f76"
+
+[update]
+source       = "gitlab"
+host         = "code.videolan.org"
+repo         = "videolan/vlc"
+from_pattern = "-"
+to_pattern   = "_"
+ignore       = ["alpha", "beta", "dev", "pre", "rc"]

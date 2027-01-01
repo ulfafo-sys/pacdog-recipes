@@ -1,0 +1,3 @@
+description = "Updating the list of VLC plugins"
+paths = ["usr/lib/vlc/plugins/**"]
+command = ["/usr/lib/vlc/vlc-cache-gen", "/usr/lib/vlc/plugins"]
