@@ -1,0 +1,20 @@
+name     = "babl"
+version  = "0.1.128"
+release  = 1
+summary  = "Converts pixels between colour formats, for GEGL and GIMP"
+url      = "https://gegl.org/babl/"
+license  = ["LGPL-3.0-or-later"]
+deps     = ["lcms2"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf", "python", "vala"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/babl/-/archive/BABL_{version_}/babl-BABL_{version_}.tar.gz"
+sha256 = "806bd8091c848530cc2db1a79e0bfa6aaf03d0064bdf310d1a4278ee83ceb45f"
+
+[update]
+source       = "gitlab"
+host         = "gitlab.gnome.org"
+repo         = "GNOME/babl"
+prefix       = "BABL_"
+from_pattern = "_"
+to_pattern   = "."
