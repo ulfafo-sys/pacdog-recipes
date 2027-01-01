@@ -1,0 +1,22 @@
+#!/bin/bash
+# Meson would download glslang, which is linked in statically, so it comes as a source.
+cp -r "$SRCDIR"/glslang-vulkan-sdk-* subprojects/glslang
+cp -r subprojects/packagefiles/glslang/. subprojects/glslang/
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps \
+    -C setup-args=--wrap-mode=nofallback "$PWD"
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps --find-links dist vapoursynth
+
+site=$(python3 -c 'import site; print(site.getsitepackages()[0])')
+vs=$PKGDIR$site/vapoursynth
+mkdir -p "$PKGDIR/usr/include" "$PKGDIR/usr/lib/pkgconfig" "$vs/plugins"
+ln -sr "$vs/libvapoursynth.so.4" "$PKGDIR/usr/lib/libvapoursynth.so.4"
+ln -sr "$PKGDIR/usr/lib/libvapoursynth.so.4" "$PKGDIR/usr/lib/libvapoursynth.so"
+ln -sr "$vs/libvsscript.so" "$PKGDIR/usr/lib/libvapoursynth-script.so.0"
+ln -sr "$PKGDIR/usr/lib/libvapoursynth-script.so.0" "$PKGDIR/usr/lib/libvapoursynth-script.so"
+ln -sr "$vs/include" "$PKGDIR/usr/include/vapoursynth"
+ln -sr "$vs/pkgconfig/vapoursynth.pc" "$PKGDIR/usr/lib/pkgconfig/vapoursynth.pc"
+install -Dm644 "$RECIPEDIR/vapoursynth.xml" -t "$PKGDIR/usr/share/mime/packages"
+printf "export VSSCRIPT_PATH='%s'\n" "$site/vapoursynth/libvsscript.so" |
+    install -Dm644 /dev/stdin "$PKGDIR/etc/profile.d/vapoursynth.sh"
+printf "set --export --global VSSCRIPT_PATH '%s'\n" "$site/vapoursynth/libvsscript.so" |
+    install -Dm644 /dev/stdin "$PKGDIR/usr/share/fish/vendor_conf.d/vapoursynth.fish"
