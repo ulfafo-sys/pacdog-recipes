@@ -1,0 +1,17 @@
+name     = "inflect"
+version  = "7.5.0"
+release  = 1
+summary  = "Makes plurals, singulars, ordinals and a/an for English words in Python"
+url      = "https://github.com/jaraco/inflect"
+license  = ["MIT"]
+deps     = ["more-itertools", "python", "typeguard", "typing_extensions"]
+makedeps = ["setuptools-scm", "wheel"]
+
+[[source]]
+url    = "https://github.com/jaraco/inflect/archive/refs/tags/v{version}.tar.gz"
+name   = "inflect-{version}.tar.gz"
+sha256 = "e554d8c81d0b0113f8a3664a736b08c56a4cffa0ecd7d16389917a0c396966f1"
+
+[update]
+source  = "pypi"
+package = "inflect"

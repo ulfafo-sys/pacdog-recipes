@@ -216,6 +216,7 @@ iio-sensor-proxy
 ijs
 imath
 importlib-metadata
+inflect
 installer
 intel-gmmlib
 intel-media-driver
