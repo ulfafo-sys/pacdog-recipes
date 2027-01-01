@@ -1,0 +1,18 @@
+name     = "rocprofiler-register"
+version  = "10.2"
+release  = 1
+summary  = "Lets ROCm libraries register with the ROCprofiler profiling tools"
+url      = "https://github.com/ROCm/rocm-systems"
+license  = ["MIT"]
+deps     = ["fmt", "google-glog", "rocm-core"]
+makedeps = ["cmake", "ninja", "rocm-cmake"]
+
+[[source]]
+url    = "https://github.com/ROCm/rocm-systems/archive/refs/tags/therock-{version}.tar.gz"
+name   = "rocm-{version}.tar.gz"
+sha256 = "8559e088a7ac9f9c28399c714f6c18afc5fdd443f1da0ba209c6aa195196afb1"
+
+[update]
+source = "github"
+repo   = "ROCm/rocm-systems"
+prefix = "therock-"

@@ -487,6 +487,7 @@ redland
 ripgrep-all
 rocm-core
 rocm-llvm
+rocprofiler-register
 samba
 sane
 sassc
