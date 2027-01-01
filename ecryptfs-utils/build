@@ -1,0 +1,10 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+./configure --prefix=/usr --disable-static --with-pamdir=/usr/lib/security --enable-nss \
+    --enable-openssl --enable-pam --disable-pywrap --disable-gpg --disable-pkcs11-helper \
+    --disable-tspi --disable-gui --disable-docs-gen --disable-tests
+make
+make DESTDIR="$PKGDIR" rootsbindir=/usr/sbin install
+chmod u+s "$PKGDIR"/usr/sbin/mount.ecryptfs_private

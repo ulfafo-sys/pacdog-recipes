@@ -1,0 +1,18 @@
+name     = "ecryptfs-utils"
+version  = "111"
+release  = 1
+summary  = "Tools for eCryptfs, which encrypts files on top of a filesystem"
+url      = "https://launchpad.net/ecryptfs"
+license  = ["GPL-2.0-or-later"]
+deps     = ["bash", "keyutils", "linux-pam", "nss", "openssl"]
+makedeps = ["gettext", "intltool", "perl", "pkgconf"]
+
+[[source]]
+url    = "https://launchpad.net/ecryptfs/trunk/{version}/+download/ecryptfs-utils_{version}.orig.tar.gz"
+sha256 = "112cb3e37e81a1ecd8e39516725dec0ce55c5f3df6284e0f4cc0f118750a987f"
+sig    = "https://launchpad.net/ecryptfs/trunk/{version}/+download/..-ecryptfs-utils_{version}.orig.tar.gz.asc"
+
+[update]
+source = "regex"
+url    = "https://launchpad.net/ecryptfs"
+regex  = 'Latest version is ([\d.]+)'

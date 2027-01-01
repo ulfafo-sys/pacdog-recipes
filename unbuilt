@@ -9,6 +9,7 @@ cups-filters
 dbus-python
 ddcutil
 drbl
+ecryptfs-utils
 extra-cmake-modules
 gpgmepp
 kirigami
