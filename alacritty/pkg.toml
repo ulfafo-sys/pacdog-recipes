@@ -1,0 +1,19 @@
+name     = "alacritty"
+version  = "0.17.0"
+release  = 1
+summary  = "Terminal emulator that draws with the graphics card"
+url      = "https://github.com/alacritty/alacritty"
+license  = ["Apache-2.0", "MIT"]
+deps     = ["fontconfig", "freetype2", "libx11", "libxcb", "libxcursor", "libxi", "libxkbcommon", "libxrandr", "mesa", "ncurses", "wayland"]
+makedeps = ["pkgconf", "rust", "scdoc"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/alacritty/alacritty/archive/v{version}/alacritty-{version}.tar.gz"
+sha256 = "38d6527d346cda5c6049332a1f3338a89ea66cd7981b54d4c3ce801b392496f8"
+
+[update]
+source = "github"
+repo   = "alacritty/alacritty"
+prefix = "v"
+ignore = ["rc", "alacritty_terminal"]

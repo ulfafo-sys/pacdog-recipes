@@ -1,0 +1,13 @@
+#!/bin/bash
+# The terminfo entries come with ncurses.
+cargo build --release --locked
+install -Dm755 target/release/alacritty -t "$PKGDIR/usr/bin"
+install -Dm644 extra/linux/Alacritty.desktop -t "$PKGDIR/usr/share/applications"
+install -Dm644 extra/linux/org.alacritty.Alacritty.appdata.xml -t "$PKGDIR/usr/share/metainfo"
+install -Dm644 extra/logo/compat/alacritty-term.svg "$PKGDIR/usr/share/pixmaps/Alacritty.svg"
+for page in alacritty.1 alacritty-msg.1 alacritty.5 alacritty-bindings.5 alacritty-escapes.7; do
+    scdoc < "extra/man/$page.scd" | install -Dm644 /dev/stdin "$PKGDIR/usr/share/man/man${page##*.}/$page"
+done
+install -Dm644 extra/completions/alacritty.bash "$PKGDIR/usr/share/bash-completion/completions/alacritty"
+install -Dm644 extra/completions/_alacritty -t "$PKGDIR/usr/share/zsh/site-functions"
+install -Dm644 extra/completions/alacritty.fish -t "$PKGDIR/usr/share/fish/vendor_completions.d"
