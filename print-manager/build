@@ -1,0 +1,7 @@
+#!/bin/bash
+# system-config-printer has no recipe, so its extra settings are not offered here.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib -D BUILD_PYTHON_BINDINGS=OFF -D QT_GENERATE_SBOM=OFF \
+    -D SCP_INSTALL=OFF -D CMAKE_DISABLE_FIND_PACKAGE_PackageKitQt6=ON -D BUILD_WITH_CUPS3=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

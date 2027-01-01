@@ -1,0 +1,20 @@
+name     = "print-manager"
+version  = "6.8.4"
+release  = 1
+summary  = "Manages printers and print jobs in KDE Plasma"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["cups", "kcmutils", "kconfig", "kcoreaddons", "kdbusaddons", "kdeclarative", "ki18n", "kio", "kirigami", "kirigami-addons", "kitemmodels", "knotifications", "kwidgetsaddons", "kwindowsystem", "libplasma", "qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/print-manager-{version}.tar.xz"
+sha256 = "f739ec4991c4caf69f38fffb6ea531ad46ec6244846d34b68db358c717f197d6"
+sig    = "https://download.kde.org/stable/plasma/{version}/print-manager-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/print-manager"
+prefix = "v"
+ignore = ["rc", "beta"]
