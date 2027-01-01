@@ -17,6 +17,7 @@ kconfig
 kcoreaddons
 kcrash
 kdbusaddons
+kglobalaccel
 kirigami
 krb5
 lbzip2
