@@ -1,0 +1,16 @@
+name     = "eglexternalplatform"
+version  = "1.2.1"
+release  = 1
+summary  = "Headers for writing EGL platform plugins for the NVIDIA driver"
+url      = "https://github.com/NVIDIA/eglexternalplatform"
+license  = ["MIT"]
+deps     = ["mesa"]
+makedeps = ["meson", "ninja"]
+
+[[source]]
+url    = "https://github.com/NVIDIA/eglexternalplatform/archive/{version}/eglexternalplatform-{version}.tar.gz"
+sha256 = "5089ceb054ca50c85837f015756a3d0f2f75cf2a98c9e5fbcbcfb8206137f76e"
+
+[update]
+source = "github"
+repo   = "NVIDIA/eglexternalplatform"
