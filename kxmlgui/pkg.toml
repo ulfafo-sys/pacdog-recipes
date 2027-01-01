@@ -1,0 +1,20 @@
+name     = "kxmlgui"
+version  = "6.33.0"
+release  = 1
+summary  = "Menus and toolbars that users can rearrange, for KDE programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kconfig", "kconfigwidgets", "kcoreaddons", "kglobalaccel", "kguiaddons", "ki18n", "kiconthemes", "kitemviews", "kwidgetsaddons", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kxmlgui-{version}.tar.xz"
+sha256 = "c0aaf2b8d5438a628ad061dba3aa637f1144bf1d8aa65e051c4d8f2da9100ff4"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kxmlgui-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kxmlgui"
+prefix = "v"
+ignore = ["rc", "beta"]
