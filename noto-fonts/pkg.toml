@@ -1,0 +1,16 @@
+name    = "noto-fonts"
+version = "2026.12.01"
+release = 1
+summary = "Fonts that cover most of the world's writing systems"
+url     = "https://fonts.google.com/noto"
+license = ["OFL-1.1-no-RFN"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/notofonts/notofonts.github.io/archive/noto-monthly-release-{version}/notofonts.github.io-noto-monthly-release-{version}.tar.gz"
+sha256 = "d3b489b0caf5d94c3321946c927ad116275a64a018a82809491f23a2b4c5c43f"
+
+[update]
+source = "github"
+repo   = "notofonts/notofonts.github.io"
+prefix = "noto-monthly-release-"

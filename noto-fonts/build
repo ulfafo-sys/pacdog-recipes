@@ -1,0 +1,7 @@
+#!/bin/bash
+install -Dm644 fonts/*/hinted/ttf/*.tt[fc] -t "$PKGDIR/usr/share/fonts/noto"
+install -Dm644 "$RECIPEDIR"/*.conf -t "$PKGDIR/usr/share/fontconfig/conf.avail"
+mkdir -p "$PKGDIR/usr/share/fontconfig/conf.default"
+for conf in "$RECIPEDIR"/*.conf; do
+    ln -s "../conf.avail/${conf##*/}" "$PKGDIR/usr/share/fontconfig/conf.default/"
+done
