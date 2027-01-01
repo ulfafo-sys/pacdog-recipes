@@ -1,0 +1,17 @@
+name     = "jsonschema"
+version  = "4.26.0"
+release  = 1
+summary  = "Check JSON data against a JSON Schema in Python"
+url      = "https://github.com/python-jsonschema/jsonschema"
+license  = ["MIT"]
+deps     = ["attrs", "jsonschema-specifications", "python", "referencing", "rpds-py"]
+makedeps = ["hatch-fancy-pypi-readme", "hatch-vcs", "hatchling"]
+
+[[source]]
+url    = "https://github.com/python-jsonschema/jsonschema/archive/v{version}/jsonschema-{version}.tar.gz"
+sha256 = "2f937f75e2d22fb9b74e22dca25ea3d88c328393567af99e3c898fdca5a0e253"
+
+[update]
+source = "github"
+repo   = "python-jsonschema/jsonschema"
+prefix = "v"
