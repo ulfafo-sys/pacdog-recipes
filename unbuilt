@@ -250,6 +250,7 @@ libcacard
 libcbor
 libcddb
 libcdio
+libcdio-paranoia
 libcdr
 libcloudproviders
 libcmis

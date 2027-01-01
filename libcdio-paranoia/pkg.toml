@@ -1,0 +1,19 @@
+name     = "libcdio-paranoia"
+version  = "10.2+2.0.2"
+release  = 1
+summary  = "Copies audio CDs exactly, correcting read errors"
+url      = "https://www.gnu.org/software/libcdio/"
+license  = ["GPL-3.0-or-later"]
+deps     = ["libcdio"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/rocky/libcdio-paranoia/archive/release-{version}/libcdio-paranoia-release-{version}.tar.gz"
+sha256 = "fe35208811f3edfcb79ae7b4ad1984f3188aea42c4c8ba4d009efafb36734a8b"
+
+# No prefix: with one, only versions without a + count.
+[update]
+source       = "git"
+url          = "https://github.com/rocky/libcdio-paranoia.git"
+from_pattern = '^release-'
+to_pattern   = ''

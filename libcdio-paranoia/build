@@ -1,0 +1,5 @@
+#!/bin/bash
+autoreconf -fi
+./configure --prefix=/usr --disable-static --disable-example-progs --disable-cpp-progs
+make
+make DESTDIR="$PKGDIR" install
