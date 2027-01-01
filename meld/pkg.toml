@@ -1,0 +1,19 @@
+name     = "meld"
+version  = "3.24.1"
+release  = 1
+summary  = "Compare files, directories and working copies"
+url      = "https://meldmerge.org/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["dconf", "gdk-pixbuf", "glib2", "gsettings-desktop-schemas", "gtk3", "gtksourceview4", "hicolor-icon-theme", "pango", "pycairo", "pygobject", "python"]
+makedeps = ["itstool", "meson"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/meld/-/archive/{version}/meld-{version}.tar.gz"
+sha256 = "4786a7b27403a1abde1d83b03d67d2a8097ab04f9d4e19e6223945e5af7338a6"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/meld"
+# Odd minor versions are for development.
+ignore = ["3.23.", "3.25.", "3.27.", "3.29."]
