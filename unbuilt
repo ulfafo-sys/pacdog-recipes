@@ -503,6 +503,7 @@ perl-http-cookies
 perl-http-daemon
 perl-http-date
 perl-http-message
+perl-http-negotiate
 perl-io-html
 perl-lwp-mediatypes
 perl-mime-base32
