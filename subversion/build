@@ -1,0 +1,39 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# Have SWIG make its proxy files again, the shipped ones are too old.
+rm subversion/bindings/swig/proxy/*.swg
+./autogen.sh
+
+site_packages=$(python3 -c "import site; print(site.getsitepackages()[0])")
+export CFLAGS="$CFLAGS -Wno-incompatible-pointer-types -Wno-int-conversion"
+
+# mod_dav_svn would need the Apache web server, so it is left out.
+./configure --prefix=/usr --disable-static --enable-nls \
+    --with-serf=yes --with-sasl --with-libmagic=yes --with-gnome-keyring \
+    --with-swig-python --with-swig-perl --without-swig-ruby \
+    --without-apxs --without-jdk --without-junit --without-doxygen \
+    --without-kwallet --without-berkeley-db
+make
+make swig_pydir="$site_packages/libsvn" swig_pydir_extra="$site_packages/svn" swig-py swig-pl
+
+export LD_LIBRARY_PATH="$PKGDIR/usr/lib"
+make DESTDIR="$PKGDIR" INSTALLDIRS=vendor \
+    swig_pydir="$site_packages/libsvn" swig_pydir_extra="$site_packages/svn" \
+    install install-swig-py install-swig-pl
+find "$PKGDIR" \( -name perllocal.pod -o -name .packlist \) -delete
+
+install -d "$PKGDIR/usr/share/subversion"
+cp -a tools/hook-scripts "$PKGDIR/usr/share/subversion/"
+rm "${PKGDIR:?}"/usr/share/subversion/hook-scripts/*.in
+
+# The server stays off: systemctl enable --now svnserve
+install -Dm644 "$RECIPEDIR/svnserve.service" "$PKGDIR/usr/lib/systemd/system/svnserve.service"
+install -Dm644 "$RECIPEDIR/svnserve.tmpfiles" "$PKGDIR/usr/lib/tmpfiles.d/svnserve.conf"
+install -Dm644 "$RECIPEDIR/svnserve.conf" "$PKGDIR/etc/conf.d/svnserve"
+
+install -Dm644 tools/client-side/bash_completion "$PKGDIR/usr/share/bash-completion/completions/subversion"
+for i in svn svnadmin svndumpfilter svnlook svnsync svnversion; do
+    ln -s subversion "$PKGDIR/usr/share/bash-completion/completions/$i"
+done

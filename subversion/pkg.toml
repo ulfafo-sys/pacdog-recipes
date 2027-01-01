@@ -1,0 +1,19 @@
+name     = "subversion"
+version  = "1.14.5"
+release  = 1
+summary  = "Version control system with a central repository"
+url      = "https://subversion.apache.org/"
+license  = ["Apache-2.0"]
+deps     = ["apr", "apr-util", "bash", "dbus", "expat", "file", "libsasl", "libsecret", "lz4", "perl", "python", "serf", "sqlite", "utf8proc", "zlib"]
+makedeps = ["autoconf", "gettext", "libtool", "pkgconf", "py3c", "swig"]
+backup   = ["etc/conf.d/svnserve"]
+
+[[source]]
+url    = "https://archive.apache.org/dist/subversion/subversion-{version}.tar.bz2"
+sha256 = "e78a29e7766b8b7b354497d08f71a55641abc53675ce1875584781aae35644a1"
+sig    = "https://archive.apache.org/dist/subversion/subversion-{version}.tar.bz2.asc"
+
+[update]
+source = "regex"
+url    = "https://archive.apache.org/dist/subversion/"
+regex  = 'subversion-(\d+\.\d+\.\d+)\.tar\.bz2'
