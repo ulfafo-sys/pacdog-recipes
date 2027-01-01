@@ -1,0 +1,45 @@
+name     = "yapfast"
+version  = "0.5.1"
+release  = 1
+summary  = "Native Discord client that stays light on memory"
+url      = "https://yapfast.com"
+license  = ["GPL-3.0-or-later", "OFL-1.1", "CC-BY-4.0", "ISC", "MIT", "Apache-2.0"]
+deps     = ["alsa-lib", "fontconfig", "glib2", "hicolor-icon-theme", "libdrm", "libpulse", "libva", "libx11", "libxcb", "libxcomposite", "libxcursor", "libxdamage", "libxext", "libxfixes", "libxi", "libxkbcommon", "libxrandr", "mesa", "pipewire", "vulkan-loader", "wayland"]
+makedeps = ["cmake", "libarchive", "llvm", "nasm", "pkgconf", "protobuf", "rust"]
+# Upstream's Cargo.lock without the "source" lines of the crates that come from git: pacdog only
+# downloads from crates.io, so the git repositories are sources here and build points Cargo at them.
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/yapfast/yapfast/archive/refs/tags/v{version}.tar.gz"
+name   = "yapfast-{version}.tar.gz"
+sha256 = "8adbe8c33bf7f7155824c224beb9d3ca3c4b388bf203d202f2e875e092a35a28"
+
+# LiveKit's libwebrtc, ready-made. nix/native.nix in the sources names the one a release needs.
+[[source]]
+url    = "https://github.com/livekit/rust-sdks/releases/download/webrtc-51ef663/webrtc-linux-x64-release.zip"
+name   = "webrtc-51ef663-linux-x64-release.zip"
+sha256 = "dce9d9414cd8e2cc9a471c054481851b257ad2a879112ce5be56369b4fefdaed"
+
+# The commits that Cargo.toml names.
+[[source]]
+url    = "https://github.com/matrix-org/matrix-rust-sdk/archive/c6ad52ecc09eaa36601f55effb0a48a533eb87dd.tar.gz"
+name   = "matrix-rust-sdk-c6ad52ecc09eaa36601f55effb0a48a533eb87dd.tar.gz"
+sha256 = "660be992a3b1a06c9888cec26b6944e0c4c7452189b86e9f093293c58860c6b0"
+
+[[source]]
+url    = "https://github.com/element-hq/matrix-rust-rtc/archive/5831af899f1e1744c21332613cdc9578a98c604f.tar.gz"
+name   = "matrix-rust-rtc-5831af899f1e1744c21332613cdc9578a98c604f.tar.gz"
+sha256 = "30c0037fdfc5ad265d49c7eeedc8a5deb59f87e20d652b0b25c2edada0f7b72e"
+
+[[source]]
+url    = "https://github.com/jplatte/const_panic/archive/e0b317a9a7bde2d48a7d15b6a60d70e4a41d3b5f.tar.gz"
+name   = "const_panic-e0b317a9a7bde2d48a7d15b6a60d70e4a41d3b5f.tar.gz"
+sha256 = "ff186e29cc3f215487e86cf74132d200547438f72f7264b34b62818e7130f7e7"
+
+# For a new version, also take over the git commits and the libwebrtc above, and write Cargo.lock
+# again as described.
+[update]
+source = "github"
+repo   = "yapfast/yapfast"
+prefix = "v"

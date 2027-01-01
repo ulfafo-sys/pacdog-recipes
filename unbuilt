@@ -1024,6 +1024,7 @@ xvidcore
 xwininfo
 yajl
 yaml-cpp
+yapfast
 yarl
 yelp-tools
 yelp-xsl

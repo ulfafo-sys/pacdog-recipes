@@ -1,0 +1,33 @@
+#!/bin/bash
+sdk="$SRCDIR/matrix-rust-sdk-c6ad52ecc09eaa36601f55effb0a48a533eb87dd"
+rtc="$SRCDIR/matrix-rust-rtc-5831af899f1e1744c21332613cdc9578a98c604f"
+panic="$SRCDIR/const_panic-e0b317a9a7bde2d48a7d15b6a60d70e4a41d3b5f"
+
+# The crates that Cargo would fetch with git come from the unpacked sources.
+cp "$RECIPEDIR/Cargo.lock" Cargo.lock
+sed -i "s|^const_panic = { git = .*|const_panic = { path = \"$panic\" }|" Cargo.toml
+{
+    printf '\n[patch."https://github.com/matrix-org/matrix-rust-sdk"]\n'
+    for name in matrix-sdk matrix-sdk-base matrix-sdk-common matrix-sdk-crypto matrix-sdk-indexeddb \
+        matrix-sdk-sqlite matrix-sdk-store-encryption matrix-sdk-ui; do
+        echo "$name = { path = \"$sdk/crates/$name\" }"
+    done
+    printf '\n[patch."https://github.com/element-hq/matrix-rust-rtc"]\n'
+    for name in matrix-rtc-bridge matrix-rtc-core matrix-rtc-livekit-proto matrix-rtc-media; do
+        echo "$name = { path = \"$rtc/crates/$name\" }"
+    done
+} >> Cargo.toml
+
+bsdtar -xf "$SRCDIR/webrtc-51ef663-linux-x64-release.zip" -C "$SRCDIR"
+export LK_CUSTOM_WEBRTC="$SRCDIR/linux-x64-release"
+export CC=clang CXX=clang++ PROTOC=/usr/bin/protoc
+# Without this it calls itself a development build.
+export YAPFAST_RELEASE=1
+# The feature set of upstream's releases.
+cargo build --release --locked --no-default-features --features desktop,discord
+
+id=io.github.yapfast.Yapfast
+install -Dm755 target/release/yapfast -t "$PKGDIR/usr/bin"
+install -Dm644 assets/icons/app/icon.svg "$PKGDIR/usr/share/icons/hicolor/scalable/apps/$id.svg"
+install -Dm644 "packaging/linux/$id.desktop" -t "$PKGDIR/usr/share/applications"
+install -Dm644 "packaging/linux/$id.metainfo.xml" -t "$PKGDIR/usr/share/metainfo"
