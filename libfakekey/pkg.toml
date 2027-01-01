@@ -1,0 +1,18 @@
+name     = "libfakekey"
+version  = "0.3"
+release  = 1
+summary  = "Types characters into X programs through a virtual keyboard"
+url      = "https://git.yoctoproject.org/libfakekey/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["libx11", "libxtst"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+# The project's snapshot address no longer works, so this is Arch's source package. The archive
+# inside it has the checksum in Arch's PKGBUILD. The -4 is Arch's release number.
+[[source]]
+url    = "https://sources.archlinux.org/sources/packages/libfakekey-{version}-4.src.tar.gz"
+sha256 = "0f2a098a99c3fe2a692fe7b823f43c21db252077329e63556444b0ce9ac952d5"
+
+[update]
+source = "git"
+url    = "https://git.yoctoproject.org/libfakekey"

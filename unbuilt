@@ -386,6 +386,7 @@ libetonyek
 libev
 libexttextcat
 libfabric
+libfakekey
 libfido2
 libfreeaptx
 libfreehand
