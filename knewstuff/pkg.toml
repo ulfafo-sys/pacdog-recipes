@@ -1,0 +1,20 @@
+name     = "knewstuff"
+version  = "6.33.0"
+release  = 1
+summary  = "Downloading add-ons such as themes from within KDE programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["attica", "karchive", "kcmutils", "kconfig", "kcoreaddons", "ki18n", "kirigami", "kpackage", "kwidgetsaddons", "qt6-base", "qt6-declarative", "syndication"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/knewstuff-{version}.tar.xz"
+sha256 = "299bd3acf6df557dc4616763f45a34c03f44e4b756eeeed1ea4e23401f110094"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/knewstuff-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/knewstuff"
+prefix = "v"
+ignore = ["rc", "beta"]
