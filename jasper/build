@@ -1,0 +1,8 @@
+#!/bin/bash
+# The source already has a folder called build.
+cmake -B buildx -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_SKIP_RPATH=ON -D JAS_ENABLE_SHARED=ON \
+    -D JAS_ENABLE_LIBJPEG=ON -D JAS_ENABLE_OPENGL=OFF -D JAS_ENABLE_LIBHEIF=OFF -D JAS_ENABLE_DOC=OFF
+ninja -C buildx
+DESTDIR="$PKGDIR" ninja -C buildx install
+rm -rf "${PKGDIR:?}/usr/share/doc"
