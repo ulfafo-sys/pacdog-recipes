@@ -1,0 +1,7 @@
+#!/bin/bash
+# Its install steps expect the static library, which isn't built.
+sed -i '/libdts.a/d' libdca/Makefile.am
+autoreconf -fi
+./configure --prefix=/usr --disable-static
+make
+make DESTDIR="$PKGDIR" install

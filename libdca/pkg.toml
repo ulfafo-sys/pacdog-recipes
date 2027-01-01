@@ -1,0 +1,17 @@
+name    = "libdca"
+version = "0.0.7"
+release = 1
+summary = "Library for decoding DTS Coherent Acoustics audio streams"
+url     = "https://www.videolan.org/developers/libdca.html"
+license = ["GPL-2.0-or-later"]
+deps    = ["bash"]
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://code.videolan.org/videolan/libdca/-/archive/{version}/libdca-{version}.tar.gz"
+sha256 = "758a025db36356d5df829d2204f7aca618c7dfbe1e5d98ab633df33a6e32d61a"
+
+[update]
+source = "gitlab"
+host   = "code.videolan.org"
+repo   = "videolan/libdca"
