@@ -764,6 +764,7 @@ polkit-qt
 poppler
 poppler-data
 portaudio
+portmidi
 postgresql
 potrace
 powerdevil

@@ -1,0 +1,17 @@
+name     = "portmidi"
+version  = "2.0.8"
+release  = 1
+summary  = "Library for sending and receiving MIDI"
+url      = "https://github.com/portmidi/portmidi"
+license  = ["MIT"]
+deps     = ["alsa-lib"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/portmidi/portmidi/archive/v{version}/portmidi-v{version}.tar.gz"
+sha256 = "f21201d4cc233638d7bb6ee29ee6dece54f6c9c1aeb7989bc978001caaf2f666"
+
+[update]
+source = "github"
+repo   = "portmidi/portmidi"
+prefix = "v"
