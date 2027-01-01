@@ -1,0 +1,16 @@
+name     = "psutil"
+version  = "7.2.2"
+release  = 1
+summary  = "Reads running processes and system usage from Python"
+url      = "https://github.com/giampaolo/psutil"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/giampaolo/psutil/archive/release-{version}/python-psutil-{version}.tar.gz"
+sha256 = "38f406bf21acc67e45f414b7980463b2e6e6270ba3616ffd41995d997078cbe6"
+
+[update]
+source  = "pypi"
+package = "psutil"
