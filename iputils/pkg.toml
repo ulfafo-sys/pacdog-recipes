@@ -1,0 +1,16 @@
+name     = "iputils"
+version  = "20250605"
+release  = 1
+summary  = "arping, tracepath and clockdiff, for probing hosts on a network"
+url      = "https://github.com/iputils/iputils"
+license  = ["BSD-3-Clause", "GPL-2.0-or-later"]
+deps     = ["libcap", "libidn2"]
+makedeps = ["docbook", "libxslt", "meson"]
+
+[[source]]
+url    = "https://github.com/iputils/iputils/archive/{version}/iputils-{version}.tar.gz"
+sha256 = "19e680c9eef8c079da4da37040b5f5453763205b4edfb1e2c114de77908927e4"
+
+[update]
+source = "github"
+repo   = "iputils/iputils"

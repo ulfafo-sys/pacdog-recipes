@@ -1,0 +1,3 @@
+description = "Allowing clockdiff to ask other hosts for their time"
+paths = ["usr/bin/clockdiff"]
+command = ["/usr/sbin/setcap", "cap_net_raw,cap_sys_nice+ep", "/usr/bin/clockdiff"]

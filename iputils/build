@@ -1,0 +1,12 @@
+#!/bin/bash
+# docbook has the stylesheets without namespaces, which read these man pages too.
+# Without this the man pages are silently left out.
+sed -i 's|release/xsl-ns/|release/xsl/|' doc/meson.build doc/custom-man.xsl
+# ping and ping6 come from inetutils.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D BUILD_PING=false -D BUILD_MANS=true -D BUILD_HTML_MANS=false -D INSTALL_SYSTEMD_UNITS=false \
+    -D USE_CAP=true -D USE_IDN=true -D USE_GETTEXT=true -D NO_SETCAP_OR_SUID=true -D SKIP_TESTS=true
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# The build has no right to set this; the hook does it after installing.
+install -Dm644 "$RECIPEDIR/clockdiff.toml" "$PKGDIR/etc/pacdog/hooks/iputils-clockdiff.toml"
