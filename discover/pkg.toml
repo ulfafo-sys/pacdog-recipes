@@ -1,0 +1,20 @@
+name     = "discover"
+version  = "6.8.4"
+release  = 1
+summary  = "Software centre of KDE for Flatpak apps and firmware updates"
+url      = "https://apps.kde.org/discover/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["appstream-qt", "attica", "flatpak", "fwupd", "glib2", "karchive", "kcmutils", "kconfig", "kcoreaddons", "kcrash", "kdbusaddons", "ki18n", "kiconthemes", "kidletime", "kio", "kirigami", "kirigami-addons", "kitemmodels", "kjobwidgets", "knewstuff", "knotifications", "kservice", "kstatusnotifieritem", "kuserfeedback", "kwidgetsaddons", "kwindowsystem", "kxmlgui", "purpose", "qcoro", "qt6-base", "qt6-declarative", "qt6-webview"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/discover-{version}.tar.xz"
+sha256 = "b6be40330dcdc09e84ff2597c443801a90f80c2a6ace0d23f7e1b6a7bc16c106"
+sig    = "https://download.kde.org/stable/plasma/{version}/discover-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/discover"
+prefix = "v"
+ignore = ["rc", "beta"]

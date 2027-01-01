@@ -1,0 +1,8 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib -D BUILD_PYTHON_BINDINGS=OFF -D QT_GENERATE_SBOM=OFF \
+    -D BUILD_FlatpakBackend=ON -D BUILD_FwupdBackend=ON -D BUILD_PackageKitBackend=OFF \
+    -D BUILD_SnapBackend=OFF -D BUILD_RpmOstreeBackend=OFF -D BUILD_AlpineApkBackend=OFF \
+    -D CMAKE_DISABLE_FIND_PACKAGE_packagekitqt6=ON -D CMAKE_DISABLE_FIND_PACKAGE_Snapd=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
