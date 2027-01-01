@@ -1,0 +1,4 @@
+#!/bin/bash
+# The date in the Makefile is today's; the database carries the version instead.
+make TODAY="$VERSION" OSINFO_DB_TARGET=--system
+make TODAY="$VERSION" OSINFO_DB_TARGET=--system DESTDIR="$PKGDIR" install
