@@ -1,0 +1,7 @@
+#!/bin/bash
+# The --disable-*-shared options link the libraries instead of loading them at run time.
+./configure --prefix=/usr --disable-static --disable-stb-image --disable-tests --enable-jxl \
+    --disable-avif-shared --disable-jpg-shared --disable-jxl-shared --disable-png-shared \
+    --disable-tif-shared --disable-webp-shared
+make
+make DESTDIR="$PKGDIR" install

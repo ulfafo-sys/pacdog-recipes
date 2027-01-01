@@ -1,0 +1,17 @@
+name     = "sdl2_image"
+version  = "2.8.12"
+release  = 1
+summary  = "Load images of many formats as SDL 2 surfaces"
+url      = "https://github.com/libsdl-org/SDL_image"
+license  = ["MIT"]
+deps     = ["libavif", "libjpeg-turbo", "libjxl", "libpng", "libtiff", "libwebp", "sdl2-compat"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/libsdl-org/SDL_image/releases/download/release-{version}/SDL2_image-{version}.tar.gz"
+sha256 = "393f5efb50536ec13ca4f4affb69cc9966d3c3f969e6c5e701faddf9f9785381"
+
+[update]
+source = "regex"
+url    = "https://www.libsdl.org/projects/SDL_image/release/"
+regex  = 'SDL2_image-(2\.[\d.]+)\.tar\.gz'
