@@ -74,6 +74,7 @@ libatomic_ops
 libavif
 libbpf
 libbsd
+libcdr
 libcloudproviders
 libcupsfilters
 libdaemon
