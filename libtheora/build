@@ -1,0 +1,5 @@
+#!/bin/bash
+autoreconf -fi
+./configure --prefix=/usr --disable-static --disable-examples --disable-doc --disable-spec
+make
+make DESTDIR="$PKGDIR" install

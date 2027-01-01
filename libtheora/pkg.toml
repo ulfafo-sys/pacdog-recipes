@@ -1,0 +1,18 @@
+name     = "libtheora"
+version  = "1.2.0"
+release  = 1
+summary  = "Encoder and decoder for the Theora video format"
+url      = "https://www.theora.org/"
+license  = ["BSD-3-Clause"]
+deps     = ["libogg"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/xiph/theora/archive/v{version}/theora-{version}.tar.gz"
+sha256 = "e0c35771b425c32a052ffb358a2aed14219340ab850b48dc85b01939c0513a31"
+
+[update]
+source = "github"
+repo   = "xiph/theora"
+prefix = "v"
+ignore = ["alpha", "beta", "RC"]
