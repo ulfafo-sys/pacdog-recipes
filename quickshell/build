@@ -1,0 +1,5 @@
+#!/bin/bash
+cmake -B build -S . -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release -D CRASH_HANDLER=OFF \
+    -D DISTRIBUTOR=pacdog -D INSTALL_QML_PREFIX=lib/qt6/qml
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
