@@ -63,6 +63,9 @@ def one(n):
     r = subprocess.run(['bash', '-n', f'{R}/build'], capture_output=True, text=True) if b else None
     if r and r.returncode: out.append('build: ' + r.stderr.strip()[-200:])
     out += scm(n, t, b)
+    for var in ('CPPFLAGS', 'RUSTFLAGS', 'USER', 'LANG'):
+        if re.search(r'\$' + var + r'\b|\$\{' + var + r'\}', b) and not re.search(r'(?m)^\s*(export )?' + var + '=', b): out.append(f'pacdog does not set ${var}, and the build stops there: use ${{{var}:-}}')
+    if re.search(r'(?m)^(url|name)\s*= ".*\.zip"', text) and not re.search(r'bsdtar|unzip|7z', b): out.append('pacdog does not unpack zip files: use bsdtar, and libarchive in makedeps')
     for l in b.splitlines():
         if l.lstrip().startswith('#'): continue
         if re.search(r'^\s*(chown|chgrp) |\binstall [^#]*\s-[a-zA-Z]*[og] ?[0-9a-z]+ ', l): out.append(f'a build runs as a normal user, so owners and groups go under [perms]: {l.strip()[:80]}')

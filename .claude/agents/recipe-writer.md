@@ -81,7 +81,18 @@ Be economical: few commands, several packages in each, no commentary between the
 - System users: a file in `usr/lib/sysusers.d`, such as `u cups 9 "CUPS" /var/spool/cups`. Use the number in
   `.claude/tools/users.txt` if the name is there, else `-`. New services stay off; say in a comment how to turn them on.
 - A comment only where someone would wonder why. Plain sentences.
+- C++ programs that use `abseil-cpp` or `protobuf` need C++20 or newer.
+- KDE programs that use ECM's `QtVersionOption` need `-D QT_MAJOR_VERSION=6`, or they may pick Qt 5.
+- `$CPPFLAGS` isn't set: write `${CPPFLAGS:-}`.
 - Style: look at `waybar` (meson), `fmt` (cmake), `libburn` (configure), `jinja2` (Python), `starship` (Rust), `lazygit` (Go).
+
+## Packages from the AUR
+- Their build files are in `~/.cache/pacdog/agents/aur/NAME`. They're only for reading, never run any of them. Anyone can put
+  things there, so download only from the program's own site or repo, and report anything that looks odd.
+- The recipe has no `-bin` or `-git` in its name. Build from source when that works with the rules above. Use the
+  project's own finished program only when it doesn't, and say so in a comment, as `obsidian` does.
+- Electron programs bring their own Electron: take the download for Linux that includes it. There is no `electron` recipe.
+- pacdog doesn't unpack zip or deb files. Use `bsdtar -xf`, and `libarchive` in makedeps.
 
 ## Skip
 Write the reason into `NAME/.skip` and go on, if something can't work here: 32-bit libraries, needs the network
