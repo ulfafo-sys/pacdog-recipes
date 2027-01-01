@@ -1,0 +1,16 @@
+name    = "lxqt-build-tools"
+version = "2.5.0"
+release = 1
+summary = "CMake modules and scripts for building LXQt"
+url     = "https://github.com/lxqt/lxqt-build-tools"
+license = ["BSD-3-Clause"]
+deps    = ["cmake", "perl", "qt6-base", "qt6-tools"]
+makedeps = ["ninja"]
+
+[[source]]
+url    = "https://github.com/lxqt/lxqt-build-tools/archive/{version}/lxqt-build-tools-{version}.tar.gz"
+sha256 = "77dec4deef59576c00230df8d0adabdd598f8df4fc7007a895a5e10ad3208e81"
+
+[update]
+source = "github"
+repo   = "lxqt/lxqt-build-tools"
