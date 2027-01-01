@@ -1,0 +1,17 @@
+name     = "libsbsms"
+version  = "2.3.0"
+release  = 1
+summary  = "Changes the speed and pitch of sound in high quality"
+url      = "https://github.com/claytonotey/libsbsms"
+license  = ["GPL-2.0-or-later"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/claytonotey/libsbsms/archive/refs/tags/{version}.tar.gz"
+name   = "libsbsms-{version}.tar.gz"
+sha256 = "4f88d152bc06fedbda9d5d65517d40254a7310c9050601a93122309d45afd2c9"
+
+[update]
+source = "github"
+repo   = "claytonotey/libsbsms"
