@@ -1,0 +1,5 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D backend-qt5=disabled -D backend-qt6=disabled -D docs=false -D tests=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

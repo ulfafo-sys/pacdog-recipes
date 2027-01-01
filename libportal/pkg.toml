@@ -1,0 +1,16 @@
+name     = "libportal"
+version  = "0.11.0"
+release  = 1
+summary  = "Lets GLib and GTK programs use the Flatpak desktop portals"
+url      = "https://github.com/flatpak/libportal"
+license  = ["LGPL-3.0-only"]
+deps     = ["glib2", "gtk3", "gtk4"]
+makedeps = ["gobject-introspection", "meson", "vala"]
+
+[[source]]
+url    = "https://github.com/flatpak/libportal/archive/{version}/libportal-{version}.tar.gz"
+sha256 = "71482afa68b3373268e7df7feaf96ce99eb1a6701f60ff43a0d1b2594605eae8"
+
+[update]
+source = "github"
+repo   = "flatpak/libportal"
