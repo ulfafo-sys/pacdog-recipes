@@ -1,0 +1,15 @@
+#!/bin/bash
+# The release lacks the submodules, so pybind11, Imath and RapidJSON are the installed ones.
+sed -i '/add_subdirectory(pybind11)/d' src/deps/CMakeLists.txt
+sed -i 's/^add_subdirectory(src\/deps)$/find_package(pybind11 CONFIG REQUIRED)\n&/' CMakeLists.txt
+options="-DOTIO_FIND_IMATH=ON -DOTIO_FIND_RAPIDJSON=ON -DOTIO_AUTOMATIC_SUBMODULES=OFF"
+
+# The C++ libraries. $options holds several words on purpose.
+cmake -B build-cxx -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release -D BUILD_TESTING=OFF \
+    -D OTIO_DEPENDENCIES_INSTALL=OFF $options
+ninja -C build-cxx
+DESTDIR="$PKGDIR" ninja -C build-cxx install
+
+# setup.py runs cmake itself and reads CMAKE_ARGS.
+CMAKE_ARGS="$options" pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps "$PWD"
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps --find-links dist opentimelineio

@@ -1,0 +1,18 @@
+name     = "opentimelineio"
+version  = "0.18.1"
+release  = 1
+summary  = "Reading and writing timelines of video edits, for C++ and Python"
+url      = "http://opentimeline.io/"
+license  = ["Apache-2.0"]
+deps     = ["imath", "python"]
+makedeps = ["cmake", "ninja", "pybind11", "rapidjson", "setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/PixarAnimationStudios/OpenTimelineIO/archive/v{version}/OpenTimelineIO-{version}.tar.gz"
+sha256 = "bcb516a43a962dac0cde3e1f9da634c1fd409915d499ff8f3ce6f738a4637d72"
+
+[update]
+source = "github"
+repo   = "AcademySoftwareFoundation/OpenTimelineIO"
+prefix = "v"
+ignore = ["dev"]
