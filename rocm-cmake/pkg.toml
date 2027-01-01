@@ -1,0 +1,18 @@
+name    = "rocm-cmake"
+version = "10.2"
+release = 1
+summary = "CMake modules for building the ROCm software stack"
+url     = "https://github.com/ROCm/rocm-cmake"
+license = ["MIT"]
+deps    = ["cmake", "rocm-core"]
+makedeps = ["ninja"]
+
+[[source]]
+url    = "https://github.com/ROCm/rocm-cmake/archive/therock-{version}.tar.gz"
+name   = "rocm-cmake-{version}.tar.gz"
+sha256 = "b20a5bece96054cb3dfc46365624f26ed21858c1accfebae706adb58d6de1e92"
+
+[update]
+source = "github"
+repo   = "ROCm/rocm-cmake"
+prefix = "therock-"

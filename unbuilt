@@ -659,6 +659,7 @@ requests
 resvg
 rhash
 ripgrep-all
+rocm-cmake
 rocm-core
 rocm-llvm
 rocprofiler-register
