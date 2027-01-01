@@ -1,0 +1,17 @@
+name     = "numpy"
+version  = "2.6.0"
+release  = 1
+summary  = "Fast arrays and numerical computing for Python"
+url      = "https://www.numpy.org/"
+license  = ["BSD-3-Clause", "0BSD", "MIT", "CC0-1.0"]
+deps     = ["lapack", "python"]
+makedeps = ["cython", "meson-python", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://files.pythonhosted.org/packages/source/n/numpy/numpy-{version}.tar.gz"
+name   = "numpy-{version}-pypi.tar.gz"
+sha256 = "6fcc9ec1756182441386a98badcdda90f3f4146b80732bbb8dd0f46e2e5ac42f"
+
+[update]
+source  = "pypi"
+package = "numpy"
