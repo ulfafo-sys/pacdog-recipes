@@ -1,0 +1,24 @@
+name     = "hsa-rocr"
+version  = "10.2"
+release  = 1
+summary  = "AMD runtime that runs compute programs on graphics cards (HSA)"
+url      = "https://github.com/ROCm/rocm-systems"
+license  = ["NCSA"]
+deps     = ["libdrm", "libelf", "numactl", "pciutils", "rocm-core", "rocm-llvm", "rocprofiler-register"]
+makedeps = ["cmake", "ninja", "pkgconf", "vim"]
+
+[[source]]
+url    = "https://github.com/ROCm/rocm-systems/archive/therock-{version}.tar.gz"
+name   = "rocm-{version}.tar.gz"
+sha256 = "8559e088a7ac9f9c28399c714f6c18afc5fdd443f1da0ba209c6aa195196afb1"
+
+[[source]]
+url    = "https://github.com/ROCm/rocm-systems/commit/e9f923eadedbe0a9b7e969940114cd00aade7ebd.patch"
+name   = "hsa-rocr-stripped-symtab.patch"
+sha256 = "b64cfd84a80cf08b4cf13f827b26068a758bfbbff0d3703add2b446675a30c70"
+extract = false
+
+[update]
+source = "github"
+repo   = "ROCm/rocm-systems"
+prefix = "therock-"

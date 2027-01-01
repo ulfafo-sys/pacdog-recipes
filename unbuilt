@@ -114,6 +114,7 @@ hack-fonts
 hdf5
 help2man
 hidapi
+hsa-rocr
 htmlq
 hunspell
 hwloc

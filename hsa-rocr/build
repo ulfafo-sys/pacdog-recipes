@@ -1,0 +1,9 @@
+#!/bin/bash
+patch -Np1 --no-backup-if-mismatch -i "$SRCDIR/hsa-rocr-stripped-symtab.patch"
+# NDEBUG silences warnings about optional libraries.
+cmake -B build -S projects/rocr-runtime -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/opt/rocm \
+    -D CMAKE_PREFIX_PATH="/opt/rocm;/opt/rocm/lib/llvm" \
+    -D CMAKE_CXX_FLAGS="$CXXFLAGS -DNDEBUG" -D BUILD_SHARED_LIBS=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+rm -rf "${PKGDIR:?}/opt/rocm/share/doc"
