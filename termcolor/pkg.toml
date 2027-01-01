@@ -1,0 +1,16 @@
+name     = "termcolor"
+version  = "3.4.0"
+release  = 1
+summary  = "Coloured text output in terminals from Python"
+url      = "https://github.com/termcolor/termcolor"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["hatch-vcs", "hatchling"]
+
+[[source]]
+url    = "https://github.com/termcolor/termcolor/archive/{version}/termcolor-{version}.tar.gz"
+sha256 = "dbb8cec51fb9b655a87e6bf5a6b2c89e4a59f7a95a7448c291ee6a62992be03c"
+
+[update]
+source = "github"
+repo   = "termcolor/termcolor"

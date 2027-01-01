@@ -1128,6 +1128,7 @@ taglib
 talloc
 tcpdump
 tdb
+termcolor
 tesseract-data
 tevent
 texlive-bin
