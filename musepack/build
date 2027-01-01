@@ -1,0 +1,8 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+autoreconf -fi
+./configure --prefix=/usr --disable-static --enable-mpcchap
+make
+make DESTDIR="$PKGDIR" install
