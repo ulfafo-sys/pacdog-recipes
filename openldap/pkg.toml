@@ -1,0 +1,18 @@
+name     = "openldap"
+version  = "2.7.2"
+release  = 1
+summary  = "LDAP directory client libraries, tools and server"
+url      = "https://www.openldap.org/"
+license  = ["OLDAP-2.8"]
+deps     = ["libsasl", "libsodium", "libtool", "libxcrypt", "openssl", "perl", "systemd", "unixodbc", "util-linux"]
+backup   = ["etc/openldap/ldap.conf", "etc/openldap/slapd.conf", "etc/openldap/slapd.ldif"]
+
+[[source]]
+url    = "https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-{version}.tgz"
+sha256 = "aad731aa22118ff327b9b4ddfc4b6f18ef9476586205da88a532e90940b523d2"
+sig    = "https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-{version}.tgz.asc"
+
+[update]
+source = "regex"
+url    = "https://www.openldap.org/software/download/OpenLDAP/openldap-release/"
+regex  = 'openldap-([\d.]+).tgz'

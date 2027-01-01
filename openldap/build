@@ -1,0 +1,40 @@
+#!/bin/bash
+# The server is off. Set it up in /etc/openldap, then: systemctl enable --now slapd
+sed -i 's|-m 644 $(LIBRARY)|-m 755 $(LIBRARY)|' libraries/{liblber,libldap}/Makefile.in
+sed -i 's|#define LDAPI_SOCK LDAP_RUNDIR LDAP_DIRSEP "run" LDAP_DIRSEP "ldapi"|#define LDAPI_SOCK LDAP_DIRSEP "run" LDAP_DIRSEP "openldap" LDAP_DIRSEP "ldapi"|' include/ldap_defaults.h
+sed -i 's|%LOCALSTATEDIR%/run|/run/openldap|' servers/slapd/slapd.{conf,ldif}
+sed -i 's|-$(MKDIR) $(DESTDIR)$(localstatedir)/run|-$(MKDIR) $(DESTDIR)/run/openldap|' servers/slapd/Makefile.in
+sed -i -e "s|EnvironmentFile.*|EnvironmentFile=-/etc/conf.d/slapd|" -e "s/slapd -d 0/& -u ldap -g ldap/" servers/slapd/slapd.service
+
+./configure --prefix=/usr --libexecdir=/usr/lib --sysconfdir=/etc --localstatedir=/var/lib/openldap \
+    --disable-static --enable-dynamic --enable-syslog --enable-ipv6 --enable-local \
+    --enable-crypt --enable-spasswd --enable-modules --enable-backends --enable-overlays=mod \
+    --enable-argon2 --with-argon2=libsodium --disable-wt --disable-balancer --disable-slp \
+    --disable-wrappers --with-cyrus-sasl --with-tls=openssl --with-odbc=unixodbc --with-systemd \
+    --without-fetch --with-mp=longlong --with-threads
+make
+
+modules=(nssov autogroup lastbind lastmod passwd/sha2 passwd/pbkdf2 passwd/totp allowed noopsrch)
+for module in "${modules[@]}"; do
+    make -C "contrib/slapd-modules/$module" OPT="$CFLAGS $CPPFLAGS" prefix=/usr libexecdir=/usr/lib \
+        sysconfdir=/etc/openldap
+done
+
+make DESTDIR="$PKGDIR" STRIP_OPTS= install
+for module in "${modules[@]}"; do
+    make -C "contrib/slapd-modules/$module" prefix=/usr libexecdir=/usr/lib sysconfdir=/etc/openldap \
+        DESTDIR="$PKGDIR" install
+    man="contrib/slapd-modules/$module/slapo-${module##*/}.5"
+    if [[ -f $man ]]; then
+        install -Dm644 "$man" -t "$PKGDIR/usr/share/man/man5"
+    fi
+done
+
+find "${PKGDIR:?}" -name '*.la' -delete
+rm -r "${PKGDIR:?}/run"
+rm -f "${PKGDIR:?}"/etc/openldap/*.default
+ln -sf ../lib/slapd "$PKGDIR/usr/sbin/slapd"
+# tmpfiles gives these to the ldap group.
+chmod 640 "$PKGDIR"/etc/openldap/slapd.{conf,ldif}
+install -Dm644 "$RECIPEDIR/openldap.tmpfiles" "$PKGDIR/usr/lib/tmpfiles.d/openldap.conf"
+install -Dm644 "$RECIPEDIR/openldap.sysusers" "$PKGDIR/usr/lib/sysusers.d/openldap.conf"

@@ -1,0 +1,4 @@
+d /run/openldap 0755 ldap ldap -
+d /var/lib/openldap 0700 ldap ldap -
+z /etc/openldap/slapd.conf 0640 root ldap -
+z /etc/openldap/slapd.ldif 0640 root ldap -
