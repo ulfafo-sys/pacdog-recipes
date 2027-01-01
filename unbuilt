@@ -72,6 +72,7 @@ clinfo
 clonezilla
 clucene
 cmark
+cmark-gfm
 cmocka
 colorama
 colord
