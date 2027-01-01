@@ -1,0 +1,18 @@
+name     = "markdown-it-py"
+version  = "4.2.0"
+release  = 1
+summary  = "Markdown parser for Python that follows CommonMark"
+url      = "https://github.com/executablebooks/markdown-it-py"
+license  = ["MIT"]
+deps     = ["mdurl", "python"]
+makedeps = ["flit-core"]
+
+[[source]]
+url    = "https://github.com/executablebooks/markdown-it-py/archive/v{version}.tar.gz"
+name   = "python-markdown-it-py-{version}.tar.gz"
+sha256 = "cf51d7a4b162bcf185e423a287031d24cca0bffe6c1980e7b578faf8de34df18"
+
+[update]
+source = "github"
+repo   = "executablebooks/markdown-it-py"
+prefix = "v"
