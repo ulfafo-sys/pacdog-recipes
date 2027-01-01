@@ -1,0 +1,16 @@
+name    = "libgoom2"
+version = "2k4"
+release = 1
+summary = "Draws moving pictures to music, the Goom visualisation"
+url     = "https://www.fovea.cc/?page=details_produits&id=goom"
+license = ["LGPL"]
+deps    = []
+
+[[source]]
+url    = "https://downloads.sourceforge.net/project/goom/goom{version}/0/goom-{version}-0-src.tar.gz"
+sha256 = "d993c904c05faba87fd7f159291fa1cb7aadcff2edd28454d8e967880a8a0c85"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/goom/files/"
+regex  = 'goom-(\w+)-0-src\.tar'

@@ -1,0 +1,6 @@
+#!/bin/bash
+# The code is from 2004 and does not follow today's C.
+export CFLAGS="${CFLAGS:-} -std=gnu17 -Wno-error=incompatible-pointer-types -Wno-error=implicit-function-declaration -Wno-error=int-conversion"
+./configure --prefix=/usr --disable-static --without-xmms --without-sdl
+make
+make DESTDIR="$PKGDIR" install
