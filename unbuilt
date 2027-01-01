@@ -111,6 +111,7 @@ ebook-tools
 ecryptfs-utils
 editorconfig-core-c
 edk2
+egl-wayland
 eglexternalplatform
 elfutils
 enchant
