@@ -1,0 +1,17 @@
+name    = "nilfs-utils"
+version = "2.3.1"
+release = 1
+summary = "Tools for NILFS2, a filesystem that keeps continuous snapshots"
+url     = "https://nilfs.sourceforge.io/"
+license = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+deps    = ["util-linux"]
+backup  = ["etc/nilfs_cleanerd.conf"]
+
+[[source]]
+url    = "http://nilfs.sourceforge.net/download/nilfs-utils-{version}.tar.bz2"
+sha256 = "bf89d7ff4579c0df294b3493ed412cd4970b0a1eaaecb658e8f6c730153f0148"
+
+[update]
+source = "github"
+repo   = "nilfs-dev/nilfs-utils"
+prefix = "v"

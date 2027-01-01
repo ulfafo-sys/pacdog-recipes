@@ -17,6 +17,7 @@ liburcu
 libverto
 lmdb
 md4c
+nilfs-utils
 ntfs-3g
 openjpeg2
 openldap
