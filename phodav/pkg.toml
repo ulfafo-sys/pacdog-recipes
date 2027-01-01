@@ -1,0 +1,19 @@
+name     = "phodav"
+version  = "3.2"
+release  = 1
+summary  = "WebDAV server library, and the folder sharing daemon for SPICE guests"
+url      = "https://gitlab.gnome.org/GNOME/phodav"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["avahi", "glib2", "libsoup3", "libxml2", "systemd"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf", "scdoc"]
+backup   = ["etc/conf.d/spice-webdavd"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/phodav/{major_minor}/phodav-{version}.tar.xz"
+sha256 = "93c993066ab3aebd5b539bab9d731eac43abbb750109c895f151ca3c74a5fc82"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/phodav"
+prefix = "v"

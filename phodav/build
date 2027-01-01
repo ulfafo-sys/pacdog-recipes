@@ -1,0 +1,11 @@
+#!/bin/bash
+sed -i 's|/etc/sysconfig/|/etc/conf.d/|' data/spice-webdavd.service
+# The service stays off: the udev rule only gives the daemon access to its port. To start it in a
+# guest, run "systemctl start spice-webdavd".
+sed -i 's|, ENV{SYSTEMD_WANTS}="spice-webdavd.service"||' data/70-spice-webdavd.rules
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D docs=disabled -D litmus=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -dm755 "$PKGDIR/etc/conf.d"
+echo 'SPICE_WEBDAVD_EXTRA_ARGS=""' > "$PKGDIR/etc/conf.d/spice-webdavd"
