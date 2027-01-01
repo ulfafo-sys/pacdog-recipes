@@ -1,0 +1,21 @@
+name    = "gsfonts"
+version = "20200910"
+release = 1
+summary = "Free versions of the standard PostScript fonts, such as Times and Helvetica"
+url     = "https://github.com/ArtifexSoftware/urw-base35-fonts"
+license = ["AGPL-3.0-only WITH PS-or-PDF-font-exception-20170817"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/ArtifexSoftware/urw-base35-fonts/archive/{version}/urw-base35-fonts-{version}.tar.gz"
+sha256 = "e0d9b7f11885fdfdc4987f06b2aa0565ad2a4af52b22e5ebf79e1a98abd0ae2f"
+
+[[source]]
+url    = "https://github.com/ArtifexSoftware/urw-base35-fonts/commit/3c0ba3b5687632dfc66526544a4e811fe0ec0cd9.patch"
+name   = "010-gsfonts-remove-inappropriate-generic-aliases-for-d050000l.patch"
+sha256 = "3752a5d11d887012ba4870458a9f0078442f1883913617b10488d8f42bb3a367"
+extract = false
+
+[update]
+source = "github"
+repo   = "ArtifexSoftware/urw-base35-fonts"

@@ -1,0 +1,9 @@
+#!/bin/bash
+patch -Np1 -i "$SRCDIR/010-gsfonts-remove-inappropriate-generic-aliases-for-d050000l.patch"
+install -Dm644 fonts/*.otf -t "$PKGDIR/usr/share/fonts/gsfonts"
+install -Dm644 appstream/*.xml -t "$PKGDIR/usr/share/metainfo"
+mkdir -p "$PKGDIR/usr/share/fontconfig/conf.avail" "$PKGDIR/usr/share/fontconfig/conf.default"
+for conf in fontconfig/*.conf; do
+    install -m644 "$conf" "$PKGDIR/usr/share/fontconfig/conf.avail/69-${conf##*/}"
+    ln -s "../conf.avail/69-${conf##*/}" "$PKGDIR/usr/share/fontconfig/conf.default/"
+done
