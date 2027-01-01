@@ -1,0 +1,16 @@
+name     = "xapp"
+version  = "3.4.5"
+release  = 1
+summary  = "Library, tray icon service and applets shared by the X-Apps"
+url      = "https://github.com/linuxmint/xapp"
+license  = ["GPL-3.0-only AND LGPL-3.0-only"]
+deps     = ["bash", "cairo", "dbus", "dconf", "gdk-pixbuf", "glib2", "gtk-layer-shell", "gtk3", "hicolor-icon-theme", "libdbusmenu", "libgnomekbd", "libx11", "pango", "pygobject", "python", "setproctitle", "wayland", "xapp-symbolic-icons"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://github.com/linuxmint/xapp/archive/{version}/xapp-{version}.tar.gz"
+sha256 = "9a1af2a88ca01a30e5bce197494409929e0e8884985b10b1f4b8f0bbba9450ce"
+
+[update]
+source = "github"
+repo   = "linuxmint/xapp"
