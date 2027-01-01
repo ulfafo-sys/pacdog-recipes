@@ -1,0 +1,17 @@
+name     = "sdl2-compat"
+version  = "2.32.76"
+release  = 1
+summary  = "Runs programs written for SDL2 on top of SDL3"
+url      = "https://github.com/libsdl-org/sdl2-compat"
+license  = ["Zlib"]
+deps     = ["sdl3"]
+makedeps = ["cmake", "libx11", "ninja", "xorgproto"]
+
+[[source]]
+url    = "https://github.com/libsdl-org/sdl2-compat/releases/download/release-{version}/sdl2-compat-{version}.tar.gz"
+sha256 = "36494b2094f0db24abdc8881c00ac584dc2e2b610d32cb2ffcd6aeac61eea936"
+
+[update]
+source = "github"
+repo   = "libsdl-org/sdl2-compat"
+prefix = "release-"

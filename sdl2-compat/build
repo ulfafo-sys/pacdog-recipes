@@ -1,0 +1,7 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D SDL2COMPAT_TESTS=OFF -D SDL2COMPAT_X11=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# Programs ask pkg-config for sdl2.
+ln -s sdl2-compat.pc "$PKGDIR/usr/lib/pkgconfig/sdl2.pc"
