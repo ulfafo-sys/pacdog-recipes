@@ -1,5 +1,5 @@
 name     = "glaze"
-version  = "9.1.0"
+version  = "10.0.0"
 release  = 1
 summary  = "JSON for C++"
 url      = "https://github.com/stephenberry/glaze"
@@ -8,7 +8,7 @@ makedeps = ["cmake", "ninja", "pkgconf"]
 
 [[source]]
 url    = "https://github.com/stephenberry/glaze/archive/v{version}/glaze-{version}.tar.gz"
-sha256 = "55f8a675397c505f9bee6c160e1c26b0085868f185d04d7a7727531fdbff4bd4"
+sha256 = "f97b9cded54ac8f3b25b77e8c338b16bb731332345a8ca8c456755df1286e77f"
 
 [update]
 source = "github"
