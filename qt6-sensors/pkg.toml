@@ -1,0 +1,18 @@
+name     = "qt6-sensors"
+version  = "6.12.1"
+release  = 1
+summary  = "Reads hardware sensors and motion gestures in Qt programs"
+url      = "https://www.qt.io"
+license  = ["GPL-3.0-only", "LGPL-3.0-only", "LicenseRef-Qt-Commercial", "Qt-GPL-exception-1.0"]
+deps     = ["qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://download.qt.io/official_releases/qt/{major_minor}/{version}/submodules/qtsensors-everywhere-src-{version}.tar.xz"
+sha256 = "68965b9ad073c4f535cb6028858f0217cca320a7fca087005d85d7750caaf7fb"
+
+[update]
+source = "github"
+repo   = "qt/qtsensors"
+prefix = "v"
+ignore = ["alpha", "beta", "rc"]
