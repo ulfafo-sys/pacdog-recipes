@@ -199,6 +199,7 @@ gts
 guile
 gumbo-parser
 gupnp
+gupnp-dlna
 gupnp-igd
 gvfs
 h11

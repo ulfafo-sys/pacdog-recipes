@@ -1,0 +1,18 @@
+name     = "gupnp-dlna"
+version  = "0.12.0"
+release  = 1
+summary  = "Matches media files against the DLNA profiles"
+url      = "https://wiki.gnome.org/Projects/GUPnP"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "gst-plugins-base", "gstreamer", "libxml2"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/gupnp-dlna/{major_minor}/gupnp-dlna-{version}.tar.xz"
+sha256 = "3d53b96f85bc5628d33e367ec9bf2adb38ef2b34d7ad0434a6ba0cf4ad9048e6"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/gupnp-dlna"
+prefix = "gupnp-dlna-"
