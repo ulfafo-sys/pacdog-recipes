@@ -1,0 +1,18 @@
+name     = "pyudev"
+version  = "0.24.4"
+release  = 1
+summary  = "Python bindings to libudev"
+url      = "https://github.com/pyudev/pyudev"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["python", "systemd"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/pyudev/pyudev/archive/v{version}.tar.gz"
+name   = "pyudev-{version}.tar.gz"
+sha256 = "7f2e9f14151c314b0c252313e933138a4901baa25505e20c71e77080ee8a90f7"
+
+[update]
+source = "github"
+repo   = "pyudev/pyudev"
+prefix = "v"

@@ -820,6 +820,7 @@ pytest
 python-systemd
 python-xxhash
 pytz
+pyudev
 pyxdg
 pyzstd
 qca
