@@ -1,0 +1,18 @@
+name    = "mypaint-brushes1"
+version = "1.3.1"
+release = 1
+summary = "Brushes used by MyPaint and other software using libmypaint (v1.x)"
+url     = "https://github.com/mypaint/mypaint-brushes"
+license = ["CC0-1.0"]
+deps    = []
+makedeps = ["autoconf", "automake"]
+
+[[source]]
+url    = "https://github.com/mypaint/mypaint-brushes/archive/v{version}/mypaint-brushes-{version}.tar.gz"
+sha256 = "e6d0f51adb2ad507c12aa40a78265638cb21c53f4eb761c274d044677afaa1ff"
+
+# Only the 1.x brushes, the newer ones are the recipe mypaint-brushes.
+[update]
+source = "regex"
+url    = "https://api.github.com/repos/mypaint/mypaint-brushes/tags?per_page=100"
+regex  = '"v(1\.[\d.]+)"'
