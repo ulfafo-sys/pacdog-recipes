@@ -1,0 +1,35 @@
+#!/bin/bash
+# To run jackd with real-time priority, allow your user rtprio and memlock
+# in /etc/security/limits.d.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+
+waf="$SRCDIR/waf-waf-2.1.9/waf-light"
+rm -r waflib
+export PYTHONPATH="$PWD"
+export CFLAGS="$CFLAGS -I/usr/include/db5.3"
+export CXXFLAGS="$CXXFLAGS -I/usr/include/db5.3"
+export LINKFLAGS="$LDFLAGS -ldb-5.3"
+
+python3 "$waf" configure \
+    --prefix=/usr \
+    --htmldir=/usr/share/doc/jack2/html \
+    --autostart=none \
+    --classic \
+    --dbus \
+    --systemd-unit \
+    --alsa=yes \
+    --db=yes \
+    --opus=yes \
+    --samplerate=yes \
+    --systemd=yes \
+    --celt=no \
+    --doxygen=no \
+    --firewire=no \
+    --iio=no \
+    --portaudio=no \
+    --winmme=no \
+    --tests=no
+python3 "$waf" build -j "$JOBS"
+python3 "$waf" install --destdir="$PKGDIR"
