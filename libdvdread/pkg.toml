@@ -1,0 +1,17 @@
+name     = "libdvdread"
+version  = "7.1.2"
+release  = 1
+summary  = "Reads the disk structure of video DVDs"
+url      = "https://www.videolan.org/developers/libdvdnav.html"
+license  = ["GPL-2.0-or-later"]
+deps     = []
+makedeps = ["meson"]
+
+[[source]]
+url    = "https://code.videolan.org/videolan/libdvdread/-/archive/{version}/libdvdread-{version}.tar.gz"
+sha256 = "bf73898a5d34d259da37bc2cb4553e7cf4b4f789092a434dbd32b6a491c3685c"
+
+[update]
+source = "gitlab"
+host   = "code.videolan.org"
+repo   = "videolan/libdvdread"
