@@ -28,6 +28,7 @@ enchant
 exiv2
 extra-cmake-modules
 foliate
+frameworkintegration
 gamescope
 gd
 ghostscript
