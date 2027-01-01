@@ -1209,6 +1209,7 @@ usbredir
 userpath
 usrsctp
 utf8cpp
+uthash
 uv
 v4l-utils
 vamp-plugin-sdk

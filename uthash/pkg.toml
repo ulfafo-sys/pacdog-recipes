@@ -1,0 +1,17 @@
+name    = "uthash"
+version = "2.3.0"
+release = 1
+summary = "Hash tables, lists and other containers for C, as header files"
+url     = "https://troydhanson.github.io/uthash/"
+license = ["BSD"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/troydhanson/uthash/archive/v{version}.tar.gz"
+name   = "uthash-{version}.tar.gz"
+sha256 = "e10382ab75518bad8319eb922ad04f907cb20cccb451a3aa980c9d005e661acc"
+
+[update]
+source = "github"
+repo   = "troydhanson/uthash"
+prefix = "v"
