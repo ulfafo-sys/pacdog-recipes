@@ -1,0 +1,11 @@
+#!/bin/bash
+site=python$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')/site-packages/waf
+# Let the program look for its library where it gets installed here.
+sed -i "/test(i/ s|dirname|'$site'|" waf-light
+./waf-light configure --prefix=/usr build --make-waf --interpreter='#!/usr/bin/env python3'
+# Drop the copy of the library packed into the program.
+sed -i '/^#==>$/,/^#<==$/d' waf
+install -Dm755 waf -t "$PKGDIR/usr/bin"
+for dir in waflib waflib/Tools waflib/extras; do
+    install -Dm644 $dir/*.py -t "$PKGDIR/usr/lib/$site/$dir"
+done

@@ -1,0 +1,17 @@
+name     = "waf"
+version  = "2.1.9"
+release  = 1
+summary  = "Build system written in Python"
+url      = "http://waf.io/"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+
+[[source]]
+url    = "https://gitlab.com/ita1024/waf/-/archive/waf-{version}/waf-waf-{version}.tar.gz"
+sha256 = "1db7744e3f15b88c9919b6e07f31faa29dc7ddec5d3f6107f212a9361376f85a"
+
+[update]
+source = "gitlab"
+host   = "gitlab.com"
+repo   = "ita1024/waf"
+prefix = "waf-"
