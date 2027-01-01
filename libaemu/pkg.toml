@@ -1,0 +1,20 @@
+name     = "libaemu"
+version  = "0.1.2"
+release  = 1
+summary  = "Common code of the Android Emulator, used by gfxstream"
+url      = "https://android.googlesource.com/platform/hardware/google/aemu/"
+license  = ["Apache-2.0"]
+deps     = []
+makedeps = ["cmake", "llvm", "ninja", "python"]
+
+[[source]]
+url    = "https://github.com/msft-mirror-aosp/platform.hardware.google.aemu/archive/dd8b929c247ce9872c775e0e5ddc4300011d0e82.tar.gz"
+name   = "libaemu-{version}.tar.gz"
+sha256 = "2635936fc78f7abccbd06059fa66d3ce2b87451bf2445311de450351ac7d183b"
+
+[update]
+source = "git"
+url    = "https://android.googlesource.com/platform/hardware/google/aemu"
+from_pattern = '^v([\d.]+)-aemu-release$'
+to_pattern = '\1'
+ignore = ["aml_", "android", "platform-tools", "frc_", "studio"]
