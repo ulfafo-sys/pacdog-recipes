@@ -1,0 +1,13 @@
+#!/bin/bash
+# The daemon starts by itself when something asks for it over D-Bus. To start it
+# at boot: systemctl enable accounts-daemon
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D admin_group=wheel \
+    -D introspection=true \
+    -D vapi=true \
+    -D docbook=false \
+    -D gtk_doc=false \
+    -D tests=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -d "$PKGDIR/usr/share/accountsservice/interfaces"

@@ -1,0 +1,17 @@
+name     = "accountsservice"
+version  = "26.27.3"
+release  = 1
+summary  = "D-Bus service to list and change user accounts"
+url      = "https://gitlab.freedesktop.org/accountsservice/accountsservice"
+license  = ["GPL-3.0-or-later"]
+deps     = ["dbus", "glib2", "json-c", "libxcrypt", "polkit", "shadow", "systemd"]
+makedeps = ["gettext", "gobject-introspection", "meson", "ninja", "pkgconf", "python", "vala"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/accountsservice/accountsservice/-/archive/{version}/accountsservice-{version}.tar.gz"
+sha256 = "77e26080fd644df3e339fef561bb77f901e43557dc73e620afb6c10789b9a9e8"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "accountsservice/accountsservice"
