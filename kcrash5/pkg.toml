@@ -1,0 +1,20 @@
+name     = "kcrash5"
+version  = "5.116.0"
+release  = 1
+summary  = "Catching crashes of Qt 5 programs for reporting or restarting them"
+url      = "https://community.kde.org/Frameworks"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kcoreaddons5", "libx11", "qt5-base", "qt5-x11extras"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kcrash-{version}.tar.xz"
+sha256 = "81d346f9d663ccab1d388cb8fc45fb6c60efa33683b942251cf811e24179e865"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kcrash-{version}.tar.xz.sig"
+
+[update]
+source = "git"
+url    = "https://invent.kde.org/frameworks/kcrash.git"
+prefix = "v"
+# Only version 5: the repository also has the tags of version 6, and 5.240 to 5.249 were its test versions.
+ignore = ["rc", "beta", "v6.", "v5.24"]
