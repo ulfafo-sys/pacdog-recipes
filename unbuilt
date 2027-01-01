@@ -316,6 +316,7 @@ libmbim
 libmd
 libmicrodns
 libmicrohttpd
+libmnl
 libmodplug
 libmpeg2
 libmspub
