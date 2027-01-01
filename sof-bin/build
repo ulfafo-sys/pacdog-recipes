@@ -1,0 +1,4 @@
+#!/bin/bash
+# Only the firmware and topologies for Intel's audio DSPs, which linux-firmware does not have.
+mkdir -p "$PKGDIR/usr/lib/firmware/intel"
+cp -a sof sof-ace-tplg sof-ipc4 sof-ipc4-lib sof-ipc4-tplg sof-tplg "$PKGDIR/usr/lib/firmware/intel"
