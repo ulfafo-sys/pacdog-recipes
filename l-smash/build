@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --enable-shared --disable-static \
+    --extra-cflags="$CFLAGS" --extra-ldflags="$LDFLAGS"
+make
+make DESTDIR="$PKGDIR" install

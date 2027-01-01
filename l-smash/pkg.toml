@@ -1,0 +1,17 @@
+name    = "l-smash"
+version = "2.14.5"
+release = 1
+summary = "Library and tools for reading, writing and muxing MP4 files"
+url     = "https://github.com/l-smash/l-smash"
+license = ["ISC"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/l-smash/l-smash/archive/v{version}.tar.gz"
+name   = "l-smash-{version}.tar.gz"
+sha256 = "e6f7c31de684f4b89ee27e5cd6262bf96f2a5b117ba938d2d606cf6220f05935"
+
+[update]
+source = "github"
+repo   = "l-smash/l-smash"
+prefix = "v"
