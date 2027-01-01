@@ -1,0 +1,17 @@
+name     = "boolean.py"
+version  = "5.0"
+release  = 1
+summary  = "Boolean algebra expressions in Python"
+url      = "https://github.com/bastikr/boolean.py"
+license  = ["BSD-2-Clause"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/bastikr/boolean.py/archive/v{version}/boolean.py-{version}.tar.gz"
+sha256 = "4abcff0f5cb0ced314f18e9ba2f323953939ba3a04837e32b6f3750a6128a83b"
+
+[update]
+source = "github"
+repo   = "bastikr/boolean.py"
+prefix = "v"

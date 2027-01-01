@@ -43,6 +43,7 @@ bluedevil
 blueprint-compiler
 bluez-qt
 bolt
+boolean.py
 botan
 bpftool
 breeze
