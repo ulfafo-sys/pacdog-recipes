@@ -1,0 +1,5 @@
+#!/bin/bash
+./autogen.sh
+./configure --prefix=/usr --disable-static --enable-simd
+make
+make DESTDIR="$PKGDIR" install
