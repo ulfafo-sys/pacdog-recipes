@@ -1,0 +1,9 @@
+#!/bin/bash
+# No printer is set up. As a member of the group lpadmin:
+#   lpadmin -p pdf -v cups-pdf:/ -E -P /usr/share/cups/model/CUPS-PDF_opt.ppd
+# The files end up in /var/spool/cups-pdf/USER.
+gcc ${CFLAGS:-} ${LDFLAGS:-} src/cups-pdf.c -o cups-pdf -lcups
+# Mode 0700 makes cupsd run the backend as root, which it needs to give each file to its user.
+install -Dm700 cups-pdf "$PKGDIR/usr/lib/cups/backend/cups-pdf"
+install -Dm644 extra/CUPS-PDF_noopt.ppd extra/CUPS-PDF_opt.ppd -t "$PKGDIR/usr/share/cups/model"
+install -Dm644 extra/cups-pdf.conf -t "$PKGDIR/etc/cups"

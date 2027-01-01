@@ -115,6 +115,7 @@ cssselect
 ctags
 cups
 cups-filters
+cups-pdf
 curl-impersonate
 curl_cffi
 cxx-rust-cssparser

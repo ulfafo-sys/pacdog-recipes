@@ -1,0 +1,21 @@
+name    = "cups-pdf"
+version = "3.1.0"
+release = 1
+summary = "Virtual printer for CUPS that writes PDF files"
+url     = "https://www.cups-pdf.de/welcome.shtml"
+license = ["GPL-2.0-or-later"]
+deps    = ["cups", "cups-filters", "ghostscript"]
+backup  = ["etc/cups/cups-pdf.conf"]
+
+[[source]]
+url    = "https://www.cups-pdf.de/src/cups-pdf_{version}.tar.gz"
+sha256 = "b56b8ec9ca5aa412ce1a79cbbb8a87532b3610451026396b733edb5e2acaa9ba"
+
+[update]
+source = "regex"
+url    = "https://www.cups-pdf.de/download.shtml"
+regex  = 'cups-pdf_(\d+.\d+.\d+)'
+
+# The same group as in the cups package: 9 is lp.
+[perms]
+"etc/cups" = { group = 9 }
