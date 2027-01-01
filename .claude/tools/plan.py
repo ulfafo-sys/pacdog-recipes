@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """plan.py add GROUP ARCH-PACKAGE... : puts packages without a recipe, and everything they need to run, in batches, dependencies first
    plan.py world GROUP [REPO...]  : the same for all of Arch's repos, the most needed packages first
+   plan.py popular GROUP [PERCENT] : the same for what at least PERCENT of Arch's users have installed, the most popular first
    plan.py build GROUP             : what the recipes here need for building and has no recipe yet
    plan.py next [N]              : hands out the next N batches
    plan.py status"""
@@ -57,6 +58,15 @@ if __name__ == '__main__':
     elif a[0] == 'world':
         n = collections.Counter(c.provider(x) for p in d.values() for x in p['dep'] + p['mk'])
         t = sorted({d[p]['base'] for p in d if ok(p) and (len(a) < 3 or d[p]['repo'] in a[2:])}, key=lambda b: (-sum(n[m] for m in members[b]), b)); o = order(t, members, known, done)
+        print(len(t), 'without a recipe,', len(o), 'to write'); q['batches'] += [{'group': a[1], 'bases': b} for b in batches(o)]; save(q)
+    elif a[0] == 'popular':
+        import urllib.request
+        u = 'https://pkgstats.archlinux.de/api/packages?limit=10000'; least = float(a[2]) if len(a) > 2 else 1
+        r = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'curl/8'}), timeout=60))
+        pop = {x['name']: x['popularity'] for x in r['packagePopularities']}; best = {b: max(pop.get(m, 0) for m in ms) for b, ms in members.items()}
+        # Haskell programs bring hundreds of small libraries with them, so they wait.
+        hs = lambda b: b.startswith('haskell-') or b == 'ghc' or any(x.startswith(('haskell-', 'ghc')) for m in members[b] for x in d[m]['dep'])
+        t = sorted({d[p]['base'] for p in d if ok(p)}, key=lambda b: (-best[b], b)); t = [b for b in t if best[b] >= least and not hs(b) and not c.NEVER.match(b)]; o = [b for b in order(t, members, known, done) if not c.NEVER.match(b)]
         print(len(t), 'without a recipe,', len(o), 'to write'); q['batches'] += [{'group': a[1], 'bases': b} for b in batches(o)]; save(q)
     elif a[0] == 'build':
         rev = {}

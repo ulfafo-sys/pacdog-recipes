@@ -41,7 +41,7 @@ NAMES = {
     'dbus-units': 'dbus', 'xorg-server': 'xorg-server', 'xorg-server-common': 'xorg-server', 'python-cairo': 'pycairo', 'kmod': 'kmod', 'iptables-nft': 'iptables', 'xorg-server-devel': 'xorg-server', 'phonon-qt6-backend': '', 'ttf-hack': 'hack-fonts',
 }
 # Only make sense on Arch, or need something LangHund doesn't have (32-bit libraries).
-NEVER = re.compile(r'^(lib32-.*|pacman.*|archlinux-.*|archiso.*|arch-.*|base|base-devel|devtools|llvm\d+.*|linux-(lts|zen|hardened|rt).*|.*-(git|svn)|mkinitcpio.*)$')
+NEVER = re.compile(r'^(pkgstats|reflector|expac|pacutils|pkgfile|pkgcacheclean|namcap|pyalpm|paccache.*|powerpill|pacolog|archlinux.*|cuda.*|cudnn.*|cccl|nvidia.*|libxnvctrl|egl-gbm|egl-x11|electron\d*|cef|lib32-.*|pacman.*|archlinux-.*|archiso.*|arch-.*|base|base-devel|devtools|llvm\d+.*|linux-(lts|zen|hardened|rt).*|.*-(git|svn)|mkinitcpio.*)$')
 
 def have():
     return {d for d in os.listdir(REPO) if os.path.exists(f'{REPO}/{d}/pkg.toml')}
