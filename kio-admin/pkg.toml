@@ -1,0 +1,18 @@
+name     = "kio-admin"
+version  = "26.12.0"
+release  = 1
+summary  = "Manage files as administrator using the admin:// KIO protocol"
+url      = "https://invent.kde.org/system/kio-admin"
+license  = ["GPL-2.0-or-later", "LGPL-2.0-or-later"]
+deps     = ["kcoreaddons", "ki18n", "kio", "polkit-qt", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/release-service/{version}/src/kio-admin-{version}.tar.xz"
+sha256 = "dd88a1adb689b1bf552a8187ab4a4a053449b1c8dd05055d4e650a2925d504bc"
+sig    = "https://download.kde.org/stable/release-service/{version}/src/kio-admin-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.kde.org/stable/release-service/"
+regex  = 'href="(\d\d\.\d\d\.\d)/"'
