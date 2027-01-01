@@ -1,0 +1,17 @@
+name     = "pysocks"
+version  = "1.7.1"
+release  = 1
+summary  = "Lets Python programs connect through SOCKS and HTTP proxies"
+url      = "https://github.com/Anorov/PySocks"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+# A new version needs the commit in the URL changed too.
+[[source]]
+url    = "https://github.com/Anorov/PySocks/archive/f660e75d4844e64e4b162b0c01f8df8d866ee000/PySocks-f660e75d4844e64e4b162b0c01f8df8d866ee000.tar.gz"
+sha256 = "195c25c1f1fa0d5dcd330e43db428541c289a2a79aeb46541e8b815368a89f81"
+
+[update]
+source  = "pypi"
+package = "PySocks"
