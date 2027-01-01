@@ -940,6 +940,7 @@ vte3
 vtk
 waf
 wavpack
+wayland-utils
 wcwidth
 webencodings
 webkit2gtk-4.1

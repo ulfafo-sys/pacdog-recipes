@@ -1,0 +1,17 @@
+name     = "wayland-utils"
+version  = "1.3.0"
+release  = 1
+summary  = "Shows what the running Wayland compositor supports"
+url      = "https://gitlab.freedesktop.org/wayland/wayland-utils"
+license  = ["MIT"]
+deps     = ["libdrm", "wayland"]
+makedeps = ["meson", "ninja", "pkgconf", "wayland-protocols"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/wayland/wayland-utils/-/archive/{version}/wayland-utils-{version}.tar.gz"
+sha256 = "e55863922d72a219546c3967080d645782d263f8449faea6c3e3ce961fa35b32"
+
+[update]
+source = "gitlab"
+repo   = "wayland/wayland-utils"
+host   = "gitlab.freedesktop.org"
