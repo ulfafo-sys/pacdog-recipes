@@ -1,0 +1,8 @@
+#!/bin/bash
+# No disassembly of compiled programs, which needs LLVM or libbfd. An empty VMLINUX_BTF leaves out
+# the parts written in BPF (prog profile, and which processes hold a program): llvm has no BPF target,
+# and the build must not depend on the running kernel.
+options=(prefix=/usr SKIP_LLVM=1 SKIP_LIBBFD=1 VMLINUX_BTF= VMLINUX_H=)
+make -C src "${options[@]}"
+make -C src "${options[@]}" DESTDIR="$PKGDIR" install
+make -C docs prefix=/usr mandir=/usr/share/man DESTDIR="$PKGDIR" install
