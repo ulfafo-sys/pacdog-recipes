@@ -1,0 +1,17 @@
+name     = "libtiger"
+version  = "0.3.4"
+release  = 1
+summary  = "Draws Kate subtitle and karaoke streams with Pango and Cairo"
+url      = "https://code.google.com/archive/p/libtiger/"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["cairo", "libkate", "pango"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://download.videolan.org/contrib/tiger/libtiger-{version}.tar.gz"
+sha256 = "7342b255fb476d75b08dd4c56d5ce580f39b1c71c42e99fb7af9d999725d4166"
+
+[update]
+source = "regex"
+url    = "https://download.videolan.org/contrib/tiger/"
+regex  = 'libtiger-([\d.]+).tar'
