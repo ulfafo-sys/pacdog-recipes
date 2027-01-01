@@ -1,0 +1,17 @@
+name     = "rich"
+version  = "15.0.0"
+release  = 1
+summary  = "Colours, tables and progress bars in the terminal, for Python"
+url      = "https://github.com/Textualize/rich"
+license  = ["MIT"]
+deps     = ["markdown-it-py", "pygments", "python"]
+makedeps = ["poetry-core", "wheel"]
+
+[[source]]
+url    = "https://github.com/Textualize/rich/archive/v{version}/rich-{version}.tar.gz"
+sha256 = "5e79a8738b4e4e552291253c69e32c695de38f24400b137b119d54385234526a"
+
+[update]
+source = "github"
+repo   = "Textualize/rich"
+prefix = "v"
