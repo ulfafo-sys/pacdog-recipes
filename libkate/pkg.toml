@@ -1,0 +1,18 @@
+name     = "libkate"
+version  = "0.4.3"
+release  = 1
+summary  = "Stores karaoke and subtitle text in Ogg files"
+url      = "https://gitlab.xiph.org/xiph/kate"
+license  = ["BSD-3-Clause"]
+deps     = ["libogg", "libpng"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf", "flex", "bison"]
+
+[[source]]
+url    = "https://gitlab.xiph.org/xiph/kate/-/archive/kate-{version}/kate-kate-{version}.tar.gz"
+sha256 = "451fceba0caf53f01c5a47c93585a4442996747002647be6378e21b61e7241bf"
+
+[update]
+source = "gitlab"
+host   = "gitlab.xiph.org"
+repo   = "xiph/kate"
+prefix = "kate-"

@@ -1,0 +1,8 @@
+#!/bin/bash
+autoreconf -fiv
+# PYTHON=: leaves out KateDJ, an editor that needs wxPython and the oggz tools.
+./configure --prefix=/usr --disable-static --disable-doc --disable-valgrind PYTHON=:
+make
+make DESTDIR="$PKGDIR" install
+rm "${PKGDIR:?}/usr/share/man/man1/KateDJ.1"
+rm -rf "${PKGDIR:?}/usr/share/doc"
