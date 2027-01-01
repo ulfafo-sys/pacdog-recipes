@@ -17,6 +17,7 @@ brltty
 btrfs-assistant
 c-ares
 cabextract
+capstone
 cava
 cffi
 cifs-utils

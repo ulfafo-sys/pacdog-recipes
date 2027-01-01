@@ -1,0 +1,16 @@
+name     = "capstone"
+version  = "5.0.9"
+release  = 1
+summary  = "Disassembly library for many processor architectures"
+url      = "https://www.capstone-engine.org/index.html"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+makedeps = ["setuptools"]
+
+[[source]]
+url    = "https://github.com/aquynh/capstone/archive/{version}/capstone-{version}.tar.gz"
+sha256 = "0619da31af08152600af95c481527ef6d756c0a8404fca7544a4fdf6dfc2c0f9"
+
+[update]
+source = "github"
+repo   = "aquynh/capstone"
