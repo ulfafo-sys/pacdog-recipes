@@ -1,0 +1,19 @@
+name     = "fonts-encodings"
+version  = "1.1.0"
+release  = 1
+summary  = "Tables that tell X which characters a font encoding holds"
+url      = "https://gitlab.freedesktop.org/xorg/font/encodings"
+license  = ["LicenseRef-xorg-fonts-encodings"]
+deps     = []
+makedeps = ["font-util", "meson", "mkfontscale", "pkgconf"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org//releases/individual/font/encodings-{version}.tar.xz"
+sha256 = "9ff13c621756cfa12e95f32ba48a5b23839e8f577d0048beda66c67dab4de975"
+sig    = "https://xorg.freedesktop.org//releases/individual/font/encodings-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/font/encodings"
+host   = "gitlab.freedesktop.org"
+prefix = "encodings-"
