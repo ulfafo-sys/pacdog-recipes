@@ -1,0 +1,19 @@
+name     = "qt5-wayland"
+version  = "5.15.19+kde+r55"
+release  = 1
+summary  = "Wayland support for Qt 5, for programs and compositors"
+url      = "https://www.qt.io"
+license  = ["LGPL-3.0-only", "GPL-3.0-only"]
+deps     = ["libdrm", "libx11", "libxcomposite", "libxkbcommon", "mesa", "qt5-base", "qt5-declarative", "wayland"]
+makedeps = ["perl", "pkgconf", "vulkan-headers"]
+
+[[source]]
+url    = "https://invent.kde.org/qt/qt/qtwayland/-/archive/605b8bc942ab263b9d1892af33a81b408f522ccc/qtwayland-605b8bc942ab263b9d1892af33a81b408f522ccc.tar.gz"
+sha256 = "2e5a1b98f3ae036f0631572e2b2d57ef4fc25fac611dacab49a907c84ae2df67"
+
+[update]
+source       = "git"
+url          = "git://code.qt.io/qt/qtwayland.git"
+from_pattern = 'v(\d.+)-lts-lgpl'
+to_pattern   = '\1'
+ignore       = ["v6.", "6.", "-alpha", "-beta", "-rc"]
