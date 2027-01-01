@@ -375,6 +375,7 @@ lazy-importer
 lbzip2
 leancrypto
 lensfun
+lib2geom
 libabw
 libaccounts-glib
 libaccounts-qt

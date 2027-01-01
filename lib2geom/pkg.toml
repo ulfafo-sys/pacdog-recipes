@@ -1,0 +1,17 @@
+name     = "lib2geom"
+version  = "1.4"
+release  = 1
+summary  = "C++ library for 2D geometry, used by Inkscape"
+url      = "https://gitlab.com/inkscape/lib2geom"
+license  = ["LGPL-2.1-only", "MPL-1.1"]
+deps     = ["boost", "cairo", "double-conversion", "glib2", "gsl"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.com/inkscape/lib2geom/-/archive/{version}/lib2geom-{version}.tar.bz2"
+sha256 = "717a87ce7f2192271a789c1273ae7b432856c522647b9fe33bb4dd662942b3ea"
+
+[update]
+source = "gitlab"
+host   = "gitlab.com"
+repo   = "inkscape/lib2geom"
