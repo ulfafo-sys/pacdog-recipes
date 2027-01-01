@@ -67,3 +67,4 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **glycin:** relies on cargo finding the unpacked crates although meson sets its own folder. `gdk-pixbuf` must not need it, or there is a circle.
 - **elfutils:** has everything that `libelf` leaves out. Update both together.
 - **deno:** the most likely one to fail. V8 is built from the crate, with two downloads in its build script switched off.
+- **graphicsmagick:** its Perl module is the part most likely to fail.
