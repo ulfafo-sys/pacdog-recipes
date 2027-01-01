@@ -692,6 +692,7 @@ perl-www-robotrules
 perl-xml-parser
 perl-xml-writer
 phonon
+phonon-vlc
 pigz
 pillow
 pixz
