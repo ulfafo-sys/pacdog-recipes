@@ -1,0 +1,17 @@
+name     = "parso"
+version  = "0.8.8"
+release  = 1
+summary  = "Python parser that recovers from errors and can write the code back"
+url      = "https://github.com/davidhalter/parso"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/davidhalter/parso/archive/v{version}/parso-{version}.tar.gz"
+sha256 = "feaa305e85ef072bdfd688535ed88f514a141c7765f81e5fb8c1539d5428060b"
+
+[update]
+source = "github"
+repo   = "davidhalter/parso"
+prefix = "v"
