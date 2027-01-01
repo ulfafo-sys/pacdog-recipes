@@ -1,0 +1,17 @@
+name     = "zbar"
+version  = "0.23.95"
+release  = 1
+summary  = "Reads bar codes and QR codes from cameras and pictures"
+url      = "https://github.com/mchehab/zbar"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["dbus", "graphicsmagick", "libjpeg-turbo", "libx11", "libxext", "libxv", "python", "v4l-utils"]
+makedeps = ["docbook", "meson", "pkgconf", "xmlto", "xorgproto"]
+
+[[source]]
+url    = "https://github.com/mchehab/zbar/archive/refs/tags/{version}.tar.gz"
+name   = "zbar-{version}.tar.gz"
+sha256 = "3bad3fe7b8764c6e2131cba91d40e22567a1365352914b62b55247b49124ed33"
+
+[update]
+source = "github"
+repo   = "mchehab/zbar"

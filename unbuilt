@@ -751,6 +751,7 @@ xprop
 xrandr
 xrdb
 xvidcore
+zbar
 zeromq
 zimg
 zint

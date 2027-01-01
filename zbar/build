@@ -1,0 +1,7 @@
+#!/bin/bash
+# Without the GTK and Qt widgets, which only other programs would use.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D gtk=no -D gir=false -D qt=false -D java=disabled -D npapi=disabled -D python=python3 \
+    -D imagemagick=enabled -D graphicsmagick=enabled -D build_tests=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
