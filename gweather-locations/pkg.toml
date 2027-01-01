@@ -1,0 +1,17 @@
+name     = "gweather-locations"
+version  = "2026.2"
+release  = 1
+summary  = "Database of places and their time zones and weather stations"
+url      = "https://gitlab.gnome.org/GNOME/gweather-locations"
+license  = ["GPL-2.0-or-later"]
+deps     = []
+makedeps = ["gettext", "meson", "ninja", "pkgconf", "pygobject", "python"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/gweather-locations/{major}/gweather-locations-{version}.tar.xz"
+sha256 = "e7570a3661e0a752a06387b2032585cf588fc56770b1f9f39f1a55d17b2835fe"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/gweather-locations"
