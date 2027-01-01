@@ -33,6 +33,7 @@ capstone
 cava
 cbor2
 cdparanoia
+certifi
 cffi
 cfitsio
 chromaprint
