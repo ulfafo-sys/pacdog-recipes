@@ -1,0 +1,49 @@
+#!/bin/bash
+# Only the x86_64 firmware. The others need cross compilers.
+submodule() {
+    mkdir -p "$2"
+    cp -a "$SRCDIR/$1"-*/. "$2/"
+}
+submodule brotli BaseTools/Source/C/BrotliCompress/brotli
+submodule brotli MdeModulePkg/Library/BrotliCustomDecompressLib/brotli
+submodule openssl CryptoPkg/Library/OpensslLib/openssl
+submodule mbedtls CryptoPkg/Library/MbedTlsLib/mbedtls
+submodule pylibfdt MdePkg/Library/BaseFdtLib/libfdt
+submodule public-mipi-sys-t MdePkg/Library/MipiSysTLib/mipisyst
+submodule libspdm SecurityPkg/DeviceSecurity/SpdmLib/libspdm
+sed -e 's/ -Werror//g' -i BaseTools/Conf/*.template BaseTools/Source/C/Makefiles/*.makefile
+
+# BaseTools breaks when built in parallel.
+unset MAKEFLAGS
+make -j1 -C BaseTools
+# edksetup.sh trips over errexit and unset variables.
+set +eu
+. ./edksetup.sh
+set -e
+
+common=(-b RELEASE -t GCC -n "$JOBS")
+efi=(-D FD_SIZE_4MB -D NETWORK_HTTP_BOOT_ENABLE -D NETWORK_IP6_ENABLE -D NETWORK_TLS_ENABLE
+    -D TPM_ENABLE -D TPM1_ENABLE -D TPM2_ENABLE)
+firmware() {
+    BaseTools/BinWrappers/PosixLike/build "${common[@]}" "$@"
+}
+firmware -p ShellPkg/ShellPkg.dsc -a X64
+firmware -p OvmfPkg/Microvm/MicrovmX64.dsc -a X64 "${efi[@]}"
+# The Secure Boot firmware starts in 32-bit mode. It needs gcc -m32, but no 32-bit libraries.
+firmware -p OvmfPkg/OvmfPkgIa32X64.dsc -a IA32 -a X64 "${efi[@]}" -D SECURE_BOOT_ENABLE -D SMM_REQUIRE
+firmware -p OvmfPkg/OvmfPkgX64.dsc -a X64 "${efi[@]}"
+
+dest="$PKGDIR/usr/share/edk2/x64"
+fv=RELEASE_GCC/FV
+install -Dm644 Build/OvmfX64/$fv/OVMF.fd "$dest/OVMF.4m.fd"
+install -m644 Build/OvmfX64/$fv/OVMF_CODE.fd "$dest/OVMF_CODE.4m.fd"
+install -m644 Build/OvmfX64/$fv/OVMF_VARS.fd "$dest/OVMF_VARS.4m.fd"
+install -m644 Build/Ovmf3264/$fv/OVMF_CODE.fd "$dest/OVMF_CODE.secboot.4m.fd"
+install -m644 Build/MicrovmX64/$fv/MICROVM.fd "$dest/MICROVM.4m.fd"
+install -m644 Build/Shell/RELEASE_GCC/X64/Shell_7C04A583-9E3E-4f1c-AD65-E05268D0B4D1.efi "$dest/Shell.efi"
+install -m644 Build/Shell/RELEASE_GCC/X64/Shell_EA4BB293-2D7F-4456-A681-1F22F42CD0BC.efi "$dest/Shell_Full.efi"
+install -Dm644 "$RECIPEDIR"/*.json -t "$PKGDIR/usr/share/qemu/firmware"
+# Other programs look for the firmware under these names.
+for name in ovmf edk2-ovmf OVMF; do
+    ln -s edk2 "$PKGDIR/usr/share/$name"
+done
