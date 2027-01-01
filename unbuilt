@@ -668,6 +668,7 @@ ruby-nokogiri
 ruby-optimist
 ruby-paint
 ruby-rdiscount
+ruby-ronn-ng
 rust-bindgen
 rutabaga-ffi
 samba

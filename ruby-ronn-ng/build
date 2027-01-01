@@ -1,0 +1,11 @@
+#!/bin/bash
+sed -i 's/~>/>=/g' ronn-ng.gemspec
+gem build ronn-ng.gemspec
+gems=$(gem env gemdir)
+gem install --local --ignore-dependencies --no-document --no-user-install \
+    --install-dir "$PKGDIR$gems" --bindir "$PKGDIR/usr/bin" "ronn-ng-$VERSION.gem"
+rm -rf "${PKGDIR:?}$gems"/{cache,build_info,doc}
+install -Dm644 man/ronn.1 -t "$PKGDIR/usr/share/man/man1"
+install -Dm644 man/ronn-format.7 -t "$PKGDIR/usr/share/man/man7"
+install -Dm644 completion/bash/ronn -t "$PKGDIR/usr/share/bash-completion/completions"
+install -Dm644 completion/zsh/_ronn -t "$PKGDIR/usr/share/zsh/site-functions"

@@ -1,0 +1,16 @@
+name    = "ruby-ronn-ng"
+version = "0.10.1"
+release = 1
+summary = "Makes man pages and HTML pages from Markdown"
+url     = "https://github.com/apjanke/ronn-ng"
+license = ["MIT"]
+deps    = ["ruby", "ruby-kramdown", "ruby-kramdown-parser-gfm", "ruby-mustache", "ruby-nokogiri", "ruby-rdiscount"]
+
+[[source]]
+url    = "https://github.com/apjanke/ronn-ng/archive/v{version}/ruby-ronn-ng-{version}.tar.gz"
+sha256 = "180f18015ce01be1d10c24e13414134363d56f9efb741fda460358bb67d96684"
+
+[update]
+source = "regex"
+url    = "https://rubygems.org/api/v1/versions/ronn-ng/latest.json"
+regex  = '"version"\s*:\s*"([\d.]+)"'
