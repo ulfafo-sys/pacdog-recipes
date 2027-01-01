@@ -1,0 +1,20 @@
+name     = "aurorae"
+version  = "6.8.4"
+release  = 1
+summary  = "Window border themes for KWin, and the engine that draws them"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["bash", "kcmutils", "kcolorscheme", "kconfig", "kcoreaddons", "kdecoration", "ki18n", "kirigami", "knewstuff", "kpackage", "ksvg", "qt6-base", "qt6-declarative", "qt6-tools"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/aurorae-{version}.tar.xz"
+sha256 = "6d91de8d57fdbbc52848aeda4338a5f7b1cd08b674e586dd42b28cf4952fd526"
+sig    = "https://download.kde.org/stable/plasma/{version}/aurorae-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/aurorae"
+prefix = "v"
+ignore = ["rc", "beta"]
