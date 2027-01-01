@@ -1134,6 +1134,7 @@ xdg-desktop-portal-kde
 xdg-user-dirs-gtk
 xdp-tools
 xdpyinfo
+xev
 xf86-input-libinput
 xfconf
 xfsprogs

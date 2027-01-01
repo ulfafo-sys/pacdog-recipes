@@ -1,0 +1,19 @@
+name     = "xev"
+version  = "1.2.7"
+release  = 1
+summary  = "Shows the events an X window gets, such as key presses and mouse moves"
+url      = "https://gitlab.freedesktop.org/xorg/app/xev"
+license  = ["MIT"]
+deps     = ["libx11", "libxrandr"]
+makedeps = ["pkgconf", "xorgproto"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/archive/individual/app/xev-{version}.tar.xz"
+sha256 = "95167895924de58e34b1013b2b0c8476e90d0888c6c39e7ae9bc35e3a19dba04"
+sig    = "https://xorg.freedesktop.org/archive/individual/app/xev-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/app/xev"
+host   = "gitlab.freedesktop.org"
+prefix = "xev-"
