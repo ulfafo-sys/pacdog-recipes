@@ -4,7 +4,7 @@ release  = 1
 summary  = "Plasma file dialogs, screen sharing and other portals for sandboxed programs"
 url      = "https://kde.org/plasma-desktop/"
 license  = ["LGPL-2.0-or-later"]
-deps     = ["kconfig", "kcoreaddons", "kcrash", "kglobalaccel", "ki18n", "kiconthemes", "kio", "kio-fuse", "kirigami", "kirigami-addons", "knotifications", "kpipewire", "kservice", "kstatusnotifieritem", "kwayland", "kwidgetsaddons", "kwindowsystem", "libxkbcommon", "pipewire", "plasma-workspace", "qt6-base", "qt6-declarative", "wayland", "xdg-desktop-portal", "kcmutils", "kdeclarative", "kitemviews"]
+deps     = ["kconfig", "kcoreaddons", "kcrash", "kglobalaccel", "ki18n", "kiconthemes", "kio", "kio-fuse", "kirigami", "kirigami-addons", "knotifications", "kpipewire", "kservice", "kstatusnotifieritem", "kwayland", "kwidgetsaddons", "kwindowsystem", "libxkbcommon", "pipewire", "qt6-base", "qt6-declarative", "wayland", "xdg-desktop-portal", "kcmutils", "kdeclarative", "kitemviews"]
 makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "gettext", "plasma-wayland-protocols", "wayland-protocols"]
 
 [[source]]

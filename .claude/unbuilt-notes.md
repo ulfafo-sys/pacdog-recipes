@@ -41,3 +41,6 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **kio-extras:** needs `openexr`, `plasma-activities-stats` and `qcoro`.
 - **All names ending in 5 (KDE Frameworks 5):** compare their files with version 6 after the first build; both must fit next to each other. `kauth5` needs `polkit-qt5`.
 - **Qt 5 parts:** commit archives from KDE's Qt repository, not confirmed by Arch's checksum. `qt5-multimedia` may need `gst-plugins-good` to play most files.
+- **kservice:** check that the desktop has an `applications.menu`; `kservice5` removes its own.
+- **pyqt6:** each Qt part it offers needs the matching `qt6-*` package installed; they aren't in its deps.
+- **xdg-desktop-portal-kde:** Arch also lists `plasma-workspace`. It's left out, because that would be a circle through `plasma-integration`.
