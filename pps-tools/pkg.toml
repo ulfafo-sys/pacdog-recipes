@@ -1,0 +1,16 @@
+name    = "pps-tools"
+version = "1.0.3"
+release = 1
+summary = "Tools for precise pulse-per-second time signals"
+url     = "http://linuxpps.org/"
+license = ["GPL-2.0-or-later"]
+deps    = ["bash"]
+
+[[source]]
+url    = "https://github.com/ago/pps-tools/archive/v{version}/pps-tools-{version}.tar.gz"
+sha256 = "89163e29f1a4a0a702bbe25b900fd37d2eb86442329cefee58847e57e1964d7a"
+
+[update]
+source = "github"
+repo   = "ago/pps-tools"
+prefix = "v"
