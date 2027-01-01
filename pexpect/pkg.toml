@@ -1,0 +1,22 @@
+name     = "pexpect"
+version  = "4.9.0"
+release  = 1
+summary  = "Controls interactive programs from Python, like Expect"
+url      = "https://github.com/pexpect/pexpect"
+license  = ["ISC"]
+deps     = ["ptyprocess", "python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/pexpect/pexpect/archive/{major_minor}/pexpect-{major_minor}.tar.gz"
+sha256 = "13756b834dba0adf7603be77d943cc427011983ecd7c58b59b9bf122a1063e40"
+
+[[source]]
+url    = "https://src.fedoraproject.org/rpms/python-pexpect/raw/rawhide/f/794.patch"
+name   = "python-pexpect-python-3.13-compatibility.patch"
+sha256 = "7dfb385fc543a1faf81096a6a1ec52b5664592c760724fbdc5346aad69e888d4"
+extract = false
+
+[update]
+source  = "pypi"
+package = "pexpect"
