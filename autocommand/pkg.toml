@@ -1,0 +1,26 @@
+name     = "autocommand"
+version  = "2.2.2"
+release  = 1
+summary  = "Makes a command-line program out of a Python function"
+url      = "https://github.com/Lucretiel/autocommand"
+license  = ["LGPL-3.0-only"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/Lucretiel/autocommand/archive/{version}/python-autocommand-{version}.tar.gz"
+sha256 = "44da8e23d4ddef4c8dd8f3e8a9566c7e3365f8961ada3ce164ec0418fe107bb9"
+
+[[source]]
+url    = "https://github.com/jaraco/autocommand/commit/ec6f6641.patch"
+sha256 = "1b60044931ebb6e0643efe918c803197d8c808d6455c94a52c3094287713ec69"
+extract = false
+
+[[source]]
+url    = "https://github.com/Lucretiel/autocommand/commit/70ea508ae.patch"
+sha256 = "05d1d6a0b0f388978e2e71f3a35e2cdb8959ce80c635b615a7c9b4966d4cb716"
+extract = false
+
+[update]
+source = "github"
+repo   = "Lucretiel/autocommand"

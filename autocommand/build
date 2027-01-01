@@ -1,0 +1,6 @@
+#!/bin/bash
+patch -Np1 -i "$SRCDIR/ec6f6641.patch"
+# For Python 3.14.
+patch -Np1 -i "$SRCDIR/70ea508ae.patch"
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps "$PWD"
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps --find-links dist autocommand
