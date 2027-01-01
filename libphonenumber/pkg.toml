@@ -1,0 +1,17 @@
+name     = "libphonenumber"
+version  = "9.0.46"
+release  = 1
+summary  = "Reading, formatting and checking phone numbers from any country"
+url      = "https://github.com/googlei18n/libphonenumber"
+license  = ["Apache-2.0 AND BSD-3-Clause"]
+deps     = ["abseil-cpp", "icu", "protobuf"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/googlei18n/libphonenumber/archive/v{version}/libphonenumber-{version}.tar.gz"
+sha256 = "4b0bb4096b6b987af6acf2cd7a982307b865664ed32fa5431c07e682c234fa33"
+
+[update]
+source = "github"
+repo   = "googlei18n/libphonenumber"
+prefix = "v"
