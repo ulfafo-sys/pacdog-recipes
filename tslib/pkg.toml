@@ -1,0 +1,18 @@
+name    = "tslib"
+version = "1.24"
+release = 1
+summary = "Filters and calibrates touchscreen input"
+url     = "https://github.com/kergoth/tslib"
+license = ["LGPL-2.1-only"]
+deps    = []
+makedeps = ["autoconf", "automake", "libtool"]
+backup = ["etc/ts.conf"]
+
+[[source]]
+url    = "https://github.com/kergoth/tslib/archive/{version}/tslib-{version}.tar.gz"
+sha256 = "f21b983458f3e9152bd3099c1669d2e65870327f1f323979c3cafb5c95a82651"
+
+[update]
+source = "github"
+repo   = "kergoth/tslib"
+ignore = ["rc"]
