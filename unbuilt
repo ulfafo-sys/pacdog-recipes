@@ -917,6 +917,7 @@ pulseaudio-qt
 purpose
 pv
 py3c
+pyaml
 pybind11
 pycairo
 pycparser

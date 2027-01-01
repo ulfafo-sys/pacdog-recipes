@@ -1,0 +1,16 @@
+name     = "pyaml"
+version  = "26.7.0"
+release  = 1
+summary  = "Write readable, nicely formatted YAML from Python"
+url      = "https://github.com/mk-fg/pretty-yaml"
+license  = ["WTFPL"]
+deps     = ["python", "pyyaml"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/mk-fg/pretty-yaml/archive/{version}/pretty-yaml-{version}.tar.gz"
+sha256 = "a6d4ab31540f2d1832a7585c075237d90d068c584d81985a1219aedaaddd50e0"
+
+[update]
+source  = "pypi"
+package = "pyaml"
