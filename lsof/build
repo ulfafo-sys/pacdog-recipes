@@ -1,0 +1,6 @@
+#!/bin/bash
+autoreconf -fiv
+./configure --prefix=/usr --disable-static --enable-security --enable-no-sock-security --with-libtirpc \
+    --without-selinux
+make
+make DESTDIR="$PKGDIR" install

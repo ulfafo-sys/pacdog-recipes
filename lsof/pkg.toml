@@ -1,0 +1,17 @@
+name     = "lsof"
+version  = "4.99.7"
+release  = 1
+summary  = "Shows which files, sockets and devices running programs have open"
+url      = "https://github.com/lsof-org/lsof"
+license  = ["custom"]
+deps     = ["libtirpc"]
+makedeps = ["groff"]
+
+[[source]]
+url    = "https://github.com/lsof-org/lsof/archive/refs/tags/{version}.tar.gz"
+name   = "lsof-{version}.tar.gz"
+sha256 = "bac1b0acbc50aede42fc97dffaa0b0475e97973e36a6351de5f349c6155afc68"
+
+[update]
+source = "github"
+repo   = "lsof-org/lsof"
