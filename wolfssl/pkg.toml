@@ -1,0 +1,20 @@
+name     = "wolfssl"
+version  = "5.9.6"
+release  = 1
+summary  = "Small TLS and cryptography library"
+url      = "https://www.wolfssl.com/"
+license  = ["GPL-3.0-or-later"]
+deps     = []
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/wolfssl/wolfssl/archive/refs/tags/v{version}-stable.tar.gz"
+name   = "wolfssl-{version}-stable.tar.gz"
+sha256 = "e22c032dd03c637f27907b56284d5f17cd3d811ec149fe25cefc6909179a56a2"
+sig    = "https://github.com/wolfssl/wolfssl/releases/download/v{version}-stable/wolfssl-{version}-stable.tar.gz.asc"
+
+[update]
+source       = "github"
+repo         = "wolfssl/wolfssl"
+from_pattern = '^v([\d.]+)-stable$'
+to_pattern   = '\1'
