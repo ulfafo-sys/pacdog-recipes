@@ -499,6 +499,7 @@ perl-file-sharedir
 perl-html-tagset
 perl-http-date
 perl-io-html
+perl-lwp-mediatypes
 perl-term-readkey
 perl-timedate
 pigz

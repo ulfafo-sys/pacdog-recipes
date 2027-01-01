@@ -1,0 +1,16 @@
+name    = "perl-lwp-mediatypes"
+version = "6.05"
+release = 1
+summary = "Perl module that guesses the media type of a file or a URL"
+url     = "https://metacpan.org/release/LWP-MediaTypes"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/O/OA/OALDERS/LWP-MediaTypes-{version}.tar.gz"
+sha256 = "abb2dcfbf069317fe65b098e3b2ad58c5eb33e9a839b9190cce6d371f8966cc1"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/LWP-MediaTypes"
+regex  = '"archive"\s*:\s*"LWP-MediaTypes-v?([\d.]+)\.t'
