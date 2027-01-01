@@ -1,0 +1,17 @@
+name     = "egl-wayland2"
+version  = "1.0.3"
+release  = 1
+summary  = "Newer way for EGL on NVIDIA drivers to show pictures on Wayland"
+url      = "https://github.com/NVIDIA/egl-wayland2"
+license  = ["Apache-2.0"]
+deps     = ["eglexternalplatform", "libdrm", "mesa", "wayland"]
+makedeps = ["meson", "pkgconf", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/NVIDIA/egl-wayland2/archive/v{version}/egl-wayland2-{version}.tar.gz"
+sha256 = "099ee51bc3aa255671a2de6e607a7911047e13aaf16237bb31fbf62c3b43e685"
+
+[update]
+source = "github"
+repo   = "NVIDIA/egl-wayland2"
+prefix = "v"

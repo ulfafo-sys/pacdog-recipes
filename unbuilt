@@ -140,6 +140,7 @@ ecryptfs-utils
 editorconfig-core-c
 edk2
 egl-wayland
+egl-wayland2
 eglexternalplatform
 elfutils
 enchant
