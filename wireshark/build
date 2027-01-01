@@ -1,0 +1,15 @@
+#!/bin/bash
+# Only members of the group wireshark may capture, and the group starts empty. To join it:
+# usermod -aG wireshark NAME, then log in again.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_INSTALL_LIBEXECDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=TRUE \
+    -D QT_GENERATE_SBOM=OFF -D VCSVERSION_OVERRIDE="Git v$VERSION packaged as $VERSION" \
+    -D BUILD_wireshark=ON -D BUILD_stratoshark=OFF -D ENABLE_LUA=ON -D ENABLE_ZLIB=ON -D ENABLE_ZLIBNG=OFF \
+    -D ENABLE_MINIZIP=ON -D ENABLE_MINIZIPNG=OFF -D ENABLE_SMI=OFF -D ENABLE_ILBC=OFF -D ENABLE_SINSP=OFF \
+    -D ENABLE_CPUINFO=OFF -D ENABLE_SOFTWARE_UPDATE=OFF -D ENABLE_DUMPCAP_GROUP=OFF -Wno-dev
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+DESTDIR="$PKGDIR" cmake --install build --component Development
+install -Dm644 "$RECIPEDIR/wireshark.sysusers" "$PKGDIR/usr/lib/sysusers.d/wireshark.conf"
+# A build can't set capabilities; the hook does it after installing.
+install -Dm644 "$RECIPEDIR/dumpcap.toml" "$PKGDIR/etc/pacdog/hooks/wireshark-dumpcap.toml"

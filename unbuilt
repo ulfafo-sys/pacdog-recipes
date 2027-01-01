@@ -1229,6 +1229,7 @@ wine
 winetricks
 wireguard-tools
 wireless_tools
+wireshark
 woff2
 wolfssl
 wrapt

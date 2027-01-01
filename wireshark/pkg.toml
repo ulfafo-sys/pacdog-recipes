@@ -1,0 +1,22 @@
+name     = "wireshark"
+version  = "5.0.1"
+release  = 1
+summary  = "Capturing and analysing network traffic, in a window or the terminal"
+url      = "https://www.wireshark.org/"
+license  = ["GPL-2.0-only"]
+deps     = ["bcg729", "brotli", "c-ares", "desktop-file-utils", "glib2", "gnutls", "hicolor-icon-theme", "krb5", "libcap", "libgcrypt", "libmaxminddb", "libnghttp3", "libnl", "libpcap", "libssh", "libxml2", "lua54", "lz4", "minizip", "nghttp2", "opencore-amr", "opus", "pcre2", "qt6-5compat", "qt6-base", "qt6-multimedia", "qt6-svg", "sbc", "shared-mime-info", "snappy", "spandsp", "speexdsp", "systemd", "xdg-utils", "xxhash", "zlib", "zstd"]
+makedeps = ["asciidoctor", "cmake", "flex", "ninja", "pkgconf", "python", "qt6-tools"]
+
+# 62 is the group wireshark.
+[perms]
+"usr/bin/dumpcap" = { mode = "0750", group = 62 }
+
+[[source]]
+url    = "https://www.wireshark.org/download/src/all-versions/wireshark-{version}.tar.xz"
+sha256 = "5be0b0432a0d9db9a178d71ac3f58b7fc6b53471bfcbdd18be93d4caf79aa251"
+
+[update]
+source = "gitlab"
+repo   = "wireshark/wireshark"
+prefix = "v"
+ignore = ["rc", "alpha", "beta"]
