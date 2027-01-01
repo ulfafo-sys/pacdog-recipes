@@ -1,0 +1,16 @@
+name     = "pyqt6-sip"
+version  = "13.13.2"
+release  = 1
+summary  = "Runtime module for Python bindings built with SIP, as PyQt6 needs it"
+url      = "https://riverbankcomputing.com/software/pyqt/intro"
+license  = ["BSD-2-Clause"]
+deps     = ["python"]
+makedeps = ["setuptools"]
+
+[[source]]
+url    = "https://pypi.python.org/packages/source/P/PyQt6-sip/pyqt6_sip-{version}.tar.gz"
+sha256 = "a71f0dee08c8a89399bb7c1573de04a54a8c72eeef14cc21385b8a3c11976efa"
+
+[update]
+source  = "pypi"
+package = "PyQt6-sip"
