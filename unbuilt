@@ -178,6 +178,7 @@ libplasma
 libplist
 libppd
 libproxy
+libqaccessibilityclient
 libqmi
 libqrtr-glib
 libqxp

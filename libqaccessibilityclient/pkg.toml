@@ -1,0 +1,19 @@
+name     = "libqaccessibilityclient"
+version  = "0.6.0"
+release  = 1
+summary  = "Library for programs that read other programs for screen readers"
+url      = "https://invent.kde.org/libraries/libqaccessibilityclient"
+license  = ["LGPL-2.1-only", "LGPL-3.0-only"]
+deps     = ["at-spi2-core", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/libqaccessibilityclient/libqaccessibilityclient-{version}.tar.xz"
+sha256 = "4c50c448622dc9c5041ed10da7d87b3e4e71ccb49d4831a849211d423c5f5d33"
+sig    = "https://download.kde.org/stable/libqaccessibilityclient/libqaccessibilityclient-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "libraries/libqaccessibilityclient"
+host   = "invent.kde.org"
+prefix = "v"
