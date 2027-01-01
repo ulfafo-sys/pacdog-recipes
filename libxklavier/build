@@ -1,0 +1,13 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# Without gtk-doc the documentation folders stop autoreconf.
+sed -i 's/^SUBDIRS = libxklavier doc tests/SUBDIRS = libxklavier tests/' Makefile.am
+sed -i '/^doc\/Makefile$/d; /^doc\/reference\/Makefile$/d' configure.ac
+autoreconf -fi
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static \
+    --enable-introspection --disable-vala \
+    --with-xkb-base=/usr/share/X11/xkb --with-xkb-bin-base=/usr/bin
+make
+make DESTDIR="$PKGDIR" install

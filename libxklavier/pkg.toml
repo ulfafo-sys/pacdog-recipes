@@ -1,0 +1,18 @@
+name     = "libxklavier"
+version  = "5.4"
+release  = 1
+summary  = "Library for reading and switching X keyboard layouts"
+url      = "https://www.freedesktop.org/wiki/Software/LibXklavier/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["glib2", "iso-codes", "libx11", "libxi", "libxkbfile", "libxml2", "xkbcomp", "xkeyboard-config"]
+makedeps = ["gobject-introspection", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/archived-projects/libxklavier/-/archive/libxklavier-{version}/libxklavier-libxklavier-{version}.tar.gz"
+sha256 = "e1638599e9229e6f6267b70b02e41940b98ba29b3a37e221f6e59ff90100c3da"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "archived-projects/libxklavier"
+prefix = "libxklavier-"
