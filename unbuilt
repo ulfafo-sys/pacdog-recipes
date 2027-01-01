@@ -116,6 +116,7 @@ libxpm
 libxres
 libxt
 libyuv
+libzmf
 lm_sensors
 lmdb
 lrzip

@@ -1,0 +1,17 @@
+name     = "libzmf"
+version  = "0.0.3"
+release  = 1
+summary  = "Reads Zoner Draw drawings and bitmaps"
+url      = "https://wiki.documentfoundation.org/DLP/Libraries/libzmf"
+license  = ["MPL-2.0"]
+deps     = ["icu", "libpng", "librevenge", "zlib"]
+makedeps = ["boost", "pkgconf"]
+
+[[source]]
+url    = "https://dev-www.libreoffice.org/src/libzmf/libzmf-{version}.tar.xz"
+sha256 = "bc1c07fc8187676717e5921134e266c8871165f42b0bb2c6c6e9e605a2f56d09"
+
+[update]
+source = "git"
+url    = "https://git.libreoffice.org/libzmf"
+prefix = "libzmf-"
