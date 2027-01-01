@@ -1,0 +1,19 @@
+name     = "libgexiv2"
+version  = "0.14.7"
+release  = 1
+summary  = "Older 0.14 version of gexiv2, for programs not ported to 0.16 yet"
+url      = "https://gitlab.gnome.org/GNOME/gexiv2"
+license  = ["GPL-2.0-or-later"]
+deps     = ["exiv2", "glib2"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/gexiv2/-/archive/gexiv2-{version}/gexiv2-gexiv2-{version}.tar.gz"
+sha256 = "fdf961f27ee56e481dd2281a83f8b83b0ad53e6023f7450304762e4ee09e0766"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/gexiv2"
+prefix = "gexiv2-"
+ignore = ["0.15.", "0.16."]

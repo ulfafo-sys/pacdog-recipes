@@ -1,0 +1,6 @@
+#!/bin/bash
+# The program and the Python override come with gexiv2, which is installed next to this.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D introspection=true -D vapi=true -D tools=false -D python3=false -D tests=false -D gtk_doc=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
