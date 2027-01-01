@@ -1,0 +1,6 @@
+#!/bin/bash
+./configure --prefix=/usr --sysconfdir=/etc --disable-static --with-sctp --with-openssl=/usr
+make
+make DESTDIR="$PKGDIR" install
+# The server stays off. To run it: systemctl enable --now iperf3
+install -Dm 644 contrib/iperf3.service -t "$PKGDIR/usr/lib/systemd/system"

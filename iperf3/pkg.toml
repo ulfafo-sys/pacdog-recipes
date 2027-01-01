@@ -1,0 +1,16 @@
+name    = "iperf3"
+version = "3.22.2"
+release = 1
+summary = "Measures network bandwidth over TCP, UDP and SCTP"
+url     = "https://github.com/esnet/iperf"
+license = ["BSD-3-Clause"]
+deps    = ["lksctp-tools", "openssl"]
+makedeps= ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/esnet/iperf/archive/refs/tags/{version}/iperf3-{version}.tar.gz"
+sha256 = "336c78cdccc3d46665b903e96b785ccda58d4856d8ce1404832711d10ef748fa"
+
+[update]
+source = "github"
+repo   = "esnet/iperf"
