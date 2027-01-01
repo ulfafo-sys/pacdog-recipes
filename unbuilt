@@ -725,6 +725,7 @@ pkcs11-helper
 plasma-activities
 plasma-activities-stats
 plasma-browser-integration
+plasma-desktop
 plasma-integration
 plasma-nm
 plasma-wayland-protocols

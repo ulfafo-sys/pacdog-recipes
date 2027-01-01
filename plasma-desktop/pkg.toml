@@ -1,0 +1,20 @@
+name     = "plasma-desktop"
+version  = "6.8.4"
+release  = 1
+summary  = "Panels, desktop, widgets and most system settings of the Plasma desktop"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["attica", "baloo", "glib2", "ibus", "kaccounts-integration", "kbookmarks", "kcmutils", "kcodecs", "kcompletion", "kconfig", "kconfigwidgets", "kcoreaddons", "kcrash", "kdbusaddons", "kdeclarative", "kded", "kglobalaccel", "kguiaddons", "ki18n", "kiconthemes", "kio", "kirigami", "kirigami-addons", "kitemmodels", "kjobwidgets", "kmenuedit", "knewstuff", "knotifications", "knotifyconfig", "kpackage", "kpipewire", "krunner", "kscreenlocker", "kservice", "ksvg", "kwidgetsaddons", "kwin", "kwindowsystem", "kxmlgui", "libaccounts-qt", "libcanberra", "libksysguard", "libplasma", "libwacom", "libx11", "libxcb", "libxkbcommon", "libxkbfile", "noto-emoji", "plasma-activities", "plasma-activities-stats", "plasma-workspace", "plasma5support", "polkit-kde-agent", "polkit-qt", "powerdevil", "qt6-5compat", "qt6-base", "qt6-declarative", "qt6-svg", "sdl2-compat", "signon-plugin-oauth2", "solid", "sonnet", "systemd", "systemsettings", "wayland", "xcb-util-keysyms", "xdg-user-dirs"]
+makedeps = ["cmake", "extra-cmake-modules", "kdoctools", "ninja", "pkgconf", "qt6-shadertools", "qt6-tools", "wayland-protocols"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/plasma-desktop-{version}.tar.xz"
+sha256 = "b97fd9e0d7dc188b3f1f52bc09ac2896d07c0f69dfe445789fae29ffce83b910"
+sig    = "https://download.kde.org/stable/plasma/{version}/plasma-desktop-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/plasma-desktop"
+prefix = "v"
+ignore = ["rc", "beta"]

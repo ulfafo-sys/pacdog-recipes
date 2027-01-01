@@ -1,0 +1,8 @@
+#!/bin/bash
+# The input method panel works with IBus; SCIM is left out.
+sed -i '/add_subdirectory(scim)/d' applets/kimpanel/backend/CMakeLists.txt
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib -D BUILD_PYTHON_BINDINGS=OFF -D QT_GENERATE_SBOM=OFF \
+    -D CMAKE_DISABLE_FIND_PACKAGE_PackageKitQt6=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
