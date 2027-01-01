@@ -1,0 +1,9 @@
+#!/bin/bash
+# The monitor and check units stay off. To get reports about failing disks:
+# systemctl enable --now mdmonitor.service mdcheck_start.timer mdcheck_continue.timer
+make CXFLAGS="$CFLAGS" BINDIR=/usr/sbin UDEVDIR=/usr/lib/udev CHECK_RUN_DIR=0 all raid6check
+make BINDIR=/usr/sbin UDEVDIR=/usr/lib/udev DESTDIR="$PKGDIR" install
+make BINDIR=/usr/sbin SYSTEMD_DIR=/usr/lib/systemd/system DESTDIR="$PKGDIR" install-systemd
+install -Dm644 "$RECIPEDIR/mdadm.conf" "$PKGDIR/etc/mdadm.conf"
+install -Dm755 raid6check "$PKGDIR/usr/sbin/raid6check"
+install -Dm644 raid6check.8 "$PKGDIR/usr/share/man/man8/raid6check.8"
