@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr --without-ncurses
+make
+make DESTDIR="$PKGDIR" install
