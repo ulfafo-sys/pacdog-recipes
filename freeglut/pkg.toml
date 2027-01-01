@@ -1,0 +1,19 @@
+name     = "freeglut"
+version  = "3.8.0"
+release  = 1
+summary  = "OpenGL utility toolkit for windows and input, replacing GLUT"
+url      = "https://freeglut.sourceforge.net/"
+license  = ["X11"]
+deps     = ["glu", "libx11", "libxi", "libxrandr", "libxxf86vm", "mesa"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/FreeGLUTProject/freeglut/archive/v{version}/freeglut-{version}.tar.gz"
+sha256 = "bc3d5ab1439769f53ce648657227d6f2f6de84d429cb1dbe0e98e0a2e61c4c49"
+
+[update]
+source       = "github"
+repo         = "FreeGLUTProject/freeglut"
+prefix       = "v"
+from_pattern = "-([a-z])"
+to_pattern   = '\1'
