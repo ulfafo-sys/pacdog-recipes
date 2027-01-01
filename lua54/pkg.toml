@@ -1,0 +1,16 @@
+name    = "lua54"
+version = "5.4.9"
+release = 1
+summary = "Lua 5.4, an older interpreter and library that some programs embed"
+url     = "https://www.lua.org/"
+license = ["MIT"]
+deps    = ["readline"]
+
+[[source]]
+url    = "https://www.lua.org/ftp/lua-{version}.tar.gz"
+sha256 = "2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6"
+
+[update]
+source = "regex"
+url    = "https://www.lua.org/versions.html"
+regex  = 'ftp/lua-(5\.4\.\d+)\.tar\.gz'
