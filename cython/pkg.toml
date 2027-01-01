@@ -1,0 +1,16 @@
+name     = "cython"
+version  = "3.3.2"
+release  = 1
+summary  = "Compiles Python-like code into C extensions for Python"
+url      = "https://cython.org"
+license  = ["Apache-2.0"]
+deps     = ["python", "setuptools"]
+makedeps = ["wheel"]
+
+[[source]]
+url    = "https://github.com/cython/cython/archive/{version}/cython-{version}.tar.gz"
+sha256 = "cb33c0a2a163cf95e30fcaeb4956fc155f7138423c6888ea439c0c587a8f3af1"
+
+[update]
+source  = "pypi"
+package = "cython"
