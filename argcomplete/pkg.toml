@@ -1,0 +1,16 @@
+name     = "argcomplete"
+version  = "3.9.3"
+release  = 1
+summary  = "Shell tab completion for Python programs that use argparse"
+url      = "https://github.com/kislyuk/argcomplete"
+license  = ["Apache-2.0"]
+deps     = ["python"]
+makedeps = ["hatch-vcs", "hatchling", "wheel"]
+
+[[source]]
+url    = "https://github.com/kislyuk/argcomplete/archive/v{version}/argcomplete-{version}.tar.gz"
+sha256 = "20d0117eb3b04a12ef1aedd9825eed01e841e14ff8b6967cea4b2088953a718e"
+
+[update]
+source  = "pypi"
+package = "argcomplete"

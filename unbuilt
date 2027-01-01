@@ -10,6 +10,7 @@ alsa-topology-conf
 aom
 apr
 apr-util
+argcomplete
 argon2
 aribb24
 aribb25
