@@ -1,0 +1,18 @@
+name     = "webencodings"
+version  = "0.5.1"
+release  = 1
+summary  = "Character encodings as web browsers read them, for Python"
+url      = "https://github.com/gsnedders/python-webencodings"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/gsnedders/python-webencodings/archive/v{version}.tar.gz"
+name   = "python-webencodings-{version}.tar.gz"
+sha256 = "082367f568a7812aa5f6922ffe3d9d027cd83829dc32bcaac4c874eeed618000"
+
+[update]
+source = "github"
+repo   = "gsnedders/python-webencodings"
+prefix = "v"
