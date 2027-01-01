@@ -1001,6 +1001,7 @@ run-parts
 runc
 rust-bindgen
 rutabaga-ffi
+s-nail
 samba
 sane
 sassc

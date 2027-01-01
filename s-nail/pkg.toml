@@ -1,0 +1,24 @@
+name    = "s-nail"
+version = "14.9.25"
+release = 1
+summary = "Send and read mail from the terminal, as mail or mailx"
+url     = "https://www.sdaoden.eu/code.html#s-nail"
+license = ["BSD-3-Clause", "BSD-4-Clause", "ISC"]
+deps    = ["krb5", "libidn2", "ncurses", "openssl"]
+backup  = ["etc/mail.rc"]
+
+[[source]]
+url    = "https://ftp.sdaoden.eu/s-nail-{version}.tar.xz"
+sha256 = "20ff055be9829b69d46ebc400dfe516a40d287d7ce810c74355d6bdc1a28d8a9"
+sig    = "https://ftp.sdaoden.eu/s-nail-{version}.tar.xz.asc"
+
+[[source]]
+url    = "https://github.com/sdaoden/s-mailx/commit/e18fd33710c13947c702143cc3d5a6464ba57019.patch"
+sha256 = "f0094793b800e9655b2ecc8f767339e777b11d4612e90a0696336172e6b5aa6e"
+extract = false
+
+[update]
+source = "git"
+url    = "https://git.sdaoden.eu/scm/s-nail.git"
+prefix = "v"
+ignore = ["alpha"]
