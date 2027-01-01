@@ -121,6 +121,7 @@ dnssec-anchors
 docker
 docker-compose
 dolphin
+dos2unix
 dotconf
 doxygen
 dracut

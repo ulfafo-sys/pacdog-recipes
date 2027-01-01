@@ -1,0 +1,3 @@
+#!/bin/bash
+make LDFLAGS_USER="${LDFLAGS:-}"
+make DESTDIR="$PKGDIR" install
