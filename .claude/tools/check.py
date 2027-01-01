@@ -91,5 +91,6 @@ if __name__ == '__main__':
             rx = re.compile(rf'(^|[\s/]){re.escape(n)}(?=[\s:/]|$)')
             out += [l for l in lint if rx.search(l) and 'no recipe for its dependency' not in l and not re.search(r'\b0 problems', l)]; v = [l.strip() for l in up if rx.search(l) and ' core:' not in l]; out += [f'[update]: {l}' for l in v if 'found no version' in l]; info += ['version check: ' + l for l in v if 'found no version' not in l]
             if not out and os.path.exists(f'{c.REPO}/{n}/.draft'): os.remove(f'{c.REPO}/{n}/.draft')
+            if re.search(r'(?m)^license\s*=\s*\[\s*(\]|.*"\?")', open(f'{n}/pkg.toml').read()): out.append('the licence is unknown: look in the sources')
             bad += bool(out); print(f'{"PROBLEM" if out else "ok"} {n}'); [print('  -', x) for x in out]; [print('   ', x) for x in info]
     sys.exit(bool(bad))

@@ -72,3 +72,5 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **libaemu, gfxstream:** the URLs name a commit, so a new version needs the new commit put in by hand.
 - **libasyncns:** release 0.8 from 2008 instead of Arch's slightly newer commit. Its old configure script may not get along with the new gcc.
 - **iputils:** without `ping`, which comes from `inetutils`.
+- **rocm-llvm:** AMD's own LLVM, as long a build as `llvm`. Its source isn't confirmed by Arch's checksum, and Fortran is off.
+- **openmpi, hdf5:** without Fortran, because `gcc` here has none.
