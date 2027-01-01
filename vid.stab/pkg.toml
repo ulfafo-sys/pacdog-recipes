@@ -1,0 +1,17 @@
+name     = "vid.stab"
+version  = "1.1.2"
+release  = 1
+summary  = "Removes camera shake from videos"
+url      = "http://public.hronopik.de/vid.stab"
+license  = ["GPL-2.0-or-later"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/georgmartius/vid.stab/archive/v{version}/vid.stab-{version}.tar.gz"
+sha256 = "96db34d48a9e3aa13736a48744b56dfb76731ac9bb5193c716de8534c9fd709d"
+
+[update]
+source = "github"
+repo   = "georgmartius/vid.stab"
+prefix = "v"
