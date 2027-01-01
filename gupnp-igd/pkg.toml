@@ -1,0 +1,18 @@
+name     = "gupnp-igd"
+version  = "1.6.0"
+release  = 1
+summary  = "Library to open ports on a router with UPnP"
+url      = "https://wiki.gnome.org/Projects/GUPnP"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "gssdp", "gupnp"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/gupnp-igd/-/archive/{version}/gupnp-igd-{version}.tar.gz"
+sha256 = "25d2ba6da22611db422add341e1765133cd9d1ad5fd4e173b4c09af986af1988"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/gupnp-igd"
+ignore = ["alpha", "beta", "rc"]

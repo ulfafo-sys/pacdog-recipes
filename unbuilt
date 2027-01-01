@@ -82,6 +82,7 @@ gtk4
 gtksourceview4
 gumbo-parser
 gupnp
+gupnp-igd
 hack-fonts
 help2man
 hidapi
