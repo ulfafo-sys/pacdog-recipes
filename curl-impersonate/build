@@ -1,0 +1,15 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# The bundled libraries are taken from here instead of being downloaded.
+mkdir -p build/deps/downloads
+cp "$SRCDIR"/*.{tar.gz,tar.bz2,zip} build/deps/downloads/
+make prepare-libidn2
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CURL_IMPERSONATE_VERSION="$VERSION" -D SUBJOBS="$JOBS"
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+rm -rf "${PKGDIR:?}/usr/include"
+rm -f "${PKGDIR:?}/usr/lib/lib$NAME.a"
+chrpath --delete "$PKGDIR/usr/lib/lib$NAME.so" "$PKGDIR/usr/bin/$NAME"

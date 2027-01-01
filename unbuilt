@@ -7,6 +7,7 @@ cifs-utils
 clonezilla
 cups
 cups-filters
+curl-impersonate
 dbus-python
 ddcutil
 drbl
