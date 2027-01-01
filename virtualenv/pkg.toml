@@ -1,0 +1,16 @@
+name     = "virtualenv"
+version  = "21.14.7"
+release  = 1
+summary  = "Creates isolated Python environments"
+url      = "https://virtualenv.pypa.io"
+license  = ["MIT"]
+deps     = ["distlib", "filelock", "packaging", "platformdirs", "python", "python-discovery"]
+makedeps = ["hatch-vcs", "hatchling"]
+
+[[source]]
+url    = "https://github.com/pypa/virtualenv/archive/{version}/virtualenv-{version}.tar.gz"
+sha256 = "103ea9c4cef0da2193bd7819875916bf024392c103b1a5c5663f65f2d5ace25e"
+
+[update]
+source = "github"
+repo   = "pypa/virtualenv"

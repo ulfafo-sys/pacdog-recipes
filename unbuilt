@@ -1077,6 +1077,7 @@ verdict
 vid.stab
 virglrenderer
 virtiofsd
+virtualenv
 vlc
 vmaf
 volume_key
