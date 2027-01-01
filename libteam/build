@@ -1,0 +1,9 @@
+#!/bin/bash
+NOCONFIGURE=1 ./autogen.sh
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --libexecdir=/usr/lib --disable-static \
+    --enable-dbus --enable-zmq
+make
+make DESTDIR="$PKGDIR" install
+# Off by default. "systemctl enable --now teamd@NAME" reads /run/teamd/NAME.conf.
+install -Dm644 teamd/redhat/systemd/teamd@.service -t "$PKGDIR/usr/lib/systemd/system"
+install -Dm644 teamd/dbus/teamd.conf -t "$PKGDIR/usr/share/dbus-1/system.d"

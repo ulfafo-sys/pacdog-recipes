@@ -1,0 +1,17 @@
+name     = "libteam"
+version  = "1.32"
+release  = 1
+summary  = "Bonds network devices into team devices, with the teamd daemon"
+url      = "https://libteam.org/"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["bash", "dbus", "jansson", "libdaemon", "libnl", "zeromq"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/jpirko/libteam/archive/v{version}/libteam-{version}.tar.gz"
+sha256 = "7ad90555db8aecdcaf002f543d330408501600edf7065e0ca398fce9b1e64820"
+
+[update]
+source = "github"
+repo   = "jpirko/libteam"
+prefix = "v"
