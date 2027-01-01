@@ -1,0 +1,14 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+sed -i '/Libtool was configured on host/d' configure build/libtool.m4
+./configure --prefix=/usr --disable-static \
+    --includedir=/usr/include/apr-1 \
+    --with-installbuilddir=/usr/share/apr-1/build \
+    --enable-nonportable-atomics \
+    --with-devrandom=/dev/urandom \
+    --disable-sctp
+sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
+make
+make DESTDIR="$PKGDIR" install
