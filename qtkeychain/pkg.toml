@@ -1,0 +1,16 @@
+name     = "qtkeychain"
+version  = "0.18.0"
+release  = 1
+summary  = "Lets Qt programs store passwords in the desktop keyring"
+url      = "https://github.com/frankosterfeld/qtkeychain"
+license  = ["BSD-3-Clause"]
+deps     = ["glib2", "libsecret", "qt6-base"]
+makedeps = ["cmake", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://github.com/frankosterfeld/qtkeychain/archive/{version}/qtkeychain-{version}.tar.gz"
+sha256 = "837af59f2b950760a73eff81ccae817f7d3051183b447438dc610bb984a41691"
+
+[update]
+source = "github"
+repo   = "frankosterfeld/qtkeychain"
