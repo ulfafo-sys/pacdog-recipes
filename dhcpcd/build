@@ -1,0 +1,14 @@
+#!/bin/bash
+# Don't make up a link-local address when DHCP fails (RFC 3927).
+printf '# Do not attempt to obtain an IPv4LL address if DHCP fails.\nnoipv4ll\n' >> src/dhcpcd.conf
+
+./configure --prefix=/usr --sysconfdir=/etc --libexecdir=/usr/lib/dhcpcd --dbdir=/var/lib/dhcpcd \
+    --runstatedir=/run --privsepuser=dhcpcd --with-openssl --with-udev
+make
+make DESTDIR="$PKGDIR" install
+
+# The services stay off. Turn on with: systemctl enable --now dhcpcd  (or dhcpcd@INTERFACE)
+install -Dm644 "$RECIPEDIR/dhcpcd.service" -t "$PKGDIR/usr/lib/systemd/system"
+install -Dm644 "$RECIPEDIR/dhcpcd_.service" "$PKGDIR/usr/lib/systemd/system/dhcpcd@.service"
+install -Dm644 "$RECIPEDIR/dhcpcd.sysusers" "$PKGDIR/usr/lib/sysusers.d/dhcpcd.conf"
+install -Dm644 "$RECIPEDIR/dhcpcd.tmpfiles" "$PKGDIR/usr/lib/tmpfiles.d/dhcpcd.conf"

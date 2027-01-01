@@ -1,0 +1,18 @@
+name    = "dhcpcd"
+version = "10.5.3"
+release = 1
+summary = "DHCP/ IPv4LL/ IPv6RA/ DHCPv6 client"
+url     = "https://roy.marples.name/projects/dhcpcd/"
+license = ["BSD-2-Clause"]
+deps    = ["bash", "openssl", "systemd"]
+backup  = ["etc/dhcpcd.conf"]
+
+[[source]]
+url    = "https://github.com/NetworkConfiguration/dhcpcd/releases/download/v{version}/dhcpcd-{version}.tar.xz"
+sha256 = "d6ed68a8ab4abe8759c5ec35545d2b3e4abbb9bf3c184d2c7a88eb4cac887fe1"
+sig    = "https://github.com/NetworkConfiguration/dhcpcd/releases/download/v{version}/dhcpcd-{version}.tar.xz.asc"
+
+[update]
+source = "github"
+repo   = "NetworkConfiguration/dhcpcd"
+prefix = "v"
