@@ -1,0 +1,16 @@
+name    = "mjpegtools"
+version = "2.2.1"
+release = 1
+summary = "Records, edits, plays and compresses MJPEG and MPEG video"
+url     = "https://mjpeg.sourceforge.io/"
+license = ["GPL-2.0-or-later"]
+deps    = ["bash", "libdv", "libjpeg-turbo", "libpng"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/mjpeg/mjpegtools-{version}.tar.gz"
+sha256 = "b180536d7d9960b05e0023a197b00dcb100929a49aab71d19d55f4a1b210f49a"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/mjpeg/best_release.json"
+regex  = ".*/mjpegtools-([^\"]*).tar.gz"
