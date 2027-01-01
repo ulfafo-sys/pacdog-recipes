@@ -1,0 +1,20 @@
+name     = "kwindowsystem5"
+version  = "5.116.0"
+release  = 1
+summary  = "Managing windows and asking the window system, for Qt 5 programs"
+url      = "https://community.kde.org/Frameworks"
+license  = ["LGPL"]
+deps     = ["libx11", "libxcb", "libxfixes", "qt5-base", "qt5-x11extras", "xcb-util-keysyms"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt5-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kwindowsystem-{version}.tar.xz"
+sha256 = "7ec97633752fbde2505b40d762d933b642cae42b6b86d6e801fbdfcd2eeb5334"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kwindowsystem-{version}.tar.xz.sig"
+
+[update]
+# Only version 5: the repository also has the tags of version 6 and of its test versions 5.24x.
+source = "git"
+url    = "https://invent.kde.org/frameworks/kwindowsystem.git"
+prefix = "v"
+ignore = ["v6.", "5.24", "-rc", "-beta"]
