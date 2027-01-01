@@ -395,6 +395,7 @@ sane
 sassc
 screen
 sdl2-compat
+setxkbmap
 shaderc
 signon-kwallet-extension
 signon-plugin-oauth2

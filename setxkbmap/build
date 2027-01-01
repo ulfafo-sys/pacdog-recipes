@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr --with-xkb-config-root=/usr/share/X11/xkb
+make
+make DESTDIR="$PKGDIR" install
