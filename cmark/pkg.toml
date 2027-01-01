@@ -1,0 +1,16 @@
+name     = "cmark"
+version  = "0.31.2"
+release  = 1
+summary  = "Reads CommonMark Markdown and turns it into HTML and other formats"
+url      = "https://github.com/commonmark/cmark"
+license  = ["BSD-2-Clause"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/commonmark/cmark/archive/{version}/cmark-{version}.tar.gz"
+sha256 = "f9bc5ca38bcb0b727f0056100fac4d743e768872e3bacec7746de28f5700d697"
+
+[update]
+source = "github"
+repo   = "commonmark/cmark"
