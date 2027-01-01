@@ -1,0 +1,20 @@
+name     = "libdex"
+version  = "1.2.1"
+release  = 1
+summary  = "Futures and fibers for programs written with GLib"
+url      = "https://gitlab.gnome.org/GNOME/libdex"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "liburing", "pygobject", "python"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/libdex/-/archive/{version}/libdex-{version}.tar.gz"
+sha256 = "9e74577d7293683df0fbebc135d2c2a00d76f04eca0a10cb464c6880e047134b"
+
+[update]
+source       = "gitlab"
+host         = "gitlab.gnome.org"
+repo         = "GNOME/libdex"
+from_pattern = '\.([a-z])'
+to_pattern   = '\1'
+ignore       = ["alpha", "beta", "rc"]
