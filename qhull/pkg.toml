@@ -1,0 +1,17 @@
+name     = "qhull"
+version  = "2020.2"
+release  = 1
+summary  = "Computes convex hulls, Delaunay triangulations and Voronoi diagrams"
+url      = "http://www.qhull.org/"
+license  = ["LicenseRef-qhull"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "http://www.qhull.org/download/qhull-2020-src-8.0.2.tgz"
+sha256 = "b5c2d7eb833278881b952c8a52d20179eab87766b00b865000469a45c1838b7e"
+
+[update]
+source = "regex"
+url    = "http://www.qhull.org/download/"
+regex  = 'qhull-([\d.]+)\.[a-z]'

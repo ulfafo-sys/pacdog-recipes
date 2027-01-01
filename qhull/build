@@ -1,0 +1,9 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_SKIP_RPATH=ON -D CMAKE_POLICY_VERSION_MINIMUM=3.5 -D BUILD_STATIC_LIBS=OFF
+ninja -C build
+# The old non-reentrant library is not built or installed by default, but Octave uses it.
+ninja -C build libqhull
+DESTDIR="$PKGDIR" ninja -C build install
+cp -P build/libqhull.so* "$PKGDIR/usr/lib/"
+rm -r "${PKGDIR:?}/usr/share/doc"
