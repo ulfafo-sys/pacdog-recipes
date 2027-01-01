@@ -1,0 +1,13 @@
+#!/bin/bash
+patch -Np1 -i "$SRCDIR/010-intel-media-sdk-fix-reproducible-build.patch"
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# The samples, tutorials and tools are demo programs that need X11 or Wayland.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -D BUILD_SAMPLES=OFF -D BUILD_TUTORIALS=OFF -D BUILD_TOOLS=OFF -D BUILD_TESTS=OFF \
+    -D ENABLE_X11=OFF -D ENABLE_X11_DRI3=OFF -D ENABLE_WAYLAND=OFF \
+    -D ENABLE_OPENCL=OFF -D ENABLE_ITT=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

@@ -164,6 +164,7 @@ ijs
 imath
 intel-gmmlib
 intel-media-driver
+intel-media-sdk
 intltool
 iputils
 iso-codes
