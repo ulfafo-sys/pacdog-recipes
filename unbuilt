@@ -232,6 +232,7 @@ libaec
 libaemu
 libaio
 libao
+libasyncns
 libatomic_ops
 libavc1394
 libavif

@@ -1,0 +1,16 @@
+name     = "libasyncns"
+version  = "0.8"
+release  = 1
+summary  = "Looking up host names without blocking, for C programs"
+url      = "https://0pointer.net/lennart/projects/libasyncns/"
+license  = ["LGPL-2.1-or-later"]
+deps     = []
+
+[[source]]
+url    = "https://0pointer.de/lennart/projects/libasyncns/libasyncns-{version}.tar.gz"
+sha256 = "4f1a66e746cbe54ff3c2fbada5843df4fbbbe7481d80be003e8d11161935ab74"
+
+[update]
+source = "regex"
+url    = "https://0pointer.de/lennart/projects/libasyncns/"
+regex  = 'libasyncns-([0-9.]+)\.tar\.gz'
