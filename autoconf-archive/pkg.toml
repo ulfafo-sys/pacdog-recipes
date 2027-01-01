@@ -1,0 +1,17 @@
+name    = "autoconf-archive"
+version = "2026.12.26"
+release = 1
+summary = "Many ready-made macros for configure scripts made with Autoconf"
+url     = "https://www.gnu.org/software/autoconf-archive/"
+license = ["GPL-3.0-or-later WITH Autoconf-exception-3.0"]
+deps    = ["autoconf"]
+
+[[source]]
+url    = "https://ftpmirror.gnu.org/autoconf-archive/autoconf-archive-{version}.tar.xz"
+sha256 = "82195c897bde411400d15addbf7c6df8c39237e3ae324b336f1beaf3b47349a9"
+sig    = "https://ftpmirror.gnu.org/autoconf-archive/autoconf-archive-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://ftpmirror.gnu.org/autoconf-archive"
+regex  = 'autoconf-archive-(\d+\.\d+\.\d+)\.tar\.xz'
