@@ -545,6 +545,7 @@ ripgrep-all
 rocm-core
 rocm-llvm
 rocprofiler-register
+rubberband
 samba
 sane
 sassc

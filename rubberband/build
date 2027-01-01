@@ -1,0 +1,7 @@
+#!/bin/bash
+# The tests need boost, and the Java bindings a JDK.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D fft=fftw -D resampler=libsamplerate -D cmdline=enabled \
+    -D ladspa=enabled -D lv2=enabled -D vamp=enabled -D jni=disabled -D tests=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

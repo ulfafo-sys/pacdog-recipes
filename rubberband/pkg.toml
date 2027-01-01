@@ -1,0 +1,18 @@
+name     = "rubberband"
+version  = "4.0.0"
+release  = 1
+summary  = "Changes the tempo and pitch of audio, as a library and command line tool"
+url      = "https://www.breakfastquay.com/rubberband/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["fftw", "libsamplerate", "libsndfile", "vamp-plugin-sdk"]
+makedeps = ["ladspa", "lv2", "meson"]
+
+[[source]]
+url    = "https://github.com/breakfastquay/rubberband/archive/v{version}.tar.gz"
+name   = "rubberband-{version}.tar.gz"
+sha256 = "24300f48a8014b7c863b573a9647e61b1b19b37875e2cdd92005e64c6424d266"
+
+[update]
+source = "github"
+repo   = "breakfastquay/rubberband"
+prefix = "v"
