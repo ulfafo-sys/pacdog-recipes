@@ -111,3 +111,5 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **netifaces:** old and unmaintained, may not compile.
 - **scipy:** built without Fortran. Wants an older Cython than ours.
 - **perf:** uses the sources of `linux`, so update both together.
+- **wxpython, audacity:** may not compile against our newer `wxwidgets`.
+- **curl_cffi:** pins versions of curl and curl-impersonate in both `pkg.toml` and `build`.
