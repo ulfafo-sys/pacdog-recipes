@@ -17,4 +17,5 @@ libverto
 lmdb
 openldap
 openssl-3
+qt6-5compat
 unixodbc
