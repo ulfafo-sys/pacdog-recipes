@@ -121,6 +121,7 @@ curl_cffi
 cxx-rust-cssparser
 cycler
 cython
+darkly
 dateutil
 db
 db5.3

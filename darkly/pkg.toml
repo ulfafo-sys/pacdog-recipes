@@ -1,0 +1,18 @@
+# Without the window decorations, which only KWin uses.
+name     = "darkly"
+version  = "0.7.0"
+release  = 1
+summary  = "Modern style for Qt programs, a fork of Lightly"
+url      = "https://github.com/Bali10050/Darkly"
+license  = ["GPL-2.0-or-later"]
+deps     = ["frameworkintegration", "kcmutils", "kcolorscheme", "kconfig", "kconfigwidgets", "kcoreaddons", "kguiaddons", "ki18n", "kiconthemes", "kirigami", "kwindowsystem", "qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "vulkan-headers"]
+
+[[source]]
+url    = "https://github.com/Bali10050/Darkly/archive/v{version}/darkly-{version}.tar.gz"
+sha256 = "ec50f7de478ea9e36092e848d38b9e57ce84890a6be63ad9627060cdaafb613d"
+
+[update]
+source = "github"
+repo   = "Bali10050/Darkly"
+prefix = "v"
