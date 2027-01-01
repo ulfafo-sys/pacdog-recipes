@@ -1,0 +1,18 @@
+# The font is built by the maintainer of the AUR package, not by the Twemoji project.
+name    = "ttf-twemoji"
+version = "17.0.3"
+release = 1
+summary = "Twitter's emoji in color"
+url     = "https://github.com/jdecked/twemoji"
+license = ["Apache-2.0 AND CC-BY-4.0"]
+deps    = ["fontconfig"]
+strip   = false
+
+[[source]]
+url     = "https://github.com/JoeBlakeB/ttf-twemoji-aur/releases/download/{version}/Twemoji-{version}.ttf"
+sha256  = "e7c433a9847eeae644a76bd6b915febd97f8e7835e66b538525e08d36de73fc3"
+extract = false
+
+[update]
+source = "github"
+repo   = "JoeBlakeB/ttf-twemoji-aur"

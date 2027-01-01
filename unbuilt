@@ -1199,6 +1199,7 @@ tree-sitter-vim
 tree-sitter-vimdoc
 tslib
 ttf-opensans
+ttf-twemoji
 twolame
 txt2man
 typeguard

@@ -1,0 +1,5 @@
+#!/bin/bash
+install -Dm644 "Twemoji-$VERSION.ttf" "$PKGDIR/usr/share/fonts/twemoji/twemoji.ttf"
+# Not turned on, because it replaces every other emoji font. To do that:
+#   ln -s /usr/share/fontconfig/conf.avail/75-twemoji.conf /etc/fonts/conf.d/
+install -Dm644 "$RECIPEDIR/75-twemoji.conf" -t "$PKGDIR/usr/share/fontconfig/conf.avail"
