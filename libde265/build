@@ -1,0 +1,5 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release -D ENABLE_SDL=OFF -D ENABLE_ENCODER=ON \
+    -D ENABLE_SHERLOCK265=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

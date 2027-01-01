@@ -30,6 +30,7 @@ libavif
 libbsd
 libcupsfilters
 libdaemon
+libde265
 libmd
 libpaper
 libppd
