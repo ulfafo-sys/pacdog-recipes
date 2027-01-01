@@ -1,0 +1,18 @@
+name     = "xdp-tools"
+version  = "1.6.3"
+release  = 1
+summary  = "XDP packet processing tools and the libxdp library"
+url      = "https://github.com/xdp-project/xdp-tools"
+license  = ["GPL", "LGPL", "BSD2"]
+deps     = ["libbpf", "libelf", "libpcap", "zlib"]
+makedeps = ["bpftool", "llvm", "m4", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/xdp-project/xdp-tools/archive/refs/tags/v{version}.tar.gz"
+name   = "xdp-tools-{version}.tar.gz"
+sha256 = "78da363ff7dcf1a586f47800f16d644022bd33f3844864061a44616fce854fd8"
+
+[update]
+source = "github"
+repo   = "xdp-project/xdp-tools"
+prefix = "v"

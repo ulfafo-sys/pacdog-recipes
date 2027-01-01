@@ -1,0 +1,9 @@
+#!/bin/bash
+export PRODUCTION=1 DYNAMIC_LIBXDP=1 FORCE_SYSTEM_LIBBPF=1 PREFIX=/usr
+# The man pages come with the sources. This keeps an installed emacs from building them again.
+export EMACS=/bin/false
+./configure
+make V=1
+make DESTDIR="$PKGDIR" install V=1
+# test scripts and the static library
+rm -rf "${PKGDIR:?}/usr/share/xdp-tools" "${PKGDIR:?}/usr/lib/libxdp.a"

@@ -606,6 +606,7 @@ winetricks
 woff2
 xauth
 xdg-desktop-portal-kde
+xdp-tools
 xf86-input-libinput
 xmessage
 xmlsec
