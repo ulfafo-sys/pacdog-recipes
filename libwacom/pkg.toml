@@ -1,0 +1,18 @@
+name     = "libwacom"
+version  = "2.20.1"
+release  = 1
+summary  = "Library to identify Wacom tablets and their features"
+url      = "https://github.com/linuxwacom/libwacom/wiki"
+license  = ["MIT"]
+deps     = ["glib2", "libevdev", "libgudev", "python"]
+makedeps = ["meson"]
+
+[[source]]
+url    = "https://github.com/linuxwacom/libwacom/releases/download/libwacom-{version}/libwacom-{version}.tar.xz"
+sha256 = "1749b71f2df795ed4823ff42bb1c46bc98a67d82db6450030736e5a404d75c47"
+sig    = "https://github.com/linuxwacom/libwacom/releases/download/libwacom-{version}/libwacom-{version}.tar.xz.sig"
+
+[update]
+source = "github"
+repo   = "linuxwacom/libwacom"
+prefix = "libwacom-"
