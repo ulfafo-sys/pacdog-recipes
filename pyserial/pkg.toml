@@ -1,0 +1,17 @@
+name     = "pyserial"
+version  = "3.5"
+release  = 1
+summary  = "Use serial ports from Python"
+url      = "https://github.com/pyserial/pyserial"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+makedeps = ["setuptools"]
+
+[[source]]
+url    = "https://github.com/pyserial/pyserial/archive/v{version}.tar.gz"
+name   = "python-pyserial-{version}.tar.gz"
+sha256 = "81cbbb8147f11cbaefea8bacece25adeffeb2b5503a571e686d4658863fdd6c6"
+
+[update]
+source  = "pypi"
+package = "pyserial"

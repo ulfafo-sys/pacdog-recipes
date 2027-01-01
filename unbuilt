@@ -742,6 +742,7 @@ pyqt6-networkauth
 pyqt6-pdf
 pyqt6-sip
 pyqt6-webengine
+pyserial
 python-systemd
 python-xxhash
 pytz
