@@ -1,0 +1,7 @@
+#!/bin/bash
+gem build asciidoctor.gemspec
+gems=$(gem env gemdir)
+gem install --local --ignore-dependencies --no-document --no-user-install \
+    --install-dir "$PKGDIR$gems" --bindir "$PKGDIR/usr/bin" "asciidoctor-$VERSION.gem"
+rm -rf "${PKGDIR:?}$gems"/{cache,build_info,doc}
+install -Dm644 man/asciidoctor.1 "$PKGDIR/usr/share/man/man1/asciidoctor.1"

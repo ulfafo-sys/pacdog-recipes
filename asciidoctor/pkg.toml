@@ -1,0 +1,16 @@
+name    = "asciidoctor"
+version = "2.0.26"
+release = 1
+summary = "Converts AsciiDoc text to HTML, DocBook and man pages"
+url     = "https://asciidoctor.org"
+license = ["MIT"]
+deps    = ["ruby"]
+
+[[source]]
+url    = "https://github.com/asciidoctor/asciidoctor/archive/v{version}/asciidoctor-{version}.tar.gz"
+sha256 = "25c22b934bc0ae2448f2d73d4b2eba0c59e0521cf5e893fb0b0ad54a461bf066"
+
+[update]
+source = "regex"
+url    = "https://rubygems.org/api/v1/versions/asciidoctor/latest.json"
+regex  = '"version"\s*:\s*"([\d.]+)"'
