@@ -53,6 +53,7 @@ enchant
 espeak-ng
 exiv2
 extra-cmake-modules
+faad2
 filelock
 fluidsynth
 foliate
