@@ -1,0 +1,18 @@
+name     = "patiencediff"
+version  = "1.0.2"
+release  = 1
+summary  = "Compares texts with the patience diff algorithm"
+url      = "https://www.breezy-vcs.org/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["python"]
+makedeps = ["rust", "setuptools", "setuptools-rust", "wheel"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/breezy-team/patiencediff/archive/v{version}/patiencediff-{version}.tar.gz"
+sha256 = "09820d71fc55508142ad6d6a38b6c755b0c45f42170d761e9c2b871a4cb8ef99"
+
+[update]
+source = "github"
+repo   = "breezy-team/patiencediff"
+prefix = "v"
