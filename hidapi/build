@@ -1,0 +1,6 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_INSTALL_LIBDIR=lib -D HIDAPI_WITH_HIDRAW=ON -D HIDAPI_WITH_LIBUSB=ON \
+    -D HIDAPI_BUILD_HIDTEST=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

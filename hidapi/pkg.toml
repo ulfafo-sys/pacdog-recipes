@@ -1,0 +1,17 @@
+name     = "hidapi"
+version  = "0.15.0"
+release  = 1
+summary  = "Library for talking to USB and Bluetooth input devices (HID)"
+url      = "https://github.com/libusb/hidapi"
+license  = ["GPL3", "BSD", "custom"]
+deps     = ["libusb", "systemd"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/libusb/hidapi/archive/hidapi-{version}.tar.gz"
+sha256 = "5d84dec684c27b97b921d2f3b73218cb773cf4ea915caee317ac8fc73cef8136"
+
+[update]
+source = "github"
+repo   = "libusb/hidapi"
+prefix = "hidapi-"
