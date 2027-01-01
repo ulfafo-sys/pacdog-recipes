@@ -163,6 +163,7 @@ gcr-4
 gd
 gdb
 gegl
+geocode-glib
 gevent
 gexiv2
 gflags

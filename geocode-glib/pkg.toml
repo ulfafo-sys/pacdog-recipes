@@ -1,0 +1,17 @@
+name     = "geocode-glib"
+version  = "3.26.4"
+release  = 1
+summary  = "Looking up addresses and places on a map, for GLib programs"
+url      = "https://gitlab.gnome.org/GNOME/geocode-glib"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["glib2", "hicolor-icon-theme", "json-glib", "libsoup3"]
+makedeps = ["gobject-introspection", "meson", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/geocode-glib/-/archive/{version}/geocode-glib-{version}.tar.gz"
+sha256 = "cd4464f74add58584f04e6a7f16347f07caf271509e0b7ef067a4170b74518c9"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/geocode-glib"
