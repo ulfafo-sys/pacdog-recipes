@@ -619,6 +619,7 @@ orc
 osinfo-db
 osinfo-db-tools
 pahole
+pangomm-2.48
 parallel
 partclone
 parted

@@ -1,0 +1,18 @@
+name     = "pangomm-2.48"
+version  = "2.58.0"
+release  = 1
+summary  = "Pango for C++ programs, for GTK 4"
+url      = "https://www.gtkmm.org/"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["cairomm-1.16", "glib2", "glibmm-2.68", "libsigc++-3.0", "pango"]
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/pangomm/{major_minor}/pangomm-{version}.tar.xz"
+sha256 = "217514c1a65035c2fce6e69e33b0d92bafa2594cc474e995a4473441b10f3a33"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/pangomm"
+ignore = ["2.57.", "2.59."]
