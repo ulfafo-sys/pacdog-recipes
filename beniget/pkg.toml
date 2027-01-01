@@ -1,0 +1,16 @@
+name     = "beniget"
+version  = "0.5.1"
+release  = 1
+summary  = "Find where names are defined and used in Python code"
+url      = "https://github.com/serge-sans-paille/beniget"
+license  = ["BSD-3-Clause"]
+deps     = ["gast", "python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/serge-sans-paille/beniget/archive/{version}/beniget-{version}.tar.gz"
+sha256 = "6110b0fc9adbd7b647a03736a80d64b7edbecaff458ba01e87acecbce3f87c90"
+
+[update]
+source  = "pypi"
+package = "beniget"
