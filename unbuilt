@@ -494,6 +494,7 @@ perl-dbi
 perl-encode-locale
 perl-error
 perl-file-listing
+perl-file-sharedir
 perl-http-date
 perl-term-readkey
 perl-timedate

@@ -1,0 +1,16 @@
+name    = "perl-file-sharedir"
+version = "1.118"
+release = 1
+summary = "Perl module that finds the data files installed with modules"
+url     = "https://metacpan.org/release/File-ShareDir"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl", "perl-class-inspector"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/R/RE/REHSACK/File-ShareDir-{version}.tar.gz"
+sha256 = "3bb2a20ba35df958dc0a4f2306fc05d903d8b8c4de3c8beefce17739d281c958"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/File-ShareDir"
+regex  = '"archive"\s*:\s*"File-ShareDir-v?([\d.]+)\.t'
