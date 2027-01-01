@@ -1,0 +1,2 @@
+#!/bin/bash
+install -vDm644 -t "$PKGDIR/usr/share/fonts/TTF" fonts/ttf/*.ttf

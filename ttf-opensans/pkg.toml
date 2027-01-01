@@ -1,0 +1,17 @@
+name    = "ttf-opensans"
+version = "3.003"
+release = 1
+summary = "Sans-serif typeface commissioned by Google"
+url     = "https://github.com/googlefonts/opensans"
+license = ["OFL-1.1"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/googlefonts/opensans/archive/bd7e37632246368c60fdcbd374dbf9bad11969b6.tar.gz"
+name   = "ttf-opensans-bd7e37632246368c60fdcbd374dbf9bad11969b6.tar.gz"
+sha256 = "a1b16d859522daa826fb093d791ee252a1627274ef1b90f2773d670eb73a2a92"
+
+[update]
+source = "regex"
+url    = "https://raw.githubusercontent.com/googlefonts/opensans/refs/heads/main/sources/OpenSans-BoldItalic.ufo/fontinfo.plist"
+regex  = '<string>Version (\d+\.\d+)</string>'
