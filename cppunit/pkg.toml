@@ -1,0 +1,17 @@
+name     = "cppunit"
+version  = "1.15.1"
+release  = 1
+summary  = "Unit tests for C++"
+url      = "https://www.freedesktop.org/wiki/Software/cppunit"
+license  = ["LGPL-2.1-or-later"]
+deps     = []
+makedeps = []
+
+[[source]]
+url    = "https://dev-www.libreoffice.org/src/cppunit-{version}.tar.gz"
+sha256 = "89c5c6665337f56fd2db36bc3805a5619709d51fb136e51937072f63fcc717a7"
+
+[update]
+source = "git"
+url    = "https://git.libreoffice.org/cppunit"
+prefix = "cppunit-"

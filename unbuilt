@@ -52,6 +52,7 @@ contourpy
 convertlit
 cppdap
 cpptrace
+cppunit
 cryptography
 cups
 cups-filters

@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --disable-doxygen --disable-werror
+make
+make DESTDIR="$PKGDIR" install
