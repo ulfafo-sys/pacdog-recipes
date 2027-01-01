@@ -88,6 +88,7 @@ gnulib-l10n
 go-yq
 google-glog
 goverlay
+gperftools
 gpgmepp
 gpm
 gptfdisk

@@ -1,0 +1,10 @@
+#!/bin/bash
+autoreconf -fiv
+./configure \
+    --prefix=/usr \
+    --disable-static \
+    --disable-tests \
+    --enable-frame-pointers \
+    --enable-libunwind
+make
+make DESTDIR="$PKGDIR" install

@@ -1,0 +1,18 @@
+name     = "gperftools"
+version  = "2.19.3"
+release  = 1
+summary  = "Fast threaded memory allocator and performance analysis tools"
+url      = "https://github.com/gperftools/gperftools"
+license  = ["BSD-3-Clause"]
+deps     = ["libunwind"]
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://github.com/gperftools/gperftools/archive/gperftools-{version}/gperftools-gperftools-{version}.tar.gz"
+sha256 = "96fab688bb7b16f44ef1e270b0e5274594efb9dd1f389a20406e4a5d4fd0a49b"
+
+[update]
+source = "github"
+repo   = "gperftools/gperftools"
+prefix = "gperftools-"
+ignore = ["rc", ".90", ".91", ".92", ".93"]
