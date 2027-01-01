@@ -29,6 +29,7 @@ exiv2
 extra-cmake-modules
 foliate
 frameworkintegration
+frameworkintegration5
 gamescope
 gd
 ghostscript

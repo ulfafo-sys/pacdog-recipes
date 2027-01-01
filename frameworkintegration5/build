@@ -1,0 +1,6 @@
+#!/bin/bash
+# The install handlers are for KDE's own software store and need PackageKit.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib -D BUILD_KPACKAGE_INSTALL_HANDLERS=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

@@ -1,0 +1,20 @@
+name     = "frameworkintegration5"
+version  = "5.116.0"
+release  = 1
+summary  = "Lets Qt 5 styles and programs follow the KDE desktop settings"
+url      = "https://community.kde.org/Frameworks"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kconfig5", "kconfigwidgets5", "kiconthemes5", "knotifications5", "kwidgetsaddons5", "qt5-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/frameworkintegration-{version}.tar.xz"
+sha256 = "2f70ee4b34d70645a647a5fe0ffe0b6efd468e79a01d6de3978c8509f55de2c3"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/frameworkintegration-{version}.tar.xz.sig"
+
+[update]
+# Only version 5: the repository also has the tags of version 6 and of its test versions 5.24x.
+source = "git"
+url    = "https://invent.kde.org/frameworks/frameworkintegration.git"
+prefix = "v"
+ignore = ["v6.", "5.24", "-rc", "-beta"]
