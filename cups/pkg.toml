@@ -1,0 +1,20 @@
+name     = "cups"
+version  = "2.4.21"
+release  = 1
+summary  = "Printing system with its scheduler, client library and tools"
+url      = "https://openprinting.github.io/cups/"
+license  = ["Apache-2.0 WITH LLVM-exception AND BSD-3-Clause AND Zlib AND BSD-2-Clause"]
+# cups-filters is needed to print to most printers, but it depends on cups.
+deps     = ["acl", "avahi", "bash", "dbus", "gnutls", "hicolor-icon-theme", "libpaper", "libusb", "linux-pam", "systemd", "zlib"]
+makedeps = ["autoconf", "automake", "pkgconf"]
+backup   = ["etc/cups/classes.conf", "etc/cups/cups-files.conf", "etc/cups/cupsd.conf", "etc/cups/printers.conf", "etc/cups/snmp.conf", "etc/cups/subscriptions.conf", "etc/pam.d/cups"]
+
+[[source]]
+url    = "https://github.com/OpenPrinting/cups/releases/download/v{version}/cups-{version}-source.tar.gz"
+sha256 = "7ec48cf2a818266a31f8c38cb4c986c689f7776605de83b352a55e7281bea70f"
+sig    = "https://github.com/OpenPrinting/cups/releases/download/v{version}/cups-{version}-source.tar.gz.sig"
+
+[update]
+source = "github"
+repo   = "OpenPrinting/cups"
+prefix = "v"

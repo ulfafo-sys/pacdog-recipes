@@ -1,0 +1,29 @@
+#!/bin/bash
+# To start printing: systemctl enable --now cups.socket
+# Members of the group lpadmin may administer printers.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+aclocal -I config-scripts
+autoconf -I config-scripts
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --libdir=/usr/lib \
+    --with-rundir=/run/cups --with-logdir=/var/log/cups --with-docdir=/usr/share/cups/doc \
+    --with-systemd=/usr/lib/systemd/system --with-ondemand=systemd --with-rcdir=no \
+    --with-exe-file-perm=0755 --with-cups-user=lp --with-cups-group=lp --with-system-groups=lpadmin \
+    --enable-pam --enable-raw-printing --enable-dbus --with-dbusdir=/usr/share/dbus-1 \
+    --with-dnssd=avahi --with-tls=gnutls --disable-gssapi --enable-libusb --enable-libpaper --enable-relro
+make
+make BUILDROOT="$PKGDIR" install
+rm -rf "${PKGDIR:?}/run" "${PKGDIR:?}/var/run" "${PKGDIR:?}/etc/xinetd.d"
+install -Dm644 "$RECIPEDIR/cups.pam" "$PKGDIR/etc/pam.d/cups"
+install -Dm644 "$RECIPEDIR/cups.sysusers" "$PKGDIR/usr/lib/sysusers.d/cups.conf"
+chmod 755 "$PKGDIR/etc" "$PKGDIR/var/spool"
+sed -i 's|^Exec=htmlview http://localhost:631/|Exec=xdg-open http://localhost:631/|' "$PKGDIR/usr/share/applications/cups.desktop"
+find "$PKGDIR/usr/share/cups/model" -name '*.ppd' -exec gzip -n9f {} +
+# cups-filters prints banners itself.
+sed -i -E 's/^(.*[[:space:]]+bannertops[[:space:]]*)$/#\1/' "$PKGDIR/usr/share/cups/mime/mime.convs"
+sed -i 's/PageLogFormat/#PageLogFormat/' "$PKGDIR"/etc/cups/cupsd.conf*
+touch "$PKGDIR"/etc/cups/{printers,classes,subscriptions}.conf
+# 9 is the group lp.
+install -dm700 -g 9 "$PKGDIR/etc/cups/ssl"
+chgrp -R 9 "$PKGDIR/etc/cups"

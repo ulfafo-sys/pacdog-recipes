@@ -1,0 +1,3 @@
+# 9 and 19 are the numbers of the BLFS book. The group lp comes with the base system.
+u lp 9:lp "Print Service User" /var/spool/cups
+g lpadmin 19
