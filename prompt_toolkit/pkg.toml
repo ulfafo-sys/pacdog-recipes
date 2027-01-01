@@ -1,0 +1,16 @@
+name     = "prompt_toolkit"
+version  = "3.0.53"
+release  = 1
+summary  = "Python library for interactive command lines and terminal programs"
+url      = "https://github.com/prompt-toolkit/python-prompt-toolkit"
+license  = ["BSD-3-Clause"]
+deps     = ["python", "wcwidth"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/prompt-toolkit/python-prompt-toolkit/archive/{version}/python-prompt-toolkit-{version}.tar.gz"
+sha256 = "6c9f9f7b6854814a06241405c73f0722a1983bfb62882c5d2170075c435e7a2c"
+
+[update]
+source = "github"
+repo   = "prompt-toolkit/python-prompt-toolkit"

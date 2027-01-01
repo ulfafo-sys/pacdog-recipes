@@ -914,6 +914,7 @@ print-manager
 prismlauncher
 prison
 projectm
+prompt_toolkit
 propcache
 protobuf-c
 protontricks
