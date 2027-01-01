@@ -676,6 +676,7 @@ tree-sitter
 tree-sitter-c
 tree-sitter-lua
 tree-sitter-markdown
+tree-sitter-query
 tslib
 twolame
 unifdef

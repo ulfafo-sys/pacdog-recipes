@@ -1,0 +1,17 @@
+name     = "tree-sitter-query"
+version  = "0.8.0"
+release  = 1
+summary  = "Grammar for the query files of tree-sitter"
+url      = "https://github.com/tree-sitter-grammars/tree-sitter-query"
+license  = ["Apache-2.0"]
+deps     = []
+makedeps = ["tree-sitter"]
+
+[[source]]
+url    = "https://github.com/tree-sitter-grammars/tree-sitter-query/archive/v{version}/tree-sitter-query-{version}.tar.gz"
+sha256 = "c2b23b9a54cffcc999ded4a5d3949daf338bebb7945dece229f832332e6e6a7d"
+
+[update]
+source = "github"
+repo   = "tree-sitter-grammars/tree-sitter-query"
+prefix = "v"
