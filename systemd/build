@@ -4,7 +4,7 @@ sed -e 's/GROUP="render"/GROUP="video"/' -e 's/GROUP="sgx", //' \
 # It uses every library it can find, so turn off the ones that aren't dependencies.
 off=()
 for feature in apparmor audit bpf-framework elfutils gcrypt glib gnutls importd libarchive libcryptsetup \
-        libcurl libfido2 libidn2 microhttpd p11kit passwdqc pwquality qrencode remote seccomp selinux \
+        libcurl libfido2 libidn2 microhttpd p11kit passwdqc pwquality qrencode remote rust seccomp selinux \
         tpm2 xenctrl xkbcommon; do
     off+=(-D "$feature=disabled")
 done

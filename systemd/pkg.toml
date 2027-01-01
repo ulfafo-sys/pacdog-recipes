@@ -1,6 +1,6 @@
 name     = "systemd"
-version  = "262.2"
-release  = 2
+version  = "263"
+release  = 1
 summary  = "Starts and manages everything else"
 url      = "https://systemd.io"
 license  = ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
@@ -16,11 +16,11 @@ backup   = ["etc/pam.d/systemd-user",
 
 [[source]]
 url    = "https://github.com/systemd/systemd/archive/v{version}/systemd-{version}.tar.gz"
-sha256 = "116432ee9dce9bfef4c7da7963c6de41899ab44197f2876ee99545707a5c7c1f"
+sha256 = "0749f85aab882f95d0125077682276e4b3553af9e818ac10a8e16844f46c6851"
 
 [[source]]
 url    = "https://anduin.linuxfromscratch.org/LFS/systemd-man-pages-{version}.tar.xz"
-sha256 = "24e499dd653c4ca1d9d1b9742587eb3d7bbb82f5d73c3ae4533086e76745594b"
+sha256 = "e33f2aa31a96f5b18fad42bdc95e3fe76b013590251e3dacb9e34aec663684ce"
 
 [update]
 source = "github"
