@@ -1,0 +1,9 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_STATIC_LIBS=OFF -D BUILD_DOC=OFF -D INSTALL_EXAMPLES=OFF \
+    -D USE_IMPLICIT_CRYPTO=OFF -D REQUIRE_CRYPTO_GNUTLS=ON -D DEFAULT_CRYPTO=gnutls
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm644 completions/bash/qpdf "$PKGDIR/usr/share/bash-completion/completions/qpdf"
+install -Dm644 completions/zsh/_qpdf "$PKGDIR/usr/share/zsh/site-functions/_qpdf"
+rm -rf "${PKGDIR:?}/usr/share/doc"

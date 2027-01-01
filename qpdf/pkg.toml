@@ -1,0 +1,18 @@
+name     = "qpdf"
+version  = "12.4.3"
+release  = 1
+summary  = "Splits, merges, encrypts and repairs PDF files"
+url      = "https://github.com/qpdf/qpdf"
+license  = ["Apache-2.0", "Artistic-2.0"]
+deps     = ["gnutls", "libjpeg-turbo", "zlib"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/qpdf/qpdf/releases/download/v{version}/qpdf-{version}.tar.gz"
+sha256 = "c65364f01a47bdbbe3347288fcb47974138192b780827ef815fc677429733563"
+sig    = "https://github.com/qpdf/qpdf/releases/download/v{version}/qpdf-{version}.tar.gz.asc"
+
+[update]
+source = "github"
+repo   = "qpdf/qpdf"
+prefix = "v"
