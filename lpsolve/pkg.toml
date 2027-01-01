@@ -1,0 +1,15 @@
+name    = "lpsolve"
+version = "5.5.2.14"
+release = 1
+summary = "Solves linear and mixed integer optimisation problems"
+url     = "https://lp-solve.github.io/"
+license = ["LGPL-2.1-or-later", "GPL-2.0-or-later WITH Bison-exception-2.2", "BSD-3-Clause"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/lp-solve/lp_solve/releases/download/{version}/lp_solve_{version}_source.tar.gz"
+sha256 = "a4bbdc881128bdbe920a38e134c9add5db47f9aa814a0a018ba940b0f3c278c3"
+
+[update]
+source = "github"
+repo   = "lp-solve/lp_solve"
