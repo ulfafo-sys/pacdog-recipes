@@ -99,3 +99,4 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **mlt, frei0r-plugins:** built without OpenCV, so their face and tracking effects are missing.
 - **libgtop, libxklavier, libiptcdata, libgsf:** the gtk-doc parts are cut out with sed. If the first build fails, look there.
 - **docker, containerd:** built differently from Arch, with the Go modules that come with the sources.
+- **glusterfs:** an old version that may not compile with the current gcc.
