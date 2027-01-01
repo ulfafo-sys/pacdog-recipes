@@ -1,0 +1,20 @@
+name     = "kxmlgui5"
+version  = "5.116.0"
+release  = 1
+summary  = "Menus and toolbars that the user can rearrange, for Qt 5 programs"
+url      = "https://community.kde.org/Frameworks"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kconfig5", "kconfigwidgets5", "kcoreaddons5", "kglobalaccel5", "kguiaddons5", "ki18n5", "kiconthemes5", "kitemviews5", "kwidgetsaddons5", "qt5-base"]
+makedeps = ["cmake", "extra-cmake-modules", "gettext", "ninja", "pkgconf", "python", "qt5-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kxmlgui-{version}.tar.xz"
+sha256 = "636566a2530db0011c09de7f98ba83a53591e6cbdc43a2bb63ff125b991c7a40"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kxmlgui-{version}.tar.xz.sig"
+
+[update]
+source = "git"
+url    = "https://invent.kde.org/frameworks/kxmlgui.git"
+prefix = "v"
+# Only version 5: the repository also has the tags of version 6, and 5.240 to 5.249 were its test versions.
+ignore = ["rc", "beta", "v6.", "v5.24"]
