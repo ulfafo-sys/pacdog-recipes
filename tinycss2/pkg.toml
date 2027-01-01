@@ -1,0 +1,16 @@
+name     = "tinycss2"
+version  = "1.5.1"
+release  = 1
+summary  = "CSS parser for Python"
+url      = "https://pypi.python.org/pypi/tinycss2"
+license  = ["BSD-3-Clause"]
+deps     = ["python", "webencodings"]
+makedeps = ["flit-core"]
+
+[[source]]
+url    = "https://pypi.io/packages/source/t/tinycss2/tinycss2-{version}.tar.gz"
+sha256 = "d339d2b616ba90ccce58da8495a78f46e55d4d25f9fd71dfd526f07e7d53f957"
+
+[update]
+source  = "pypi"
+package = "tinycss2"
