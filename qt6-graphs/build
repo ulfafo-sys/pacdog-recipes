@@ -1,0 +1,7 @@
+#!/bin/bash
+# The Canvas Painter backend for 2D graphs would pull in one more Qt module.
+cmake -B build -S . -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D QT_GENERATE_SBOM=OFF \
+    -D CMAKE_DISABLE_FIND_PACKAGE_Qt6CanvasPainter=ON -D CMAKE_DISABLE_FIND_PACKAGE_Qt6CanvasPainterPrivate=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

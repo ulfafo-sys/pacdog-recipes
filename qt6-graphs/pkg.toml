@@ -1,0 +1,18 @@
+name     = "qt6-graphs"
+version  = "6.12.1"
+release  = 1
+summary  = "2D and 3D graphs for Qt Quick and Qt applications"
+url      = "https://www.qt.io"
+license  = ["GPL-3.0-only", "LGPL-3.0-only", "LicenseRef-Qt-Commercial", "Qt-GPL-exception-1.0"]
+deps     = ["qt6-base", "qt6-declarative", "qt6-quick3d"]
+makedeps = ["cmake", "ninja", "qt6-shadertools", "vulkan-headers"]
+
+[[source]]
+url    = "https://download.qt.io/official_releases/qt/{major_minor}/{version}/submodules/qtgraphs-everywhere-src-{version}.tar.xz"
+sha256 = "41bf52c13ab64e69037604187ba8d20463b9d1db292d8e2ad89e1be04a14298d"
+
+[update]
+source = "github"
+repo   = "qt/qtgraphs"
+prefix = "v"
+ignore = ["alpha", "beta", "rc"]
