@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --disable-ldconfig-at-install --disable-libjte
+make
+make DESTDIR="$PKGDIR" install

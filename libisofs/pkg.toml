@@ -1,0 +1,18 @@
+name     = "libisofs"
+version  = "1.5.8.pl02"
+release  = 1
+summary  = "Makes file systems for CDs and DVDs"
+url      = "https://libburnia-project.org"
+license  = ["GPL-2.0-or-later"]
+deps     = ["acl", "zlib"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://files.libburnia-project.org/releases/libisofs-{version}.tar.gz"
+sha256 = "10bd584d8f00d8091e814902b9f0a3e209f16e938f510fc23ba05f3fa469db5a"
+sig    = "https://files.libburnia-project.org/releases/libisofs-{version}.tar.gz.sig"
+
+[update]
+source = "regex"
+url    = "https://files.libburnia-project.org/releases/"
+regex  = 'libisofs-(\d[\d.]*(?:\.pl\d+)?)\.tar\.gz'
