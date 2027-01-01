@@ -1,0 +1,17 @@
+name     = "litehtml"
+version  = "0.10"
+release  = 1
+summary  = "Small HTML and CSS layout engine for programs to embed"
+url      = "http://www.litehtml.com/"
+license  = ["BSD-3-Clause"]
+deps     = ["gumbo-parser"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/litehtml/litehtml/archive/v{version}/litehtml-{version}.tar.gz"
+sha256 = "7700eced92847d34ad9846b138cf195a9c974b519be70de58797880ae9da649e"
+
+[update]
+source = "github"
+repo   = "litehtml/litehtml"
+prefix = "v"

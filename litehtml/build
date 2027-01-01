@@ -1,0 +1,7 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D EXTERNAL_GUMBO=ON -D BUILD_SHARED_LIBS=ON -D LITEHTML_BUILD_TESTING=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# gumbo has no CMake files of its own to look for.
+sed -i '/gumbo/d' "$PKGDIR/usr/lib/cmake/litehtml/litehtmlConfig.cmake"
