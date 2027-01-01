@@ -1,7 +1,7 @@
 # Start it with start-hyprland, after logging in on a text console.
 name     = "hyprland"
 version  = "0.57.2"
-release  = 1
+release  = 2
 summary  = "Wayland compositor that arranges windows by itself"
 url      = "https://hypr.land"
 license  = ["BSD-3-Clause"]
