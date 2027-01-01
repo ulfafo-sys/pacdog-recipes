@@ -1,0 +1,6 @@
+#!/bin/bash
+# GIO is loaded at run time to read addresses such as the ones of gvfs, if that is installed.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D ENABLE_GIO=ON -D ENABLE_THUMBNAILER=ON -D ENABLE_AUDIO_THUMBNAILER=ON -D ENABLE_TESTS=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
