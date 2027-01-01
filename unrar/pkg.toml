@@ -1,0 +1,16 @@
+name    = "unrar"
+version = "7.3.3"
+release = 1
+summary = "Unpacks RAR archives, with the libunrar library"
+url     = "https://www.rarlab.com/rar_add.htm"
+license = ["LicenseRef-UnRAR"]
+deps    = []
+
+[[source]]
+url    = "https://www.rarlab.com/rar/unrarsrc-{version}.tar.gz"
+sha256 = "d4221a218c58be33154e0aba4249b6f5eb022e9f72fa7ba3d61906f63be8c970"
+
+[update]
+source = "regex"
+url    = "https://www.rarlab.com/rar_add.htm"
+regex  = 'rar/unrarsrc-([\d.]+).tar.gz'

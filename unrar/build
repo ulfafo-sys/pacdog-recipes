@@ -1,0 +1,11 @@
+#!/bin/bash
+sed -e '/^CXXFLAGS=/d' -e '/^LDFLAGS=/d' -i makefile
+export CXXFLAGS="${CXXFLAGS:--O2}"
+export LDFLAGS="${LDFLAGS:-} -pthread"
+# The library needs its own objects, so it is built in a copy.
+cp -a . ../libunrar
+make -C ../libunrar lib
+make unrar
+install -Dm755 unrar -t "$PKGDIR/usr/bin"
+install -Dm755 ../libunrar/libunrar.so -t "$PKGDIR/usr/lib"
+install -Dm644 dll.hpp -t "$PKGDIR/usr/include/unrar"
