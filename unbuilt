@@ -1037,6 +1037,7 @@ xf86-input-libinput
 xfsprogs
 xhost
 xinit
+xinput
 xlib
 xmessage
 xmlsec

@@ -1,0 +1,19 @@
+name     = "xinput"
+version  = "1.6.4"
+release  = 1
+summary  = "Lists and configures X input devices"
+url      = "https://xorg.freedesktop.org/"
+license  = ["MIT AND HPND-sell-variant"]
+deps     = ["libx11", "libxext", "libxi", "libxinerama", "libxrandr"]
+makedeps = ["pkgconf", "xorgproto"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/archive/individual/app/xinput-{version}.tar.xz"
+sha256 = "ad04d00d656884d133110eeddc34e9c69e626ebebbbab04dc95791c2907057c8"
+sig    = "https://xorg.freedesktop.org/archive/individual/app/xinput-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/app/xinput"
+host   = "gitlab.freedesktop.org"
+prefix = "xinput-"
