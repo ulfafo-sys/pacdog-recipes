@@ -1,0 +1,19 @@
+name     = "mesa-demos"
+version  = "9.0.0"
+release  = 1
+summary  = "Test programs for graphics, such as glxinfo, eglinfo, glxgears and vkgears"
+url      = "https://www.mesa3d.org/"
+license  = ["MIT"]
+deps     = ["freeglut", "glu", "libdecor", "libdrm", "libx11", "libxcb", "libxext", "libxkbcommon", "mesa", "vulkan-loader", "wayland"]
+makedeps = ["glslang", "meson", "vulkan-headers", "wayland-protocols"]
+
+[[source]]
+url    = "https://mesa.freedesktop.org/archive/demos/mesa-demos-{version}.tar.xz"
+sha256 = "3046a3d26a7b051af7ebdd257a5f23bfeb160cad6ed952329cdff1e9f1ed496b"
+sig    = "https://mesa.freedesktop.org/archive/demos/mesa-demos-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "mesa/demos"
+host   = "gitlab.freedesktop.org"
+prefix = "mesa-demos-"

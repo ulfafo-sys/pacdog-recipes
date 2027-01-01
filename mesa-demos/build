@@ -1,0 +1,12 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D gles1=disabled -D osmesa=disabled -D with-system-data-files=true
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# Other packages have programs of these names.
+for p in identity linktest poly; do
+    mv "$PKGDIR/usr/bin/$p" "$PKGDIR/usr/bin/$p-mesa"
+done
