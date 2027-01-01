@@ -1,0 +1,18 @@
+name     = "libaec"
+version  = "1.1.8"
+release  = 1
+summary  = "Lossless compression of scientific data (Adaptive Entropy Coding)"
+url      = "https://gitlab.dkrz.de/k202009/libaec"
+license  = ["BSD-2-Clause"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://gitlab.dkrz.de/k202009/libaec/-/archive/v{version}/libaec-v{version}.tar.bz2"
+sha256 = "2a27ad41630f471dfa78a86699fa1c52bea4fc45424e4f9d77e1895e2c90962a"
+
+[update]
+source = "gitlab"
+host   = "gitlab.dkrz.de"
+repo   = "k202009/libaec"
+prefix = "v"

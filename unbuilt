@@ -213,6 +213,7 @@ libabw
 libaccounts-glib
 libaccounts-qt
 libadwaita
+libaec
 libao
 libatomic_ops
 libavc1394
