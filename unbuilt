@@ -219,6 +219,7 @@ ijs
 imath
 importlib-metadata
 inflect
+iniconfig
 installer
 intel-gmmlib
 intel-media-driver

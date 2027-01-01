@@ -1,0 +1,17 @@
+name     = "iniconfig"
+version  = "2.3.1"
+release  = 1
+summary  = "Reads simple ini files from Python"
+url      = "https://github.com/pytest-dev/iniconfig"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["setuptools", "setuptools-scm"]
+
+[[source]]
+url    = "https://github.com/pytest-dev/iniconfig/archive/v{version}/iniconfig-{version}.tar.gz"
+sha256 = "1dbb0a0b9cfc25fff72ef152d8b10b9c59373e02bcc02189dbc19ab661c385c1"
+
+[update]
+source = "github"
+repo   = "pytest-dev/iniconfig"
+prefix = "v"
