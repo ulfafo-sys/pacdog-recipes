@@ -526,6 +526,7 @@ mobile-broadband-provider-info
 modemmanager
 modemmanager-qt
 more-itertools
+msgpack
 msgpack-c
 msgraph
 mujs
