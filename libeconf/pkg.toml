@@ -1,0 +1,16 @@
+name     = "libeconf"
+version  = "0.8.8"
+release  = 1
+summary  = "Reads settings that are split over several files"
+url      = "https://github.com/openSUSE/libeconf"
+license  = ["MIT"]
+makedeps = ["meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/openSUSE/libeconf/archive/v{version}/libeconf-{version}.tar.gz"
+sha256 = "5a11e1153a9b1d8c0b514d9c341b7509c35ebc2a5b2dcfdff82b925a46b6bbd9"
+
+[update]
+source = "github"
+repo   = "openSUSE/libeconf"
+prefix = "v"
