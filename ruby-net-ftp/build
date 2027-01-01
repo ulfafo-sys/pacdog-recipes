@@ -1,0 +1,9 @@
+#!/bin/bash
+# The gemspec asks git for the file list, and the archive is not a git checkout.
+sed -i 's|`git ls-files -z 2>/dev/null`\.split("\\x0")|Dir["lib/**/*", "*.md", "LICENSE.txt"]|' net-ftp.gemspec
+grep -qF 'Dir["lib/**/*"' net-ftp.gemspec
+gem build net-ftp.gemspec
+gems=$(gem env gemdir)
+gem install --local --ignore-dependencies --no-document --no-user-install \
+    --install-dir "$PKGDIR$gems" --bindir "$PKGDIR/usr/bin" "net-ftp-$VERSION.gem"
+rm -rf "${PKGDIR:?}$gems"/{cache,build_info,doc}

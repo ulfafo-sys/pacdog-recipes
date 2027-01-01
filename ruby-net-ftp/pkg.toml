@@ -1,0 +1,16 @@
+name    = "ruby-net-ftp"
+version = "0.3.9"
+release = 1
+summary = "FTP client library for Ruby"
+url     = "https://github.com/ruby/net-ftp"
+license = ["Ruby OR BSD-2-Clause"]
+deps    = ["ruby"]
+
+[[source]]
+url    = "https://github.com/ruby/net-ftp/archive/v{version}/ruby-net-ftp-{version}.tar.gz"
+sha256 = "41c75c626be162060554e0aff8cb302dd36f69a241c83fa03c177157b719b96c"
+
+[update]
+source = "github"
+repo   = "ruby/net-ftp"
+prefix = "v"
