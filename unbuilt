@@ -675,6 +675,7 @@ tinyxml2
 tree-sitter
 tree-sitter-c
 tree-sitter-lua
+tree-sitter-markdown
 tslib
 twolame
 unifdef

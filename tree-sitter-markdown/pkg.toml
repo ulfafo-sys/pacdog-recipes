@@ -1,0 +1,17 @@
+name     = "tree-sitter-markdown"
+version  = "0.5.3"
+release  = 1
+summary  = "Markdown grammar for tree-sitter"
+url      = "https://github.com/tree-sitter-grammars/tree-sitter-markdown"
+license  = ["MIT"]
+deps     = []
+makedeps = ["cmake", "ninja", "tree-sitter"]
+
+[[source]]
+url    = "https://github.com/tree-sitter-grammars/tree-sitter-markdown/archive/v{version}/tree-sitter-markdown-{version}.tar.gz"
+sha256 = "df845b1ab7c7c163ec57d7fa17170c92b04be199bddab02523636efec5224ab6"
+
+[update]
+source = "github"
+repo   = "tree-sitter-grammars/tree-sitter-markdown"
+prefix = "v"

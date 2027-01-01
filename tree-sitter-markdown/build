@@ -1,0 +1,16 @@
+#!/bin/bash
+# The parsers are written anew from the grammars, for the version of tree-sitter here.
+for dir in tree-sitter-markdown tree-sitter-markdown-inline; do
+    (cd "$dir" && tree-sitter generate src/grammar.json)
+done
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_SHARED_LIBS=ON -D TREE_SITTER_REUSE_ALLOCATOR=OFF -D ALL_EXTENSIONS=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -d "$PKGDIR/usr/lib/tree_sitter"
+for name in markdown markdown-inline; do
+    # The parser is looked up by the name of the language, with an underscore.
+    lang=${name//-/_}
+    install -Dm644 -t "$PKGDIR/usr/share/tree-sitter/queries/$lang" tree-sitter-$name/queries/*.scm
+    ln -s ../libtree-sitter-$name.so "$PKGDIR/usr/lib/tree_sitter/$lang.so"
+done
