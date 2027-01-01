@@ -1,0 +1,18 @@
+name     = "onetbb"
+version  = "2023.3.0"
+release  = 1
+summary  = "Library for running C++ code in parallel on many cores"
+url      = "https://uxlfoundation.github.io/oneTBB/"
+license  = ["Apache-2.0"]
+deps     = ["hwloc"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/uxlfoundation/oneTBB/archive/v{version}/onetbb-{version}.tar.gz"
+sha256 = "f2d7d19d8ae965723bf28d39325c29b1eee4c2f7529adbd8a5853017014e0c20"
+
+[update]
+source = "github"
+repo   = "oneapi-src/oneTBB"
+prefix = "v"
+ignore = ["pre", "alpha", "beta", "rc"]
