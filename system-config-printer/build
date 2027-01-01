@@ -1,0 +1,13 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+autoreconf -vfi
+./configure --prefix=/usr --sysconfdir=/etc --with-systemdsystemunitdir=/usr/lib/systemd/system \
+    --with-udevdir=/usr/lib/udev --with-udev-rules --with-cups-serverbin-dir=/usr/lib/cups
+make
+make DESTDIR="$PKGDIR" install
+python -m compileall -q -o 0 -o 1 -s "$PKGDIR" -p / "$PKGDIR/usr/share/system-config-printer"
+mkdir -p "$PKGDIR/usr/share/dbus-1/system.d"
+mv "$PKGDIR"/etc/dbus-1/system.d/* "$PKGDIR/usr/share/dbus-1/system.d/"
+rm -r "${PKGDIR:?}/etc/dbus-1"

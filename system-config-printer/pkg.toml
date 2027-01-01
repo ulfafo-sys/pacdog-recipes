@@ -1,0 +1,18 @@
+name     = "system-config-printer"
+version  = "1.5.18"
+release  = 1
+summary  = "Graphical setup of CUPS printers, with a tray icon for print jobs"
+url      = "https://github.com/OpenPrinting/system-config-printer"
+license  = ["GPL-2.0-or-later"]
+deps     = ["bash", "cups", "dbus-python", "gdk-pixbuf", "glib2", "gtk3", "libnotify", "libusb", "pango", "pycairo", "pycups", "pygobject", "python", "systemd"]
+makedeps = ["autoconf", "automake", "desktop-file-utils", "docbook", "gettext", "libtool", "pkgconf", "setuptools", "xmlto"]
+
+[[source]]
+url    = "https://github.com/OpenPrinting/system-config-printer/releases/download/v{version}/system-config-printer-{version}.tar.xz"
+sha256 = "b1a69e1b4ec2add569a87aeca811a37c5361ee6ae327ec852b79e64223e34bee"
+sig    = "https://github.com/OpenPrinting/system-config-printer/releases/download/v{version}/system-config-printer-{version}.tar.xz.asc"
+
+[update]
+source = "github"
+repo   = "OpenPrinting/system-config-printer"
+prefix = "v"
