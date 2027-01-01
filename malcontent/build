@@ -1,0 +1,15 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+rm -rf subprojects/gvdb
+cp -a "$SRCDIR"/gvdb-*/ subprojects/gvdb
+# The API reference needs gi-docgen.
+sed -i "/^dependency('gi-docgen',/,/^api_docs_dir/d" meson.build
+sed -i "/^subdir('docs')/d" libmalcontent/meson.build libmalcontent-ui/meson.build
+# The PAM module and the NSS module (web filter) do nothing until they are
+# added to /etc/pam.d and /etc/nsswitch.conf.
+export MESON_PACKAGE_CACHE_DIR="$SRCDIR"
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
