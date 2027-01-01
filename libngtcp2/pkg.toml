@@ -1,0 +1,16 @@
+name     = "libngtcp2"
+version  = "1.27.1"
+release  = 1
+summary  = "QUIC transport protocol library"
+url      = "https://github.com/ngtcp2/ngtcp2"
+license  = ["MIT"]
+deps     = ["gnutls", "openssl"]
+
+[[source]]
+url    = "https://github.com/ngtcp2/ngtcp2/releases/download/v{version}/ngtcp2-{version}.tar.xz"
+sha256 = "efca0b48921a3228f09d902680779654e3b0f96d8bd171f3d38107936d6067b4"
+
+[update]
+source = "github"
+repo   = "ngtcp2/ngtcp2"
+prefix = "v"

@@ -1,0 +1,7 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --enable-lib-only \
+    --with-gnutls --with-openssl --without-libbrotlienc --without-libbrotlidec \
+    --without-libnghttp3 --without-libev --without-jemalloc --without-picotls \
+    --without-wolfssl --without-boringssl
+make
+make DESTDIR="$PKGDIR" install
