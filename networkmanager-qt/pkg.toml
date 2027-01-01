@@ -1,0 +1,20 @@
+name     = "networkmanager-qt"
+version  = "6.33.0"
+release  = 1
+summary  = "Using NetworkManager from Qt programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["glib2", "networkmanager", "qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/networkmanager-qt-{version}.tar.xz"
+sha256 = "5b90be58235ea94516d58decdd84f67e7045aa63046c1221e8a805f67b65fb7a"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/networkmanager-qt-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/networkmanager-qt"
+prefix = "v"
+ignore = ["rc", "beta"]
