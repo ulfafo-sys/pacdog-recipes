@@ -1,0 +1,20 @@
+name     = "breeze-gtk"
+version  = "6.8.4"
+release  = 1
+summary  = "Makes GTK programs look like Plasma's Breeze style"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = []
+makedeps = ["breeze", "cmake", "extra-cmake-modules", "ninja", "pkgconf", "pycairo", "python", "sassc"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/breeze-gtk-{version}.tar.xz"
+sha256 = "1b5fbce74f5f651fd837a6cca390a406f7f794e3200d7980ab575b61cb79ea60"
+sig    = "https://download.kde.org/stable/plasma/{version}/breeze-gtk-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/breeze-gtk"
+prefix = "v"
+ignore = ["rc", "beta"]
