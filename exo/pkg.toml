@@ -1,0 +1,19 @@
+name     = "exo"
+version  = "4.20.0"
+release  = 1
+summary  = "Application library for the Xfce desktop environment"
+url      = "https://docs.xfce.org/xfce/exo/start"
+license  = ["GPL-2.0-or-later AND LGPL-2.1-or-later"]
+deps     = ["glib2", "gtk3", "hicolor-icon-theme", "libxfce4ui", "libxfce4util"]
+makedeps = ["docbook-xsl", "libxslt", "pkgconf", "xfce4-dev-tools"]
+
+[[source]]
+url    = "https://gitlab.xfce.org/xfce/exo/-/archive/exo-{version}/exo-exo-{version}.tar.gz"
+sha256 = "6b3f9de0192749922441a81c23d20e4f6038a80fe91f18e34f01267305419146"
+
+[update]
+source = "gitlab"
+host   = "gitlab.xfce.org"
+repo   = "xfce/exo"
+prefix = "exo-"
+ignore = ["xfce-", "pre", "4.19.", "4.21.", "4.23."]

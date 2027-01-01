@@ -169,6 +169,7 @@ evdev
 eventlet
 exempi
 exiv2
+exo
 expandvars
 extra-cmake-modules
 faac
