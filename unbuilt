@@ -323,6 +323,7 @@ libmwaw
 libnet
 libnfs
 libnftnl
+libnghttp3
 libnumbertext
 libodfgen
 liborcus

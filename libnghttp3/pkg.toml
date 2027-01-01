@@ -1,0 +1,16 @@
+name    = "libnghttp3"
+version = "1.20.0"
+release = 1
+summary = "HTTP/3 protocol library"
+url     = "https://github.com/ngtcp2/nghttp3"
+license = ["MIT"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/ngtcp2/nghttp3/releases/download/v{version}/nghttp3-{version}.tar.xz"
+sha256 = "f1a1e398cf4351e9f9949165cb8e5051888762e1c69dc0b0d47deb348d1d7864"
+
+[update]
+source = "github"
+repo   = "ngtcp2/nghttp3"
+prefix = "v"
