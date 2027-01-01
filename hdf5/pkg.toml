@@ -1,0 +1,17 @@
+name     = "hdf5"
+version  = "2.3.1"
+release  = 1
+summary  = "General purpose library and file format for storing scientific data"
+url      = "https://www.hdfgroup.org/hdf5"
+license  = ["BSD-3-Clause"]
+deps     = ["bash", "libaec", "zlib"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/HDFGroup/hdf5/archive/{version}/hdf5-{version}.tar.gz"
+sha256 = "2bd001544e1983aded240594d362ea774973ed75573f50ebb664574e31c61c08"
+
+[update]
+source = "github"
+repo   = "HDFGroup/hdf5"
+ignore = ["beta", "rc"]
