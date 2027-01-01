@@ -1,0 +1,10 @@
+#!/bin/bash
+# Keep the normal compiler flags, and link the maths library.
+sed -i '/set(CMAKE_C_FLAGS /d' CMakeLists.txt
+echo 'target_link_libraries(replaygain-shared m)' >> CMakeLists.txt
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_POLICY_VERSION_MINIMUM=3.5 -D LIB_SUFFIX= -W no-dev
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+rm "${PKGDIR:?}/usr/lib/libreplaygain.a"
+install -Dm644 -t "$PKGDIR/usr/include/replaygain" include/replaygain/*

@@ -1,0 +1,17 @@
+name     = "libreplaygain"
+version  = "475"
+release  = 1
+summary  = "Measure loudness to even out the volume of audio tracks"
+url      = "https://www.musepack.net/index.php?pg=src"
+license  = ["LGPL-2.1-or-later"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://files.musepack.net/source/libreplaygain_r{version}.tar.gz"
+sha256 = "8258bf785547ac2cda43bb195e07522f0a3682f55abe97753c974609ec232482"
+
+[update]
+source = "regex"
+url    = "https://www.musepack.net/index.php?pg=src"
+regex  = 'libreplaygain_r(\d+).tar'
