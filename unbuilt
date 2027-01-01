@@ -538,6 +538,7 @@ perl-http-date
 perl-http-message
 perl-http-negotiate
 perl-io-html
+perl-json
 perl-libwww
 perl-lwp-mediatypes
 perl-mailtools

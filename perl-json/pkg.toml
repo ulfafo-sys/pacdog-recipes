@@ -1,0 +1,16 @@
+name    = "perl-json"
+version = "4.12"
+release = 1
+summary = "Reads and writes JSON from Perl"
+url     = "https://search.cpan.org/dist/JSON"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://search.cpan.org/CPAN/authors/id/I/IS/ISHIGAKI/JSON-{version}.tar.gz"
+sha256 = "9a91c1ce0920c141c932bea0ed1dc7e9230e3a443b0da1c315b8086f1b3092cc"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/JSON"
+regex  = '"archive"\s*:\s*"JSON-v?([\d.]+)\.t'
