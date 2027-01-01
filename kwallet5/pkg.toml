@@ -1,0 +1,20 @@
+name     = "kwallet5"
+version  = "5.116.0"
+release  = 1
+summary  = "Lets Qt 5 programs store passwords in the KDE wallet"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kconfig5", "kwindowsystem5", "qt5-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "gettext", "kcoreaddons5", "ki18n5", "qt5-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kwallet-{version}.tar.xz"
+sha256 = "1ece8b5ecb2bc86ac6d9f55c7fa60f3099513732b6ed367895ec36b5bccd448b"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kwallet-{version}.tar.xz.sig"
+
+[update]
+source = "git"
+url    = "https://invent.kde.org/frameworks/kwallet.git"
+prefix = "v"
+# Only version 5: the repository also has the tags of version 6, and 5.240 to 5.249 were its test versions.
+ignore = ["rc", "beta", "v6.", "v5.24"]
