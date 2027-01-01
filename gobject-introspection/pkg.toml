@@ -1,0 +1,23 @@
+# The second source describes GLib, so it has to be the same version as glib2.
+name     = "gobject-introspection"
+version  = "1.86.0"
+release  = 1
+summary  = "Makes C libraries usable from Python and JavaScript"
+url      = "https://gi.readthedocs.io"
+license  = ["GPL-2.0-or-later AND LGPL-2.0-or-later"]
+deps     = ["glib2", "libffi", "python", "setuptools"]
+makedeps = ["bison", "flex", "gettext", "meson", "ninja", "packaging", "pcre2", "pkgconf", "util-linux", "zlib"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/gobject-introspection/{major_minor}/gobject-introspection-{version}.tar.xz"
+sha256 = "920d1a3fcedeadc32acff95c2e203b319039dd4b4a08dd1a2dfd283d19c0b9ae"
+
+[[source]]
+url    = "https://download.gnome.org/sources/glib/2.90/glib-2.90.3.tar.xz"
+sha256 = "03210c169b2e5f122fd7e12070c7423f4fbf9139cecdeb9c6a11ef4d46773574"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/gobject-introspection"
+ignore = ["GOBJECT", "1.83.", "1.85.", "1.87."]

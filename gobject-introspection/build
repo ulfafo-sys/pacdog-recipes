@@ -1,0 +1,21 @@
+#!/bin/bash
+# First a copy that only lives here, to describe GLib with.
+meson setup tool --prefix="$SRCDIR/tool" --libdir=lib --buildtype=release --wrap-mode=nofallback \
+    -D cairo=disabled -D doctool=disabled -D tests=false
+ninja -C tool install
+(
+    export PATH=$SRCDIR/tool/bin:$PATH PKG_CONFIG_PATH=$SRCDIR/tool/lib/pkgconfig
+    cd ../glib-2.90.3
+    meson setup build --prefix=/usr --libdir=lib --buildtype=release --wrap-mode=nofallback \
+        -D glib_debug=disabled -D introspection=enabled -D libelf=disabled -D man-pages=disabled \
+        -D selinux=disabled -D sysprof=disabled -D dtrace=disabled -D systemtap=disabled \
+        -D tests=false
+    DESTDIR="$SRCDIR/glib" ninja -C build install
+)
+meson setup build --prefix=/usr --libdir=lib --buildtype=release --wrap-mode=nofallback \
+    -D cairo=disabled -D doctool=disabled -D tests=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# The descriptions of GLib that come with this package are older than GLib itself.
+cp "$SRCDIR"/glib/usr/share/gir-1.0/*.gir "$PKGDIR/usr/share/gir-1.0"
+cp "$SRCDIR"/glib/usr/lib/girepository-1.0/*.typelib "$PKGDIR/usr/lib/girepository-1.0"
