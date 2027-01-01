@@ -1,0 +1,16 @@
+name     = "werkzeug"
+version  = "3.1.9"
+release  = 1
+summary  = "Library for building WSGI web applications in Python"
+url      = "https://werkzeug.palletsprojects.com/"
+license  = ["BSD-3-Clause"]
+deps     = ["markupsafe", "python"]
+makedeps = ["flit-core"]
+
+[[source]]
+url    = "https://github.com/pallets/werkzeug/archive/{version}/werkzeug-{version}.tar.gz"
+sha256 = "2d17057c0870862825c09dc2daf18a14e11a099eaeb24e7c2646286a2fad2ff0"
+
+[update]
+source = "github"
+repo   = "pallets/werkzeug"
