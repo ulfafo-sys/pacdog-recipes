@@ -1,0 +1,18 @@
+name     = "resvg"
+version  = "0.51.0"
+release  = 1
+summary  = "Render SVG images, as a library and command line tools"
+url      = "https://github.com/linebender/resvg"
+license  = ["Apache-2.0", "MIT"]
+deps     = []
+makedeps = ["cargo-c", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/linebender/resvg/archive/v{version}/resvg-v{version}.tar.gz"
+sha256 = "ea1217acbbc07a5260ebf824503cb75d4080493485235cbe67f97e7921b076ba"
+
+[update]
+source = "github"
+repo   = "linebender/resvg"
+prefix = "v"

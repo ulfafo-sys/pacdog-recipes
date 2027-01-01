@@ -1,0 +1,6 @@
+#!/bin/bash
+cargo build --release --locked -p resvg -p usvg
+cargo cbuild --release --locked -p resvg-capi --prefix=/usr --libdir=/usr/lib --library-type=cdylib
+install -Dm755 target/release/{resvg,usvg} -t "$PKGDIR/usr/bin"
+cargo cinstall --release --locked -p resvg-capi --prefix=/usr --libdir=/usr/lib --library-type=cdylib \
+    --destdir="$PKGDIR"
