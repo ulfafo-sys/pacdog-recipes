@@ -1,0 +1,18 @@
+name     = "libgee"
+version  = "0.20.8"
+release  = 1
+summary  = "Lists, sets, maps and other collections for GObject and Vala"
+url      = "https://gitlab.gnome.org/GNOME/libgee"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2"]
+makedeps = ["autoconf-archive", "gobject-introspection", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/libgee/-/archive/{version}/libgee-{version}.tar.gz"
+sha256 = "5ffae2e74c30731bc47474fd6ff6b0b62827110d7d232fa3ce8f5449f3afae56"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/libgee"
+ignore = ["0.19.", "0.21."]
