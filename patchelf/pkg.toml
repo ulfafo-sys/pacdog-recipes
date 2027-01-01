@@ -1,0 +1,16 @@
+name    = "patchelf"
+version = "0.19.3"
+release = 1
+summary = "Changes the dynamic loader and RPATH of ELF programs"
+url     = "https://github.com/NixOS/patchelf"
+license = ["GPL-3.0-or-later"]
+deps    = []
+makedeps = ["meson"]
+
+[[source]]
+url    = "https://github.com/NixOS/patchelf/archive/{version}/patchelf-{version}.tar.gz"
+sha256 = "c424c782c525ee0961006bec370cbdb19714fd4690c6552cc48ca21860ce4df3"
+
+[update]
+source = "github"
+repo   = "NixOS/patchelf"

@@ -519,6 +519,7 @@ parted
 partimage
 partitionmanager
 passim
+patchelf
 pavucontrol-qt
 pbzip2
 pcaudiolib
