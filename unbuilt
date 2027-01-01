@@ -230,6 +230,7 @@ sonnet
 sshfs
 syntax-highlighting
 sysprof
+taglib
 talloc
 tdb
 tevent

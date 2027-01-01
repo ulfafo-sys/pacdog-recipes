@@ -1,0 +1,18 @@
+name     = "taglib"
+version  = "2.3.2"
+release  = 1
+summary  = "Library for reading and editing the tags of audio files"
+url      = "https://taglib.github.io/"
+license  = ["LGPL-2.1-only", "MPL-1.1"]
+deps     = ["bash", "zlib"]
+makedeps = ["cmake", "ninja", "pkgconf", "utf8cpp"]
+
+[[source]]
+url    = "https://github.com/taglib/taglib/archive/v{version}/taglib-{version}.tar.gz"
+sha256 = "cda2d6dac7f12a84e46fbb0907bb1a1ec0679e4722b5237576be5563e295244e"
+
+[update]
+source = "github"
+repo   = "taglib/taglib"
+prefix = "v"
+ignore = ["beta"]
