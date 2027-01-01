@@ -1,0 +1,23 @@
+#!/bin/bash
+# The service is off. Turn it on with: systemctl enable --now dnsmasq
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+args=(
+    CFLAGS="${CPPFLAGS:-} ${CFLAGS:--O2}"
+    LDFLAGS="${LDFLAGS:-}"
+    COPTS="-DHAVE_CONNTRACK -DHAVE_DBUS -DHAVE_DNSSEC -DHAVE_LIBIDN2 -DHAVE_NFTSET"
+    PREFIX=/usr
+    BINDIR=/usr/sbin
+)
+make "${args[@]}" all-i18n
+make -C contrib/lease-tools "${args[@]}" all
+make "${args[@]}" DESTDIR="$PKGDIR" install-i18n
+install -Dm644 dbus/dnsmasq.conf "$PKGDIR/usr/share/dbus-1/system.d/dnsmasq.conf"
+install -Dm644 dnsmasq.conf.example "$PKGDIR/etc/dnsmasq.conf"
+sed -i 's,%%PREFIX%%,/usr,' "$PKGDIR/etc/dnsmasq.conf"
+install -Dm644 "$RECIPEDIR/dnsmasq.service" "$PKGDIR/usr/lib/systemd/system/dnsmasq.service"
+install -Dm644 "$RECIPEDIR/dnsmasq.sysusers" "$PKGDIR/usr/lib/sysusers.d/dnsmasq.conf"
+install -Dm644 trust-anchors.conf "$PKGDIR/usr/share/dnsmasq/trust-anchors.conf"
+install -Dm755 -t "$PKGDIR/usr/bin" contrib/lease-tools/dhcp_{release,release6,lease_time}
+install -Dm644 -t "$PKGDIR/usr/share/man/man1" contrib/lease-tools/dhcp_{release,release6,lease_time}.1

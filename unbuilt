@@ -79,6 +79,7 @@ default-cursors
 deno
 dkms
 dmidecode
+dnsmasq
 dnssec-anchors
 dolphin
 dotconf
