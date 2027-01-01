@@ -53,7 +53,10 @@ def curl(url, out, limit=40):
     """Download to a file. Only a complete one gets the real name."""
     tmp = f'{out}.{os.getpid()}'
     r = subprocess.run(['curl', '-fsSL', '--retry', '2', '--connect-timeout', '15', '--max-time', str(limit), '-A', 'curl/8', '-o', tmp, url], capture_output=True, text=True)
-    if r.returncode == 0: os.replace(tmp, out); return True
+    if r.returncode == 0:
+        # For a package it doesn't know, Arch's GitLab answers with its sign-in page.
+        with open(tmp, 'rb') as f: page = url.startswith(GITLAB) and f.read(200).lstrip().lower().startswith(b'<!doctype html')
+        if not page: os.replace(tmp, out); return True
     if os.path.exists(tmp): os.remove(tmp)
     return False
 
