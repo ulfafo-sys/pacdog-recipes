@@ -1,0 +1,20 @@
+name     = "kjobwidgets5"
+version  = "5.116.0"
+release  = 1
+summary  = "Progress windows and notices for long-running jobs in Qt 5 programs"
+url      = "https://community.kde.org/Frameworks"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kcoreaddons5", "kwidgetsaddons5", "libx11", "qt5-base", "qt5-x11extras"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt5-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kjobwidgets-{version}.tar.xz"
+sha256 = "eac37f7d02183f8d4347ab1d86608ee66007a3482a061169e4808caf853dbe87"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kjobwidgets-{version}.tar.xz.sig"
+
+[update]
+source = "git"
+url    = "https://invent.kde.org/frameworks/kjobwidgets.git"
+prefix = "v"
+# Only version 5: the repository also has the tags of version 6, and 5.240 to 5.249 were its test versions.
+ignore = ["rc", "beta", "v6.", "v5.24"]
