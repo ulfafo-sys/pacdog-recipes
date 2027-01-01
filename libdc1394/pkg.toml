@@ -1,0 +1,17 @@
+name     = "libdc1394"
+version  = "2.2.7"
+release  = 1
+summary  = "Controls FireWire and USB cameras that follow the IIDC standard"
+url      = "https://damien.douxchamps.net/ieee1394/libdc1394/"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["libraw1394", "libusb"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/project/libdc1394/libdc1394-2/{version}/libdc1394-{version}.tar.gz"
+sha256 = "537ceb78dd3cef271a183f4a176191d1cecf85f025520e6bd3758b0e19e6609f"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/libdc1394/rss?path=/libdc1394-2"
+regex  = 'libdc1394-([\d.]+)\.tar\.gz'
