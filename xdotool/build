@@ -1,0 +1,3 @@
+#!/bin/bash
+make PREFIX=/usr WITHOUT_RPATH_FIX=1
+make DESTDIR="$PKGDIR" PREFIX=/usr INSTALLMAN=/usr/share/man LDCONFIG=true WITHOUT_RPATH_FIX=1 install

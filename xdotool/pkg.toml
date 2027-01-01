@@ -1,0 +1,16 @@
+name    = "xdotool"
+version = "4.20260303.1"
+release = 1
+summary = "Command-line X11 automation tool"
+url     = "https://www.semicomplete.com/projects/xdotool/"
+license = ["BSD-3-Clause"]
+deps    = ["libx11", "libxinerama", "libxkbcommon", "libxtst"]
+
+[[source]]
+url    = "https://github.com/jordansissel/xdotool/archive/v{version}/xdotool-{version}.tar.gz"
+sha256 = "c1f971a384da588eb99ca0755fc4300316d49c1e612537e3f1de52215e104fa3"
+
+[update]
+source = "github"
+repo   = "jordansissel/xdotool"
+prefix = "v"

@@ -1165,6 +1165,7 @@ xcb-imdkit
 xclip
 xdg-desktop-portal-kde
 xdg-user-dirs-gtk
+xdotool
 xdp-tools
 xdpyinfo
 xev
