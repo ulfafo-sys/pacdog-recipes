@@ -1,0 +1,17 @@
+name    = "lksctp-tools"
+version = "1.0.21"
+release = 1
+summary = "An implementation of the SCTP protocol"
+url     = "https://github.com/sctp/lksctp-tools"
+license = ["GPL-2.0-or-later", "LGPL-2.1-only"]
+deps     = ["bash"]
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://github.com/sctp/lksctp-tools/archive/v{version}/lksctp-tools-{version}.tar.gz"
+sha256 = "8738bf17ecffbbe2440a6e2ffaf1cbcebb633fc99d63d88761af35c02a571893"
+
+[update]
+source = "github"
+repo   = "sctp/lksctp-tools"
+prefix = "v"

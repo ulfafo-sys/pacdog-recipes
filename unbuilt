@@ -639,6 +639,7 @@ lilv
 lirc
 litehtml
 live-media
+lksctp-tools
 llhttp
 lm_sensors
 lmdb
