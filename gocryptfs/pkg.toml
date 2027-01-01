@@ -1,0 +1,19 @@
+name     = "gocryptfs"
+version  = "2.7.0"
+release  = 1
+summary  = "Encrypted overlay filesystem"
+url      = "https://github.com/rfjakob/gocryptfs"
+license  = ["MIT"]
+deps     = ["fuse", "openssl"]
+makedeps = ["go", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/rfjakob/gocryptfs/releases/download/v{version}/gocryptfs_v{version}_src-deps.tar.gz"
+name   = "gocryptfs-{version}.tar.gz"
+sha256 = "52a271a12bcab3b2e51c0e7baa53a2beeebc9f811d8b28d6b23662a2b70e5680"
+sig    = "https://github.com/rfjakob/gocryptfs/releases/download/v{version}/gocryptfs_v{version}_src-deps.tar.gz.asc"
+
+[update]
+source = "github"
+repo   = "rfjakob/gocryptfs"
+prefix = "v"
