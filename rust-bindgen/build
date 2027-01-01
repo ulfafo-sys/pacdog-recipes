@@ -1,0 +1,11 @@
+#!/bin/bash
+cargo build --release --locked -p bindgen-cli
+bindgen=target/release/bindgen
+install -Dm755 $bindgen "$PKGDIR/usr/bin/bindgen"
+mkdir completions
+$bindgen --generate-shell-completions bash > completions/bindgen
+$bindgen --generate-shell-completions fish > completions/bindgen.fish
+$bindgen --generate-shell-completions zsh > completions/_bindgen
+install -Dm644 completions/bindgen -t "$PKGDIR/usr/share/bash-completion/completions"
+install -Dm644 completions/bindgen.fish -t "$PKGDIR/usr/share/fish/vendor_completions.d"
+install -Dm644 completions/_bindgen -t "$PKGDIR/usr/share/zsh/site-functions"

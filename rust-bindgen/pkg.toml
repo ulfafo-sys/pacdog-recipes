@@ -1,0 +1,19 @@
+name     = "rust-bindgen"
+version  = "0.73.2"
+release  = 1
+summary  = "Generates Rust FFI bindings from C and C++ headers"
+url      = "https://github.com/rust-lang/rust-bindgen"
+license  = ["BSD-3-Clause"]
+deps     = ["llvm"]
+makedeps = ["rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/rust-lang/rust-bindgen/archive/refs/tags/v{version}.tar.gz"
+name   = "rust-bindgen-{version}.tar.gz"
+sha256 = "5fc3277dd334e4bbbd7bdb8cad5d4fb87a667b2e95a2bae350a8d5424c280629"
+
+[update]
+source = "github"
+repo   = "rust-lang/rust-bindgen"
+prefix = "v"
