@@ -1,0 +1,18 @@
+name     = "gnome-online-accounts"
+version  = "3.58.1"
+release  = 1
+summary  = "Signs in to online accounts and shares them with GNOME programs"
+url      = "https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/wikis/home"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["dbus", "dconf", "gcr-4", "glib2", "gtk4", "hicolor-icon-theme", "json-glib", "keyutils", "krb5", "libadwaita", "librest", "libsecret", "libsoup3", "libxml2"]
+makedeps = ["docbook", "gettext", "gobject-introspection", "libxslt", "meson", "ninja", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/archive/{version}/gnome-online-accounts-{version}.tar.gz"
+sha256 = "4ef2c9a3f875d4134cb8322495fd099136bae7935b850dd513155851454f0525"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/gnome-online-accounts"
+ignore = ["alpha", "beta", "rc", "3.57.", "3.59.", "3.61."]
