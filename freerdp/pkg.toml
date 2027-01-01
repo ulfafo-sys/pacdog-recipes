@@ -1,0 +1,17 @@
+name     = "freerdp"
+version  = "3.35.1"
+release  = 1
+summary  = "Client, server and libraries for the Remote Desktop Protocol"
+url      = "https://www.freerdp.com/"
+license  = ["Apache-2.0"]
+deps     = ["alsa-lib", "cups", "ffmpeg", "fuse", "icu", "jansson", "krb5", "libcbor", "libfido2", "libjpeg-turbo", "libpng", "libpulse", "libusb", "libwebp", "libx11", "libxcursor", "libxdamage", "libxext", "libxfixes", "libxi", "libxinerama", "libxkbcommon", "libxkbfile", "libxrandr", "libxrender", "libxtst", "linux-pam", "openssl", "pcsclite", "sdl3", "sdl3_ttf", "sndio", "systemd", "wayland", "zlib"]
+makedeps = ["cmake", "ninja", "pkgconf", "xorgproto"]
+
+[[source]]
+url    = "https://github.com/freerdp/freerdp/archive/{version}/freerdp-{version}.tar.gz"
+sha256 = "ac5139949c079ffb1ad8ff3dd25df0746f15bd41efd072dbbd66eb0e229e9e77"
+
+[update]
+source = "github"
+repo   = "freerdp/freerdp"
+ignore = ["alpha", "beta", "rc"]
