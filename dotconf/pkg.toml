@@ -1,0 +1,17 @@
+name    = "dotconf"
+version = "1.4.1"
+release = 1
+summary = "A C library for parsing configuration files"
+url     = "https://github.com/williamh/dotconf"
+license = ["LGPL-2.1-only"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/williamh/dotconf/archive/refs/tags/v{version}.tar.gz"
+name   = "dotconf-{version}.tar.gz"
+sha256 = "5922c46cacf99b2ecc4853d28a2bda4a489292e73276e604bd9cba29dfca892d"
+
+[update]
+source = "github"
+repo   = "williamh/dotconf"
+prefix = "v"

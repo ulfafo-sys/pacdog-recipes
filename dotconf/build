@@ -1,0 +1,5 @@
+#!/bin/bash
+autoreconf -fiv
+./configure --prefix=/usr --disable-static
+make
+make DESTDIR="$PKGDIR" install
