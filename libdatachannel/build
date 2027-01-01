@@ -1,0 +1,7 @@
+#!/bin/bash
+# The release archive has no submodules, so everything comes from the system.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D PREFER_SYSTEM_LIB=ON -D USE_GNUTLS=OFF -D USE_MBEDTLS=OFF -D USE_NICE=OFF \
+    -D NO_EXAMPLES=ON -D NO_TESTS=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

@@ -1,0 +1,17 @@
+name     = "libdatachannel"
+version  = "0.24.5"
+release  = 1
+summary = "C and C++ library for WebRTC data channels, media and WebSockets"
+url      = "https://github.com/paullouisageneau/libdatachannel"
+license  = ["MPL-2.0"]
+deps     = ["libjuice", "libsrtp", "openssl", "usrsctp"]
+makedeps = ["cmake", "ninja", "pkgconf", "plog"]
+
+[[source]]
+url    = "https://github.com/paullouisageneau/libdatachannel/archive/v{version}/libdatachannel-{version}.tar.gz"
+sha256 = "454537c3cd526bed935d847bb2dff4046f266eef84d43b2a5f2f2f293c0026f4"
+
+[update]
+source = "github"
+repo   = "paullouisageneau/libdatachannel"
+prefix = "v"
