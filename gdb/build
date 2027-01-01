@@ -1,0 +1,16 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+mkdir build
+cd build
+../configure --prefix=/usr --disable-nls --disable-werror --enable-tui --enable-targets=all \
+    --enable-source-highlight --with-system-readline --with-system-zlib --with-expat --with-lzma \
+    --with-xxhash --with-zstd --with-debuginfod --with-python=/usr/bin/python3 --without-guile \
+ --without-intel-pt --with-system-gdbinit=/etc/gdb/gdbinit
+make
+# Only gdb and gdbserver: the rest of the sources would overwrite files of binutils.
+make -C gdb DESTDIR="$PKGDIR" install
+make -C gdbserver DESTDIR="$PKGDIR" install
+mkdir -p "$PKGDIR/etc/gdb"
+touch "$PKGDIR/etc/gdb/gdbinit"

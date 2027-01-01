@@ -1,0 +1,19 @@
+name     = "gdb"
+version  = "18.1"
+release  = 1
+summary  = "Debugger for programs written in C, C++, Rust and more"
+url      = "https://www.gnu.org/software/gdb/"
+license  = ["GPL-3.0-or-later", "LGPL-3.0-or-later"]
+deps     = ["elfutils", "expat", "gmp", "mpfr", "ncurses", "python", "readline", "source-highlight", "xxhash", "xz", "zlib", "zstd"]
+makedeps = ["pkgconf", "texinfo"]
+backup   = ["etc/gdb/gdbinit"]
+
+[[source]]
+url    = "https://ftp.gnu.org/gnu/gdb/gdb-{version}.tar.xz"
+sha256 = "cd9fc3fe2b47743840e42c1592d3d87f8302eb18639c0b8b4ba0898002e2348f"
+sig    = "https://ftp.gnu.org/gnu/gdb/gdb-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://ftp.gnu.org/gnu/gdb/"
+regex  = 'gdb-([0-9.]+)\.tar\.xz'
