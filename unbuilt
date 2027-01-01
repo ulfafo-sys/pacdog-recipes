@@ -86,6 +86,7 @@ exiv2
 extra-cmake-modules
 faac
 faad2
+fast_float
 filelock
 fluidsynth
 foliate

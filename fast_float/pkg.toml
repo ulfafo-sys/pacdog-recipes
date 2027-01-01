@@ -1,0 +1,17 @@
+name     = "fast_float"
+version  = "9.0.2"
+release  = 1
+summary  = "Fast reading of floating point numbers, a header for C++"
+url      = "https://github.com/fastfloat/fast_float"
+license  = ["Apache-2.0 OR BSL-1.0 OR MIT"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/fastfloat/fast_float/archive/v{version}/fast_float-{version}.tar.gz"
+sha256 = "9626c2e310e0ae2f96efb971ccfa612c92fe9a3a4b13620098bf95feaf9b25a6"
+
+[update]
+source = "github"
+repo   = "fastfloat/fast_float"
+prefix = "v"
