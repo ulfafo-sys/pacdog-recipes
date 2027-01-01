@@ -1,0 +1,18 @@
+# Upstream has no Cargo.lock, so the one here was made with cargo generate-lockfile.
+name     = "breezy"
+version  = "3.3.24"
+release  = 1
+summary  = "Distributed version control for Bazaar and Git repositories"
+url      = "https://www.breezy-vcs.org/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["catalogus", "configobj", "dulwich", "fastbencode", "merge3", "patiencediff", "python", "pyyaml", "vcsgraph"]
+makedeps = ["cython", "packaging", "rust", "setuptools", "setuptools-gettext", "setuptools-rust", "wheel"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/breezy-team/breezy/archive/brz-{version}/breezy-brz-{version}.tar.gz"
+sha256 = "8c04cf3ace668a95e98da964530013ca9735731a1ae3d2eb45096f13957bbb52"
+
+[update]
+source  = "pypi"
+package = "breezy"
