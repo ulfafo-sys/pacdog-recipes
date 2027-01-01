@@ -1,0 +1,9 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+cmake -B build -S . -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D QT_GENERATE_SBOM=OFF -D FEATURE_qt3d_system_assimp=ON -D FEATURE_qt3d_rhi_renderer=ON \
+    -D FEATURE_qt3d_opengl_renderer=ON -D CMAKE_DISABLE_FIND_PACKAGE_Qt6Gamepad=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
