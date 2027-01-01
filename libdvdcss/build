@@ -1,0 +1,6 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D default_library=shared -D enable_docs=false -D enable_examples=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+rm "${PKGDIR:?}/usr/share/doc/libdvdcss/COPYING"
