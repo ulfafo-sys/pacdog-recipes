@@ -1,0 +1,14 @@
+#!/bin/bash
+# WITH_UNWIND=unwind uses the unwinder of gcc, not libunwind.
+cmake -B build -G Ninja \
+    -D CMAKE_INSTALL_PREFIX=/usr \
+    -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_SHARED_LIBS=ON \
+    -D BUILD_TESTING=OFF \
+    -D WITH_GTEST=OFF \
+    -D WITH_GFLAGS=ON \
+    -D WITH_UNWIND=unwind \
+    -D WITH_PKGCONFIG=ON \
+    -W no-dev
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
