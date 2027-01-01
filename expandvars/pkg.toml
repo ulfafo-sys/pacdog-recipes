@@ -1,0 +1,17 @@
+name     = "expandvars"
+version  = "1.1.2"
+release  = 1
+summary  = "Expands shell-style variables in Python strings"
+url      = "https://github.com/sayanarijit/expandvars"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["hatchling"]
+
+[[source]]
+url    = "https://github.com/sayanarijit/expandvars/archive/v{version}/expandvars-{version}.tar.gz"
+sha256 = "62cb4cd96647c7fb68947968d602867c591d77aefc49813af766e025de9bced9"
+
+[update]
+source = "github"
+repo   = "sayanarijit/expandvars"
+prefix = "v"

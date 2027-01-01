@@ -162,6 +162,7 @@ evdev
 eventlet
 exempi
 exiv2
+expandvars
 extra-cmake-modules
 faac
 faad2
