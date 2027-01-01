@@ -1,9 +1,4 @@
 #!/bin/bash
-# Without gtk-doc: take the reference manual out before the build files are made.
-sed -i '/^GTK_DOC_CHECK/d; /^docs\/reference\/Makefile$/d' configure.ac
-sed -i '/^\treference/d' docs/Makefile.am
-NOCONFIGURE=1 ./autogen.sh
-# The maintainer mode makes the man page, which a git archive doesn't have.
-./configure --prefix=/usr --sysconfdir=/etc --disable-static --enable-maintainer-mode
+./configure --prefix=/usr --sysconfdir=/etc --disable-static --disable-gtk-doc
 make
 make DESTDIR="$PKGDIR" install

@@ -5,11 +5,11 @@ summary  = "Application library for the Xfce desktop environment"
 url      = "https://docs.xfce.org/xfce/exo/start"
 license  = ["GPL-2.0-or-later AND LGPL-2.1-or-later"]
 deps     = ["glib2", "gtk3", "hicolor-icon-theme", "libxfce4ui", "libxfce4util"]
-makedeps = ["docbook-xsl", "libxslt", "pkgconf", "xfce4-dev-tools"]
+makedeps = ["pkgconf"]
 
 [[source]]
-url    = "https://gitlab.xfce.org/xfce/exo/-/archive/exo-{version}/exo-exo-{version}.tar.gz"
-sha256 = "6b3f9de0192749922441a81c23d20e4f6038a80fe91f18e34f01267305419146"
+url    = "https://archive.xfce.org/src/xfce/exo/{major_minor}/exo-{version}.tar.bz2"
+sha256 = "4277f799245f1efde01cd917fd538ba6b12cf91c9f8a73fe2035fd5456ec078d"
 
 [update]
 source = "gitlab"
