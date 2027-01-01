@@ -1,0 +1,18 @@
+name    = "vde2"
+version = "2.3.3"
+release = 1
+summary = "Virtual Ethernet switches and cables for emulators such as QEMU"
+url     = "https://github.com/virtualsquare/vde-2"
+license = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+deps    = ["libpcap", "wolfssl"]
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://github.com/virtualsquare/vde-2/archive/refs/tags/v{version}.tar.gz"
+name   = "vde2-{version}.tar.gz"
+sha256 = "a7d2cc4c3d0c0ffe6aff7eb0029212f2b098313029126dcd12dc542723972379"
+
+[update]
+source = "github"
+repo   = "virtualsquare/vde-2"
+prefix = "v"
