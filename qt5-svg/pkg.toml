@@ -1,0 +1,19 @@
+name    = "qt5-svg"
+version = "5.15.19+kde+r5"
+release = 1
+summary = "SVG pictures for Qt 5"
+url     = "https://www.qt.io"
+license = ["LGPL-3.0-only", "GPL-3.0-only"]
+deps    = ["qt5-base", "zlib"]
+makedeps = ["perl", "pkgconf"]
+
+[[source]]
+url    = "https://invent.kde.org/qt/qt/qtsvg/-/archive/d2abfb9cb1f036446e5913fadb0f065dab9f0159/qtsvg-d2abfb9cb1f036446e5913fadb0f065dab9f0159.tar.gz"
+sha256 = "b262e0445dcd4ef044742ab1c8d05dea3cfb515d5be51256388c342847343c48"
+
+[update]
+source       = "git"
+url          = "git://code.qt.io/qt/qtsvg.git"
+from_pattern = 'v(\d.+)-lts-lgpl'
+to_pattern   = '\1'
+ignore       = ["v6.", "6.", "-alpha", "-beta", "-rc"]
