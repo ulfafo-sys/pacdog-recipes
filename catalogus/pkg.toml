@@ -1,0 +1,16 @@
+name     = "catalogus"
+version  = "0.1.2"
+release  = 1
+summary  = "Registries that look up objects by name and load them when first used"
+url      = "https://github.com/breezy-team/catalogus"
+license  = ["GPL-2.0-or-later"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/breezy-team/catalogus/archive/v{version}/python-catalogus-{version}.tar.gz"
+sha256 = "f4c88085b95cd1930aa56715d3adfc5b27644ac90c5dbd17092d54ff489b7324"
+
+[update]
+source  = "pypi"
+package = "catalogus"
