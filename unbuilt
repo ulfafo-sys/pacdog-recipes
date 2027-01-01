@@ -948,6 +948,7 @@ pytest
 python-discovery
 python-systemd
 python-xxhash
+pythran
 pytz
 pyudev
 pyxdg

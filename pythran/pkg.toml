@@ -1,0 +1,16 @@
+name     = "pythran"
+version  = "0.19.0"
+release  = 1
+summary  = "Compiler that turns numeric Python modules into fast C++ extensions"
+url      = "https://pythran.readthedocs.io/"
+license  = ["BSD-3-Clause"]
+deps     = ["beniget", "boost", "gast", "numpy", "ply", "python", "setuptools"]
+makedeps = ["wheel"]
+
+[[source]]
+url    = "https://github.com/serge-sans-paille/pythran/archive/{version}/pythran-{version}.tar.gz"
+sha256 = "c4a716d775d4cc1821fecd44278df79115a0e2bf140f823b7e4990c700b9e7ae"
+
+[update]
+source  = "pypi"
+package = "pythran"
