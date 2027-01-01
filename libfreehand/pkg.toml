@@ -1,0 +1,17 @@
+name     = "libfreehand"
+version  = "0.1.4"
+release  = 1
+summary  = "Reads Aldus, Macromedia and Adobe FreeHand drawings"
+url      = "https://wiki.documentfoundation.org/DLP/Libraries/libfreehand"
+license  = ["MPL-2.0"]
+deps     = ["icu", "lcms2", "librevenge", "zlib"]
+makedeps = ["boost", "gperf", "perl", "pkgconf"]
+
+[[source]]
+url    = "https://dev-www.libreoffice.org/src/libfreehand/libfreehand-{version}.tar.xz"
+sha256 = "350b10d24a76d7e8c8ae98b74c2d432a2c8ddec08935d09856d20b695a35e600"
+
+[update]
+source = "git"
+url    = "https://git.libreoffice.org/libfreehand"
+prefix = "libfreehand-"
