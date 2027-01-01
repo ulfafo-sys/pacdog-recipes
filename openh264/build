@@ -1,0 +1,4 @@
+#!/bin/bash
+make
+make DESTDIR="$PKGDIR" PREFIX=/usr install-shared
+install -Dm755 h264dec h264enc -t "$PKGDIR/usr/bin"

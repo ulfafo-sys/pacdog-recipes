@@ -1,0 +1,17 @@
+name     = "openh264"
+version  = "2.7.0"
+release  = 1
+summary  = "H.264 video encoder and decoder from Cisco"
+url      = "https://www.openh264.org/"
+license  = ["BSD-2-Clause"]
+deps     = []
+makedeps = ["nasm"]
+
+[[source]]
+url    = "https://github.com/cisco/openh264/archive/v{version}/openh264-{version}.tar.gz"
+sha256 = "5178775c8b440073e70920e97d195efff721c0e56d0a78cc82c919e95d54924d"
+
+[update]
+source = "github"
+repo   = "cisco/openh264"
+prefix = "v"
