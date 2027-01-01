@@ -1,0 +1,23 @@
+name     = "spice"
+version  = "0.16.0"
+release  = 1
+summary  = "Server library for the SPICE remote display of virtual machines"
+url      = "https://www.spice-space.org"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "libcacard", "libjpeg-turbo", "libsasl", "lz4", "openssl", "opus", "pixman", "spice-protocol", "systemd", "zlib"]
+makedeps = ["meson", "ninja", "pkgconf", "pyparsing", "python"]
+
+[[source]]
+url    = "https://www.spice-space.org/download/releases/spice-server/spice-{version}.tar.bz2"
+sha256 = "0a6ec9528f05371261bbb2d46ff35e7b5c45ff89bb975a99af95a5f20ff4717d"
+sig    = "https://www.spice-space.org/download/releases/spice-server/spice-{version}.tar.bz2.sig"
+
+[[source]]
+url    = "https://src.fedoraproject.org/rpms/spice/raw/rawhide/f/0001-inputs-Fix-keyboard-and-mouse-state-leaks-on-interfa.patch"
+sha256 = "7a9708e00072296882eb330957a4ffd70be69c9f5c7c5e496f6a95208312cce2"
+extract = false
+
+[update]
+source = "regex"
+url    = "https://www.spice-space.org/download/releases/spice-server"
+regex  = '(\d+\.\d+\.\d+)'

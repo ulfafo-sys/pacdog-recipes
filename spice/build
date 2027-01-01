@@ -1,0 +1,10 @@
+#!/bin/bash
+# A release tarball is not a git checkout and has no version suffix to test for.
+sed -i "s/if not version_info.contains('git')/if version_info.length() >= 4/" server/meson.build
+sed -i "/meson-dist/d" meson.build
+# Keeps keys and mouse buttons from staying pressed when a client goes away.
+patch -Np1 -i "$SRCDIR"/0001-inputs-Fix-keyboard-and-mouse-state-leaks-on-interfa.patch
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D gstreamer=no -D manual=false -D tests=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
