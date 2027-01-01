@@ -1,0 +1,20 @@
+name     = "oxygen"
+version  = "6.8.4"
+release  = 1
+summary  = "The Oxygen look for Plasma: widget style, window borders and cursors"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["frameworkintegration", "frameworkintegration5", "kcmutils", "kcolorscheme", "kcompletion", "kcompletion5", "kconfig", "kconfig5", "kconfigwidgets", "kconfigwidgets5", "kcoreaddons", "kdecoration", "kguiaddons", "kguiaddons5", "ki18n", "ki18n5", "kwidgetsaddons", "kwidgetsaddons5", "kwindowsystem", "kwindowsystem5", "libxcb", "oxygen-icons", "qt5-base", "qt5-declarative", "qt5-x11extras", "qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "kiconthemes5", "kservice5", "libplasma", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/oxygen-{version}.tar.xz"
+sha256 = "8648f1770dba40b48e03a3a5c6a3b18c14a981a62b67fd848bce5ea7342b463d"
+sig    = "https://download.kde.org/stable/plasma/{version}/oxygen-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/oxygen"
+prefix = "v"
+ignore = ["rc", "beta"]
