@@ -1,0 +1,6 @@
+#!/bin/bash
+cd Project/GNU/Library
+./autogen.sh
+./configure --prefix=/usr --enable-shared --disable-static
+make
+make DESTDIR="$PKGDIR" install

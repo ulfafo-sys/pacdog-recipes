@@ -1,0 +1,17 @@
+name    = "libzen"
+version = "0.4.42"
+release = 1
+summary = "C++ helper library used by MediaInfo"
+url     = "https://mediaarea.net"
+license = ["Zlib"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/MediaArea/ZenLib/archive/v{version}.tar.gz"
+name   = "libzen-{version}.tar.gz"
+sha256 = "e197cd1701b3d1709295fed46675e1a41751ac542531fdf2008b412f4d1b5c1b"
+
+[update]
+source = "github"
+repo   = "MediaArea/ZenLib"
+prefix = "v"
