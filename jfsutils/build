@@ -1,0 +1,8 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# The code is older than C23.
+./configure --prefix=/usr --sbindir=/usr/sbin CFLAGS="${CFLAGS:--O2} -std=gnu17 -fcommon"
+make
+make DESTDIR="$PKGDIR" install
