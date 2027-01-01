@@ -1,0 +1,17 @@
+name     = "soupsieve"
+version  = "4.1.6"
+release  = 1
+summary  = "CSS selectors for Beautiful Soup"
+url      = "https://github.com/facelessuser/soupsieve"
+license  = ["MIT"]
+# It imports bs4, but beautifulsoup4 depends on this, and only it uses this.
+deps     = ["python"]
+makedeps = ["hatchling"]
+
+[[source]]
+url    = "https://github.com/facelessuser/soupsieve/archive/{version}/soupsieve-{version}.tar.gz"
+sha256 = "ecb3e6694df477e2e787a389f2c90559f56740166441e87c860e280a733be552"
+
+[update]
+source = "github"
+repo   = "facelessuser/soupsieve"
