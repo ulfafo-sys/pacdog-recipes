@@ -1,0 +1,5 @@
+#!/bin/bash
+# Without CFLAGS of its own the Makefile turns every warning into an error.
+CFLAGS="${CFLAGS:--O2}" make
+install -Dm755 clinfo -t "$PKGDIR/usr/bin"
+install -Dm644 man1/clinfo.1 -t "$PKGDIR/usr/share/man/man1"

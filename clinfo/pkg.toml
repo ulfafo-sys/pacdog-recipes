@@ -1,0 +1,17 @@
+name     = "clinfo"
+version  = "3.1.26.09.26"
+release  = 1
+summary  = "Lists the OpenCL platforms and devices with their properties"
+url      = "https://github.com/Oblomov/clinfo"
+license  = ["CC0-1.0"]
+deps     = ["ocl-icd"]
+makedeps = ["opencl-headers"]
+
+[[source]]
+url    = "https://github.com/Oblomov/clinfo/archive/{version}/clinfo-{version}.tar.gz"
+sha256 = "e944132329c6613b686ba0fcd373b15ebb553c367a01a734af8519ddb095c01f"
+
+[update]
+source = "github"
+repo   = "Oblomov/clinfo"
+ignore = ["20170207"]
