@@ -1,0 +1,17 @@
+name     = "gnome-themes-extra"
+version  = "3.28"
+release  = 1
+summary  = "High contrast theme and icons, and the GTK 3 theme files of Adwaita"
+url      = "https://gitlab.gnome.org/Archive/gnome-themes-extra"
+license  = ["LGPL-2.1-or-later"]
+deps     = []
+makedeps = ["autoconf", "automake", "glib2", "gtk3", "intltool", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/Archive/gnome-themes-extra/-/archive/{version}/gnome-themes-extra-{version}.tar.gz"
+sha256 = "748a9ef16b1a42204c2e874d71bfdc57da8868e1099a2ba60a89a8414e5f4a28"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "Archive/gnome-themes-extra"

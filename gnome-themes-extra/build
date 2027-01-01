@@ -1,0 +1,8 @@
+#!/bin/bash
+autoreconf -fiv
+# The GTK 3 engine is only for a tool that makes the theme's pictures anew. The theme files are installed without it.
+./configure --prefix=/usr --disable-static --disable-gtk2-engine --disable-gtk3-engine
+make
+make DESTDIR="$PKGDIR" install
+# The GTK 2 file of HighContrast is installed even without the engine.
+rm -r "${PKGDIR:?}/usr/share/themes/HighContrast/gtk-2.0"
