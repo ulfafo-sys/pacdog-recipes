@@ -1,0 +1,17 @@
+name    = "libavc1394"
+version = "0.5.4"
+release = 1
+summary = "Controls audio and video devices over FireWire"
+url     = "https://sourceforge.net/projects/libavc1394/"
+license = ["GPL-2.0-or-later AND LGPL-2.1-or-later"]
+deps    = ["libraw1394"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/libavc1394/libavc1394-{version}.tar.gz"
+sha256 = "7cb1ff09506ae911ca9860bef4af08c2403f3e131f6c913a2cbd6ddca4215b53"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/libavc1394/best_release.json"
+regex  = "libavc1394-([^\"]*).tar.gz"
