@@ -1,0 +1,18 @@
+# These are the programs only. Formats, fonts and packages (texmf-dist) come in packages of their own.
+name     = "texlive-bin"
+version  = "2026"
+release  = 1
+summary  = "The TeX, LaTeX and MetaPost programs and their libraries"
+url      = "https://tug.org/texlive/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["bash", "cairo", "fontconfig", "freetype2", "gd", "gmp", "graphite", "harfbuzz", "icu", "libpaper", "libpng", "libx11", "libxaw", "libxmu", "libxpm", "libxt", "mpfr", "perl", "pixman", "potrace", "zlib", "zziplib"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/Tex-Live/texlive-source/archive/f26cc5ed05a1f784d1e694fe5b9cfc3ce992c03d/texlive-source-f26cc5ed05a1f784d1e694fe5b9cfc3ce992c03d.tar.gz"
+sha256 = "34d0a84101893a26bf1a2805e7b545b40faa3da3c84b5ac6d15f35fb707ca697"
+
+[update]
+source = "regex"
+url    = "https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/"
+regex  = 'href="(20\d\d)/"'

@@ -1,0 +1,58 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+sed -i '/AC_SEARCH_LIBS/a KPSE_KPATHSEA_FLAGS' texk/bibtex-x/configure.ac
+(cd texk/bibtex-x && autoreconf)
+sed -i s/SELFAUTOPARENT/TEXMFROOT/ texk/tex4htk/t4ht.c
+
+mkdir build
+cd build
+# Fortify level 3 breaks some of the programs:
+# https://gitlab.archlinux.org/archlinux/packaging/packages/texlive-bin/-/issues/3
+CFLAGS=${CFLAGS-}
+CFLAGS=${CFLAGS/FORTIFY_SOURCE=3/FORTIFY_SOURCE=2}
+ax_cv_c_float_words_bigendian=no \
+../configure --prefix=/usr -C \
+    --sysconfdir=/etc \
+    --datarootdir=/usr/share \
+    --datadir=/usr/share \
+    --mandir=/usr/share/man \
+    --disable-native-texlive-build \
+    --with-banner-add="/LangHund" \
+    --disable-multiplatform \
+    --disable-dialog \
+    --disable-psutils \
+    --disable-t1utils \
+    --disable-dvisvgm \
+    --disable-xz \
+    --disable-xindy \
+    --enable-shared \
+    --disable-static \
+    --with-system-zlib \
+    --with-system-zziplib \
+    --with-system-libpng \
+    --with-system-gd \
+    --with-system-freetype2 \
+    --with-system-pixman \
+    --with-system-cairo \
+    --with-system-harfbuzz \
+    --with-system-graphite2 \
+    --with-system-icu \
+    --with-system-gmp \
+    --with-system-mpfr \
+    --with-system-potrace \
+    --with-system-libpaper \
+    --with-xdvi-x-toolkit=xaw \
+    --disable-dump-share
+make
+make DESTDIR="$PKGDIR" texmf="$PKGDIR/usr/share/texmf" install
+LD_PRELOAD="$PKGDIR/usr/lib/libkpathsea.so.6" make DESTDIR="$PKGDIR" texlinks
+# The scripts belong to texmf-dist, and so do the commands that link to them.
+for link in "$PKGDIR"/usr/bin/*; do
+    if [[ $(readlink -m "$link") == */scripts/* ]]; then
+        rm "$link"
+    fi
+done
+rm -r "${PKGDIR:?}/usr/share/texmf-dist"
+rm -f "${PKGDIR:?}/usr/share/info/dir"
