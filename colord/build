@@ -1,0 +1,12 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+sed -i 's/ - "/ 71 "/' data/colord.sysusers.conf.in
+# docbook has the stylesheets without namespaces, which work for these pages too.
+sed -i 's|release/xsl-ns/|release/xsl/|' man/meson.build
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D daemon_user=colord -D libcolordcompat=true -D vapi=true -D sane=false \
+    -D argyllcms_sensor=false -D print_profiles=false -D bash_completion=false -D docs=false -D tests=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

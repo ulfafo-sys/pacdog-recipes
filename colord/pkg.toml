@@ -1,0 +1,16 @@
+name     = "colord"
+version  = "1.4.8"
+release  = 1
+summary  = "Keeps track of colour profiles for screens, printers and scanners"
+url      = "https://www.freedesktop.org/software/colord/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["dbus", "dconf", "glib2", "lcms2", "libgudev", "libgusb", "polkit", "shared-mime-info", "sqlite", "systemd"]
+makedeps = ["docbook", "gettext", "gobject-introspection", "libxslt", "meson", "ninja", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://github.com/hughsie/colord/archive/{version}/colord-{version}.tar.gz"
+sha256 = "4f707604f1d8c3e9d9191bc4499605ebcf03b2e4f45a246a78cbd381333879b7"
+
+[update]
+source = "github"
+repo   = "hughsie/colord"
