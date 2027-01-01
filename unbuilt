@@ -731,6 +731,7 @@ neon
 nerd-fonts
 net-snmp
 net-tools
+netifaces
 netpbm
 network-manager-applet
 networkmanager-openvpn

@@ -1,0 +1,16 @@
+name     = "netifaces"
+version  = "0.11.0"
+release  = 1
+summary  = "Lists network interfaces and their addresses from Python"
+url      = "https://alastairs-place.net/netifaces/"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/al45tair/netifaces/archive/release_{version_}/netifaces-release_{version_}.tar.gz"
+sha256 = "15ad6f3ec193024af0d4c66ad59f429feb758c688a6949aabe8171e6cc4f57bb"
+
+[update]
+source  = "pypi"
+package = "netifaces"
