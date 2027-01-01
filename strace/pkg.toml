@@ -1,0 +1,18 @@
+name    = "strace"
+version = "7.4"
+release = 1
+summary = "Traces the system calls and signals of a program"
+url     = "https://strace.io/"
+license = ["LGPL-2.1-or-later"]
+deps    = ["libunwind"]
+makedeps = []
+
+[[source]]
+url    = "https://github.com/strace/strace/releases/download/v{version}/strace-{version}.tar.xz"
+sha256 = "0f25f761009ddf1da342570ee30ebcda48306a30a88c3689aa99f7ee8f4ec2b4"
+sig    = "https://github.com/strace/strace/releases/download/v{version}/strace-{version}.tar.xz.asc"
+
+[update]
+source = "github"
+repo   = "strace/strace"
+prefix = "v"

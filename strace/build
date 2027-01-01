@@ -1,0 +1,6 @@
+#!/bin/bash
+# No mpers: decoding 32-bit programs in full would need a 32-bit compiler.
+./configure --prefix=/usr --enable-mpers=no --enable-stacktrace=yes --with-libunwind \
+    --without-libiberty --without-libselinux --disable-gcc-Werror
+make
+make DESTDIR="$PKGDIR" install
