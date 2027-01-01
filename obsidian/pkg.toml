@@ -1,0 +1,16 @@
+name    = "obsidian"
+version = "1.16.2"
+release = 1
+summary = "Notes and knowledge base kept in plain Markdown files"
+url     = "https://obsidian.md"
+license = ["LicenseRef-Obsidian"]
+deps    = ["alsa-lib", "at-spi2-core", "bash", "cairo", "cups", "dbus", "expat", "glib2", "gtk3", "hicolor-icon-theme", "libx11", "libxcb", "libxcomposite", "libxdamage", "libxext", "libxfixes", "libxkbcommon", "libxrandr", "mesa", "nspr", "nss", "pango", "systemd"]
+
+[[source]]
+url    = "https://github.com/obsidianmd/obsidian-releases/releases/download/v{version}/obsidian-{version}.tar.gz"
+sha256 = "22c9fb2747ce7c960e030087cc3d6fc2a1e4402a09fdb82ec131485a348527bd"
+
+[update]
+source = "github"
+repo   = "obsidianmd/obsidian-releases"
+prefix = "v"

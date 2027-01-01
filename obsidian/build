@@ -1,0 +1,13 @@
+#!/bin/bash
+# The release is a finished program with its own Electron, so nothing is compiled.
+app="$PKGDIR/usr/lib/obsidian"
+mkdir -p "$app"
+cp -a . "$app/"
+# Electron's sandbox uses user namespaces and doesn't need the setuid helper.
+rm "${PKGDIR:?}/usr/lib/obsidian/chrome-sandbox" "${PKGDIR:?}/usr/lib/obsidian/LICENSE.electron.txt" \
+    "${PKGDIR:?}/usr/lib/obsidian/LICENSES.chromium.html"
+install -Dm755 "$RECIPEDIR/obsidian.sh" "$PKGDIR/usr/bin/obsidian"
+ln -s ../lib/obsidian/obsidian-cli "$PKGDIR/usr/bin/obsidian-cli"
+install -Dm644 "$RECIPEDIR/obsidian.desktop" -t "$PKGDIR/usr/share/applications"
+install -Dm644 "$RECIPEDIR/obsidian.xml" -t "$PKGDIR/usr/share/mime/packages"
+install -Dm644 resources/icon.png "$PKGDIR/usr/share/icons/hicolor/512x512/apps/obsidian.png"
