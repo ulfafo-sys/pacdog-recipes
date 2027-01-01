@@ -1,0 +1,38 @@
+name     = "swiftify"
+version  = "0.27.0"
+release  = 1
+summary  = "Spotify player for Wayland in Material 3 style"
+url      = "https://github.com/swiftify-org/swiftify"
+license  = ["GPL-3.0-or-later"]
+deps     = ["alsa-lib", "hicolor-icon-theme", "libpulse", "openssl", "qcoro", "qt6-base", "qt6-declarative", "qt6-wayland", "qt6-websockets", "qtkeychain"]
+makedeps = ["cmake", "corrosion", "ninja", "qt6-shadertools", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/swiftify-org/swiftify/archive/refs/tags/v{version}.tar.gz"
+name   = "swiftify-{version}.tar.gz"
+sha256 = "221d20e641e1492dc1c3ba1f80694d1dba7fb2a9e1434ce872ce8a5b22bb8bbf"
+
+# The build would download these fonts itself. The checksums are the ones in CMakeLists.txt.
+[[source]]
+url     = "https://raw.githubusercontent.com/google/material-design-icons/737e3324305806514d7909874fa1818ae1808232/variablefont/MaterialSymbolsRounded%5BFILL,GRAD,opsz,wght%5D.ttf"
+name    = "MaterialSymbolsRounded.ttf"
+sha256  = "95b24392bb49efd1bc3e92cff4e2452ad094461bab7c97e7d8723fab97e330ca"
+extract = false
+
+[[source]]
+url     = "https://raw.githubusercontent.com/google/fonts/a0e3dbcdc3a3ecfafff3f071159ae0221628922d/ofl/googlesansflex/GoogleSansFlex%5BGRAD,ROND,opsz,slnt,wdth,wght%5D.ttf"
+name    = "GoogleSansFlex.ttf"
+sha256  = "c31a482fbecbf2e07e6890134d20078723aadf732c9b9c6c9a44f86f8265b6fe"
+extract = false
+
+[[source]]
+url     = "https://raw.githubusercontent.com/google/fonts/a0e3dbcdc3a3ecfafff3f071159ae0221628922d/ofl/googlesansflex/OFL.txt"
+name    = "GoogleSansFlex-OFL.txt"
+sha256  = "fc13d69f63e36d284b6e383d4d1463d8ad404f0aa065e57cf961252d51063137"
+extract = false
+
+[update]
+source = "github"
+repo   = "swiftify-org/swiftify"
+prefix = "v"

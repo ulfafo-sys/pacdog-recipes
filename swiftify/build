@@ -1,0 +1,13 @@
+#!/bin/bash
+# The build takes fonts that are already there with the right checksum.
+install -Dm644 "$SRCDIR/MaterialSymbolsRounded.ttf" "$SRCDIR/GoogleSansFlex.ttf" \
+    "$SRCDIR/GoogleSansFlex-OFL.txt" -t build/fonts
+# Corrosion comes from its package. MeCab is optional and not wanted.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D QT_GENERATE_SBOM=OFF -D SWIFTIFY_LOCAL_VIDEO=OFF \
+    -D FETCHCONTENT_FULLY_DISCONNECTED=ON -D FETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS \
+    -D MECAB_LIBRARY=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# Upstream installs its licence files, which packages here leave out.
+find "${PKGDIR:?}/usr/share" \( -name '*LICENSE' -o -type d -empty \) -delete
