@@ -691,6 +691,7 @@ serd
 setxkbmap
 sfml
 shaderc
+signify
 signon-kwallet-extension
 signon-plugin-oauth2
 signon-ui

@@ -1,0 +1,18 @@
+name    = "signify"
+version = "33"
+release = 1
+summary = "OpenBSD tool to sign files and verify signatures"
+url     = "https://codeberg.org/aperezdc/signify"
+license = ["ISC"]
+deps    = ["libbsd"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://codeberg.org/aperezdc/signify/archive/v{version}.tar.gz"
+name   = "signify-{version}.tar.gz"
+sha256 = "f57f3fcda149081ae3d29a3dd602a8757d8e8595bd887a83ee8892043e692a40"
+
+[update]
+source = "git"
+url    = "https://codeberg.org/aperezdc/signify.git"
+prefix = "v"
