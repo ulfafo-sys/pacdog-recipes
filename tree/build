@@ -1,0 +1,4 @@
+#!/bin/bash
+make
+# In this Makefile DESTDIR is the folder for the program, and follows PREFIX.
+make PREFIX="$PKGDIR/usr" MANDIR="$PKGDIR/usr/share/man" install

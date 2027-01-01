@@ -1,0 +1,16 @@
+name    = "tree"
+version = "2.3.2"
+release = 1
+summary = "List the files in folders as an indented tree"
+url     = "https://gitlab.com/OldManProgrammer/unix-tree"
+license = ["GPL-2.0-or-later"]
+deps    = []
+
+[[source]]
+url    = "https://gitlab.com/OldManProgrammer/unix-tree/-/archive/{version}/unix-tree-{version}.tar.gz"
+sha256 = "513a53cbc42ca1f4ea06af2bab1f5283524a3848266b1d162416f8033afc4985"
+
+[update]
+source = "gitlab"
+host   = "gitlab.com"
+repo   = "OldManProgrammer/unix-tree"
