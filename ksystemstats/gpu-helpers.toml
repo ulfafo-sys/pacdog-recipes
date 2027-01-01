@@ -1,0 +1,3 @@
+description = "Allowing the system monitor to read Intel GPU load"
+paths = ["usr/lib/ksystemstats_intel_helper", "usr/lib/ksystemstats_xe_helper"]
+command = ["/usr/bin/bash", "-c", "for f in /usr/lib/ksystemstats_{intel,xe}_helper; do [ ! -e $f ] || /usr/sbin/setcap cap_perfmon+ep $f || exit; done"]

@@ -1,0 +1,20 @@
+name     = "ksystemstats"
+version  = "6.8.4"
+release  = 1
+summary  = "Background service that hands system load and sensor values to Plasma"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["kcoreaddons", "kcrash", "ki18n", "kio", "libcap", "libksysguard", "libnl", "lm_sensors", "networkmanager-qt", "qt6-base", "solid", "systemd"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/ksystemstats-{version}.tar.xz"
+sha256 = "393a014fc24f6d9093e4ff1170f9d4de3667fd1ee367f9ac17ff2d55b9fdb1f0"
+sig    = "https://download.kde.org/stable/plasma/{version}/ksystemstats-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/ksystemstats"
+prefix = "v"
+ignore = ["rc", "beta"]

@@ -1,0 +1,8 @@
+#!/bin/bash
+# The build has no right to set this; the hook does it after installing.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib -D BUILD_PYTHON_BINDINGS=OFF -D QT_GENERATE_SBOM=OFF \
+    -D CMAKE_DISABLE_FIND_PACKAGE_Libcap=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm644 "$RECIPEDIR/gpu-helpers.toml" "$PKGDIR/etc/pacdog/hooks/ksystemstats-gpu-helpers.toml"
