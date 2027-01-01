@@ -1,0 +1,17 @@
+name     = "mobile-broadband-provider-info"
+version  = "20261111"
+release  = 1
+summary  = "Access point settings of mobile network providers"
+url      = "https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info"
+license  = ["CC-PDDC"]
+deps     = []
+makedeps = ["libxslt", "meson", "ninja"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info/-/archive/{version}/mobile-broadband-provider-info-{version}.tar.gz"
+sha256 = "9b9987ba6d1cafb7fece86ee5b500a74fe093436878c201ee1f8a8909ff9ec01"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/mobile-broadband-provider-info"
