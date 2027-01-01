@@ -660,6 +660,7 @@ rocprofiler-register
 rtmpdump
 rubberband
 ruby-kramdown
+ruby-kramdown-parser-gfm
 ruby-manpages
 ruby-optimist
 ruby-paint
