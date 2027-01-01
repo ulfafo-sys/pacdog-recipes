@@ -136,6 +136,7 @@ imath
 iputils
 iso-codes
 jack2
+jaraco.collections
 jaraco.context
 jaraco.functools
 jaraco.text

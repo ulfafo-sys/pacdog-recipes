@@ -1,0 +1,17 @@
+name     = "jaraco.collections"
+version  = "5.1.1"
+release  = 1
+summary  = "Extra Python collection classes, such as special dictionaries"
+url      = "https://github.com/jaraco/jaraco.collections"
+license  = ["MIT"]
+deps     = ["jaraco.text", "python"]
+makedeps = ["setuptools", "setuptools-scm"]
+
+[[source]]
+url    = "https://github.com/jaraco/jaraco.collections/archive/refs/tags/v{version}.tar.gz"
+name   = "jaraco.collections-{version}.tar.gz"
+sha256 = "f54fcfb254e4b703ba21c796158b776f180b99d7b663b3a987109bd6d163274c"
+
+[update]
+source  = "pypi"
+package = "jaraco.collections"
