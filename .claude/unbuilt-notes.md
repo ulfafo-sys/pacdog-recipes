@@ -61,3 +61,7 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **librewolf:** its server sometimes refuses downloads of the signature (403). The agent's copy was verified.
 - **lapack:** needs a Fortran compiler. Turn on `fortran` in `gcc` first, and add its library to the deps.
 - **dracut:** nothing builds a new initramfs when the kernel is updated. LangHund starts without one.
+- **vlc:** VLC 3 with FFmpeg 9 is the most likely thing to fail. One package with everything in it.
+- **sddm:** only themes for Qt 6. Its login files were read, and a wrong password is refused. Try logging in in the VM before turning it on, and install `xf86-input-libinput` too.
+- **tesseract-data:** a very large download with every language.
+- **thunderbird:** its two patches weren't tried, and its signature couldn't be confirmed. The checksum is the one Arch has.
