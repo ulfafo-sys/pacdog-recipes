@@ -1,0 +1,11 @@
+#!/bin/bash
+# Everything of elfutils but the library libelf, which has its own recipe.
+# Only the client of debuginfod is built. Set DEBUGINFOD_URLS to use a server.
+./configure --prefix=/usr --sysconfdir=/etc --program-prefix=eu- --enable-deterministic-archives \
+    --disable-debuginfod --enable-libdebuginfod
+make
+make DESTDIR="$PKGDIR" install
+rm "${PKGDIR:?}"/usr/lib/lib{asm,dw,elf}.a
+# The files of the libelf recipe.
+rm "${PKGDIR:?}"/usr/lib/libelf{.so,.so.1,-"$VERSION".so} "${PKGDIR:?}"/usr/lib/pkgconfig/libelf.pc \
+    "${PKGDIR:?}"/usr/include/{libelf,gelf,nlist}.h "${PKGDIR:?}"/usr/include/elfutils/elf-knowledge.h

@@ -1,0 +1,17 @@
+name     = "elfutils"
+version  = "0.197"
+release  = 1
+summary  = "Libraries and tools for ELF files and DWARF debugging information"
+url      = "https://sourceware.org/elfutils/"
+license  = ["GPL-3.0-or-later", "GPL-2.0-or-later OR LGPL-3.0-or-later"]
+deps     = ["bzip2", "curl", "json-c", "libelf", "xz", "zlib", "zstd"]
+makedeps = ["m4"]
+
+[[source]]
+url    = "https://sourceware.org/ftp/elfutils/{version}/elfutils-{version}.tar.bz2"
+sha256 = "1fdf525f22dcf796d99a99ba3ea00a1f7b1ae5421bc62e8443a708920b99b904"
+
+[update]
+source = "regex"
+url    = "https://sourceware.org/ftp/elfutils/"
+regex  = 'href="(\d[\d.]*)/"'
