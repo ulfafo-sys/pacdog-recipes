@@ -1,5 +1,8 @@
 #!/bin/bash
 CFLAGS+=" -DG_DISABLE_CAST_CHECKS"
+# It needs this header on Wayland too, but only includes it if GStreamer supports X11.
+sed -i '/GST_GL_HAVE_PLATFORM_EGL/s/GST_GL_HAVE_WINDOW_WIN32 ||/& GST_GL_HAVE_WINDOW_WAYLAND ||/' \
+    gtk/media/gtkgstsink.c
 # Introspection is needed by programs in JavaScript and Python, such as Foliate.
 meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
     -D broadway-backend=true -D introspection=enabled -D documentation=false -D man-pages=true \
