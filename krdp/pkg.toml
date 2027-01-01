@@ -1,0 +1,20 @@
+name     = "krdp"
+version  = "6.8.4"
+release  = 1
+summary  = "Lets others see and control a Plasma desktop over RDP"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["freerdp", "kcmutils", "kconfig", "kcoreaddons", "kcrash", "kdbusaddons", "kguiaddons", "ki18n", "kirigami", "kirigami-addons", "kpipewire", "kstatusnotifieritem", "libei", "libxkbcommon", "linux-pam", "qt6-base", "qt6-declarative", "qtkeychain", "systemd", "wayland"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "plasma-wayland-protocols"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/krdp-{version}.tar.xz"
+sha256 = "bbfe6ed90ebb405d5a0d46e01b4cbd198af9c286dfc98b3b93c97ba2982bfd47"
+sig    = "https://download.kde.org/stable/plasma/{version}/krdp-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/krdp"
+prefix = "v"
+ignore = ["rc", "beta"]

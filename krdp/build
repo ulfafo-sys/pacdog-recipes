@@ -1,0 +1,7 @@
+#!/bin/bash
+# The server stays off. Turn it on in System Settings, under Remote Desktop.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib -D BUILD_PYTHON_BINDINGS=OFF -D QT_GENERATE_SBOM=OFF \
+    -D BUILD_EXAMPLES=OFF -D BUILD_PLASMA_SESSION=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
