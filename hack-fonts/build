@@ -1,0 +1,3 @@
+#!/bin/bash
+install -Dm644 build/ttf/Hack-*.ttf -t "$PKGDIR/usr/share/fonts/hack"
+install -Dm644 config/fontconfig/45-Hack.conf -t "$PKGDIR/usr/share/fontconfig/conf.avail"

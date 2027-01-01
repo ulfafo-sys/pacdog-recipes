@@ -1,0 +1,18 @@
+name    = "hack-fonts"
+version = "3.003"
+release = 1
+summary = "Monospaced font made for source code"
+url     = "https://sourcefoundry.org/hack/"
+license = ["MIT", "Bitstream-Vera"]
+deps    = ["fontconfig"]
+strip   = false
+
+[[source]]
+url    = "https://github.com/source-foundry/Hack/archive/refs/tags/v{version}.tar.gz"
+name   = "ttf-hack-{version}.tar.gz"
+sha256 = "3c6f1a20e86744077e83c9bacf879a5b13f659f1c07e9c5c57d6efc3cbe66c07"
+
+[update]
+source = "github"
+repo   = "source-foundry/Hack"
+prefix = "v"
