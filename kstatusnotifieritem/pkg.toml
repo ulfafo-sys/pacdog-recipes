@@ -1,0 +1,20 @@
+name     = "kstatusnotifieritem"
+version  = "6.33.0"
+release  = 1
+summary  = "Tray icons for Qt and KDE programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["kwindowsystem", "libx11", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kstatusnotifieritem-{version}.tar.xz"
+sha256 = "7ba77f0e887f954014569b584d829766fa0692a2b7c6b1bc663f19760fb81c44"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kstatusnotifieritem-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kstatusnotifieritem"
+prefix = "v"
+ignore = ["rc", "beta"]
