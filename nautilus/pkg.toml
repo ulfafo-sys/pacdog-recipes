@@ -1,0 +1,20 @@
+name     = "nautilus"
+version  = "51.2"
+release  = 1
+summary  = "File manager of GNOME"
+url      = "https://apps.gnome.org/Nautilus/"
+license  = ["GPL-3.0-or-later"]
+deps     = ["cairo", "dconf", "gdk-pixbuf", "gexiv2", "glib2", "glycin", "gnome-autoar", "gnome-desktop", "graphene", "gst-plugins-base", "gstreamer", "gtk4", "gvfs", "hicolor-icon-theme", "icu", "libadwaita", "libcloudproviders", "libportal", "libx11", "localsearch", "pango", "tinysparql", "wayland", "xdg-user-dirs-gtk"]
+makedeps = ["blueprint-compiler", "gettext", "gobject-introspection", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/nautilus/{major}/nautilus-{version}.tar.xz"
+sha256 = "11e3784441cd59a4696b47ed458dddaacf5b1b616f71686d6738fdbaa4809db1"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/nautilus"
+ignore = ["alpha", "beta", "rc"]
+from_pattern = '\.([a-z])'
+to_pattern = '\1'
