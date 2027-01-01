@@ -1,0 +1,17 @@
+name     = "urllib3"
+version  = "2.8.0"
+release  = 1
+summary  = "HTTP client for Python with connection pooling and file uploads"
+url      = "https://github.com/urllib3/urllib3"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["hatch-vcs", "hatchling", "setuptools-scm"]
+
+[[source]]
+url    = "https://github.com/urllib3/urllib3/archive/{version}/python-urllib3-{version}.tar.gz"
+sha256 = "8a6c610573d257dcb8959e5e6448a5b2574ae8e2d4a9c2a9b40bde0f63a61e34"
+
+[update]
+source = "github"
+repo   = "urllib3/urllib3"
+prefix = "v"

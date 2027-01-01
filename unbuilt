@@ -658,6 +658,7 @@ unifdef
 union
 unixodbc
 unzip
+urllib3
 v4l-utils
 vamp-plugin-sdk
 vdf
