@@ -1,0 +1,17 @@
+name     = "pycryptodomex"
+version  = "3.23.0"
+release  = 1
+summary  = "Low-level cryptographic primitives for Python, as the Cryptodome module"
+url      = "https://www.pycryptodome.org/"
+license  = ["BSD-2-Clause"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/Legrandin/pycryptodome/archive/refs/tags/v{version}x.tar.gz"
+name   = "python-pycryptodomex-{version}.tar.gz"
+sha256 = "d3e12d349f62a8c3bd2e7056e2eea925abcfcdd9e2b07bff091bcc05837ac869"
+
+[update]
+source  = "pypi"
+package = "pycryptodomex"

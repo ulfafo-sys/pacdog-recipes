@@ -789,6 +789,7 @@ purpose
 pybind11
 pycairo
 pycparser
+pycryptodomex
 pydantic
 pydantic-core
 pygments
