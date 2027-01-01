@@ -1,0 +1,20 @@
+name     = "libnbd"
+version  = "1.24.4"
+release  = 1
+summary  = "Library and tools for using disks served over the network with NBD"
+url      = "https://gitlab.com/nbdkit/libnbd"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["fuse", "gnutls", "libxml2"]
+makedeps = ["perl", "pkgconf"]
+
+[[source]]
+url    = "https://download.libguestfs.org/libnbd/{major_minor}-stable/libnbd-{version}.tar.gz"
+sha256 = "19dc521f2b8142ecd45d3009e191b60b76105b1c522b03ce0582adf74864b83b"
+sig    = "https://download.libguestfs.org/libnbd/{major_minor}-stable/libnbd-{version}.tar.gz.sig"
+
+[update]
+source = "gitlab"
+host   = "gitlab.com"
+repo   = "nbdkit/libnbd"
+prefix = "v"
+ignore = ["1.25.", "1.27.", "1.29."]

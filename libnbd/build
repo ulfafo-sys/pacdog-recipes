@@ -1,0 +1,6 @@
+#!/bin/bash
+# The bindings for other languages are left out.
+./configure --prefix=/usr --disable-static --with-gnutls --with-libxml2 --enable-fuse --disable-ublk \
+    --disable-ocaml --disable-python --disable-golang --disable-rust --without-bash-completions
+make
+make DESTDIR="$PKGDIR" install

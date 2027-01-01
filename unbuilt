@@ -494,6 +494,7 @@ libmwaw
 libmypaint
 libmysofa
 libmythes
+libnbd
 libnet
 libnetfilter_conntrack
 libnfnetlink
