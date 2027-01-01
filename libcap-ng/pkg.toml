@@ -1,0 +1,16 @@
+name     = "libcap-ng"
+version  = "1.0"
+release  = 1
+summary  = "Shows and limits what programs may do as root"
+url      = "https://people.redhat.com/sgrubb/libcap-ng/"
+license  = ["GPL-2.0-or-later AND LGPL-2.1-or-later"]
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://github.com/stevegrubb/libcap-ng/archive/v{version}/libcap-ng-{version}.tar.gz"
+sha256 = "c6d1d1bff16023846300bf73b6b06339a1c0753a9c0557500bc3d71e7764f865"
+
+[update]
+source = "github"
+repo   = "stevegrubb/libcap-ng"
+prefix = "v"
