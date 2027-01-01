@@ -1,0 +1,16 @@
+name     = "lark-parser"
+version  = "1.3.1"
+release  = 1
+summary  = "Parser toolkit for context-free grammars in Python"
+url      = "https://github.com/lark-parser/lark"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["setuptools", "setuptools-scm", "wheel"]
+
+[[source]]
+url    = "https://github.com/lark-parser/lark/archive/{version}/lark-{version}.tar.gz"
+sha256 = "7e6ee0e0e650643150ee42622d28e77324fe413eb83037817f05add5236356b2"
+
+[update]
+source = "github"
+repo   = "lark-parser/lark"
