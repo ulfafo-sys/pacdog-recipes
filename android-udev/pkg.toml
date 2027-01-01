@@ -1,0 +1,16 @@
+name    = "android-udev"
+version = "20261223"
+release = 1
+summary = "Udev rules to connect Android devices to your linux box"
+url     = "https://github.com/M0Rf30/android-udev-rules"
+license = ["GPL-3.0-only"]
+deps    = ["libmtp", "systemd"]
+
+[[source]]
+url    = "https://github.com/M0Rf30/android-udev-rules/archive/{version}.tar.gz"
+name   = "android-udev-{version}.tar.gz"
+sha256 = "53ab824907345df52c0aef0a6d96e383035db8c321158dff94bca8545a50451a"
+
+[update]
+source = "github"
+repo   = "M0Rf30/android-udev-rules"

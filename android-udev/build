@@ -1,0 +1,5 @@
+#!/bin/bash
+# The sysusers file makes the group adbusers. Add your user to it for access to devices
+# outside a local login session.
+install -Dm644 51-android.rules "$PKGDIR/usr/lib/udev/rules.d/51-android.rules"
+install -Dm644 android-udev.conf "$PKGDIR/usr/lib/sysusers.d/android-udev.conf"
