@@ -1,0 +1,8 @@
+#!/bin/bash
+# The list of files comes from git, which the archive has no repository for.
+sed -i 's/`git ls-files -z`/`find * -type f -print0`/' mini_portile2.gemspec
+gem build mini_portile2.gemspec
+gems=$(gem env gemdir)
+gem install --local --ignore-dependencies --no-document --no-user-install \
+    --install-dir "$PKGDIR$gems" --bindir "$PKGDIR/usr/bin" "mini_portile2-$VERSION.gem"
+rm -rf "${PKGDIR:?}$gems"/{cache,build_info,doc}

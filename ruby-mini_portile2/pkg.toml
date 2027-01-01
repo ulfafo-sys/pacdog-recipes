@@ -1,0 +1,16 @@
+name    = "ruby-mini_portile2"
+version = "2.8.9"
+release = 1
+summary = "Downloads and builds C libraries while a Ruby gem is installed"
+url     = "https://github.com/flavorjones/mini_portile"
+license = ["MIT"]
+deps    = ["ruby"]
+
+[[source]]
+url    = "https://github.com/flavorjones/mini_portile/archive/v{version}/ruby-mini_portile2-{version}.tar.gz"
+sha256 = "2acde5b4802a31dd5286c12a00cc069b7d6cf245bb71b190b9ce74d845a176e5"
+
+[update]
+source = "github"
+repo   = "flavorjones/mini_portile"
+prefix = "v"
