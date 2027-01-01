@@ -1,0 +1,31 @@
+#!/bin/bash
+# Nothing is turned on. Start gpsd with: systemctl enable --now gpsd.socket
+# To start it when a USB receiver is plugged in, copy /usr/share/gpsd/25-gpsd-usb.rules
+# to /etc/udev/rules.d. The rules also match common USB serial adapters.
+export LINKFLAGS="${LDFLAGS}"
+python_libdir=$(python3 -c "from sysconfig import get_path; print(get_path('platlib'))")
+
+# xgps and the Qt library are left out: they need GTK or Qt.
+options=(
+    prefix=/usr
+    systemd=yes
+    udevdir=/usr/lib/udev
+    unitdir=/usr/lib/systemd/system
+    gpsd_group=dialout
+    python_libdir="$python_libdir"
+    python_shebang=/usr/bin/python3
+    target_python=python3
+    manbuild=no
+    qt=no
+    xgps=no
+)
+scons -j"$JOBS" "${options[@]}" build
+DESTDIR="$PKGDIR" scons "${options[@]}" install
+
+install -Dm755 gpsinit -t "$PKGDIR/usr/sbin"
+install -Dm644 "$RECIPEDIR/gpsd.conf" "$PKGDIR/etc/default/gpsd"
+install -Dm755 gpsd.hotplug -t "$PKGDIR/usr/lib/udev"
+install -Dm644 "gpsd-$VERSION/gpsd.rules" "$PKGDIR/usr/share/gpsd/25-gpsd-usb.rules"
+for unit in gpsd.service gpsd.socket gpsdctl@.service; do
+    install -Dm644 "gpsd-$VERSION/systemd/$unit" -t "$PKGDIR/usr/lib/systemd/system"
+done
