@@ -1,0 +1,6 @@
+#!/bin/bash
+# Snapshot handling needs snapper, and the maintenance tab btrfsmaintenance. Both are found at run time.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BTRFS_ASSISTANT_TESTS=OFF -D QT_GENERATE_SBOM=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

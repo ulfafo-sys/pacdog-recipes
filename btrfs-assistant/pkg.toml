@@ -1,0 +1,18 @@
+name     = "btrfs-assistant"
+version  = "3.1.0"
+release  = 1
+summary  = "Graphical tool to manage Btrfs subvolumes and Snapper snapshots"
+url      = "https://gitlab.com/btrfs-assistant/btrfs-assistant"
+license  = ["GPL-3.0-or-later"]
+deps     = ["btrfs-progs", "diffutils", "hicolor-icon-theme", "polkit", "qt6-base", "util-linux"]
+makedeps = ["cmake", "ninja", "qt6-tools"]
+backup   = ["etc/btrfs-assistant.conf"]
+
+[[source]]
+url    = "https://gitlab.com/btrfs-assistant/btrfs-assistant/-/archive/{version}/btrfs-assistant-{version}.tar.gz"
+sha256 = "8723febbebe3910b439ab70ac534ea0bec76f889880f3bd3a03b676354e2ecc9"
+
+[update]
+source = "gitlab"
+host   = "gitlab.com"
+repo   = "btrfs-assistant/btrfs-assistant"
