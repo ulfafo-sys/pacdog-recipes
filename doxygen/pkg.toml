@@ -1,0 +1,20 @@
+name     = "doxygen"
+version  = "1.18.0"
+release  = 1
+summary  = "Makes documentation from comments in C, C++, Python and other source code"
+url      = "https://www.doxygen.nl"
+license  = ["GPL-2.0-or-later"]
+deps     = ["fmt", "llvm", "spdlog", "sqlite"]
+makedeps = ["bison", "cmake", "flex", "ninja", "python"]
+
+[[source]]
+url    = "https://github.com/doxygen/doxygen/archive/Release_{version_}.tar.gz"
+name   = "doxygen-{version}.tar.gz"
+sha256 = "b32a3def78b0b75a2fd74ee6a63fb4a79cb6273fe31a570362e4e1871fa446da"
+
+[update]
+source       = "github"
+repo         = "doxygen/doxygen"
+prefix       = "Release_"
+from_pattern = "_"
+to_pattern   = "."

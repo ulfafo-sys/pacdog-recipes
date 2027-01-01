@@ -1,0 +1,7 @@
+#!/bin/bash
+# graphviz is not needed to build. Install it to get diagrams, which doxygen draws with its dot program.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D build_wizard=OFF -D build_app=OFF -D build_parse=OFF -D build_search=OFF -D build_doc=OFF \
+    -D use_libclang=ON -D use_sys_spdlog=ON -D use_sys_fmt=ON -D use_sys_sqlite3=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

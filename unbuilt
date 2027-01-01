@@ -97,6 +97,7 @@ dnspython
 dnssec-anchors
 dolphin
 dotconf
+doxygen
 dracut
 drbl
 dtc
