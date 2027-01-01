@@ -1,0 +1,11 @@
+#!/bin/bash
+# The model weights come in a second archive.
+data=$(find "$SRCDIR" -name rnnoise_data.c -print -quit)
+cp "${data%/*}"/rnnoise_data*.[ch] src/
+# Without this the version would be "unknown".
+printf 'AUTO_UPDATE=no\nPACKAGE_VERSION="%s"\n' "$VERSION" > package_version
+autoreconf -isf
+./configure --prefix=/usr --disable-static --enable-x86-rtcd --disable-doc --disable-examples
+make
+make DESTDIR="$PKGDIR" install
+rm -r "${PKGDIR:?}/usr/share/doc"

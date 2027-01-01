@@ -716,6 +716,7 @@ requests
 resvg
 rhash
 ripgrep-all
+rnnoise
 rocm-cmake
 rocm-core
 rocm-llvm

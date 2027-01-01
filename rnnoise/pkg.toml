@@ -1,0 +1,22 @@
+name    = "rnnoise"
+version = "0.2"
+release = 1
+summary = "Removes noise from speech with a small neural network"
+url     = "https://gitlab.xiph.org/xiph/rnnoise"
+license = ["BSD-3-Clause"]
+deps    = []
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://gitlab.xiph.org/xiph/rnnoise/-/archive/v{version}/rnnoise-v{version}.tar.gz"
+sha256 = "fafc947fdd24109a6e72b5f25e4224b54bc74660a2620af5548def85be8c733a"
+
+[[source]]
+url    = "https://media.xiph.org/rnnoise/models/rnnoise_data-0b50c45.tar.gz"
+sha256 = "4ac81c5c0884ec4bd5907026aaae16209b7b76cd9d7f71af582094a2f98f4b43"
+
+[update]
+source = "gitlab"
+host   = "gitlab.xiph.org"
+repo   = "xiph/rnnoise"
+prefix = "v"
