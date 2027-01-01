@@ -1,0 +1,4 @@
+#!/bin/bash
+# The finished Windows programs from WineHQ. Wine finds them in this folder.
+install -d "$PKGDIR/usr/share/wine/mono/wine-mono-$VERSION"
+cp -a --no-preserve=ownership . "$PKGDIR/usr/share/wine/mono/wine-mono-$VERSION"

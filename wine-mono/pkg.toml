@@ -1,0 +1,17 @@
+name    = "wine-mono"
+version = "11.3.0"
+release = 1
+summary = "Lets Wine run .NET programs, in place of Microsoft's .NET Framework"
+url     = "https://gitlab.winehq.org/wine/wine/-/wikis/Wine-Mono"
+license = ["GPL-2.0-or-later", "LGPL-2.1-only", "MPL-1.1"]
+deps    = ["wine"]
+
+[[source]]
+url    = "https://dl.winehq.org/wine/wine-mono/{version}/wine-mono-{version}-x86.tar.xz"
+sha256 = "54a1b0111c3fe4b785eae688af94d27e64995707ad648b6fee8000381b80d298"
+
+# Wine asks for one version: MONO_VERSION in its dlls/appwiz.cpl/addons.c. Take that one.
+[update]
+source = "regex"
+url    = "https://dl.winehq.org/wine/wine-mono/"
+regex  = 'href="([0-9]+(?:\.[0-9]+)*)/"'
