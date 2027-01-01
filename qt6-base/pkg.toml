@@ -1,11 +1,11 @@
 # All qt6 packages have to have the same version.
 name     = "qt6-base"
 version  = "6.12.1"
-release  = 1
+release  = 2
 summary  = "Windows, networking and everything else that Qt programs start from"
 url      = "https://www.qt.io"
 license  = ["LGPL-3.0-only", "GPL-3.0-only"]
-deps     = ["brotli", "dbus", "double-conversion", "fontconfig", "freetype2", "glib2", "harfbuzz", "icu", "libdrm", "libinput", "libjpeg-turbo", "libpng", "libx11", "libxcb", "libxkbcommon", "mesa", "mtdev", "openssl", "pcre2", "shared-mime-info", "sqlite", "systemd", "wayland", "xcb-util", "xcb-util-cursor", "xcb-util-image", "xcb-util-keysyms", "xcb-util-renderutil", "xcb-util-wm", "zlib", "zstd"]
+deps     = ["brotli", "cups", "dbus", "double-conversion", "fontconfig", "freetype2", "glib2", "harfbuzz", "icu", "libdrm", "libinput", "libjpeg-turbo", "libpng", "libx11", "libxcb", "libxkbcommon", "mesa", "mtdev", "openssl", "pcre2", "shared-mime-info", "sqlite", "systemd", "wayland", "xcb-util", "xcb-util-cursor", "xcb-util-image", "xcb-util-keysyms", "xcb-util-renderutil", "xcb-util-wm", "zlib", "zstd"]
 makedeps = ["cmake", "ninja", "perl", "pkgconf", "python", "vulkan-headers", "wayland-protocols", "xorgproto"]
 
 [[source]]
