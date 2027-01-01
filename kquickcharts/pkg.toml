@@ -1,0 +1,20 @@
+name     = "kquickcharts"
+version  = "6.33.0"
+release  = 1
+summary  = "Fast charts for QtQuick programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kirigami", "qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-shadertools", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kquickcharts-{version}.tar.xz"
+sha256 = "159ffa25099f9bf45888e437ed48fc1a95cada9bb643bf49b78e224e24fc8f21"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kquickcharts-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kquickcharts"
+prefix = "v"
+ignore = ["rc", "beta"]
