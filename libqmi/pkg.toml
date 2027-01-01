@@ -1,0 +1,20 @@
+name     = "libqmi"
+version  = "1.38.0"
+release  = 1
+summary  = "Library and tools for mobile broadband modems that speak QMI"
+url      = "https://www.freedesktop.org/wiki/Software/libqmi/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["bash", "glib2", "libgudev", "libmbim", "libqrtr-glib"]
+makedeps = ["gobject-introspection", "help2man", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/mobile-broadband/libqmi/-/archive/{version}/libqmi-{version}.tar.gz"
+sha256 = "742cd353a7b6f64285c444cf33242176c70c4d711b877bec15e1f4ed3e064f1a"
+
+[update]
+source       = "gitlab"
+host         = "gitlab.freedesktop.org"
+repo         = "mobile-broadband/libqmi"
+from_pattern = "-([a-z])"
+to_pattern   = '\1'
+ignore       = ["alpha", "beta", "rc", "dev", "1.31.", "1.33.", "1.35.", "1.37.", "1.39."]

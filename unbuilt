@@ -86,6 +86,7 @@ libpcap
 libplist
 libppd
 libproxy
+libqmi
 libqrtr-glib
 librice
 libsasl
