@@ -1,0 +1,19 @@
+name     = "libcamera"
+version  = "0.7.2"
+release  = 1
+summary  = "Library for cameras that need software to control and process the picture"
+url      = "https://libcamera.org/"
+license  = ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
+deps     = ["glib2", "gnutls", "gst-plugins-base", "gstreamer", "libdrm", "libevent", "libjpeg-turbo", "libtiff", "libyaml", "libyuv", "mesa", "python", "systemd"]
+makedeps = ["jinja2", "meson", "ninja", "openssl", "pkgconf", "ply", "pyyaml"]
+# Stripping after the build would break the signatures of the camera modules; meson strips before signing.
+strip = false
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/camera/libcamera/-/archive/v{version}/libcamera-v{version}.tar.gz"
+sha256 = "64881a4bafbda02f34861153d8f0d42be9ff46f5598408f9b585b07a10c448c9"
+
+[update]
+source = "git"
+url    = "https://git.libcamera.org/libcamera/libcamera.git"
+prefix = "v"

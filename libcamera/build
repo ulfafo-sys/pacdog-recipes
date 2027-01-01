@@ -1,0 +1,10 @@
+#!/bin/bash
+printf '%s\n' "$VERSION" > .tarball-version
+# qcam (Qt), the Python bindings and the compliance tests are left out.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D strip=true -D werror=false -D v4l2=enabled -D test=false -D documentation=disabled \
+    -D tracing=disabled -D android=disabled -D pycamera=disabled -D qcam=disabled \
+    -D lc-compliance=disabled -D cam-output-sdl2=disabled -D libdw=disabled -D libunwind=disabled \
+    -D rpi-awb-nn=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

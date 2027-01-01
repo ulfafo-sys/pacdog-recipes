@@ -394,6 +394,7 @@ libbs2b
 libbsd
 libcaca
 libcacard
+libcamera
 libcbor
 libcddb
 libcdio
