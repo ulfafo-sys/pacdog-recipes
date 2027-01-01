@@ -1,0 +1,17 @@
+name     = "libgnomekbd"
+version  = "3.28.1"
+release  = 1
+summary  = "GNOME library for keyboard layouts, with a viewer for them"
+url      = "https://gitlab.gnome.org/Archive/libgnomekbd"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["cairo", "dconf", "gdk-pixbuf", "glib2", "gtk3", "libx11", "libxklavier", "pango"]
+makedeps = ["gettext", "meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/Archive/libgnomekbd/-/archive/{version}/libgnomekbd-{version}.tar.gz"
+sha256 = "27ab973ac5fb6444fbc810829e545b7160499a9d558979e2c9a0ae14fa3c4c99"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "Archive/libgnomekbd"
