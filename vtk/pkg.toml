@@ -1,0 +1,17 @@
+name     = "vtk"
+version  = "9.7.3"
+release  = 1
+summary  = "Toolkit for 3D graphics, image processing and visualization"
+url      = "https://www.vtk.org"
+license  = ["BSD-3-Clause"]
+deps     = ["expat", "fmt", "freetype2", "jsoncpp", "libjpeg-turbo", "libpng", "libtiff", "libx11", "libxml2", "lz4", "mesa", "onetbb", "pugixml", "python", "sqlite", "verdict", "xz", "zlib"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://www.vtk.org/files/release/{major_minor}/VTK-{version}.tar.gz"
+sha256 = "2077156a0464382b36e88cf105e8ac82117ac65ea7dc317c05e70480a28df27d"
+
+[update]
+source = "regex"
+url    = "https://vtk.org/download/"
+regex  = 'VTK-(\d+\.\d+\.\d+)\.tar\.gz'

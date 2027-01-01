@@ -1,0 +1,21 @@
+#!/bin/bash
+# The default set of modules, without Qt, MPI and Java. Libraries without a recipe, and HDF5, are the
+# copies that come with the sources.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+external=()
+for module in expat fmt freetype jpeg jsoncpp libxml2 lz4 lzma png pugixml sqlite tiff verdict zlib; do
+    external+=(-D "VTK_MODULE_USE_EXTERNAL_VTK_$module=ON")
+done
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_SKIP_INSTALL_RPATH=ON -D BUILD_SHARED_LIBS=ON -D VTK_VERSIONED_INSTALL=OFF \
+    -D VTK_BUILD_ALL_MODULES=OFF -D VTK_BUILD_TESTING=OFF -D VTK_BUILD_EXAMPLES=OFF \
+    -D VTK_BUILD_DOCUMENTATION=OFF -D VTK_FORBID_DOWNLOADS=ON -D VTK_USE_EXTERNAL=OFF \
+    -D VTK_WRAP_PYTHON=ON -D VTK_WRAP_JAVA=OFF -D VTK_USE_TK=OFF -D VTK_USE_MPI=OFF \
+    -D VTK_GROUP_ENABLE_Qt=NO -D VTK_LEGACY_REMOVE=ON \
+    -D VTK_SMP_IMPLEMENTATION_TYPE=TBB -D VTK_SMP_ENABLE_TBB=ON -D VTK_SMP_ENABLE_OPENMP=ON \
+    "${external[@]}"
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+rm -rf "${PKGDIR:?}"/usr/share/licen*
