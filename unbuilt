@@ -500,6 +500,7 @@ perl-html-tagset
 perl-http-date
 perl-io-html
 perl-lwp-mediatypes
+perl-mime-base32
 perl-term-readkey
 perl-timedate
 pigz

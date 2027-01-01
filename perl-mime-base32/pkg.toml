@@ -1,0 +1,16 @@
+name    = "perl-mime-base32"
+version = "1.303"
+release = 1
+summary = "Perl module for Base32 encoding and decoding"
+url     = "https://metacpan.org/release/MIME-Base32"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/R/RE/REHSACK/MIME-Base32-{version}.tar.gz"
+sha256 = "ab21fa99130e33a0aff6cdb596f647e5e565d207d634ba2ef06bdbef50424e99"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/MIME-Base32"
+regex  = '"archive"\s*:\s*"MIME-Base32-v?([\d.]+)\.t'
