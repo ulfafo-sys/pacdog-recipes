@@ -1,0 +1,19 @@
+name     = "rasqal"
+version  = "0.9.33"
+release  = 1
+summary  = "Builds and runs RDF queries, such as SPARQL"
+url      = "https://librdf.org/rasqal"
+license  = ["Apache-2.0 OR GPL-2.0-or-later OR LGPL-2.1-or-later"]
+deps     = ["bash", "libxml2", "mpfr", "pcre2", "raptor", "util-linux"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://download.librdf.org/source/rasqal-{version}.tar.gz"
+sha256 = "6924c9ac6570bd241a9669f83b467c728a322470bf34f4b2da4f69492ccfd97c"
+sig    = "https://download.librdf.org/source/rasqal-{version}.tar.gz.asc"
+
+# The tags on GitHub have some that sort above every release.
+[update]
+source = "regex"
+url    = "https://download.librdf.org/source/"
+regex  = 'rasqal-(\d+\.\d+\.\d+)\.tar\.gz'

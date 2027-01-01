@@ -1,0 +1,10 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# The patch changes configure.ac.
+autoreconf -fiv
+./configure --prefix=/usr --disable-static --enable-release --with-regex-library=pcre2 \
+    --with-digest-library=internal --with-uuid-library=libuuid --with-decimal=mpfr
+make
+make DESTDIR="$PKGDIR" install
