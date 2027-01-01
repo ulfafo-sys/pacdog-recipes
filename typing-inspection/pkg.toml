@@ -1,0 +1,17 @@
+name     = "typing-inspection"
+version  = "0.4.5"
+release  = 1
+summary  = "Takes Python type annotations apart at runtime"
+url      = "https://github.com/pydantic/typing-inspection"
+license  = ["MIT"]
+deps     = ["python", "typing_extensions"]
+makedeps = ["hatchling"]
+
+[[source]]
+url    = "https://github.com/pydantic/typing-inspection/archive/v{version}/typing-inspection-{version}.tar.gz"
+sha256 = "30f1484523ee00ff4a84e0cf494a5c6b94c6e825aed33dbe96564a1fcc2af114"
+
+[update]
+source = "github"
+repo   = "pydantic/typing-inspection"
+prefix = "v"

@@ -873,6 +873,7 @@ tree-sitter-vimdoc
 tslib
 twolame
 txt2man
+typing-inspection
 typing_extensions
 uchardet
 unibilium
