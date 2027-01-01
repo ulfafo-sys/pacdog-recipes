@@ -1,0 +1,20 @@
+name     = "kmenuedit"
+version  = "6.8.4"
+release  = 1
+summary  = "Editor for the entries of the Plasma application menu"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["kcompletion", "kconfig", "kconfigwidgets", "kcoreaddons", "kcrash", "kdbusaddons", "kglobalaccel", "ki18n", "kiconthemes", "kio", "kitemviews", "kservice", "kwidgetsaddons", "kwindowsystem", "kxmlgui", "qt6-base", "sonnet"]
+makedeps = ["cmake", "extra-cmake-modules", "kdoctools", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/kmenuedit-{version}.tar.xz"
+sha256 = "8610301bdbb5701478d3ebcf5d01e76360a4848c66122729a5b7ac4e235e6599"
+sig    = "https://download.kde.org/stable/plasma/{version}/kmenuedit-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/kmenuedit"
+prefix = "v"
+ignore = ["rc", "beta"]
