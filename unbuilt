@@ -252,6 +252,7 @@ libtorrent-rasterbar
 libunwind
 libupnp
 liburcu
+libusb-compat
 libusbmuxd
 libutempter
 libverto
