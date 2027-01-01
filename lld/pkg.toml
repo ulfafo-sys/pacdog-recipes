@@ -1,6 +1,6 @@
 # Update it together with llvm.
 name     = "lld"
-version  = "23.1.0"
+version  = "23.1.8"
 release  = 1
 summary  = "Fast linker from LLVM"
 url      = "https://lld.llvm.org"
@@ -10,7 +10,7 @@ makedeps = ["cmake", "ninja", "python"]
 
 [[source]]
 url    = "https://github.com/llvm/llvm-project/releases/download/llvmorg-{version}/llvm-project-{version}.src.tar.xz"
-sha256 = "ab1f0e3ec52448c33e8782eaf0422504b87c7b016b22514653ee0d8fcee479ff"
+sha256 = "3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433"
 sig    = "https://github.com/llvm/llvm-project/releases/download/llvmorg-{version}/llvm-project-{version}.src.tar.xz.sig"
 
 [update]
