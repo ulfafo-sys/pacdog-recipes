@@ -1,0 +1,20 @@
+name     = "libkscreen"
+version  = "6.8.4"
+release  = 1
+summary  = "Reading and changing the setup of screens, for KDE programs"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["qt6-base", "wayland"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "plasma-wayland-protocols", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/libkscreen-{version}.tar.xz"
+sha256 = "e30322e2260f2d261aac6e52ed2178a6d252e193aa644f94d68819e3ba46e613"
+sig    = "https://download.kde.org/stable/plasma/{version}/libkscreen-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/libkscreen"
+prefix = "v"
+ignore = ["rc", "beta"]
