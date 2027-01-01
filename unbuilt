@@ -608,5 +608,6 @@ xorg-server
 xrdb
 zeromq
 zint
+zix
 zvbi
 zxing-cpp
