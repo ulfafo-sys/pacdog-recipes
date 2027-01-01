@@ -1,0 +1,20 @@
+name     = "kitemviews"
+version  = "6.33.0"
+release  = 1
+summary  = "Extra widgets for showing items in Qt Model/View programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kitemviews-{version}.tar.xz"
+sha256 = "92acbe7ce1e264bfc9061ad4dbf81736392da3c57ff7635d2bcafd221cbe8314"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kitemviews-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kitemviews"
+prefix = "v"
+ignore = ["rc", "beta"]
