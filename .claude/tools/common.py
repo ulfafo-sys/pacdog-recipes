@@ -36,7 +36,7 @@ NAMES = {
     'ttf-jetbrains-mono-nerd': 'jetbrains-mono-nerd', 'otf-font-awesome': 'font-awesome', 'docbook-xml': 'docbook', 'docbook-xsl': 'docbook',
     'bash-completion': 'bash', 'ca-certificates-utils': 'ca-certificates', 'zlib-ng': 'zlib', 'cargo': 'rust', 'lib32-gcc-libs': '',
     'libxcrypt-compat': 'libxcrypt', 'adw-gtk-theme': 'adw-gtk3', 'qemu-full': 'qemu', 'gettext': 'gettext', 'git': 'git', 'ncurses': 'ncurses',
-    'libmpc': 'mpc', 'libblake3': 'b3sum', 'licenses': '', 'pambase': 'linux-pam', 'libmakepkg-dropins': '',
+    'libmpc': 'mpc', 'npm': 'nodejs', 'semver': 'nodejs', 'node-gyp': 'nodejs', 'nodejs-nopt': 'nodejs', 'libblake3': 'b3sum', 'licenses': '', 'pambase': 'linux-pam', 'libmakepkg-dropins': '',
     'dbus-units': 'dbus', 'xorg-server': 'xorg-server', 'xorg-server-common': 'xorg-server', 'python-cairo': 'pycairo', 'kmod': 'kmod', 'iptables-nft': 'iptables', 'xorg-server-devel': 'xorg-server', 'phonon-qt6-backend': '', 'ttf-hack': 'hack-fonts',
 }
 # Only make sense on Arch, or need something LangHund doesn't have (32-bit libraries).
