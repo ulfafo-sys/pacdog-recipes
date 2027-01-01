@@ -1,0 +1,9 @@
+#!/bin/bash
+# Only for Qt 6. Nothing here needs the Qt 5 build.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_WITH_QT6=ON -D BUILD_TESTS=OFF -D QT_GENERATE_SBOM=OFF \
+    -D QCA_INSTALL_IN_QT_PREFIX=ON -D QCA_MAN_INSTALL_DIR=/usr/share/man \
+    -D BUILD_PLUGINS="cyrus-sasl;gcrypt;gnupg;logger;nss;ossl;softstore" \
+    -D CMAKE_DISABLE_FIND_PACKAGE_Doxygen=ON
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

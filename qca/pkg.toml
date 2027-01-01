@@ -1,0 +1,19 @@
+name     = "qca"
+version  = "2.3.12"
+release  = 1
+summary  = "Qt library for encryption, certificates and other cryptography, with plugins"
+url      = "https://userbase.kde.org/QCA"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["ca-certificates", "libgcrypt", "libsasl", "nss", "openssl", "qt6-5compat", "qt6-base"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/qca/{version}/qca-{version}.tar.xz"
+sha256 = "d4a2b3aa0272d73ea0c4cd2140960177fa34ddc2030e59a48ecfb80c757572c3"
+sig    = "https://download.kde.org/stable/qca/{version}/qca-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "libraries/qca"
+host   = "invent.kde.org"
+prefix = "v"
