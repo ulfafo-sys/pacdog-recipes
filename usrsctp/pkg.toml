@@ -1,0 +1,16 @@
+name     = "usrsctp"
+version  = "0.9.5.0"
+release  = 1
+summary  = "SCTP protocol stack that runs in user space"
+url      = "https://github.com/sctplab/usrsctp"
+license  = ["BSD-3-Clause"]
+deps     = []
+makedeps = ["meson", "ninja"]
+
+[[source]]
+url    = "https://github.com/sctplab/usrsctp/archive/{version}/usrsctp-{version}.tar.gz"
+sha256 = "260107caf318650a57a8caa593550e39bca6943e93f970c80d6c17e59d62cd92"
+
+[update]
+source = "github"
+repo   = "sctplab/usrsctp"

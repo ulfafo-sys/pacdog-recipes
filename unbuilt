@@ -1182,6 +1182,7 @@ urllib3
 usbmuxd
 usbredir
 userpath
+usrsctp
 utf8cpp
 uv
 v4l-utils
