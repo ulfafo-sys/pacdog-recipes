@@ -1,0 +1,6 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTS=OFF -D USE_SSH=libssh2 -D USE_HTTPS=OpenSSL -D USE_HTTP_PARSER=llhttp \
+    -D USE_REGEX=pcre2 -D USE_COMPRESSION=zlib -D USE_AUTH_NEGOTIATE=OFF -W no-dev
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
