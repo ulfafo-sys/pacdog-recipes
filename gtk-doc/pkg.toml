@@ -1,0 +1,17 @@
+name     = "gtk-doc"
+version  = "1.37.1"
+release  = 1
+summary  = "Builds API documentation from comments in C source code"
+url      = "https://gitlab.gnome.org/GNOME/gtk-doc"
+license  = ["GFDL-1.1-or-later", "GPL-2.0-or-later"]
+deps     = ["docbook", "glib2", "libxslt", "lxml", "pkgconf", "pygments", "python"]
+makedeps = ["meson", "ninja"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/gtk-doc/{major_minor}/gtk-doc-{version}.tar.xz"
+sha256 = "2dfab35ba4568b979590af2a7694714ed964bffff0ae0e22a1b64e8d73ddbae0"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/gtk-doc"

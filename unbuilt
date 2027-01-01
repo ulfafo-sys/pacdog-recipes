@@ -218,6 +218,7 @@ gsm
 gspell
 gssdp
 gssproxy
+gtk-doc
 gtk-vnc
 gtk4
 gtkmm-4.0
