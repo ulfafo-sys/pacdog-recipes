@@ -1,0 +1,24 @@
+#!/bin/bash
+# To use it: systemctl enable --now avahi-daemon
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+NOCONFIGURE=1 ./autogen.sh
+
+# The GTK and Python programs are left out, and with them the service type database.
+./configure --prefix=/usr --disable-static --sysconfdir=/etc --localstatedir=/var --runstatedir=/run \
+    --enable-dbus --enable-glib --enable-gobject --enable-introspection=yes --enable-libdaemon \
+    --enable-libsystemd --enable-autoipd --enable-compat-libdns_sd --disable-compat-howl \
+    --disable-gtk --disable-gtk3 --disable-python --disable-pygobject --disable-python-dbus \
+    --disable-gdbm --disable-dbm --disable-libevent --disable-qt3 --disable-qt4 --disable-qt5 \
+    --disable-mono --disable-monodoc --disable-doxygen-doc --disable-core-docs --disable-tests \
+    --enable-manpages --enable-xmltoman --with-xml=expat --with-distro=none \
+    --with-systemdsystemunitdir=/usr/lib/systemd/system --with-dbus-sys=/usr/share/dbus-1/system.d
+make
+make DESTDIR="$PKGDIR" install
+
+install -Dm644 /dev/stdin "$PKGDIR/usr/lib/sysusers.d/avahi.conf" <<'END'
+u avahi 84 "Avahi mDNS/DNS-SD daemon"
+u avahi-autoipd 85 "Avahi IPv4LL address daemon"
+g netdev 86
+END
