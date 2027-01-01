@@ -568,6 +568,7 @@ perl-libwww
 perl-lwp-mediatypes
 perl-mailtools
 perl-mime-base32
+perl-module-build-tiny
 perl-net-http
 perl-parse-yapp
 perl-term-readkey

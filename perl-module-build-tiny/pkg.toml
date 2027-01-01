@@ -1,0 +1,16 @@
+name     = "perl-module-build-tiny"
+version  = "0.054"
+release  = 1
+summary  = "Small replacement for Module::Build to build Perl modules"
+url      = "https://metacpan.org/release/Module-Build-Tiny"
+license  = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps     = ["perl", "perl-extutils-config", "perl-extutils-helpers", "perl-extutils-installpaths"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/L/LE/LEONT/Module-Build-Tiny-{version}.tar.gz"
+sha256 = "17d5a1f1284a1bc5cb29ee168ce194249f682eae37aaad1a820821822d227775"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/Module-Build-Tiny"
+regex  = '"archive"\s*:\s*"Module-Build-Tiny-v?([\d.]+)\.t'
