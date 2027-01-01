@@ -1,0 +1,20 @@
+name     = "kimageformats"
+version  = "6.33.0"
+release  = 1
+summary  = "Image format plugins for Qt 6"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["imath", "karchive", "libavif", "libheif", "libjxl", "libraw", "openexr", "openjpeg2", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kimageformats-{version}.tar.xz"
+sha256 = "e6d25e98bf638b709671d1668daf117b6217ea653147f863954edef1f93a1f03"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kimageformats-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kimageformats"
+prefix = "v"
+ignore = ["rc", "beta"]
