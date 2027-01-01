@@ -122,6 +122,7 @@ libcloudproviders
 libcmis
 libcupsfilters
 libdaemon
+libdbusmenu-qt
 libde265
 libdex
 libe-book

@@ -1,0 +1,7 @@
+#!/bin/bash
+sed -i '/add_subdirectory(tests)/d' CMakeLists.txt
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D USE_QT5=ON -D WITH_DOC=OFF -D CMAKE_DISABLE_FIND_PACKAGE_QJSON=ON \
+    -D CMAKE_POLICY_VERSION_MINIMUM=3.5
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
