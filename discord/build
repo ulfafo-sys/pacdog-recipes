@@ -1,0 +1,9 @@
+#!/bin/bash
+# The program downloads the rest of the client into the user's home on first start.
+install -Dm755 discord "$PKGDIR/usr/share/discord/discord"
+install -Dm644 launcher.conf "$PKGDIR/usr/share/discord/launcher.conf"
+install -Dm755 updater_bootstrap "$PKGDIR/usr/share/discord/updater_bootstrap"
+install -d "$PKGDIR/usr/bin"
+ln -s /usr/share/discord/discord "$PKGDIR/usr/bin/discord"
+install -Dm644 discord.desktop "$PKGDIR/usr/share/applications/discord.desktop"
+install -Dm644 discord.png "$PKGDIR/usr/share/icons/hicolor/256x256/apps/discord.png"
