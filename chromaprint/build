@@ -1,0 +1,9 @@
+#!/bin/bash
+cmake -B build -G Ninja -Wno-dev \
+    -D CMAKE_INSTALL_PREFIX=/usr \
+    -D CMAKE_BUILD_TYPE=Release \
+    -D FFT_LIB=avtx \
+    -D BUILD_TOOLS=ON \
+    -D BUILD_TESTS=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

@@ -1,0 +1,17 @@
+name     = "chromaprint"
+version  = "1.6.2"
+release  = 1
+summary  = "Computes audio fingerprints to identify recordings"
+url      = "https://acoustid.org/chromaprint"
+license  = ["LGPL-2.1-or-later", "MIT"]
+deps     = ["ffmpeg"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/acoustid/chromaprint/archive/v{version}/chromaprint-{version}.tar.gz"
+sha256 = "7f92ea1141429b43f695a1ba56d5058132f89fae5f137ce705afc57734f6b5fa"
+
+[update]
+source = "github"
+repo   = "acoustid/chromaprint"
+prefix = "v"
