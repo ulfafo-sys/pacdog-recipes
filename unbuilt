@@ -96,6 +96,7 @@ libppd
 libproxy
 libqmi
 libqrtr-glib
+libqxp
 librice
 libsasl
 libsodium

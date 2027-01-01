@@ -1,0 +1,17 @@
+name     = "libqxp"
+version  = "0.0.3"
+release  = 1
+summary  = "Reads QuarkXPress documents"
+url      = "https://wiki.documentfoundation.org/DLP/Libraries/libqxp"
+license  = ["MPL-2.0"]
+deps     = ["icu", "librevenge"]
+makedeps = ["boost", "pkgconf"]
+
+[[source]]
+url    = "https://dev-www.libreoffice.org/src/libqxp/libqxp-{version}.tar.xz"
+sha256 = "4687a9cc96c32d7406e5072c4da150fca696c563e5cde62b024f82fa53d32332"
+
+[update]
+source = "git"
+url    = "https://git.libreoffice.org/libqxp"
+prefix = "libqxp-"
