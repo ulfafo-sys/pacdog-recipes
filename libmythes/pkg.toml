@@ -1,0 +1,17 @@
+name     = "libmythes"
+version  = "1.2.7"
+release  = 1
+summary  = "Looks up synonyms in a thesaurus, used by office programs"
+url      = "https://github.com/hunspell/mythes"
+license  = ["BSD-3-Clause-Modification", "MIT"]
+deps     = ["perl"]
+makedeps = ["hunspell", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/hunspell/mythes/releases/download/v{version}/mythes-{version}.tar.xz"
+sha256 = "861af73ad57ee240647a79a64e31f214de6d63ea53e406d2d4c1f730706dd921"
+
+[update]
+source = "github"
+repo   = "hunspell/mythes"
+prefix = "v"
