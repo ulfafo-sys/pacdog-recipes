@@ -1,0 +1,16 @@
+name     = "keyring"
+version  = "25.7.0"
+release  = 1
+summary  = "Store and access your passwords safely"
+url      = "https://github.com/jaraco/keyring"
+license  = ["MIT"]
+deps     = ["jaraco.classes", "jaraco.context", "jaraco.functools", "jeepney", "python", "secretstorage"]
+makedeps = ["setuptools", "setuptools-scm", "shtab", "wheel"]
+
+[[source]]
+url    = "https://github.com/jaraco/keyring/archive/v{version}/keyring-{version}.tar.gz"
+sha256 = "4ffae598e95b2b04b921c5e3894c3b4830953a39ed40476f008be50892558af0"
+
+[update]
+source  = "pypi"
+package = "keyring"

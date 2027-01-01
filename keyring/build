@@ -1,0 +1,14 @@
+#!/bin/bash
+# KWallet 6 support, not in a release yet.
+for patch in "$RECIPEDIR"/patches/*.patch; do
+    patch -Np1 -i "$patch"
+done
+export SETUPTOOLS_SCM_PRETEND_VERSION=$VERSION
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps "$PWD"
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps --find-links dist keyring
+# The installed copy writes its own shell completions.
+site=$(python3 -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+PYTHONPATH="$PKGDIR$site" PYTHONDONTWRITEBYTECODE=1 python3 -m keyring --print-completion bash > keyring.bash
+PYTHONPATH="$PKGDIR$site" PYTHONDONTWRITEBYTECODE=1 python3 -m keyring --print-completion zsh > keyring.zsh
+install -Dm644 keyring.bash "$PKGDIR/usr/share/bash-completion/completions/keyring"
+install -Dm644 keyring.zsh "$PKGDIR/usr/share/zsh/site-functions/_keyring"
