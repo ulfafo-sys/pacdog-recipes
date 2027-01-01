@@ -1,11 +1,11 @@
 name     = "gst-plugins-base"
 version  = "1.28.10"
-release  = 1
+release  = 2
 summary  = "The most important parts of GStreamer"
 url      = "https://gstreamer.freedesktop.org"
 license  = ["LGPL-2.1-or-later"]
-deps     = ["alsa-lib", "glib2", "gstreamer", "libdrm", "libogg", "libvorbis", "opus", "zlib"]
-makedeps = ["gettext", "meson", "ninja", "pkgconf", "python"]
+deps     = ["alsa-lib", "glib2", "gstreamer", "libdrm", "libogg", "libvorbis", "mesa", "opus", "wayland", "zlib"]
+makedeps = ["gettext", "meson", "ninja", "pkgconf", "python", "wayland-protocols"]
 
 [[source]]
 url    = "https://gstreamer.freedesktop.org/src/gst-plugins-base/gst-plugins-base-{version}.tar.xz"

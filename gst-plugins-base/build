@@ -1,7 +1,8 @@
 #!/bin/bash
 # meson uses every library it can find, so turn off the ones that aren't dependencies.
 meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D cdparanoia=disabled \
-    -D doc=disabled -D examples=disabled -D gl=disabled -D introspection=disabled \
+    -D doc=disabled -D examples=disabled -D gl=enabled -D gl_platform=egl -D gl_winsys=wayland,egl \
+    -D gl-graphene=disabled -D gl-jpeg=disabled -D gl-png=disabled -D introspection=disabled \
     -D iso-codes=disabled -D libvisual=disabled -D orc=disabled -D pango=disabled -D qt5=disabled \
     -D tests=disabled -D theora=disabled -D tremor=disabled -D x11=disabled -D xshm=disabled \
     -D xvideo=disabled -D xi=disabled
