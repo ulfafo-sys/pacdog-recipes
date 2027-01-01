@@ -190,6 +190,7 @@ partitionmanager
 pbzip2
 pcsclite
 pdfio
+perl-dbi
 pigz
 pixz
 plasma-activities

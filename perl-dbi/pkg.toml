@@ -1,0 +1,16 @@
+name    = "perl-dbi"
+version = "1.656"
+release = 1
+summary = "Common database interface for Perl programs"
+url     = "https://metacpan.org/release/DBI"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/DBI-{version}.tgz"
+sha256 = "ab5f2b9aef00951ed4598723d6131a00b03e68193478dd5e5f211015520a6ef0"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/DBI"
+regex  = '"archive"\s*:\s*"DBI-([\d.]+)\.tgz'
