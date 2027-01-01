@@ -1,0 +1,17 @@
+name     = "jsonschema-specifications"
+version  = "2025.9.1"
+release  = 1
+summary  = "The official JSON Schema meta-schemas for Python programs"
+url      = "https://github.com/python-jsonschema/jsonschema-specifications"
+license  = ["MIT"]
+deps     = ["python", "referencing"]
+makedeps = ["hatch-vcs", "hatchling"]
+
+[[source]]
+url    = "https://github.com/python-jsonschema/jsonschema-specifications/archive/v{version}/jsonschema-specifications-{version}.tar.gz"
+sha256 = "f2f5fa72d4d28579bed4cc0f887905780323711c638c4ed900a6877a065ced80"
+
+[update]
+source = "github"
+repo   = "python-jsonschema/jsonschema-specifications"
+prefix = "v"
