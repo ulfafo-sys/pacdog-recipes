@@ -1,0 +1,17 @@
+name     = "libavtp"
+version  = "0.2.0"
+release  = 1
+summary  = "Audio Video Transport Protocol, for streaming with time-sensitive networking"
+url      = "https://github.com/Avnu/libavtp"
+license  = ["BSD-3-Clause"]
+deps     = []
+makedeps = ["meson"]
+
+[[source]]
+url    = "https://github.com/Avnu/libavtp/archive/v{version}/libavtp-v{version}.tar.gz"
+sha256 = "631f5e704a1b7c8f953ca017a382ad945e75c2952c81813ff355e9ab8071b70e"
+
+[update]
+source = "github"
+repo   = "Avnu/libavtp"
+prefix = "v"

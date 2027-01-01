@@ -236,6 +236,7 @@ libasyncns
 libatomic_ops
 libavc1394
 libavif
+libavtp
 libbluray
 libbpf
 libbsd
