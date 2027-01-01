@@ -1,0 +1,17 @@
+name     = "merge3"
+version  = "1.0.0"
+release  = 1
+summary  = "Merges two changed versions of a text against their common original"
+url      = "https://github.com/breezy-team/merge3"
+license  = ["GPL-2.0-or-later"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/breezy-team/merge3/archive/v{version}/merge3-{version}.tar.gz"
+sha256 = "b16009f6e559181010b9279d7b0432345050ad5a8ce7e2a213d1a41187cfb93d"
+
+[update]
+source = "github"
+repo   = "breezy-team/merge3"
+prefix = "v"
