@@ -1,0 +1,18 @@
+name     = "pygobject"
+version  = "3.58.2"
+release  = 1
+summary  = "Use GLib and GTK from Python"
+url      = "https://pygobject.gnome.org"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "gobject-introspection", "libffi", "python"]
+makedeps = ["meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/pygobject/{major_minor}/pygobject-{version}.tar.gz"
+sha256 = "8247a76cf09b259e604d2d57320aecd5f4e904c20ce85604030f8678e3ea49e9"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/pygobject"
+ignore = ["3.57.", "3.59.", "PYGOBJECT", "pygtk"]
