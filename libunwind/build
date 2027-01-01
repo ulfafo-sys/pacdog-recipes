@@ -1,0 +1,10 @@
+#!/bin/bash
+# The man pages come ready made. Building them again would need latex2man.
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static \
+    --disable-tests --disable-documentation --enable-minidebuginfo --enable-zlibdebuginfo
+make
+make DESTDIR="$PKGDIR" install
+for page in doc/*.man; do
+    name=${page##*/}
+    install -Dm644 "$page" "$PKGDIR/usr/share/man/man3/${name%.man}.3"
+done

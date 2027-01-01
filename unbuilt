@@ -53,6 +53,7 @@ libproxy
 libsasl
 libsodium
 libtorrent-rasterbar
+libunwind
 liburcu
 libutempter
 libverto

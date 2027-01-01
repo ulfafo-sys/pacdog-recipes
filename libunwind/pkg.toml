@@ -1,0 +1,18 @@
+name     = "libunwind"
+version  = "1.8.4"
+release  = 1
+summary  = "Reads the chain of function calls of a running program"
+url      = "https://www.nongnu.org/libunwind/"
+license  = ["MIT"]
+deps     = ["xz", "zlib"]
+makedeps = []
+
+[[source]]
+url    = "https://github.com/libunwind/libunwind/releases/download/v{version}/libunwind-{version}.tar.gz"
+sha256 = "4a0e1ce7e945f6b484852aae2c9b34a74732c58f2f84eb074afe2a2ea6985e1b"
+sig    = "https://github.com/libunwind/libunwind/releases/download/v{version}/libunwind-{version}.tar.gz.asc"
+
+[update]
+source = "github"
+repo   = "libunwind/libunwind"
+prefix = "v"
