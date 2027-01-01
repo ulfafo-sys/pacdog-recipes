@@ -192,6 +192,7 @@ pcsclite
 pdfio
 perl-dbd-mariadb
 perl-dbi
+perl-term-readkey
 pigz
 pixz
 plasma-activities

@@ -1,0 +1,16 @@
+name    = "perl-term-readkey"
+version = "2.38"
+release = 1
+summary = "Perl module for terminal modes and single key input"
+url     = "https://metacpan.org/release/TermReadKey"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl", "custom"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/J/JS/JSTOWE/TermReadKey-{version}.tar.gz"
+sha256 = "5a645878dc570ac33661581fbb090ff24ebce17d43ea53fd22e105a856a47290"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/TermReadKey"
+regex  = '"archive"\s*:\s*"TermReadKey-([\d.]+)\.tar'
