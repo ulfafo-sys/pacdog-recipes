@@ -1,0 +1,21 @@
+#!/bin/bash
+# The services stay off. Snapshots and thin pools are watched after:
+#   systemctl enable --now lvm2-monitor.service dm-event.socket lvm2-lvmpolld.socket
+tools=
+for t in check dump repair restore; do
+    tools+=" --with-thin-$t=/usr/sbin/thin_$t --with-cache-$t=/usr/sbin/cache_$t"
+done
+./configure --prefix=/usr --sbindir=/usr/sbin --sysconfdir=/etc --localstatedir=/var \
+    --enable-pkgconfig --enable-udev_rules --enable-udev_sync --enable-cmdlib --enable-dmeventd \
+    --enable-lvmpolld --enable-readline --disable-selinux --without-libnvme \
+    --with-udevdir=/usr/lib/udev/rules.d --with-systemdsystemunitdir=/usr/lib/systemd/system \
+    --with-systemd-run=/usr/bin/systemd-run --with-libexecdir=/usr/lib/lvm2 \
+    --with-default-dm-run-dir=/run --with-default-run-dir=/run/lvm --with-default-pid-dir=/run \
+    --with-default-locking-dir=/run/lock/lvm --with-vdo-format=/usr/bin/vdoformat $tools
+make
+make -j1 DESTDIR="$PKGDIR" install_lvm2
+# device-mapper comes without its event daemon, which only LVM uses.
+make -C daemons/dmeventd DESTDIR="$PKGDIR" install_include install_lib install_dmeventd
+install -Dm644 man/dmeventd.8 -t "$PKGDIR/usr/share/man/man8"
+make DESTDIR="$PKGDIR" install_systemd_units
+install -d -m700 "$PKGDIR/etc/lvm/archive" "$PKGDIR/etc/lvm/backup"
