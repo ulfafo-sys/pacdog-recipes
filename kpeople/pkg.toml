@@ -1,0 +1,20 @@
+name     = "kpeople"
+version  = "6.33.0"
+release  = 1
+summary  = "Combines contacts from several sources into one list of people"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kcontacts", "kcoreaddons", "ki18n", "kitemviews", "kwidgetsaddons", "qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "gettext", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kpeople-{version}.tar.xz"
+sha256 = "ca26ba6dadacdf6730e970b9fabb0fadcbbd719aa8fbd5ea4500200f9a77ed02"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kpeople-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kpeople"
+prefix = "v"
+ignore = ["rc", "beta"]
