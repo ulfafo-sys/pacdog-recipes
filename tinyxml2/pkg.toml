@@ -1,0 +1,16 @@
+name     = "tinyxml2"
+version  = "11.0.0"
+release  = 1
+summary  = "Simple XML parser made for easy integration"
+url      = "https://github.com/leethomason/tinyxml2"
+license  = ["Zlib"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/leethomason/tinyxml2/archive/{version}/tinyxml2-{version}.tar.gz"
+sha256 = "5556deb5081fb246ee92afae73efd943c889cef0cafea92b0b82422d6a18f289"
+
+[update]
+source = "github"
+repo   = "leethomason/tinyxml2"
