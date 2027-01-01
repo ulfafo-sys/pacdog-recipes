@@ -1,0 +1,20 @@
+name     = "plasma-workspace-wallpapers"
+version  = "6.8.4"
+release  = 1
+summary  = "Additional wallpapers for the Plasma Workspace"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-3.0-only"]
+deps     = []
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "qt6-base"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/plasma-workspace-wallpapers-{version}.tar.xz"
+sha256 = "49ae80af2ff660e9da764eae66c86e6bea6aab174da3951d1956d13735e97d69"
+sig    = "https://download.kde.org/stable/plasma/{version}/plasma-workspace-wallpapers-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/plasma-workspace-wallpapers"
+prefix = "v"
+ignore = ["rc", "beta"]
