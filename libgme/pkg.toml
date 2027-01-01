@@ -1,0 +1,16 @@
+name     = "libgme"
+version  = "0.6.6"
+release  = 1
+summary  = "Plays music files from old video game consoles and computers"
+url      = "https://github.com/libgme/game-music-emu"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["zlib"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/libgme/game-music-emu/archive/{version}/game-music-emu-{version}.tar.gz"
+sha256 = "26cc300d0259b694fa228502a51e5cda9c9897d6a82389fb93ce7a261511708d"
+
+[update]
+source = "github"
+repo   = "libgme/game-music-emu"
