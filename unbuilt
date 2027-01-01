@@ -1088,6 +1088,7 @@ xdg-user-dirs-gtk
 xdp-tools
 xdpyinfo
 xf86-input-libinput
+xfconf
 xfsprogs
 xhost
 xinit

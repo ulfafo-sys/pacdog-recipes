@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static \
+    --enable-introspection=yes --enable-vala=yes --enable-gsettings-backend --disable-gtk-doc --disable-debug
+make
+make DESTDIR="$PKGDIR" install
