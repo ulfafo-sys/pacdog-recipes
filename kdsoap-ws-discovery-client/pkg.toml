@@ -1,0 +1,19 @@
+name     = "kdsoap-ws-discovery-client"
+version  = "0.4.0"
+release  = 1
+summary  = "Finds devices and services on the network with WS-Discovery"
+url      = "https://caspermeijn.gitlab.io/kdsoap-ws-discovery-client/"
+license  = ["CC0-1.0", "GPL-3.0-or-later"]
+deps     = ["kdsoap", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja"]
+
+[[source]]
+url    = "https://download.kde.org/stable/kdsoap-ws-discovery-client/kdsoap-ws-discovery-client-{version}.tar.xz"
+sha256 = "2cd247c013e75f410659bac372aff93d22d71c5a54c059e137b9444af8b3427a"
+sig    = "https://download.kde.org/stable/kdsoap-ws-discovery-client/kdsoap-ws-discovery-client-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "libraries/kdsoap-ws-discovery-client"
+host   = "invent.kde.org"
+prefix = "v"

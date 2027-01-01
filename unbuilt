@@ -68,6 +68,7 @@ kdesu
 kdnssd
 kdoctools
 kdsoap
+kdsoap-ws-discovery-client
 kfilemetadata
 kglobalaccel
 kguiaddons
