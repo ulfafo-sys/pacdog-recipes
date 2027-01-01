@@ -1,0 +1,15 @@
+name    = "libraw"
+version = "0.22.3"
+release = 1
+summary = "Reads RAW photos from digital cameras (CR2, NEF, RAF, DNG and others)"
+url     = "https://www.libraw.org/"
+license = ["CDDL-1.0", "LGPL-2.1-only"]
+deps    = ["lcms2", "libjpeg-turbo", "zlib"]
+
+[[source]]
+url    = "https://github.com/LibRaw/LibRaw/archive/{version}/LibRaw-{version}.tar.gz"
+sha256 = "7edf96c5b70cff88980a02ab0fc8af125cb6a4a377985573c654439d9d02355c"
+
+[update]
+source = "github"
+repo   = "LibRaw/LibRaw"

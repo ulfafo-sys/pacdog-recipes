@@ -1,0 +1,5 @@
+#!/bin/bash
+autoreconf -fiv
+./configure --prefix=/usr --disable-static --enable-jpeg --enable-lcms --enable-zlib --enable-openmp --enable-examples
+make
+make DESTDIR="$PKGDIR" install
