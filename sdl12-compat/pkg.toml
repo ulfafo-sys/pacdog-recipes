@@ -1,0 +1,17 @@
+name     = "sdl12-compat"
+version  = "1.2.78"
+release  = 1
+summary  = "Runs programs written for SDL 1.2 on top of SDL 2"
+url      = "https://github.com/libsdl-org/sdl12-compat"
+license  = ["Zlib"]
+deps     = ["glu", "mesa", "sdl2-compat"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/libsdl-org/sdl12-compat/archive/refs/tags/release-{version}.tar.gz"
+sha256 = "40ec5f0bab13a217ffae7aab0c450f1f798761e91fb185051b5211925c9da11a"
+
+[update]
+source = "github"
+repo   = "libsdl-org/sdl12-compat"
+prefix = "release-"
