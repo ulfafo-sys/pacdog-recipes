@@ -1,0 +1,20 @@
+name     = "kdnssd"
+version  = "6.33.0"
+release  = 1
+summary  = "Finding and announcing network services with DNS-SD, for KDE programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["avahi", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kdnssd-{version}.tar.xz"
+sha256 = "2dc9a5e06b0cc8064be80540576f64460ece86b9e72a9deed226387da245b322"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kdnssd-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kdnssd"
+prefix = "v"
+ignore = ["rc", "beta"]
