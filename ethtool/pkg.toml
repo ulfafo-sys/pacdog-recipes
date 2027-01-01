@@ -1,0 +1,17 @@
+name    = "ethtool"
+version = "7.2"
+release = 1
+summary = "Shows and changes settings of network cards and their drivers"
+url     = "https://www.kernel.org/pub/software/network/ethtool/"
+license = ["GPL-2.0-or-later"]
+deps    = ["libmnl"]
+makedeps = ["autoconf", "automake", "pkgconf"]
+
+[[source]]
+url    = "https://git.kernel.org/pub/scm/network/ethtool/ethtool.git/snapshot/ethtool-v{version}.tar.gz"
+sha256 = "c454702549d71ac84554ed55328c5820fc90f0d3c83e7630a0f5897fa29ec760"
+
+[update]
+source = "git"
+url    = "https://git.kernel.org/pub/scm/network/ethtool/ethtool.git"
+prefix = "v"

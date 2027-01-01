@@ -1,0 +1,6 @@
+#!/bin/bash
+autoreconf -fi
+./configure --prefix=/usr --mandir=/usr/share/man \
+    --with-bash-completion-dir=/usr/share/bash-completion/completions
+make
+make DESTDIR="$PKGDIR" install

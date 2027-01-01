@@ -99,6 +99,7 @@ edk2
 elfutils
 enchant
 espeak-ng
+ethtool
 exiv2
 extra-cmake-modules
 faac
