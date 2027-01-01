@@ -98,6 +98,7 @@ libproxy
 libqmi
 libqrtr-glib
 libqxp
+librevenge
 librice
 libsasl
 libsodium
