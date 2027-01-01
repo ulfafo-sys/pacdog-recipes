@@ -1,0 +1,19 @@
+name     = "virtiofsd"
+version  = "1.15.0"
+release  = 1
+summary  = "Shares host folders with virtual machines over virtio-fs"
+url      = "https://gitlab.com/virtio-fs/virtiofsd"
+license  = ["Apache-2.0", "BSD-3-Clause"]
+deps     = ["libcap-ng", "libseccomp"]
+makedeps = ["rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://gitlab.com/virtio-fs/virtiofsd/-/archive/v{version}/virtiofsd-v{version}.tar.gz"
+sha256 = "333bb121f38f1c8afd5b9eae16f4b5267a9d8d0c6b1f0281fc03a2027346764a"
+
+[update]
+source = "gitlab"
+host   = "gitlab.com"
+repo   = "virtio-fs/virtiofsd"
+prefix = "v"

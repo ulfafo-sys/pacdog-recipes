@@ -1,0 +1,7 @@
+#!/bin/bash
+# The daemon goes to /usr/lib instead of /usr/libexec.
+sed -i 's/libexec/lib/' 50-virtiofsd.json
+cargo build --release --locked
+install -Dm755 target/release/virtiofsd -t "$PKGDIR/usr/lib"
+install -Dm644 50-virtiofsd.json -t "$PKGDIR/usr/share/qemu/vhost-user"
+install -Dm644 README.md doc/*.md -t "$PKGDIR/usr/share/doc/virtiofsd"
