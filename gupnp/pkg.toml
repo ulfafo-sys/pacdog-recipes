@@ -1,0 +1,19 @@
+name     = "gupnp"
+version  = "1.6.10"
+release  = 1
+summary  = "Library for programs that offer or control UPnP devices"
+url      = "https://wiki.gnome.org/Projects/GUPnP"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "gssdp", "libsoup3", "libxml2", "python"]
+makedeps = ["docbook", "gobject-introspection", "libxslt", "meson", "ninja", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/gupnp/-/archive/gupnp-{version}/gupnp-gupnp-{version}.tar.gz"
+sha256 = "eaf583be1620eb3a08afc4fc43859b49d3e32d978a8384bfe47ff51011f4c4eb"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/gupnp"
+prefix = "gupnp-"
+ignore = ["1.5.", "1.7."]
