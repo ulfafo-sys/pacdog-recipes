@@ -1,0 +1,17 @@
+name     = "gnome-autoar"
+version  = "0.5.2"
+release  = 1
+summary  = "Library to create and unpack archives"
+url      = "https://gnome.pages.gitlab.gnome.org/gnome-autoar/"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "libarchive"]
+makedeps = ["gettext", "gobject-introspection", "meson", "ninja", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/gnome-autoar/{major_minor}/gnome-autoar-{version}.tar.xz"
+sha256 = "6c20bd16c87aba15869e56444424481f632ac302989a203e8ce4dcc73dea33a5"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/gnome-autoar"
