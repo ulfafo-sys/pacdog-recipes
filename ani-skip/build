@@ -1,0 +1,3 @@
+#!/bin/bash
+install -Dm755 ani-skip -t "$PKGDIR/usr/bin"
+install -Dm644 integrations/mpv.lua "$PKGDIR/etc/mpv/scripts/skip.lua"

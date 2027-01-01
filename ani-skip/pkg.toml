@@ -1,0 +1,13 @@
+# No [update]: this is a commit after the last tag, 70 commits in all.
+name    = "ani-skip"
+version = "0.r70"
+release = 1
+summary = "Skip anime opening and ending sequences in mpv"
+url     = "https://github.com/synacktraa/ani-skip"
+license = ["GPL-3.0"]
+deps    = ["curl", "fzf", "mpv"]
+
+[[source]]
+url    = "https://github.com/synacktraa/ani-skip/archive/85184f7925766830b701f0229dab33db8c725be5.tar.gz"
+name   = "ani-skip-{version}.tar.gz"
+sha256 = "572fd1a4b5df1a82857be7576f94f5c3464e3b71e8adf7204c19ced65094493c"

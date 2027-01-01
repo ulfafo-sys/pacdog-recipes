@@ -14,6 +14,7 @@ alacritty
 alsa-topology-conf
 android-udev
 ani-cli
+ani-skip
 annotated-types
 anyio
 appdirs
