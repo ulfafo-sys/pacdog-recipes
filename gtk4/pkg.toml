@@ -1,0 +1,18 @@
+name     = "gtk4"
+version  = "4.24.2"
+release  = 1
+summary  = "Windows, buttons and other widgets for graphical programs"
+url      = "https://www.gtk.org/"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["adwaita-fonts", "adwaita-icon-theme", "at-spi2-core", "cairo", "cups", "dconf", "fontconfig", "fribidi", "gdk-pixbuf", "glib2", "graphene", "gst-plugins-bad", "gst-plugins-base", "gstreamer", "harfbuzz", "hicolor-icon-theme", "iso-codes", "libcloudproviders", "libepoxy", "libjpeg-turbo", "libpng", "librsvg", "libtiff", "libx11", "libxcursor", "libxdamage", "libxext", "libxfixes", "libxi", "libxinerama", "libxkbcommon", "libxrandr", "libxrender", "mesa", "pango", "shared-mime-info", "tinysparql", "vulkan-loader", "wayland"]
+makedeps = ["docutils", "gettext", "gobject-introspection", "meson", "ninja", "pkgconf", "python", "sassc", "shaderc", "vulkan-headers", "wayland-protocols"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/gtk/-/archive/{version}/gtk-{version}.tar.gz"
+sha256 = "b324e6fd6dc188f38b1c04d27ac7fe4183f033e1bdc39c465d916d696a7927c2"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/gtk"
+ignore = ["alpha", "beta", "rc", "4.23.", "4.25.", "4.27."]

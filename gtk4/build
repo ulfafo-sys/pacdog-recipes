@@ -1,0 +1,17 @@
+#!/bin/bash
+CFLAGS+=" -DG_DISABLE_CAST_CHECKS"
+# Introspection is needed by programs in JavaScript and Python, such as Foliate.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D broadway-backend=true -D introspection=enabled -D documentation=false -D man-pages=true \
+    -D accesskit=disabled -D colord=disabled -D print-cpdb=disabled -D sysprof=disabled \
+    -D build-testsuite=false -D build-tests=false -D build-examples=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm644 /dev/stdin "$PKGDIR/usr/share/gtk-4.0/settings.ini" <<END
+[Settings]
+gtk-icon-theme-name = Adwaita
+gtk-theme-name = Adwaita
+gtk-font-name = Adwaita Sans 11
+END
+# gtk-update-icon-cache itself comes with gtk3, so there is no link of that name here.
+install -Dm644 "$RECIPEDIR"/{gtk4-icon-cache,gtk4-modules}.toml -t "$PKGDIR/etc/pacdog/hooks"

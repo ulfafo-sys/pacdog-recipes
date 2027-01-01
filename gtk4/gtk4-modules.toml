@@ -1,0 +1,3 @@
+description = "Updating the list of GTK 4 modules"
+paths = ["usr/lib/gtk-4.0/4.0.0/*/*.so"]
+command = ["/usr/bin/gio-querymodules", "/usr/lib/gtk-4.0/4.0.0/media", "/usr/lib/gtk-4.0/4.0.0/printbackends"]
