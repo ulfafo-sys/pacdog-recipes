@@ -1,0 +1,17 @@
+name    = "potrace"
+version = "1.16"
+release = 1
+summary = "Turns bitmap images into smooth vector graphics such as SVG and PDF"
+url     = "http://potrace.sourceforge.net/"
+license = ["GPL-2.0-or-later"]
+deps    = ["zlib"]
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "http://potrace.sourceforge.net/download/{version}/potrace-{version}.tar.gz"
+sha256 = "be8248a17dedd6ccbaab2fcc45835bb0502d062e40fbded3bc56028ce5eb7acc"
+
+[update]
+source = "regex"
+url    = "https://potrace.sourceforge.net/"
+regex  = 'potrace-([\d.]+)\.tar\.gz'

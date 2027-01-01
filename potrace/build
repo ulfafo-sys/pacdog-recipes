@@ -1,0 +1,8 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+autoreconf -fiv
+./configure --prefix=/usr --disable-static --with-libpotrace
+make
+make DESTDIR="$PKGDIR" install
