@@ -1,0 +1,4 @@
+#!/bin/bash
+sip-build --no-make --qmake=/usr/bin/qmake6 --pep484-pyi
+make -C build
+make -C build INSTALL_ROOT="$PKGDIR" install

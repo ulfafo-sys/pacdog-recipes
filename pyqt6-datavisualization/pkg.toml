@@ -1,0 +1,16 @@
+name     = "pyqt6-datavisualization"
+version  = "6.12.1"
+release  = 1
+summary  = "Python bindings for Qt Data Visualization, for 3D graphs"
+url      = "https://www.riverbankcomputing.com/software/pyqtdatavisualization/intro"
+license  = ["GPL-3.0-only"]
+deps     = ["pyqt6", "python", "qt6-base", "qt6-datavis3d"]
+makedeps = ["pyqt-builder", "qt6-declarative", "sip"]
+
+[[source]]
+url    = "https://pypi.python.org/packages/source/P/PyQt6-DataVisualization/pyqt6_datavisualization-{version}.tar.gz"
+sha256 = "7f8d449ed9877081f636cc4c4e4c15554c8a08bccd00e47e85c5da3524ca0f00"
+
+[update]
+source  = "pypi"
+package = "PyQt6-DataVisualization"
