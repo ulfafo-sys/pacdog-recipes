@@ -662,6 +662,7 @@ net-tools
 netpbm
 network-manager-applet
 networkmanager-qt
+nfs-utils
 nftables
 nilfs-utils
 nmap

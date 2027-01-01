@@ -1,0 +1,2 @@
+d /var/lib/nfs/statd 0700 rpcuser rpcuser
+Z /var/lib/nfs/statd - rpcuser rpcuser

@@ -1,0 +1,22 @@
+#!/bin/bash
+# Nothing is turned on after installing. To share folders, list them in /etc/exports and run
+#   systemctl enable --now nfs-server.service
+# The copy in the release has the path of another build.
+rm -f tools/nfsrahead/99-nfs.rules
+./configure --prefix=/usr --sbindir=/usr/sbin --sysconfdir=/etc --libexecdir=/usr/lib \
+    --with-statedir=/var/lib/nfs --with-statdpath=/var/lib/nfs/statd --with-statduser=rpcuser \
+    --with-start-statd=/usr/sbin/start-statd --with-systemd=/usr/lib/systemd/system \
+    --disable-sbin-override --enable-nfsv4 --enable-nfsv4server --enable-gss --disable-svcgss \
+    --disable-blkmapd --enable-ipv6 --enable-libmount-mount --enable-mountconfig --enable-ldap \
+    --disable-gums --without-tcp-wrappers
+make
+make DESTDIR="$PKGDIR" install
+install -Dm644 utils/mount/nfsmount.conf "$PKGDIR/etc/nfsmount.conf"
+install -Dm644 nfs.conf "$PKGDIR/etc/nfs.conf"
+install -Dm644 support/nfsidmap/idmapd.conf "$PKGDIR/etc/idmapd.conf"
+install -Dm644 utils/nfsidmap/id_resolver.conf "$PKGDIR/etc/request-key.d/id_resolver.conf"
+install -Dm644 "$RECIPEDIR/exports" "$PKGDIR/etc/exports"
+install -Dm644 "$RECIPEDIR/nfs-utils.sysusers" "$PKGDIR/usr/lib/sysusers.d/nfs-utils.conf"
+install -Dm644 "$RECIPEDIR/nfs-utils.tmpfiles" "$PKGDIR/usr/lib/tmpfiles.d/nfs-utils.conf"
+install -d "$PKGDIR/etc/exports.d" "$PKGDIR/var/lib/nfs/v4recovery"
+install -d -m555 "$PKGDIR/var/lib/nfs/rpc_pipefs"
