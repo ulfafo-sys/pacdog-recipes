@@ -4,6 +4,7 @@ btrfs-assistant
 cava
 cli11
 ddcutil
+double-conversion
 krb5
 libsasl
 libsodium
