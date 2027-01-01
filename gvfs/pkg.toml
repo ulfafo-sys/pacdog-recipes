@@ -1,0 +1,18 @@
+name     = "gvfs"
+version  = "1.62.0"
+release  = 1
+summary  = "Trash, phones, cameras, network shares and more for GLib file managers"
+url      = "https://gitlab.gnome.org/GNOME/gvfs"
+license  = ["LGPL-2.0-only"]
+deps     = ["avahi", "dbus", "fuse", "gcr-4", "glib2", "gsettings-desktop-schemas", "libbluray", "libcap", "libcdio", "libcdio-paranoia", "libgcrypt", "libgphoto2", "libgudev", "libimobiledevice", "libmtp", "libnfs", "libplist", "libsecret", "libsoup3", "libusb", "libxml2", "polkit", "samba", "systemd", "udisks2", "usbmuxd", "wsdd"]
+makedeps = ["docbook", "gettext", "libxslt", "meson", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/gvfs/-/archive/{version}/gvfs-{version}.tar.gz"
+sha256 = "45142ed034ed4972fd8f4d2542bf5d106a08256a73ccdcb3a8225367aa827412"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/gvfs"
+ignore = ["alpha", "beta", "rc", "1.63.", "1.65.", "1.67."]

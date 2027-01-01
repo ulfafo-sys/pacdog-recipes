@@ -144,6 +144,7 @@ guile
 gumbo-parser
 gupnp
 gupnp-igd
+gvfs
 hack-fonts
 hdf5
 help2man

@@ -1,0 +1,6 @@
+#!/bin/bash
+# GNOME Online Accounts and OneDrive are left out: they would bring in GTK 4 and libadwaita.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D goa=false -D onedrive=false -D google=false -D man=true
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
