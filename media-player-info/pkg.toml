@@ -1,0 +1,17 @@
+name     = "media-player-info"
+version  = "26"
+release  = 1
+summary  = "Tells the desktop what music players and similar USB devices can do"
+url      = "https://www.freedesktop.org/wiki/Software/media-player-info/"
+license  = ["BSD-3-Clause"]
+deps     = ["systemd"]
+makedeps = ["autoconf", "automake", "pkgconf", "python"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/media-player-info/media-player-info/-/archive/{version}/media-player-info-{version}.tar.gz"
+sha256 = "1565832cb81a3c882fd92539e2903aac7053c63c86d67f96471ed1527fc22b3d"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "media-player-info/media-player-info"

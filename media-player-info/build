@@ -1,0 +1,5 @@
+#!/bin/bash
+autoreconf -fi
+./configure --prefix=/usr --with-udevdir=/usr/lib/udev
+make
+make DESTDIR="$PKGDIR" install
