@@ -1,0 +1,16 @@
+name     = "pyqt6-3d"
+version  = "6.12.1"
+release  = 1
+summary  = "Python bindings for Qt 3D, for 3D scenes in Qt programs"
+url      = "https://www.riverbankcomputing.com/software/pyqt3d/intro"
+license  = ["GPL-3.0-only"]
+deps     = ["pyqt6", "python", "qt6-3d", "qt6-base"]
+makedeps = ["pyqt-builder", "sip"]
+
+[[source]]
+url    = "https://pypi.python.org/packages/source/P/PyQt6-3D/pyqt6_3d-{version}.tar.gz"
+sha256 = "a108137f846cad90a3cc8ffd0908e73aa3eefc08f3ad0e257391799bbce1fa88"
+
+[update]
+source  = "pypi"
+package = "PyQt6-3D"
