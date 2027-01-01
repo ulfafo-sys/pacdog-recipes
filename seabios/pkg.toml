@@ -1,0 +1,18 @@
+name     = "seabios"
+version  = "1.17.0"
+release  = 1
+summary  = "BIOS and VGA BIOS images for virtual machines"
+url      = "https://www.seabios.org/"
+license  = ["CPL-1.0 OR LGPL-2.0-only", "GPL-2.0-only", "GPL-2.0-or-later", "LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = []
+makedeps = ["python"]
+
+[[source]]
+url    = "https://github.com/coreboot/seabios/archive/rel-{version}.tar.gz"
+name   = "seabios-{version}.tar.gz"
+sha256 = "cb708a548e4244c5021590a5e78ab6e331ded1750120b687039042994033a07c"
+
+[update]
+source = "github"
+repo   = "coreboot/seabios"
+prefix = "rel-"

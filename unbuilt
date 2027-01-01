@@ -648,6 +648,7 @@ sdl12-compat
 sdl2-compat
 sdl2_image
 sdl_image
+seabios
 serd
 setxkbmap
 sfml
