@@ -671,6 +671,7 @@ onetbb
 oniguruma
 openal
 openblas
+opencl-headers
 opencore-amr
 opencv
 openexr
