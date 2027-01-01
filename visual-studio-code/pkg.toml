@@ -1,0 +1,21 @@
+name    = "visual-studio-code"
+version = "1.151.1"
+release = 1
+summary = "Microsoft's code editor, the official build"
+url     = "https://code.visualstudio.com/"
+license = ["LicenseRef-VSCode"]
+deps    = ["alsa-lib", "at-spi2-core", "bash", "cairo", "cups", "dbus", "expat", "glib2", "gnupg", "gtk3", "libnotify", "libsecret", "libx11", "libxcb", "libxcomposite", "libxdamage", "libxext", "libxfixes", "libxkbcommon", "libxkbfile", "libxrandr", "libxss", "lsof", "mesa", "nspr", "nss", "pango", "shared-mime-info", "systemd", "xdg-utils"]
+makedeps = ["libarchive"]
+# Stripping breaks the signature check of extensions.
+strip   = false
+
+[[source]]
+url    = "https://update.code.visualstudio.com/{version}/linux-deb-x64/stable"
+name   = "code_{version}_amd64.deb"
+sha256 = "a640c30d7111d6d0bddf9e8aa3ebec9a9a541a43d2299453eb75ad77123f7d93"
+extract = false
+
+[update]
+source = "regex"
+url    = "https://update.code.visualstudio.com/api/releases/stable"
+regex  = "\"([0-9]+\\.[0-9]+\\.[0-9]+)\""

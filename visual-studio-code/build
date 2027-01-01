@@ -1,0 +1,16 @@
+#!/bin/bash
+# Microsoft's own build, which has the extension marketplace. Building the sources needs npm.
+bsdtar -xOf "$SRCDIR/code_${VERSION}_amd64.deb" 'data.tar.*' | bsdtar -xf - -C "$PKGDIR"
+mkdir -p "$PKGDIR/usr/lib"
+mv "$PKGDIR/usr/share/code" "$PKGDIR/usr/lib/visual-studio-code"
+app="$PKGDIR/usr/lib/visual-studio-code"
+# Electron's sandbox uses user namespaces and doesn't need the setuid helper.
+rm "${PKGDIR:?}/usr/lib/visual-studio-code/chrome-sandbox" "${PKGDIR:?}/usr/lib/visual-studio-code/LICENSES.chromium.html"
+# Without an update address the editor doesn't look for new versions of itself.
+sed -i '/"updateUrl":/d' "$app/resources/app/product.json"
+install -Dm755 "$RECIPEDIR/code.sh" "$PKGDIR/usr/bin/code"
+sed -i 's|^Exec=/usr/share/code/code|Exec=code|' "$PKGDIR"/usr/share/applications/*.desktop
+mv "$PKGDIR/usr/share/appdata" "$PKGDIR/usr/share/metainfo"
+mkdir -p "$PKGDIR/usr/share/zsh/site-functions"
+mv "$PKGDIR/usr/share/zsh/vendor-completions/_code" "$PKGDIR/usr/share/zsh/site-functions/"
+rmdir "${PKGDIR:?}/usr/share/zsh/vendor-completions"
