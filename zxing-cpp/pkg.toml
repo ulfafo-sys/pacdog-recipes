@@ -1,0 +1,18 @@
+name     = "zxing-cpp"
+version  = "3.2.2"
+release  = 1
+summary  = "Library that reads and writes 1D and 2D barcodes, such as QR codes"
+url      = "https://github.com/zxing-cpp/zxing-cpp"
+license  = ["Apache-2.0"]
+deps     = ["zint"]
+makedeps = ["cmake", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/zxing-cpp/zxing-cpp/archive/v{version}/zxing-cpp-{version}.tar.gz"
+sha256 = "0eedf11b78ec465538c5b168b27fcfcdf702cf6b554e054c8127ceeb7f97f503"
+
+[update]
+source = "github"
+repo   = "zxing-cpp/zxing-cpp"
+prefix = "v"
+ignore = ["beta", "rc"]

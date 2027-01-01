@@ -437,3 +437,4 @@ xmltoman
 xorg-server
 xrdb
 zint
+zxing-cpp
