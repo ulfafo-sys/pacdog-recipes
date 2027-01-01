@@ -68,3 +68,5 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **elfutils:** has everything that `libelf` leaves out. Update both together.
 - **deno:** the most likely one to fail. V8 is built from the crate, with two downloads in its build script switched off.
 - **graphicsmagick:** its Perl module is the part most likely to fail.
+- **edk2:** six extra sources that Arch has no checksums for, and 32-bit parts built with a gcc that has no 32-bit libraries. Change the extra sources by hand with each new version.
+- **libaemu, gfxstream:** the URLs name a commit, so a new version needs the new commit put in by hand.
