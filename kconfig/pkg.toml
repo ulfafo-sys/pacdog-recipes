@@ -1,0 +1,20 @@
+name     = "kconfig"
+version  = "6.33.0"
+release  = 1
+summary  = "Reading and writing settings for Qt programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kconfig-{version}.tar.xz"
+sha256 = "d99d1d45b9bf21c50196eee6a0d57c16019941055c74a511d6bf5b63b6512cf4"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kconfig-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kconfig"
+prefix = "v"
+ignore = ["rc", "beta"]
