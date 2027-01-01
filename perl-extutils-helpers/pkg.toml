@@ -1,0 +1,16 @@
+name    = "perl-extutils-helpers"
+version = "0.028"
+release = 1
+summary = "Portability helpers for Perl module builders"
+url     = "https://metacpan.org/release/ExtUtils-Helpers"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/L/LE/LEONT/ExtUtils-Helpers-{version}.tar.gz"
+sha256 = "c8574875cce073e7dc5345a7b06d502e52044d68894f9160203fcaab379514fe"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/ExtUtils-Helpers"
+regex  = '"archive"\s*:\s*"ExtUtils-Helpers-v?([\d.]+)\.t'
