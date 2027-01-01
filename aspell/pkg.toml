@@ -1,0 +1,17 @@
+name    = "aspell"
+version = "0.60.8.3"
+release = 1
+summary = "Spell checker and spell checking library"
+url     = "http://aspell.net/"
+license = ["LGPL-2.0-or-later", "LGPL-2.1-only", "GPL-2.0-or-later", "BSD-2-Clause"]
+deps    = ["ncurses"]
+makedeps= ["autoconf", "automake", "gettext", "libtool", "perl"]
+
+[[source]]
+url    = "https://github.com/GNUAspell/aspell/archive/rel-{version}/aspell-rel-{version}.tar.gz"
+sha256 = "942a7da9f770cbca329c07573eec415a23100d9acb209c0476c0e18233117723"
+
+[update]
+source = "github"
+repo   = "GNUAspell/aspell"
+prefix = "rel-"
