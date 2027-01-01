@@ -1,0 +1,11 @@
+#!/bin/bash
+# 5 is the tty group. Mode 0620 keeps other users from writing to the terminals (CVE-2025-46803).
+./configure --prefix=/usr --enable-pam --enable-utmp --enable-telnet \
+    --with-pty-group=5 --with-pty-mode=0620 --with-system_screenrc=/etc/screenrc
+make
+make DESTDIR="$PKGDIR" install
+# Not setuid. This turns off sharing a session between users.
+chmod 755 "$PKGDIR/usr/bin/screen-$VERSION"
+install -Dm644 "$RECIPEDIR/pam.d" "$PKGDIR/etc/pam.d/screen"
+install -Dm644 etc/etcscreenrc "$PKGDIR/etc/screenrc"
+install -Dm644 etc/screenrc "$PKGDIR/etc/skel/.screenrc"
