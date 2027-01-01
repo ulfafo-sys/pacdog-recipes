@@ -15,6 +15,7 @@ libverto
 lmdb
 openldap
 openssl-3
+pdfio
 qt6-5compat
 qt6-declarative
 qt6-imageformats

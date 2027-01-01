@@ -1,0 +1,6 @@
+#!/bin/bash
+DSOFLAGS="$LDFLAGS" ./configure --prefix=/usr --enable-shared --disable-static --enable-libpng
+make
+make DESTDIR="$PKGDIR" install
+# Only examples, their fonts, licences and an HTML manual.
+rm -r "${PKGDIR:?}/usr/share/doc"

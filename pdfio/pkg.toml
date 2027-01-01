@@ -1,0 +1,17 @@
+name    = "pdfio"
+version = "1.6.7"
+release = 1
+summary = "C library for reading and writing PDF files"
+url     = "https://github.com/michaelrsweet/pdfio"
+license = ["Apache-2.0 WITH LLVM-exception"]
+deps    = ["libpng", "zlib"]
+
+[[source]]
+url    = "https://github.com/michaelrsweet/pdfio/releases/download/v{version}/pdfio-{version}.tar.gz"
+sha256 = "4ca478ed8399ec0176b7cb849fd9c368305f357a985d44301d669170496e432a"
+sig    = "https://github.com/michaelrsweet/pdfio/releases/download/v{version}/pdfio-{version}.tar.gz.sig"
+
+[update]
+source = "github"
+repo   = "michaelrsweet/pdfio"
+prefix = "v"
