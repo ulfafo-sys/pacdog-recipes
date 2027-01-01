@@ -794,6 +794,7 @@ pcre
 pcsclite
 pdfio
 perl-alien-build
+perl-alien-build-plugin-download-gitlab
 perl-alien-libxml2
 perl-archive-zip
 perl-capture-tiny
