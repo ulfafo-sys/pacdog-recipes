@@ -1,2 +1,2 @@
 #!/bin/bash
-install -Dm644 MaterialSymbolsRounded.ttf -t "$PKGDIR/usr/share/fonts/material-symbols"
+install -Dm644 MaterialSymbols{Outlined,Rounded}.ttf -t "$PKGDIR/usr/share/fonts/material-symbols"

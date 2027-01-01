@@ -1,7 +1,7 @@
 # The version is the date of the commit in the URL.
 name    = "material-symbols"
 version = "20261023"
-release = 1
+release = 2
 summary = "Icons as a font"
 url     = "https://fonts.google.com/icons"
 license = ["Apache-2.0"]
@@ -12,3 +12,8 @@ strip   = false
 url    = "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/variablefont/MaterialSymbolsRounded%5BFILL%2CGRAD%2Copsz%2Cwght%5D.ttf"
 name   = "MaterialSymbolsRounded.ttf"
 sha256 = "7e74e36533ccee12c2b81e75bfcf3ccf123d3bb7e7e46d65d94445f23db0c97c"
+
+[[source]]
+url    = "https://raw.githubusercontent.com/google/material-design-icons/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/variablefont/MaterialSymbolsOutlined%5BFILL%2CGRAD%2Copsz%2Cwght%5D.ttf"
+name   = "MaterialSymbolsOutlined.ttf"
+sha256 = "f7837ba8573d9a7a74931618ced8307bc81f96d49af296bf6c8052c772ed5282"
