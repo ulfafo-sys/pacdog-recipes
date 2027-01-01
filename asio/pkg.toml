@@ -1,0 +1,18 @@
+name     = "asio"
+version  = "1.40.0"
+release  = 1
+summary  = "Header library for asynchronous network programming in C++"
+url      = "https://think-async.com/Asio/"
+license  = ["BSL-1.0"]
+deps     = []
+makedeps = ["autoconf", "automake", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/chriskohlhoff/asio/archive/asio-1-40-0/asio-asio-1-40-0.tar.gz"
+sha256 = "804a4650416f63be74d429ce1ce72d39df9409ed8af4ab23346193561ff5bb97"
+
+[update]
+source       = "github"
+repo         = "chriskohlhoff/asio"
+from_pattern = '^asio-(\d+)-(\d+)-(\d+)$'
+to_pattern   = '\1.\2.\3'

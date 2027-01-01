@@ -1,0 +1,6 @@
+#!/bin/bash
+# Only headers are installed, so the examples aren't built.
+autoreconf -fi
+./configure --prefix=/usr --without-boost
+make -C include DESTDIR="$PKGDIR" install
+make DESTDIR="$PKGDIR" install-noarch_pkgconfigDATA
