@@ -1,0 +1,20 @@
+name     = "modemmanager"
+version  = "1.24.2"
+release  = 1
+summary  = "Service that runs mobile broadband modems (3G, 4G, 5G) and their connections"
+url      = "https://www.freedesktop.org/wiki/Software/ModemManager/"
+license  = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+deps     = ["bash", "dbus", "glib2", "hicolor-icon-theme", "libgudev", "libmbim", "libqmi", "libqrtr-glib", "mobile-broadband-provider-info", "polkit", "ppp", "systemd"]
+makedeps = ["gobject-introspection", "libxslt", "meson", "ninja", "pkgconf", "python", "vala"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/mobile-broadband/ModemManager/-/archive/{version}/ModemManager-{version}.tar.gz"
+sha256 = "691aa026aee458d4e92f95be3fc19989c0484bf51b3ba00673c28909ce5b6729"
+
+[update]
+source       = "gitlab"
+host         = "gitlab.freedesktop.org"
+repo         = "mobile-broadband/ModemManager"
+from_pattern = "-([a-z])"
+to_pattern   = '\1'
+ignore       = ["alpha", "beta", "rc", "dev", "1.23.", "1.25.", "1.27."]
