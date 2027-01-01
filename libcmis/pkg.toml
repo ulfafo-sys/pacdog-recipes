@@ -1,0 +1,17 @@
+name     = "libcmis"
+version  = "0.6.3"
+release  = 1
+summary  = "Client library for document management servers that speak CMIS"
+url      = "https://github.com/tdf/libcmis"
+license  = ["GPL-2.0-or-later", "LGPL-2.1-or-later", "MPL-1.1"]
+deps     = ["boost", "curl", "libxml2"]
+makedeps = ["autoconf", "automake", "libtool", "docbook", "xmlto", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/tdf/libcmis/releases/download/v{version}/libcmis-{version}.tar.xz"
+sha256 = "e2e151fdd47a345b6ef72cae1d8ecf3099bb90420f276761f2793ec317809307"
+
+[update]
+source = "github"
+repo   = "tdf/libcmis"
+prefix = "v"

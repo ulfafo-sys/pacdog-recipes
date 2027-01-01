@@ -76,6 +76,7 @@ libbpf
 libbsd
 libcdr
 libcloudproviders
+libcmis
 libcupsfilters
 libdaemon
 libde265
