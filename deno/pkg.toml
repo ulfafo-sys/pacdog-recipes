@@ -1,0 +1,25 @@
+name     = "deno"
+version  = "2.9.10"
+release  = 1
+summary  = "Runs JavaScript and TypeScript, with permissions it has to be given"
+url      = "https://deno.com"
+license  = ["MIT"]
+deps     = ["dbus", "lcms2", "libffi", "sqlite", "wayland", "xz", "zlib", "zstd"]
+makedeps = ["cmake", "gn", "lld", "llvm", "ninja", "nodejs", "protobuf", "python", "rust", "rust-bindgen"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/denoland/deno/archive/v{version}/deno-{version}.tar.gz"
+sha256 = "b51af06b3906d0306b254f790243030d15c79ec00b80f5392a91ac1183c695e7"
+
+# V8's binding as published on crates.io, which has V8's sources with it. The build changes it, so it
+# needs a copy of its own. Its version and checksum are the ones in Cargo.lock: change them with it.
+[[source]]
+url    = "https://static.crates.io/crates/v8/v8-158.0.0.crate"
+name   = "v8-158.0.0.tar.gz"
+sha256 = "6a976a6e73f566493b20164fa222d2ffe27aace82aa4eb53031818312a3bc877"
+
+[update]
+source = "github"
+repo   = "denoland/deno"
+prefix = "v"

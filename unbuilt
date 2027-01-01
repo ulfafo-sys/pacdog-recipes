@@ -53,6 +53,7 @@ dbus-python
 ddcutil
 debugedit
 default-cursors
+deno
 dolphin
 dotconf
 dracut
