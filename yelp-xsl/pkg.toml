@@ -1,0 +1,19 @@
+name     = "yelp-xsl"
+version  = "49.0"
+release  = 1
+summary  = "XSLT stylesheets that turn Mallard, DocBook and DITA help into HTML"
+url      = "https://gitlab.gnome.org/GNOME/yelp-xsl"
+license  = ["BSD-3-Clause", "GPL-2.0-or-later", "LGPL-2.1-or-later"]
+deps     = []
+makedeps = ["itstool", "libxslt", "meson"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/yelp-xsl/-/archive/{version}/yelp-xsl-{version}.tar.gz"
+sha256 = "7aae123dd91207510633f9879fd97e1fe9222e41c1de2e92bb31e81b0c5f20ef"
+
+[update]
+source       = "gitlab"
+host         = "gitlab.gnome.org"
+repo         = "GNOME/yelp-xsl"
+from_pattern = '\.([a-z])'
+to_pattern   = '\1'
