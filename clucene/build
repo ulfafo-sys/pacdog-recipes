@@ -1,0 +1,15 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+rm -r src/ext/{boost,zlib}
+
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_POLICY_VERSION_MINIMUM=3.5 -D CMAKE_DISABLE_FIND_PACKAGE_Boost=ON \
+    -D ENABLE_ASCII_MODE=OFF -D ENABLE_PACKAGING=OFF -D ENABLE_CLDOCS=OFF \
+    -D BUILD_CONTRIBS_LIB=ON -D DISABLE_MULTITHREADING=OFF \
+    -D LIB_DESTINATION=/usr/lib -D LUCENE_SYS_INCLUDES=/usr/lib
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+rm "${PKGDIR:?}/usr/lib/CLuceneConfig.cmake"
+ln -sf /usr/lib/CLucene/clucene-config.h "$PKGDIR/usr/include/CLucene/clucene-config.h"

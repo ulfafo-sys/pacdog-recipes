@@ -1,0 +1,17 @@
+name     = "clucene"
+version  = "2.3.3.4"
+release  = 1
+summary  = "Text search engine library, a C++ port of Lucene"
+url      = "http://clucene.sourceforge.net/"
+license  = ["Apache-2.0", "LGPL-2.0-or-later"]
+deps     = ["zlib"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/clucene/clucene-core-{version}.tar.gz"
+sha256 = "ddfdc433dd8ad31b5c5819cc4404a8d2127472a3b720d3e744e8c51d79732eab"
+
+[update]
+source = "git"
+url    = "https://git.code.sf.net/p/clucene/code"
+prefix = "clucene-src-"
