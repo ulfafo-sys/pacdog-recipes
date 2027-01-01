@@ -1,0 +1,18 @@
+name    = "db5.3"
+version = "5.3.28"
+release = 1
+summary = "Embedded database library, the old version 5.3"
+url     = "https://www.oracle.com/technology/software/products/berkeley-db/index.html"
+license = ["Sleepycat"]
+deps    = []
+makedeps = ["autoconf", "automake", "libtool"]
+
+[[source]]
+url    = "https://download.oracle.com/berkeley-db/db-{version}.tar.gz"
+sha256 = "e0a992d740709892e81f9d93f06daf305cf73fb81b545afe72478043172c3628"
+
+[update]
+source = "git"
+url    = "https://github.com/berkeleydb/libdb.git"
+prefix = "v"
+ignore = ["18.", "20"]
