@@ -1,0 +1,4 @@
+#!/bin/bash
+qmake6 PREFIX=/usr LIBDIR=/usr/lib CONFIG+=nomake_tests
+make
+make INSTALL_ROOT="$PKGDIR" install

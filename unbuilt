@@ -390,6 +390,7 @@ screen
 sdl2-compat
 shaderc
 signon-kwallet-extension
+signon-plugin-oauth2
 signond
 smartmontools
 snowball

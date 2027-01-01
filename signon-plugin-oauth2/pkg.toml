@@ -1,0 +1,16 @@
+name    = "signon-plugin-oauth2"
+version = "0.25"
+release = 1
+summary = "OAuth sign-in plugin for the signond service"
+url     = "https://gitlab.com/accounts-sso/signon-plugin-oauth2"
+license = ["LGPL-2.1-or-later"]
+deps    = ["qt6-base", "signond"]
+
+[[source]]
+url    = "https://gitlab.com/nicolasfella/signon-plugin-oauth2/-/archive/fab698862466994a8fdc9aa335c87b4f05430ce6/signon-plugin-oauth2-fab698862466994a8fdc9aa335c87b4f05430ce6.tar.gz"
+sha256 = "5a1298cc49f504503f54f20f0f5f685e43f541244a654dd3da58951f43782625"
+
+[update]
+source = "gitlab"
+repo   = "accounts-sso/signon-plugin-oauth2"
+prefix = "VERSION_"
