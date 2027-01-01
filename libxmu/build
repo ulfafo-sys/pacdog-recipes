@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --sysconfdir=/etc --disable-static \
+    --disable-docs --without-xmlto --without-fop
+make
+make DESTDIR="$PKGDIR" install
