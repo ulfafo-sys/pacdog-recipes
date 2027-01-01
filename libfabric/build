@@ -1,0 +1,10 @@
+#!/bin/bash
+# Only the providers that need no further libraries: InfiniBand (verbs), Omni-Path,
+# EFA, UCX and graphics card memory are off.
+./configure --prefix=/usr --disable-static \
+    --disable-verbs --disable-efa --disable-psm2 --disable-psm3 --disable-opx --disable-usnic \
+    --disable-cxi --disable-ucx --disable-lpp --disable-xpmem \
+    --with-cuda=no --with-rocr=no --with-ze=no --with-neuron=no --with-synapseai=no --with-musa=no \
+    --with-gdrcopy=no --with-kdreg2=no --with-uring=no --with-dsa=no --with-lttng=no --with-valgrind=no
+make
+make DESTDIR="$PKGDIR" install
