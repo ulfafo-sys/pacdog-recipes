@@ -1,0 +1,6 @@
+#!/bin/bash
+# A tunnel set up in /etc/wireguard/wg0.conf starts with: wg-quick up wg0
+# wg-quick needs resolvconf for "DNS =" lines.
+make -C src RUNSTATEDIR=/run
+make -C src DESTDIR="$PKGDIR" SYSCONFDIR=/etc SYSTEMDUNITDIR=/usr/lib/systemd/system RUNSTATEDIR=/run \
+    WITH_BASHCOMPLETION=yes WITH_WGQUICK=yes WITH_SYSTEMDUNITS=yes install
