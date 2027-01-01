@@ -1,0 +1,16 @@
+name     = "libsoxr"
+version  = "0.1.3"
+release  = 1
+summary  = "High-quality library for changing the sample rate of audio"
+url      = "https://sourceforge.net/p/soxr/wiki/Home/"
+license  = ["LGPL-2.1-only", "LicenseRef-soxr"]
+deps     = []
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/chirlu/soxr/archive/{version}/soxr-{version}.tar.gz"
+sha256 = "db6ca1b1e8405c6ef92f8294fc123d910abf0a114003b3f0f13fa57a95fd62d0"
+
+[update]
+source = "github"
+repo   = "chirlu/soxr"
