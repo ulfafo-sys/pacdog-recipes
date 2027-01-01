@@ -1,0 +1,20 @@
+name     = "kconfig5"
+version  = "5.116.0"
+release  = 1
+summary  = "Reading and writing settings for Qt 5 programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["qt5-base", "qt5-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt5-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kconfig-{version}.tar.xz"
+sha256 = "2c5de3609273aa167a5c49be42470a3bf87d70fc8565ba6cee3717c00067470e"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kconfig-{version}.tar.xz.sig"
+
+[update]
+source = "git"
+url    = "https://invent.kde.org/frameworks/kconfig.git"
+prefix = "v"
+# Only version 5: the repository also has the tags of version 6, and 5.240 to 5.249 were its test versions.
+ignore = ["rc", "beta", "v6.", "v5.24"]
