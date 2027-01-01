@@ -1,0 +1,19 @@
+name     = "xrandr"
+version  = "1.5.4"
+release  = 1
+summary  = "Sets the resolution, rotation and arrangement of screens in X"
+url      = "https://xorg.freedesktop.org/"
+license  = ["HPND-sell-variant"]
+deps     = ["libx11", "libxrandr", "libxrender"]
+makedeps = ["pkgconf", "xorgproto"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/archive/individual/app/xrandr-{version}.tar.xz"
+sha256 = "2cafccb2aaf2491a4068676117a0d4f90ab307724b96fffc54cd1da953779400"
+sig    = "https://xorg.freedesktop.org/archive/individual/app/xrandr-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/app/xrandr"
+host   = "gitlab.freedesktop.org"
+prefix = "xrandr-"

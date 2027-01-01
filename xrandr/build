@@ -1,0 +1,6 @@
+#!/bin/bash
+./configure --prefix=/usr
+make
+make DESTDIR="$PKGDIR" install
+# A script for keystone correction that needs the nickle language.
+rm -f "${PKGDIR:?}/usr/bin/xkeystone" "${PKGDIR:?}/usr/share/man/man1/xkeystone.1"
