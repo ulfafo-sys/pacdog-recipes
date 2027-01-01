@@ -1,0 +1,20 @@
+name    = "startup-notification"
+version = "0.12"
+release = 1
+summary = "Lets desktops show that a program is still starting"
+url     = "https://www.freedesktop.org/wiki/Software/startup-notification/"
+license = ["LGPL-2.0-or-later"]
+deps    = ["libx11", "libxcb", "xcb-util"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/xdg/startup-notification/-/archive/STARTUP_NOTIFICATION_{version_}/startup-notification-STARTUP_NOTIFICATION_{version_}.tar.gz"
+sha256 = "37b727cd9fcbda4e52cdb49b8f42c9eb3381b822c6df8b1caa6969d6903c6ade"
+
+[update]
+source = "gitlab"
+host   = "gitlab.freedesktop.org"
+repo   = "xdg/startup-notification"
+prefix = "STARTUP_NOTIFICATION_"
+from_pattern = '(\d+)_(\d+)'
+to_pattern   = '\1.\2'

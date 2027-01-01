@@ -829,6 +829,7 @@ spice-protocol
 sratom
 srt
 sshfs
+startup-notification
 syndication
 syntax-highlighting
 sysfsutils
