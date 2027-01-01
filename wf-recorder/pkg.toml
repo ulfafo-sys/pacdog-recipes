@@ -1,0 +1,18 @@
+name     = "wf-recorder"
+version  = "0.6.0"
+release  = 1
+summary  = "Records the screen of wlroots compositors such as sway and Hyprland"
+url      = "https://github.com/ammen99/wf-recorder"
+license  = ["MIT"]
+deps     = ["ffmpeg", "libdrm", "libpulse", "mesa", "pipewire", "wayland"]
+makedeps = ["meson", "ninja", "pkgconf", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/ammen99/wf-recorder/archive/v{version}.tar.gz"
+name   = "wf-recorder-{version}.tar.gz"
+sha256 = "52d2c952506d63708f9a8f1aacd4d6ca176287caf3507c8ff2882fa0390cb391"
+
+[update]
+source = "github"
+repo   = "ammen99/wf-recorder"
+prefix = "v"
