@@ -1,0 +1,16 @@
+name    = "glew"
+version = "2.3.1"
+release = 1
+summary = "Loads OpenGL extensions for programs"
+url     = "https://github.com/nigels-com/glew"
+license = ["LicenseRef-glew"]
+deps    = ["glu", "libx11", "mesa"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/glew/glew-{version}.tgz"
+sha256 = "b64790f94b926acd7e8f84c5d6000a86cb43967bd1e688b03089079799c9e889"
+
+[update]
+source = "github"
+repo   = "nigels-com/glew"
+prefix = "glew-"

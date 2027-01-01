@@ -1,0 +1,8 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+make STRIP=
+# The Makefile has its own PKGDIR, for the pkg-config file.
+make STRIP= DESTDIR="$PKGDIR" PKGDIR=/usr/lib/pkgconfig install.all
+rm "${PKGDIR:?}/usr/lib/libGLEW.a"
