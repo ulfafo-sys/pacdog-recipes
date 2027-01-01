@@ -1,0 +1,19 @@
+name     = "sratom"
+version  = "0.6.22"
+release  = 1
+summary  = "Library for writing LV2 atoms as RDF and reading them back"
+url      = "https://drobilla.net/software/sratom.html"
+license  = ["ISC"]
+deps     = ["lv2", "serd", "sord"]
+makedeps = ["meson"]
+
+[[source]]
+url    = "https://download.drobilla.net/sratom-{version}.tar.xz"
+sha256 = "0209b7d0f22c96abb416722ed735b0933be47931ecff4aa4b26ded7760b4f252"
+sig    = "https://download.drobilla.net/sratom-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "gitlab.com"
+repo   = "lv2/sratom"
+prefix = "v"
