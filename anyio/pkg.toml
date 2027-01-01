@@ -1,0 +1,16 @@
+name     = "anyio"
+version  = "4.17.0"
+release  = 1
+summary  = "One interface for asynchronous Python code on asyncio or Trio"
+url      = "https://github.com/agronholm/anyio"
+license  = ["MIT"]
+deps     = ["idna", "python", "typing_extensions"]
+makedeps = ["setuptools", "setuptools-scm", "wheel"]
+
+[[source]]
+url    = "https://github.com/agronholm/anyio/archive/{version}/anyio-{version}.tar.gz"
+sha256 = "2622fddb18b3f9c8b2542a9fe9d7ac656b1d647da3785c04d4ff4538c3607c0b"
+
+[update]
+source  = "pypi"
+package = "anyio"
