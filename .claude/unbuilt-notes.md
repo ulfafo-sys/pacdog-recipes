@@ -20,7 +20,6 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **kiconthemes:** needs the CMake files of `breeze-icons`; check that its package has them.
 - **kdeconnect:** `sshfs` is only needed to browse the phone's files. Build it again with every new Qt.
 - **sonnet:** checks spelling with `hunspell` only.
-- **sysprof:** needs `libdw` from elfutils, and `libelf` only has libelf. Let `libelf` build libdw as well first.
 - **gjs, libmanette:** gjs has its tests cut out of `meson.build`, because they need a git submodule. libmanette isn't confirmed by Arch's checksum.
 - **libfakekey:** has no recipe, because its source couldn't be downloaded. `kdeconnect` lists it.
 - **gamescope:** its eight extra sources (submodules, glm, stb) have checksums from the agent's own downloads only.
@@ -65,3 +64,6 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **sddm:** only themes for Qt 6. Its login files were read, and a wrong password is refused. Try logging in in the VM before turning it on, and install `xf86-input-libinput` too.
 - **tesseract-data:** a very large download with every language.
 - **thunderbird:** its two patches weren't tried, and its signature couldn't be confirmed. The checksum is the one Arch has.
+- **glycin:** relies on cargo finding the unpacked crates although meson sets its own folder. `gdk-pixbuf` must not need it, or there is a circle.
+- **elfutils:** has everything that `libelf` leaves out. Update both together.
+- **deno:** the most likely one to fail. V8 is built from the crate, with two downloads in its build script switched off.

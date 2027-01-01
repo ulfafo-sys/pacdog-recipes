@@ -4,7 +4,7 @@ release  = 1
 summary  = "Finds where programs and the kernel spend their time"
 url      = "https://apps.gnome.org/Sysprof/"
 license  = ["GPL-3.0-or-later"]
-deps     = ["cairo", "glib2", "graphene", "gtk4", "hicolor-icon-theme", "json-glib", "libadwaita", "libdex", "libelf", "libpanel", "libunwind", "pango", "polkit", "systemd"]
+deps     = ["cairo", "elfutils", "glib2", "graphene", "gtk4", "hicolor-icon-theme", "json-glib", "libadwaita", "libdex", "libpanel", "libunwind", "pango", "polkit", "systemd"]
 makedeps = ["gettext", "meson", "ninja", "pkgconf"]
 
 [[source]]
