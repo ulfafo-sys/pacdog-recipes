@@ -1,0 +1,17 @@
+name     = "libbs2b"
+version  = "3.1.0"
+release  = 1
+summary  = "Makes stereo sound in headphones more like from speakers"
+url      = "http://bs2b.sourceforge.net"
+license  = ["MIT"]
+deps     = ["libsndfile"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://downloads.sourceforge.net/sourceforge/bs2b/libbs2b-{version}.tar.lzma"
+sha256 = "b97164dd98fda4b05722fd68ffed2427b980dfb8316bbbbcfc0cde3ae5238cd5"
+
+[update]
+source = "regex"
+url    = "https://sourceforge.net/projects/bs2b/rss?path=/libbs2b"
+regex  = 'libbs2b-(\d[\d.]*)\.tar\.lzma'
