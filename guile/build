@@ -1,0 +1,8 @@
+#!/bin/bash
+./configure --prefix=/usr \
+    --disable-static \
+    --disable-error-on-warning
+make
+make DESTDIR="$PKGDIR" install
+# gdb's auto-load scripts do not belong in the library folder.
+rm -f "${PKGDIR:?}"/usr/lib/libguile-3.*-gdb.scm "${PKGDIR:?}/usr/share/info/dir"

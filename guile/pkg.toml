@@ -1,0 +1,18 @@
+name     = "guile"
+version  = "3.0.12"
+release  = 1
+summary  = "Scheme interpreter and library to extend programs with"
+url      = "https://www.gnu.org/software/guile/"
+license  = ["LGPL-3.0-or-later", "GPL-3.0-or-later"]
+deps     = ["gc", "gmp", "libffi", "libunistring", "libxcrypt", "ncurses", "readline"]
+
+[[source]]
+url    = "https://ftp.gnu.org/pub/gnu/guile/guile-{version}.tar.gz"
+sha256 = "7b3cc6a18ebbf29b8e0ca6265a0353ee92c42f52ce8fc9648bfc94cb8d99ae2a"
+sig    = "https://ftp.gnu.org/pub/gnu/guile/guile-{version}.tar.gz.sig"
+
+[update]
+source = "git"
+url    = "https://codeberg.org/guile/guile.git"
+prefix = "v"
+ignore = ["pre", "alpha", "beta", "rc"]
