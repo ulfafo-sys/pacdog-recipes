@@ -1,0 +1,7 @@
+#!/bin/bash
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D libnma_gtk4=true -D gtk_doc=false
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+# This settings schema belongs to nm-applet.
+rm "${PKGDIR:?}/usr/share/glib-2.0/schemas/org.gnome.nm-applet.gschema.xml"

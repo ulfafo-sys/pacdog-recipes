@@ -1,0 +1,18 @@
+name     = "libnma"
+version  = "1.10.6"
+release  = 1
+summary  = "Dialogs and widgets for NetworkManager settings in GTK 3 and GTK 4"
+url      = "https://gitlab.gnome.org/GNOME/libnma"
+license  = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+deps     = ["gcr-4", "glib2", "gtk3", "gtk4", "iso-codes", "mobile-broadband-provider-info", "networkmanager"]
+makedeps = ["gettext", "gobject-introspection", "meson", "ninja", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://download.gnome.org/sources/libnma/{major_minor}/libnma-{version}.tar.xz"
+sha256 = "53a6fb2b190ad37c5986caed3e98bede7c3c602399ee4f93c8fc054303d76dab"
+
+[update]
+source       = "gitlab"
+host         = "gitlab.gnome.org"
+repo         = "GNOME/libnma"
+ignore       = ["alpha", "beta", "rc", "dev"]

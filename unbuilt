@@ -387,6 +387,7 @@ libnftnl
 libnghttp3
 libngtcp2
 libnice
+libnma
 libnumbertext
 libodfgen
 libopenmpt
