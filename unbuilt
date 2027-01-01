@@ -134,6 +134,7 @@ extra-cmake-modules
 faac
 faad2
 fast_float
+fastjsonschema
 ffcall
 ffmpeg4.4
 filelock
