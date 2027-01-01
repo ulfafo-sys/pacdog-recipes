@@ -1,0 +1,18 @@
+name    = "tty-clock"
+version = "2.3"
+release = 1
+summary = "Digital clock in ncurses"
+url     = "https://github.com/xorg62/tty-clock"
+license = ["BSD-3-Clause"]
+deps    = ["ncurses"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://github.com/xorg62/tty-clock/archive/v{version}.tar.gz"
+name   = "tty-clock-{version}.tar.gz"
+sha256 = "343e119858db7d5622a545e15a3bbfde65c107440700b62f9df0926db8f57984"
+
+[update]
+source = "github"
+repo   = "xorg62/tty-clock"
+prefix = "v"
