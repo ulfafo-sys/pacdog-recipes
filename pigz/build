@@ -1,0 +1,5 @@
+#!/bin/bash
+make
+install -Dm755 pigz "$PKGDIR/usr/bin/pigz"
+ln -s pigz "$PKGDIR/usr/bin/unpigz"
+install -Dm644 pigz.1 "$PKGDIR/usr/share/man/man1/pigz.1"

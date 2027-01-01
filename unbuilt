@@ -27,6 +27,7 @@ parted
 partimage
 pbzip2
 pdfio
+pigz
 poppler
 qt6-5compat
 qt6-declarative
