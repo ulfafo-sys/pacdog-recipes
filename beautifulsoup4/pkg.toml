@@ -1,0 +1,17 @@
+name     = "beautifulsoup4"
+version  = "4.15.0"
+release  = 1
+summary  = "Python parser for HTML and XML, made for screen scraping"
+url      = "https://www.crummy.com/software/BeautifulSoup/"
+license  = ["MIT"]
+deps     = ["python", "soupsieve", "typing_extensions"]
+makedeps = ["hatchling"]
+
+[[source]]
+url    = "https://www.crummy.com/software/BeautifulSoup/bs4/download/{major_minor}/beautifulsoup4-{version}.tar.gz"
+name   = "python-beautifulsoup4-{version}.tar.gz"
+sha256 = "288e3ca7d54b06f2ac191970bc275c1939cb46d450b255bf6718b04aa37ab4f7"
+
+[update]
+source  = "pypi"
+package = "beautifulsoup4"
