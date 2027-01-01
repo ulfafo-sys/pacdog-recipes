@@ -1,0 +1,19 @@
+name     = "tcpdump"
+version  = "4.99.7"
+release  = 1
+summary  = "Powerful command-line packet analyzer"
+url      = "https://www.tcpdump.org/"
+license  = ["BSD-3-Clause"]
+deps     = ["libcap-ng", "libpcap", "openssl"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://www.tcpdump.org/release/tcpdump-{version}.tar.gz"
+sha256 = "8be364e28d3b745ef1459b385cd2f4bc0e1ebad7a5d2ebdf70071d6c9b5b9a54"
+sig    = "https://www.tcpdump.org/release/tcpdump-{version}.tar.gz.sig"
+
+[update]
+source = "github"
+repo   = "the-tcpdump-group/tcpdump"
+prefix = "tcpdump-"
+ignore = ["rc", "bp"]
