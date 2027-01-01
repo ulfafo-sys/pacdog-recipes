@@ -1,0 +1,18 @@
+name     = "pyside6"
+version  = "6.12.1"
+release  = 1
+summary  = "Python bindings for Qt 6, made by the Qt project"
+url      = "https://www.qt.io"
+license  = ["GPL-3.0-only", "LGPL-3.0-only", "LicenseRef-Qt-Commercial", "Qt-GPL-exception-1.0"]
+deps     = ["libxml2", "libxslt", "llvm", "python", "qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "ninja", "numpy", "pkgconf", "qt6-3d", "qt6-canvaspainter", "qt6-charts", "qt6-connectivity", "qt6-datavis3d", "qt6-graphs", "qt6-location", "qt6-multimedia", "qt6-networkauth", "qt6-positioning", "qt6-quick3d", "qt6-remoteobjects", "qt6-scxml", "qt6-sensors", "qt6-serialport", "qt6-shadertools", "qt6-speech", "qt6-svg", "qt6-tools", "qt6-webchannel", "qt6-websockets", "setuptools"]
+
+[[source]]
+url    = "https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-{version}-src/pyside-setup-everywhere-src-{version}.tar.xz"
+sha256 = "0aa1cc6fccad1a3d326c01a793597d2c7cc9c81a9da2c2dd37e5d0bab04f2300"
+
+[update]
+source = "git"
+url    = "git://code.qt.io/pyside/pyside-setup.git"
+prefix = "v"
+ignore = ["alpha", "beta", "rc"]

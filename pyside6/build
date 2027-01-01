@@ -1,0 +1,22 @@
+#!/bin/bash
+# Bindings are built for the Qt modules in makedeps, and load only where that Qt module is installed.
+# QtWebEngine and QtPdf are left out, as building Qt's browser engine takes hours.
+skip="WebEngineCore;WebEngineWidgets;WebEngineQuick;WebView;Pdf;PdfWidgets;HttpServer;SerialBus"
+export PATH="/usr/lib/qt6/bin:$PATH"
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTS=OFF -D NO_QT_TOOLS=yes -D QT_GENERATE_SBOM=OFF -D SKIP_MODULES="$skip" \
+    -D NUMPY_INCLUDE_DIR="$(numpy-config --cflags | sed 's|-I||')"
+PYTHONPATH="$PWD/build/sources" ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+
+# What lets pip and other Python packages see that these are installed.
+site=$(python3 -c "import sysconfig; print(sysconfig.get_path('platlib'))")
+for type in shiboken6:shiboken6 shiboken6-generator:shiboken6_generator pyside6:PySide6; do
+    python3 setup.py egg_info --build-type="${type%:*}"
+    cp -r "${type#*:}.egg-info" "$PKGDIR$site"
+done
+
+# Qt Designer needs libpython loaded first for widgets written in Python.
+lib=$(python3 -c "import sysconfig; print(sysconfig.get_config_var('LDLIBRARY'))")
+printf '#!/bin/sh\nexport LD_PRELOAD=%s\nexec designer6 "$@"\n' "$lib" |
+    install -Dm755 /dev/stdin "$PKGDIR/usr/bin/pyside6-designer"
