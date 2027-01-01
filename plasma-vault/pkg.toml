@@ -1,0 +1,20 @@
+name     = "plasma-vault"
+version  = "6.8.4"
+release  = 1
+summary  = "Encrypted folders in the Plasma desktop"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["fuse", "gocryptfs", "kconfig", "kcoreaddons", "kdbusaddons", "ki18n", "kio", "kirigami", "kitemmodels", "kservice", "kwidgetsaddons", "libksysguard", "libplasma", "networkmanager-qt", "plasma-activities", "plasma-workspace", "qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/plasma-vault-{version}.tar.xz"
+sha256 = "497a4193a3c800e3321f1678b573227a51b0f6a54a819a0e0fd86e600af936ad"
+sig    = "https://download.kde.org/stable/plasma/{version}/plasma-vault-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/plasma-vault"
+prefix = "v"
+ignore = ["rc", "beta"]
