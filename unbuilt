@@ -8,6 +8,7 @@ double-conversion
 extra-cmake-modules
 fftw
 jansson
+jemalloc
 krb5
 libsasl
 libsodium
