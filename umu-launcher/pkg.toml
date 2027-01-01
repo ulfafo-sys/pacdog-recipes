@@ -1,0 +1,19 @@
+name     = "umu-launcher"
+version  = "1.4.4"
+release  = 1
+summary  = "Runs Windows games with Proton outside of Steam"
+url      = "https://github.com/Open-Wine-Components/umu-launcher"
+license  = ["GPL-3.0-only"]
+deps     = ["bash", "cbor2", "curl", "dbus", "dejavu-fonts", "desktop-file-utils", "diffutils", "freetype2", "gdk-pixbuf", "hicolor-icon-theme", "libxcrypt", "lsb-release", "lsof", "mesa", "nss", "python", "python-xxhash", "pyzstd", "urllib3", "usbutils", "vulkan-loader", "xdg-user-dirs", "xlib", "xrandr", "zenity"]
+makedeps = ["build", "hatchling", "installer", "rust", "scdoc"]
+crates   = "Cargo.lock"
+
+# At the first start it downloads Proton and the Steam Linux Runtime into the home folder.
+[[source]]
+url    = "https://github.com/Open-Wine-Components/umu-launcher/archive/{version}/umu-launcher-{version}.tar.gz"
+sha256 = "19767e226b0b937b1dcdcd00282eb31d1a7bb42ee01d54f6dae78e44ab8e3284"
+
+[update]
+source = "github"
+repo   = "Open-Wine-Components/umu-launcher"
+ignore = ["rc", "RC"]
