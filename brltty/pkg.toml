@@ -1,0 +1,18 @@
+name     = "brltty"
+version  = "6.9.1"
+release  = 1
+summary  = "Braille display driver for Linux/Unix"
+url      = "https://brltty.app"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["alsa-lib", "at-spi2-core", "bash", "bluez", "dbus", "espeak-ng", "expat", "glib2", "gpm", "icu", "libcap", "liblouis", "libx11", "libxaw", "libxext", "libxfixes", "libxt", "libxtst", "ncurses", "pcre2", "polkit", "python", "speech-dispatcher", "systemd"]
+makedeps = ["cython", "gettext", "setuptools"]
+backup   = ["etc/X11/xinit/xinitrc.d/90xbrlapi", "etc/brltty.conf"]
+
+[[source]]
+url    = "https://github.com/brltty/brltty/archive/refs/tags/BRLTTY-{version}.tar.gz"
+sha256 = "b178968bb406632a0d2157a6c525e9655ea50c3b93aa375588f03d9f951fa409"
+
+[update]
+source = "github"
+repo   = "brltty/brltty"
+prefix = "BRLTTY-"

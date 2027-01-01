@@ -1,0 +1,21 @@
+#!/bin/bash
+# To start it at boot: systemctl enable --now brltty.path
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+./autogen
+DOXYGEN=false LINUXDOC=false ./configure --prefix=/usr --sysconfdir=/etc \
+    --libexecdir=/usr/lib --localstatedir=/var --mandir=/usr/share/man \
+    --with-tables-directory=/usr/share/brltty \
+    --with-writable-directory=/run/brltty \
+    --disable-stripping \
+    --disable-java-bindings --disable-ocaml-bindings --disable-tcl-bindings \
+    --disable-lua-bindings --disable-emacs-bindings --disable-lisp-bindings
+make
+make -j1 INSTALL_ROOT="$PKGDIR" install
+make -j1 INSTALL_ROOT="$PKGDIR" install-systemd
+make -j1 INSTALL_ROOT="$PKGDIR" install-udev
+make -j1 INSTALL_ROOT="$PKGDIR" install-polkit
+install -vDm 644 Documents/brltty.conf -t "$PKGDIR/etc/"
+# This rule takes over generic USB serial adapters, which are rarely braille displays.
+rm "${PKGDIR:?}/usr/lib/udev/rules.d/90-brltty-usb-generic.rules"
