@@ -1,0 +1,20 @@
+name     = "plasma-thunderbolt"
+version  = "6.8.4"
+release  = 1
+summary  = "Managing Thunderbolt devices in Plasma's System Settings"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["bolt", "kcmutils", "kcoreaddons", "kdbusaddons", "ki18n", "kirigami", "knotifications", "qt6-base", "qt6-declarative"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/plasma-thunderbolt-{version}.tar.xz"
+sha256 = "b35582ba7b838ecc31fa3fa8047f68b7e029a042509c52bfdd9c6ca3573c0ac7"
+sig    = "https://download.kde.org/stable/plasma/{version}/plasma-thunderbolt-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/plasma-thunderbolt"
+prefix = "v"
+ignore = ["rc", "beta"]

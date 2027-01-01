@@ -778,6 +778,7 @@ plasma-integration
 plasma-nm
 plasma-pa
 plasma-systemmonitor
+plasma-thunderbolt
 plasma-wayland-protocols
 plasma-workspace
 plasma5support
