@@ -1,0 +1,16 @@
+name    = "perl-timedate"
+version = "2.40"
+release = 1
+summary = "Perl modules for parsing and formatting dates and times"
+url     = "https://metacpan.org/release/TimeDate"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://github.com/cpan-authors/TimeDate/archive/v{version}/TimeDate-{version}.tar.gz"
+sha256 = "ed5bc98bb42d7ebda0996f5ea061e34c38765c2b5a784c11052cfcce9cf8f200"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/TimeDate"
+regex  = '"archive"\s*:\s*"TimeDate-v?([\d.]+)\.t'

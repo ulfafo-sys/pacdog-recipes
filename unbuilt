@@ -494,6 +494,7 @@ perl-dbi
 perl-encode-locale
 perl-error
 perl-term-readkey
+perl-timedate
 pigz
 pillow
 pixz
