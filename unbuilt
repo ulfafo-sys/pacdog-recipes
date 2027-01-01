@@ -213,6 +213,7 @@ libmspub
 libmtp
 libmwaw
 libnet
+libnfs
 libnumbertext
 libodfgen
 liborcus

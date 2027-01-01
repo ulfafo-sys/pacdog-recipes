@@ -1,0 +1,17 @@
+name     = "libnfs"
+version  = "7.0.2"
+release  = 1
+summary  = "Client library for reaching files on NFS servers"
+url      = "https://github.com/sahlberg/libnfs"
+license  = ["LGPL-2.1-or-later", "BSD-2-Clause", "GPL-3.0-or-later"]
+deps     = ["gnutls"]
+makedeps = ["cmake", "ninja"]
+
+[[source]]
+url    = "https://github.com/sahlberg/libnfs/archive/libnfs-{version}.tar.gz"
+sha256 = "188a8a5de2ad2099a2e97e42f34721bfc4c16c8d33808de0f7484f99d714a3df"
+
+[update]
+source = "github"
+repo   = "sahlberg/libnfs"
+prefix = "libnfs-"

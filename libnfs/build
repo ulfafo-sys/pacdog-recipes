@@ -1,0 +1,7 @@
+#!/bin/bash
+# The CMake build has no Kerberos support on Linux. The man pages come with the sources.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D ENABLE_UTILS=ON -D ENABLE_MULTITHREADING=ON -D ENABLE_TLS=ON \
+    -D ENABLE_DOCUMENTATION=OFF -D ENABLE_EXAMPLES=OFF -D ENABLE_TESTS=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
