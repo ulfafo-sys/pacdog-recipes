@@ -1,0 +1,11 @@
+#!/bin/bash
+# Arch's patches link to the system curl-impersonate and download nothing.
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# The bindings are compiled against the headers of the patched library.
+patch -d "$SRCDIR/curl-curl-8_23_0" -Np1 -i "$SRCDIR/curl-impersonate-2.5.0/patches/curl.patch"
+mkdir -p include/curl
+cp -R "$SRCDIR/curl-curl-8_23_0/include/curl/." include/curl/
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps "$PWD"
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps --find-links dist curl_cffi
