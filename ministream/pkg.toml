@@ -1,0 +1,17 @@
+name     = "ministream"
+version  = "0.99.1"
+release  = 1
+summary  = "Small library for reading software store metadata"
+url      = "https://gitlab.gnome.org/GNOME/ministream"
+license  = ["LGPL-2.1-only"]
+deps     = ["glib2"]
+makedeps = ["gobject-introspection", "meson"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/ministream/-/archive/{version}/ministream-{version}.tar.gz"
+sha256 = "4cd263f5b8c1e7c56a461b00fecfedc84e1eb5911ec7bf8749a76fdee5792192"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/ministream"
