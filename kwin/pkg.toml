@@ -1,0 +1,25 @@
+name     = "kwin"
+version  = "6.8.4"
+release  = 1
+summary  = "Window manager and Wayland compositor of the Plasma desktop"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["aurorae", "breeze", "hwdata", "iio-sensor-proxy", "kauth", "kcmutils", "kcolorscheme", "kconfig", "kcoreaddons", "kcrash", "kdbusaddons", "kdeclarative", "kdecoration", "kglobalaccel", "kglobalacceld", "kguiaddons", "ki18n", "kidletime", "kirigami", "kitemmodels", "knewstuff", "knighttime", "knotifications", "kpackage", "kquickcharts", "krunner", "kscreenlocker", "kservice", "ksvg", "kwayland", "kwidgetsaddons", "kwindowsystem", "kxmlgui", "lcms2", "libcanberra", "libdisplay-info", "libdrm", "libei", "libepoxy", "libevdev", "libinput", "libplasma", "libqaccessibilityclient", "libx11", "libxcb", "libxcvt", "libxkbcommon", "mesa", "milou", "pipewire", "plasma-activities", "qt6-5compat", "qt6-base", "qt6-declarative", "qt6-svg", "qt6-tools", "systemd", "vulkan-loader", "wayland", "xcb-util-cursor", "xcb-util-keysyms", "xcb-util-wm", "xwayland"]
+makedeps = ["cmake", "extra-cmake-modules", "kdoctools", "libcap", "ninja", "pkgconf", "plasma-wayland-protocols", "python", "vulkan-headers", "wayland-protocols"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/kwin-{version}.tar.xz"
+sha256 = "f5aab060c861f0961b747585da631d7bd781052d5096335af2afbec535daad2b"
+sig    = "https://download.kde.org/stable/plasma/{version}/kwin-{version}.tar.xz.sig"
+
+[[source]]
+url    = "https://invent.kde.org/plasma/kwin/-/commit/610e4f3b0fa4c97838f28c981321e8ec2068aef2.patch"
+sha256 = "82e522e47e8eb316a6a4c75c602c32226687678d21267889bf6066900022c8f2"
+extract = false
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/kwin"
+prefix = "v"
+ignore = ["rc", "beta"]

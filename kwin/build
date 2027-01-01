@@ -1,0 +1,9 @@
+#!/bin/bash
+# Fixes a regression in screencasting.
+patch -Np1 -i "$SRCDIR/610e4f3b0fa4c97838f28c981321e8ec2068aef2.patch"
+# The install step tries to give kwin_wayland CAP_SYS_NICE, but a build has no right to do that. The hook does it later.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D KDE_INSTALL_LIBEXECDIR=lib -D BUILD_PYTHON_BINDINGS=OFF -D QT_GENERATE_SBOM=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm644 "$RECIPEDIR/realtime.toml" "$PKGDIR/etc/pacdog/hooks/kwin-realtime.toml"

@@ -1,0 +1,3 @@
+description = "Allowing KWin to run with priority"
+paths = ["usr/bin/kwin_wayland"]
+command = ["/usr/sbin/setcap", "cap_sys_nice+ep", "/usr/bin/kwin_wayland"]
