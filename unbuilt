@@ -60,6 +60,7 @@ lmdb
 lrzip
 lzop
 md4c
+net-snmp
 net-tools
 nilfs-utils
 ntfs-3g

@@ -1,0 +1,17 @@
+name     = "net-snmp"
+version  = "5.9.5.2"
+release  = 1
+summary  = "Monitors and manages network devices with SNMP"
+url      = "http://www.net-snmp.org/"
+license  = ["BSD-3-Clause"]
+deps     = ["libnsl", "libpcap", "lm_sensors", "openssl", "pciutils", "pcre2", "perl"]
+
+[[source]]
+url    = "https://github.com/net-snmp/net-snmp/archive/v{version}/net-snmp-{version}.tar.gz"
+sha256 = "dc67748f382f7c0d2c17b62aabb1445724d80bb20a09081b7f010c9c86b84d45"
+
+[update]
+source = "github"
+repo   = "net-snmp/net-snmp"
+prefix = "v"
+ignore = ["alpha", "beta", "pre", "rc"]
