@@ -1,0 +1,6 @@
+#!/bin/bash
+# The bundled zstd is used, because the bindings expect exactly that version.
+# The CFFI backend would only be built where cffi happens to be installed.
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps "$PWD" \
+    --config-settings=--build-option=--no-cffi-backend
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps --find-links dist zstandard

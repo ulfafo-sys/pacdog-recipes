@@ -880,6 +880,7 @@ zeromq
 zimg
 zint
 zix
+zstandard
 zvbi
 zxing-cpp
 zziplib

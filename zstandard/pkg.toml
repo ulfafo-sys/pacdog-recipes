@@ -1,0 +1,17 @@
+name     = "zstandard"
+version  = "0.26.0"
+release  = 1
+summary  = "Zstandard compression for Python"
+url      = "https://github.com/indygreg/python-zstandard"
+license  = ["BSD-3-Clause"]
+deps     = ["python"]
+makedeps = ["packaging", "setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/indygreg/python-zstandard/archive/{version}.tar.gz"
+name   = "python-zstandard-{version}.tar.gz"
+sha256 = "580e1f6791906f9d5455fe0e803bce0f92a428670990fa2d564217db2c6b2ae5"
+
+[update]
+source = "github"
+repo   = "indygreg/python-zstandard"
