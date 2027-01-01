@@ -1,0 +1,6 @@
+#!/bin/bash
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_TESTING=OFF -D CMAKE_SKIP_INSTALL_RPATH=ON \
+    -D GRAPHITE2_VM_TYPE=direct
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
