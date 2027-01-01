@@ -1,0 +1,19 @@
+name     = "libxfce4ui"
+version  = "4.20.3"
+release  = 1
+summary  = "Widgets and dialogs shared by the Xfce desktop programs"
+url      = "https://docs.xfce.org/xfce/libxfce4ui/start"
+license  = ["GPL-2.0-only"]
+deps     = ["gtk3", "hicolor-icon-theme", "libepoxy", "libgtop", "libgudev", "libice", "libsm", "libx11", "libxfce4util", "startup-notification", "xfconf"]
+makedeps = ["glib2", "gobject-introspection", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://archive.xfce.org/src/xfce/libxfce4ui/{major_minor}/libxfce4ui-{version}.tar.bz2"
+sha256 = "86cd6de5d2096887115dbe1e3fb1f678566f577f3393e6788f17e90eef91b620"
+
+[update]
+source = "gitlab"
+host   = "gitlab.xfce.org"
+repo   = "xfce/libxfce4ui"
+prefix = "libxfce4ui-"
+ignore = ["xfce-", "pre", "4.21."]
