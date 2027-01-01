@@ -1,0 +1,19 @@
+name     = "kirigami-addons"
+version  = "1.16.2"
+release  = 1
+summary  = "More controls for Kirigami programs, such as dialogs and date pickers"
+url      = "https://invent.kde.org/libraries/kirigami-addons"
+license  = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+deps     = ["kcolorscheme", "kconfig", "kcoreaddons", "kcrash", "kglobalaccel", "kguiaddons", "ki18n", "kiconthemes", "kirigami", "kitemmodels", "ksvg", "qt6-base", "qt6-declarative", "qt6-multimedia", "sonnet"]
+makedeps = ["cmake", "extra-cmake-modules", "gettext", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/kirigami-addons/kirigami-addons-{version}.tar.xz"
+sha256 = "71e5c4dcadfb73547450bae0f8bfe3688832045aa7a84e5b9027fe9d810a9673"
+sig    = "https://download.kde.org/stable/kirigami-addons/kirigami-addons-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "libraries/kirigami-addons"
+host   = "invent.kde.org"
+prefix = "v"
