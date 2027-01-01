@@ -100,7 +100,7 @@ def update(base, v, urls):
     elif s == 'pypi': o = dict(source='pypi', package=n.get('pypi', base))
     elif s == 'cratesio': o = dict(source='crates', package=n.get('cratesio', base))
     elif s == 'regex' and n.get('url') and n.get('regex'): o = dict(source='regex', url=n['url'], regex=n['regex'])
-    elif s == 'cpan' and n.get('cpan'): o = dict(source='regex', url=f"https://fastapi.metacpan.org/v1/release/{n['cpan']}", regex=r'"version"\s*:\s*"v?([\d.]+)"')
+    elif s == 'cpan' and n.get('cpan'): o = dict(source='regex', url=f"https://fastapi.metacpan.org/v1/release/{n['cpan']}", regex=r'"archive"\s*:\s*"%s-v?([\d.]+)\.t'%re.escape(n['cpan']).replace('\\-','-'))
     elif s == 'gems' and n.get('gems'): o = dict(source='regex', url=f"https://rubygems.org/api/v1/versions/{n['gems']}/latest.json", regex=r'"version"\s*:\s*"([\d.]+)"')
     for u in urls:
         if o: break

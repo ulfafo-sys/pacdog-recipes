@@ -36,3 +36,4 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **kdesu:** `kdesud` holds passwords for a while. Consider giving it a group of its own (setgid), so other programs can't look into it.
 - **mariadb, postgresql:** several storage engines and plugins are off, see the comments. postgresql stays at 18, because 19 needs the data converted.
 - **kfilemetadata:** reads no PDFs, because `poppler` has no Qt 6 library.
+- **convertlit:** its one patch couldn't be tried by the checker.
