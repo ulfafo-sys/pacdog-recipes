@@ -1,0 +1,16 @@
+name    = "libspnav"
+version = "1.2"
+release = 1
+summary = "Library for 3Dconnexion 3D mice, working with spacenavd or the vendor driver"
+url     = "https://spacenav.sourceforge.net/"
+license = ["BSD-3-Clause"]
+deps    = ["libx11"]
+
+[[source]]
+url    = "https://github.com/FreeSpacenav/libspnav/archive/v{version}/libspnav-{version}.tar.gz"
+sha256 = "e675a2476bd407b8d97a33f93c6651ad3ecdfd422916f260bd620f2aec7ca45f"
+
+[update]
+source = "github"
+repo   = "FreeSpacenav/libspnav"
+prefix = "v"

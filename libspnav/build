@@ -1,0 +1,5 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-debug
+make
+make DESTDIR="$PKGDIR" install
+rm "${PKGDIR:?}/usr/lib/libspnav.a"
