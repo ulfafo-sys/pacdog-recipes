@@ -273,6 +273,7 @@ pulseaudio-qt
 pycairo
 pyqt6
 pyqt6-3d
+pyqt6-canvaspainter
 qca
 qqc2-breeze-style
 qqc2-desktop-style

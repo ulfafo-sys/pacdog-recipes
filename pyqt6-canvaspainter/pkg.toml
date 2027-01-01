@@ -1,0 +1,16 @@
+name     = "pyqt6-canvaspainter"
+version  = "6.12.1"
+release  = 1
+summary  = "Python bindings for Qt Canvas Painter, for fast 2D drawing"
+url      = "https://www.riverbankcomputing.com/software/pyqtcanvaspainter/intro"
+license  = ["GPL-3.0-only"]
+deps     = ["pyqt6", "python", "qt6-base", "qt6-canvaspainter"]
+makedeps = ["pyqt-builder", "qt6-declarative", "sip"]
+
+[[source]]
+url    = "https://pypi.python.org/packages/source/P/PyQt6-CanvasPainter/pyqt6_canvaspainter-{version}.tar.gz"
+sha256 = "058d189d4d5175449bdb6980e3abe567e7c2c54e5edb6a6773816d6e763868fa"
+
+[update]
+source  = "pypi"
+package = "PyQt6-CanvasPainter"
