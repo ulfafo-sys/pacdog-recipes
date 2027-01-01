@@ -1,0 +1,52 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+# Left out: ColumnStore and DuckDB (very large, and ColumnStore downloads Boost), Mroonga, OQGraph
+# (needs judy), the cracklib check, Snappy and LZO, and ODBC, JDBC and MongoDB in CONNECT.
+cmake -B build -G Ninja -Wno-dev -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D COMPILATION_COMMENT=LangHund \
+    -D INSTALL_SYSCONFDIR=/etc -D INSTALL_SYSCONF2DIR=/etc/my.cnf.d -D INSTALL_RUNDIR=/run \
+    -D INSTALL_UNIX_ADDRDIR=/run/mysqld/mysqld.sock -D INSTALL_SCRIPTDIR=bin \
+    -D INSTALL_INCLUDEDIR=include/mysql -D INSTALL_PLUGINDIR=lib/mysql/plugin \
+    -D INSTALL_SYSTEMD_UNITDIR=lib/systemd/system/ -D INSTALL_SYSTEMD_SYSUSERSDIR=lib/sysusers.d/ \
+    -D INSTALL_SYSTEMD_TMPFILESDIR=lib/tmpfiles.d/ -D INSTALL_SHAREDIR=share \
+    -D INSTALL_SUPPORTFILESDIR=share/mysql -D INSTALL_MYSQLSHAREDIR=share/mysql \
+    -D INSTALL_DOCREADMEDIR=share/doc/mariadb -D INSTALL_DOCDIR=share/doc/mariadb \
+    -D INSTALL_MANDIR=share/man -D MYSQL_DATADIR=/var/lib/mysql \
+    -D DEFAULT_CHARSET=utf8mb4 -D DEFAULT_COLLATION=utf8mb4_unicode_ci -D ENABLED_LOCAL_INFILE=OFF \
+    -D PLUGIN_EXAMPLE=NO -D PLUGIN_FEDERATED=NO -D PLUGIN_FEEDBACK=NO \
+    -D PLUGIN_COLUMNSTORE=NO -D PLUGIN_DUCKDB=NO -D PLUGIN_MROONGA=NO -D PLUGIN_OQGRAPH=NO \
+    -D PLUGIN_CRACKLIB_PASSWORD_CHECK=NO -D PLUGIN_PROVIDER_SNAPPY=NO -D PLUGIN_PROVIDER_LZO=NO \
+    -D CONNECT_WITH_ODBC=OFF -D CONNECT_WITH_JDBC=OFF -D CONNECT_WITH_MONGO=OFF \
+    -D WITH_ROCKSDB_Snappy=OFF -D WITH_NUMA=OFF -D WITH_URING=ON -D WITH_EMBEDDED_SERVER=ON \
+    -D WITH_EXTRA_CHARSETS=complex -D WITH_JEMALLOC=ON -D WITH_LIBWRAP=OFF -D WITH_LIBFMT=system \
+    -D WITH_PCRE=system -D WITH_READLINE=ON -D WITH_SSL=system -D WITH_SYSTEMD=yes \
+    -D WITH_UNIT_TESTS=OFF -D WITH_ZLIB=system
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+
+# jemalloc instead of the C library's allocator, and a /tmp of its own.
+for unit in mariadb.service mariadb@.service; do
+    install -Dm644 "$RECIPEDIR/mariadb-Environment-jemalloc.conf" \
+        "$PKGDIR/usr/lib/systemd/system/$unit.d/Environment-jemalloc.conf"
+    install -Dm644 "$RECIPEDIR/mariadb-PrivateTmp.conf" "$PKGDIR/usr/lib/systemd/system/$unit.d/PrivateTmp.conf"
+done
+
+# PAM looks for its modules and settings elsewhere.
+install -d "$PKGDIR/usr/lib/security" "$PKGDIR/etc/security"
+mv "$PKGDIR/usr/share/pam_user_map.so" "$PKGDIR/usr/lib/security/"
+mv "$PKGDIR/usr/share/user_map.conf" "$PKGDIR/etc/security/"
+chmod 4755 "$PKGDIR/usr/lib/mysql/plugin/auth_pam_tool_dir/auth_pam_tool"
+
+# Tests, benchmarks, old init scripts, and mytop, which needs Perl modules there are no recipes for.
+rm -rf "${PKGDIR:?}/usr/mariadb-test" "${PKGDIR:?}/usr/sql-bench" "${PKGDIR:?}/etc/logrotate.d" \
+    "${PKGDIR:?}/usr/share/mysql/systemd" "${PKGDIR:?}/usr/lib/systemd/system/mariadb@bootstrap.service.d"
+rm -f "${PKGDIR:?}/usr/bin/rcmysql" "${PKGDIR:?}/usr/bin/mytop" "${PKGDIR:?}/usr/share/man/man1/mytop.1" \
+    "${PKGDIR:?}/usr/share/man/man1/mysql-test-run.pl.1" "${PKGDIR:?}"/usr/share/mysql/binary-configure \
+    "${PKGDIR:?}"/usr/share/mysql/mysql.server "${PKGDIR:?}"/usr/share/mysql/mysqld_multi.server
+rm -f "${PKGDIR:?}"/usr/share/doc/mariadb/COPYING* "${PKGDIR:?}"/usr/lib/*.a
+
+# The database is not created and the service not started. To do both:
+#   mariadb-install-db --user=mysql --basedir=/usr --datadir=/var/lib/mysql
+#   systemctl enable --now mariadb

@@ -1,0 +1,20 @@
+name     = "mariadb"
+version  = "13.1.2"
+release  = 1
+summary  = "SQL database server, clients and library, derived from MySQL"
+url      = "https://mariadb.org/"
+license  = ["GPL-2.0-only"]
+deps     = ["bash", "bzip2", "coreutils", "curl", "fmt", "jemalloc", "krb5", "liburing", "libxcrypt", "libxml2", "linux-pam", "lz4", "ncurses", "openssl", "pcre2", "perl", "systemd", "xz", "zlib", "zstd"]
+makedeps = ["bison", "cmake", "ninja", "pkgconf"]
+backup   = ["etc/my.cnf", "etc/my.cnf.d/client.cnf", "etc/my.cnf.d/enable_encryption.preset", "etc/my.cnf.d/mysql-clients.cnf", "etc/my.cnf.d/provider_bzip2.cnf", "etc/my.cnf.d/provider_lz4.cnf", "etc/my.cnf.d/provider_lzma.cnf", "etc/my.cnf.d/s3.cnf", "etc/my.cnf.d/server.cnf", "etc/my.cnf.d/spider.cnf", "etc/security/user_map.conf"]
+
+[[source]]
+# The release archive has the submodules, which GitHub's leaves out.
+url    = "https://archive.mariadb.org/mariadb-{version}/source/mariadb-{version}.tar.gz"
+sha256 = "097bf3b7692ebbe8106a854af4ada1f4ecb0759c93ebd946b536fe9ef78eaa7a"
+
+# The first two releases of a series (x.y.0, x.y.1) are previews or release candidates.
+[update]
+source = "regex"
+url    = "https://archive.mariadb.org/"
+regex  = 'href="mariadb-(\d+\.\d+\.(?:[2-9]|[1-9]\d+))/"'
