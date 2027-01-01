@@ -84,3 +84,4 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **perl-net-http:** needs the Perl module IO::Socket::SSL for https, and there is no recipe for that yet.
 - **perl-libwww:** https needs the Perl modules LWP::Protocol::https and IO::Socket::SSL, which have no recipes yet.
 - **qtkeychain:** saves passwords only when KWallet or another keyring service is installed.
+- **rutabaga-ffi:** 23 extra Rust crates, which change with every new version.
