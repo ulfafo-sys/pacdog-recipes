@@ -1,0 +1,16 @@
+name     = "openal"
+version  = "1.25.2"
+release  = 1
+summary  = "Library for 3D sound in games and other programs"
+url      = "https://github.com/kcat/openal-soft"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["alsa-lib", "dbus"]
+makedeps = ["cmake", "libpulse", "ninja", "pipewire", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/kcat/openal-soft/archive/{version}/openal-soft-{version}.tar.gz"
+sha256 = "fb27e5839aa11f0e5b9d33756965291fad5d6909ab928ea1f796f4a1a6877894"
+
+[update]
+source = "github"
+repo   = "kcat/openal-soft"

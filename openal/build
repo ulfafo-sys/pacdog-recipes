@@ -1,0 +1,18 @@
+#!/bin/bash
+# The example programs, which need SDL and FFmpeg, and the Qt settings window are left out.
+# PipeWire and PulseAudio are loaded when they are there.
+opts=()
+for p in SDL3 SDL2 SndFile MySOFA Qt6Widgets; do
+    opts+=(-D "CMAKE_DISABLE_FIND_PACKAGE_$p=ON")
+done
+for b in JACK PORTAUDIO SNDIO SDL3 SDL2; do
+    opts+=(-D "ALSOFT_BACKEND_$b=OFF")
+done
+for b in ALSA OSS PIPEWIRE PULSEAUDIO; do
+    opts+=(-D "ALSOFT_BACKEND_$b=ON" -D "ALSOFT_REQUIRE_$b=ON")
+done
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_INSTALL_LIBDIR=lib -D ALSOFT_EXAMPLES=OFF -D ALSOFT_UTILS=ON \
+    -D ALSOFT_NO_CONFIG_UTIL=ON -D ALSOFT_RTKIT=ON -D ALSOFT_REQUIRE_RTKIT=ON "${opts[@]}"
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
