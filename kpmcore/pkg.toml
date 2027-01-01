@@ -1,0 +1,18 @@
+name     = "kpmcore"
+version  = "26.12.0"
+release  = 1
+summary  = "Partition and file system handling behind KDE Partition Manager"
+url      = "https://apps.kde.org/partitionmanager/"
+license  = ["GPL-2.0-or-later"]
+deps     = ["kcoreaddons", "ki18n", "kwidgetsaddons", "polkit-qt", "qt6-base", "smartmontools", "util-linux"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/release-service/{version}/src/kpmcore-{version}.tar.xz"
+sha256 = "77544f1eb74b96bc9ce0f596f0ef3c6673896698f6ad91bf8b9f78a90c45d110"
+sig    = "https://download.kde.org/stable/release-service/{version}/src/kpmcore-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.kde.org/stable/release-service/"
+regex  = 'href="(\d\d\.\d\d\.\d)/"'
