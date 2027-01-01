@@ -1,0 +1,19 @@
+name     = "xmodmap"
+version  = "1.0.12"
+release  = 1
+summary  = "Changes what keys and mouse buttons do on an X server"
+url      = "https://xorg.freedesktop.org/"
+license  = ["MIT AND MIT-open-group"]
+deps     = ["libx11"]
+makedeps = ["pkgconf", "xorgproto"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/archive/individual/app/xmodmap-{version}.tar.xz"
+sha256 = "fc54b9b5bbf2ae58ba8f9d42bd051c41c7438377400c42c17d7496d19e1bb3ce"
+sig    = "https://xorg.freedesktop.org/archive/individual/app/xmodmap-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/app/xmodmap"
+host   = "gitlab.freedesktop.org"
+prefix = "xmodmap-"
