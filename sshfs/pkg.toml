@@ -1,0 +1,18 @@
+name     = "sshfs"
+version  = "3.7.7"
+release  = 1
+summary  = "Mount folders of another machine over SSH"
+url      = "https://github.com/libfuse/sshfs"
+license  = ["GPL-2.0-or-later"]
+deps     = ["fuse", "glib2", "openssh"]
+makedeps = ["docutils", "meson"]
+
+[[source]]
+url    = "https://github.com/libfuse/sshfs/releases/download/sshfs-{version}/sshfs-{version}.tar.xz"
+sha256 = "893013ce6cdbf6f9fa790c9a4ca2b07eea95139f965f5c14f06b458cbe17f00d"
+sig    = "https://github.com/libfuse/sshfs/releases/download/sshfs-{version}/sshfs-{version}.tar.xz.asc"
+
+[update]
+source = "github"
+repo   = "libfuse/sshfs"
+prefix = "sshfs-"
