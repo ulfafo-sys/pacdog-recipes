@@ -1,0 +1,25 @@
+name     = "gimp"
+version  = "3.2.8"
+release  = 1
+summary  = "Edit photos and paint images"
+url      = "https://www.gimp.org/"
+license  = ["GPL-3.0-or-later"]
+deps     = ["aalib", "alsa-lib", "appstream", "at-spi2-core", "babl", "bzip2", "cairo", "cfitsio", "exiv2", "fontconfig", "freetype2", "fribidi", "gdk-pixbuf", "gegl", "ghostscript", "glib-networking", "glib2", "gobject-introspection", "gtk3", "harfbuzz", "hicolor-icon-theme", "iso-codes", "json-glib", "lcms2", "libarchive", "libgexiv2", "libgudev", "libheif", "libjpeg-turbo", "libjxl", "libmng", "libmypaint", "libpng", "librsvg", "libtiff", "libunwind", "libwebp", "libwmf", "libx11", "libxcursor", "libxext", "libxfixes", "libxmu", "libxpm", "mypaint-brushes", "openexr", "openjpeg2", "pango", "poppler", "poppler-data", "pycairo", "pygobject", "python", "shared-mime-info", "xdg-utils", "xz", "zlib"]
+makedeps = ["gettext", "libxslt", "meson", "ninja", "perl", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/gimp/-/archive/GIMP_{version_}/gimp-GIMP_{version_}.tar.gz"
+sha256 = "a007803c5247bb8658315bc96df3331d62b1bb69c68fe78d2c78c1ecdc1bffaf"
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/gimp-data/-/archive/fe4ecc0bf70fc8ff3bd929ce6abdd50fb5621072/gimp-data-fe4ecc0bf70fc8ff3bd929ce6abdd50fb5621072.tar.gz"
+sha256 = "6005f6c887684efca232c282b51611c3b7ecdce59d5735843f02d6996486fab6"
+
+[update]
+source       = "gitlab"
+host         = "gitlab.gnome.org"
+repo         = "GNOME/gimp"
+prefix       = "GIMP_"
+from_pattern = "_"
+to_pattern   = "."
+ignore       = ["RC", "2.99", "3.3.", "3.5."]

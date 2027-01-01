@@ -1,0 +1,10 @@
+#!/bin/bash
+# gimp-data is a git submodule. For a new version, take the commit the tag of GIMP points to.
+rm -rf gimp-data
+mv "$SRCDIR/gimp-data-fe4ecc0bf70fc8ff3bd929ce6abdd50fb5621072" gimp-data
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    --sysconfdir=/etc -D check-update=no -D bug-report-url=https://gitlab.gnome.org/GNOME/gimp/-/issues \
+    -D libunwind=true -D libbacktrace=false -D javascript=disabled -D lua=false -D gi-docgen=disabled \
+    -D appdata-test=disabled -D bash-completion=disabled -D headless-tests=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
