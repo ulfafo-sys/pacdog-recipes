@@ -1,0 +1,16 @@
+name     = "zope-event"
+version  = "6.2"
+release  = 1
+summary  = "Simple event system for Python"
+url      = "https://github.com/zopefoundation/zope.event"
+license  = ["ZPL-2.1"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/zopefoundation/zope.event/archive/{version}/zope.event-{version}.tar.gz"
+sha256 = "ddef7f4e82a52b24e4e0fabfe8d933ffe608a06d4c92fd56f432fad88b52e978"
+
+[update]
+source  = "pypi"
+package = "zope.event"
