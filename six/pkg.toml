@@ -1,0 +1,16 @@
+name     = "six"
+version  = "1.17.0"
+release  = 1
+summary  = "Helpers for Python code that runs on both Python 2 and 3"
+url      = "https://pypi.python.org/pypi/six/"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["setuptools"]
+
+[[source]]
+url    = "https://github.com/benjaminp/six/archive/{version}/six-{version}.tar.gz"
+sha256 = "32f3ae8f39a23ff9458d84c90e00cf042e5432ccb61c8991a5e437e7eacd83c6"
+
+[update]
+source  = "pypi"
+package = "six"
