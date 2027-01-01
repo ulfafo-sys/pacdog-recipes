@@ -1,0 +1,6 @@
+#!/bin/bash
+# YASM_EXE=OFF keeps an installed yasm from taking the place of nasm.
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_SHARED_LIBS=ON -D BUILD_APP=ON -D NATIVE=OFF -D YASM_EXE=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

@@ -1,0 +1,18 @@
+name     = "svt-hevc"
+version  = "1.5.1"
+release  = 1
+summary = "Encoder for HEVC (H.265) video"
+url      = "https://github.com/OpenVisualCloud/SVT-HEVC"
+license  = ["BSD-2-Clause-Patent"]
+deps     = []
+makedeps = ["cmake", "nasm", "ninja"]
+
+# Arch builds this commit, a little after 1.5.1. A new release needs a new URL here.
+[[source]]
+url    = "https://github.com/OpenVisualCloud/SVT-HEVC/archive/b65eba07e6dee37407631cc441561960838b0333/SVT-HEVC-b65eba07e6dee37407631cc441561960838b0333.tar.gz"
+sha256 = "ab7c9dad0531e746623b4571cf7534231acff8394a77ceb1bdba06603259f328"
+
+[update]
+source = "github"
+repo   = "OpenVisualCloud/SVT-HEVC"
+prefix = "v"
