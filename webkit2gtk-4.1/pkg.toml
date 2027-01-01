@@ -1,0 +1,18 @@
+name     = "webkit2gtk-4.1"
+version  = "2.54.6"
+release  = 1
+summary  = "Shows web pages inside GTK 3 programs"
+url      = "https://webkitgtk.org"
+license  = ["AFL-2.0 OR GPL-2.0-or-later", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-2-Clause-Views", "BSD-3-Clause", "BSD-Source-Code", "BSL-1.0", "bzip2-1.0.6", "GPL-2.0-only", "GPL-3.0-only WITH Autoconf-exception-3.0", "GPL-3.0-or-later WITH Bison-exception-2.2", "ICU", "ISC", "LGPL-2.1-only", "LGPL-2.1-or-later", "MIT", "MPL-1.1", "MPL-2.0", "NCSA", "NCSA OR MIT", "OFL-1.1", "SunPro", "Unicode-TOU"]
+deps     = ["at-spi2-core", "bubblewrap", "cairo", "dejavu-fonts", "enchant", "expat", "fontconfig", "freetype2", "gdk-pixbuf", "glib2", "gst-plugins-bad", "gst-plugins-base", "gstreamer", "gtk3", "harfbuzz", "hyphen", "icu", "lcms2", "libavif", "libdrm", "libepoxy", "libgcrypt", "libjpeg-turbo", "libjxl", "libmanette", "libpng", "librice", "libseccomp", "libsecret", "libsoup3", "libtasn1", "libwebp", "libx11", "libxml2", "libxslt", "mesa", "openssl", "sqlite", "systemd", "wayland", "woff2", "xdg-dbus-proxy", "zlib"]
+makedeps = ["cmake", "gettext", "gobject-introspection", "gperf", "lld", "llvm", "ninja", "perl", "pkgconf", "python", "ruby", "unifdef", "wayland-protocols"]
+
+[[source]]
+url    = "https://webkitgtk.org/releases/webkitgtk-{version}.tar.xz"
+sha256 = "805aa90870a94c22832cf2630acb92af3e9ef7fc8992bc70134c443483d1ca1b"
+sig    = "https://webkitgtk.org/releases/webkitgtk-{version}.tar.xz.asc"
+
+[update]
+source = "regex"
+url    = "https://webkitgtk.org/releases/"
+regex  = 'webkitgtk-(\d+\.\d*[02468]\.\d+)\.tar\.xz'
