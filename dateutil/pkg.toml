@@ -1,0 +1,17 @@
+name     = "dateutil"
+version  = "4.0.0"
+release  = 1
+summary  = "More ways to parse, count and repeat dates and times in Python"
+url      = "https://github.com/dateutil/dateutil"
+license  = ["BSD-3-Clause", "Apache-2.0"]
+deps     = ["python", "tzdata"]
+makedeps = ["hatch-fancy-pypi-readme", "hatch-vcs", "hatchling"]
+
+[[source]]
+url    = "https://github.com/dateutil/dateutil/archive/{version}/dateutil-{version}.tar.gz"
+sha256 = "8f406c810cc36d1264542e4f840efd5e85ce3fbf7eb345802bbb0f49ae5003ce"
+
+[update]
+source = "github"
+repo   = "dateutil/dateutil"
+ignore = ["post"]
