@@ -1,0 +1,17 @@
+name     = "libdatrie"
+version  = "0.2.14"
+release  = 1
+summary  = "Fast lookup of words in a compact tree, for C"
+url      = "https://linux.thai.net/projects/datrie"
+license  = ["LGPL-2.1-or-later"]
+deps     = []
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/tlwg/libdatrie/archive/v{version}/libdatrie-{version}.tar.gz"
+sha256 = "9376c042490e1dd0db089ea5c6aa388d2079a95bf5b0c322407ba4798838b265"
+
+[update]
+source = "github"
+repo   = "tlwg/libdatrie"
+prefix = "v"
