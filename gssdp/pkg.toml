@@ -1,0 +1,19 @@
+name     = "gssdp"
+version  = "1.6.6"
+release  = 1
+summary  = "Library to find and announce devices on the local network (SSDP)"
+url      = "https://wiki.gnome.org/Projects/GUPnP"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "libsoup3"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/gssdp/-/archive/gssdp-{version}/gssdp-gssdp-{version}.tar.gz"
+sha256 = "a4cee54937fc203481abf7315026be5eb733a9fdabcf77059cd3df1c8a65188b"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/gssdp"
+prefix = "gssdp-"
+ignore = ["1.5.", "1.7."]
