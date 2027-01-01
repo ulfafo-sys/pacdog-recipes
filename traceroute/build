@@ -1,0 +1,9 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+make CFLAGS="${CFLAGS:--O2}" CPPFLAGS="${CPPFLAGS:-}" LDFLAGS="${LDFLAGS:-}"
+make prefix=/usr DESTDIR="$PKGDIR" install
+# inetutils has a simpler traceroute, so this one gets the name it has at Debian.
+mv "$PKGDIR/usr/bin/traceroute" "$PKGDIR/usr/bin/traceroute.db"
+mv "$PKGDIR/usr/share/man/man8/traceroute.8" "$PKGDIR/usr/share/man/man8/traceroute.db.8"
