@@ -17,6 +17,7 @@ drbl
 ecryptfs-utils
 enchant
 extra-cmake-modules
+foliate
 gd
 gpgmepp
 gptfdisk

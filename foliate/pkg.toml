@@ -1,0 +1,16 @@
+name     = "foliate"
+version  = "3.3.0"
+release  = 1
+summary  = "Reader for e-books such as EPUB"
+url      = "https://johnfactotum.github.io/foliate/"
+license  = ["GPL-3.0-or-later"]
+deps     = ["gjs", "gtk4", "libadwaita", "webkitgtk-6.0"]
+makedeps = ["gettext", "meson", "ninja", "pkgconf", "python"]
+
+[[source]]
+url    = "https://github.com/johnfactotum/foliate/releases/download/{version}/com.github.johnfactotum.Foliate-{version}.tar.xz"
+sha256 = "09d0cc0a34426a2e57af25d67147dfe9b77ebf638a5a041b9f5c42499c4db672"
+
+[update]
+source = "github"
+repo   = "johnfactotum/foliate"
