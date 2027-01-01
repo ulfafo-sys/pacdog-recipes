@@ -1,0 +1,19 @@
+# It's a static program, so a broken library can't keep pacdog from repairing the system.
+name     = "pacdog"
+version  = "0.1.0"
+release  = 1
+summary  = "The package manager"
+url      = "https://github.com/ulfafo-sys/pacdog"
+license  = ["MIT"]
+deps     = ["bash", "git", "gnupg", "nvchecker", "tar"]
+makedeps = ["musl", "rust"]
+crates   = "Cargo.lock"
+
+[[source]]
+url    = "https://github.com/ulfafo-sys/pacdog/archive/v{version}/pacdog-{version}.tar.gz"
+sha256 = "cc11c68903b64a9cdfdc6baf76ab6a93e6e25992f126d31edf84cc74590c9073"
+
+[update]
+source = "github"
+repo   = "ulfafo-sys/pacdog"
+prefix = "v"

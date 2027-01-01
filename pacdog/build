@@ -1,0 +1,5 @@
+#!/bin/bash
+cargo static --locked
+install -Dm755 -t "$PKGDIR/usr/bin" target/x86_64-unknown-linux-musl/release/{pacdog,pacdog-bump}
+install -Dm644 -t "$PKGDIR/usr/lib/systemd/system" contrib/pacdog-updates.{service,timer}
+install -Dm644 -t "$PKGDIR/usr/share/doc/pacdog" README.md contrib/pacdog.toml
