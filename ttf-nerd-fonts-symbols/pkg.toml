@@ -1,0 +1,31 @@
+name    = "ttf-nerd-fonts-symbols"
+version = "3.5.1"
+release = 1
+summary = "Icon glyphs for terminals and status bars, as fonts of their own"
+url     = "https://github.com/ryanoasis/nerd-fonts"
+license = ["MIT"]
+deps    = ["fontconfig"]
+strip   = false
+
+[[source]]
+url    = "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v{version}/patched-fonts/NerdFontsSymbolsOnly/SymbolsNerdFont-Regular.ttf"
+name   = "SymbolsNerdFont-Regular-{version}.ttf"
+sha256 = "2839f0a572d4559f3f17a6fb74b8772e183f0c0a47150998ab194932cad55829"
+extract = false
+
+[[source]]
+url    = "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v{version}/patched-fonts/NerdFontsSymbolsOnly/SymbolsNerdFontMono-Regular.ttf"
+name   = "SymbolsNerdFontMono-Regular-{version}.ttf"
+sha256 = "fe471e538392f51910faab985fa8e192a39dd3426125edd15b71b3680df0e749"
+extract = false
+
+[[source]]
+url    = "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v{version}/10-nerd-font-symbols.conf"
+name   = "10-nerd-font-symbols-{version}.conf"
+sha256 = "883f3ea0ca0874c567d9414be319de7a54d64f4a30aaa87f2ad4066da1687c07"
+extract = false
+
+[update]
+source = "github"
+repo   = "ryanoasis/nerd-fonts"
+prefix = "v"

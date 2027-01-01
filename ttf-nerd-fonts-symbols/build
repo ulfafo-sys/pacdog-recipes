@@ -1,0 +1,8 @@
+#!/bin/bash
+fonts="$PKGDIR/usr/share/fonts/ttf-nerd-fonts-symbols"
+install -Dm644 "SymbolsNerdFont-Regular-$VERSION.ttf" "$fonts/SymbolsNerdFont-Regular.ttf"
+install -Dm644 "SymbolsNerdFontMono-Regular-$VERSION.ttf" "$fonts/SymbolsNerdFontMono-Regular.ttf"
+conf=10-nerd-font-symbols.conf
+install -Dm644 "10-nerd-font-symbols-$VERSION.conf" "$PKGDIR/usr/share/fontconfig/conf.avail/$conf"
+mkdir -p "$PKGDIR/usr/share/fontconfig/conf.default"
+ln -s "../conf.avail/$conf" "$PKGDIR/usr/share/fontconfig/conf.default/"
