@@ -1,0 +1,14 @@
+#!/bin/bash
+# No networking, so no downloads either. VST3 needs Steinberg's SDK. FFmpeg is loaded when the
+# program runs, if it is installed.
+export CFLAGS="$CFLAGS -std=gnu17"
+# Audacity's own options start with a prefix it adds itself. Crash and error reports are off
+# without networking.
+o=audacity_
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D AUDACITY_BUILD_LEVEL=2 -D ${o}conan_enabled=OFF -D ${o}lib_preference=system \
+    -D ${o}has_networking=OFF -D ${o}has_vst3=OFF -D ${o}has_tests=OFF -D ${o}use_ffmpeg=loaded -W no-dev
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+mkdir -p "$PKGDIR/usr/share/audacity/help"
+cp -r "$SRCDIR/help/manual" "$PKGDIR/usr/share/audacity/help/"
