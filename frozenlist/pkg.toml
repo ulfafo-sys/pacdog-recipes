@@ -1,0 +1,17 @@
+name     = "frozenlist"
+version  = "1.8.0"
+release  = 1
+summary  = "A Python list that can be made unchangeable"
+url      = "https://github.com/aio-libs/frozenlist"
+license  = ["Apache-2.0"]
+deps     = ["python"]
+makedeps = ["cython", "expandvars", "setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/aio-libs/frozenlist/archive/v{version}/python-frozenlist-{version}.tar.gz"
+sha256 = "e8dfd261ba13851df16a8a58a1afa08a94eeee65ba2da7d5383ae7d5a247bfd2"
+
+[update]
+source = "github"
+repo   = "aio-libs/frozenlist"
+prefix = "v"
