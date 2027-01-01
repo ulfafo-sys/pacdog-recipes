@@ -1,0 +1,20 @@
+name     = "kde-gtk-config"
+version  = "6.8.4"
+release  = 1
+summary  = "Applies KDE appearance settings to GTK programs"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["bash", "glib2", "gtk3", "kcolorscheme", "kconfig", "kcoreaddons", "kdbusaddons", "kdecoration", "kguiaddons", "kwindowsystem", "qt6-base", "qt6-svg", "xdg-desktop-portal-gtk", "xsettingsd"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "sassc"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/kde-gtk-config-{version}.tar.xz"
+sha256 = "99a6068dded808cf3daccdb2204086ede978024b6083c465f123100f2858260c"
+sig    = "https://download.kde.org/stable/plasma/{version}/kde-gtk-config-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/kde-gtk-config"
+prefix = "v"
+ignore = ["rc", "beta"]
