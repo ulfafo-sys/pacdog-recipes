@@ -1,0 +1,20 @@
+name     = "kbookmarks"
+version  = "6.33.0"
+release  = 1
+summary  = "Bookmarks kept in XBEL files, with menus for Qt programs"
+url      = "https://develop.kde.org/products/frameworks/"
+license  = ["LGPL-2.0-only", "LGPL-3.0-only"]
+deps     = ["kconfig", "kcoreaddons", "kwidgetsaddons", "qt6-base"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "qt6-tools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/frameworks/{major_minor}/kbookmarks-{version}.tar.xz"
+sha256 = "a1171e9701ca76d3dbaec9423a602b479527f9801391b45fdb2845a8794ffa32"
+sig    = "https://download.kde.org/stable/frameworks/{major_minor}/kbookmarks-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "frameworks/kbookmarks"
+prefix = "v"
+ignore = ["rc", "beta"]
