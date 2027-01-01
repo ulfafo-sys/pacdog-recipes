@@ -1,0 +1,17 @@
+name    = "mdds"
+version = "3.2.1"
+release = 1
+summary = "C++ headers for multi-dimensional data structures and indexing"
+url     = "https://gitlab.com/mdds/mdds"
+license = ["MIT"]
+deps    = ["boost"]
+
+[[source]]
+url    = "https://gitlab.com/api/v4/projects/mdds%2Fmdds/packages/generic/source/{version}/mdds-{version}.tar.xz"
+sha256 = "673f5bb94612dbba581fc92b99b5e5dd1a53e29496a5dbc936432f6b0687c112"
+
+[update]
+source = "gitlab"
+repo   = "mdds/mdds"
+# Version 4 has a new API that its users don't know yet.
+ignore = ["4."]

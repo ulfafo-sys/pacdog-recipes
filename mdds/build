@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr
+make DESTDIR="$PKGDIR" install
+rm "${PKGDIR:?}/usr/share/doc/mdds/COPYING"
