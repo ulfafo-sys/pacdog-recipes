@@ -1,0 +1,15 @@
+#!/bin/bash
+# From upstream, after 3.4.0: arrays of bool failed to compile.
+patch -Np1 -i "$RECIPEDIR/patches/bool-array.patch"
+
+# The bundled NanoSVG is used. Web views are off, as they need WebKitGTK.
+cmake -B build-gtk3 -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D wxBUILD_TOOLKIT=gtk3 -D wxUSE_REGEX=sys -D wxUSE_ZLIB=sys -D wxUSE_EXPAT=sys \
+    -D wxUSE_LIBJPEG=sys -D wxUSE_LIBPNG=sys -D wxUSE_LIBTIFF=sys -D wxUSE_LIBWEBP=sys \
+    -D wxUSE_NANOSVG=builtin -D wxUSE_LUNASVG=OFF -D wxUSE_LIBLZMA=ON -D wxUSE_LIBMSPACK=ON \
+    -D wxUSE_OPENGL=ON -D wxUSE_MEDIACTRL=ON -D wxUSE_LIBSDL=ON -D wxUSE_LIBNOTIFY=ON \
+    -D wxUSE_SECRETSTORE=ON -D wxUSE_XTEST=ON -D wxUSE_GTKPRINT=ON -D wxUSE_PRIVATE_FONTS=ON \
+    -D wxUSE_WEBVIEW=OFF -D wxUSE_APPINDICATOR=OFF -D wxUSE_SPELLCHECK=OFF -D wxUSE_LIBGNOMEVFS=OFF
+ninja -C build-gtk3
+DESTDIR="$PKGDIR" ninja -C build-gtk3 install
+install -Dm644 wxwin.m4 -t "$PKGDIR/usr/share/aclocal"

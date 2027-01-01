@@ -1,0 +1,19 @@
+name     = "wxwidgets"
+version  = "3.4.0"
+release  = 1
+summary  = "Toolkit for C++ programs with a native GTK look"
+url      = "https://wxwidgets.org"
+license  = ["LicenseRef-wxWindows"]
+deps     = ["bash", "cairo", "curl", "expat", "fontconfig", "gdk-pixbuf", "glib2", "glu", "gst-plugins-base", "gstreamer", "gtk3", "libjpeg-turbo", "libmspack", "libnotify", "libpng", "libsecret", "libsm", "libtiff", "libwebp", "libx11", "libxkbcommon", "libxtst", "mesa", "pango", "pcre2", "sdl3", "wayland", "xz", "zlib"]
+makedeps = ["cmake", "ninja", "pkgconf", "wayland-protocols"]
+
+# The release tarball, unlike the git tag, has the Scintilla and Lexilla sources.
+[[source]]
+url    = "https://github.com/wxWidgets/wxWidgets/releases/download/v{version}/wxWidgets-{version}.tar.bz2"
+sha256 = "e23668b201f7be4379db70006e307414657a1739300c3720f5915947533031f9"
+
+[update]
+source = "github"
+repo   = "wxWidgets/wxWidgets"
+prefix = "v"
+ignore = ["rc", "3.5."]
