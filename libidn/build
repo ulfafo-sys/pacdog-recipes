@@ -1,0 +1,4 @@
+#!/bin/bash
+./configure --prefix=/usr --disable-static --disable-java --disable-csharp
+make
+make DESTDIR="$PKGDIR" install
