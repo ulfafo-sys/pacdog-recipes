@@ -1,0 +1,17 @@
+name     = "libburn"
+version  = "1.5.8"
+release  = 1
+summary  = "Burns CDs, DVDs and Blu-rays"
+url      = "https://libburnia-project.org"
+license  = ["GPL-2.0-or-later"]
+makedeps = ["pkgconf"]
+
+[[source]]
+url    = "https://files.libburnia-project.org/releases/libburn-{version}.tar.gz"
+sha256 = "8e24dd99f5b7cafbecf0116d61b619ee89098e20263e6f47c793aaf4a98d6473"
+sig    = "https://files.libburnia-project.org/releases/libburn-{version}.tar.gz.sig"
+
+[update]
+source = "regex"
+url    = "https://files.libburnia-project.org/releases/"
+regex  = 'libburn-(\d[\d.]*(?:\.pl\d+)?)\.tar\.gz'
