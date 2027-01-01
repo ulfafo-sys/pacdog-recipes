@@ -1,0 +1,16 @@
+name     = "pyqt6-webengine"
+version  = "6.140.1"
+release  = 1
+summary  = "Python bindings for the Qt WebEngine browser engine"
+url      = "https://www.riverbankcomputing.com/software/pyqtwebengine/intro"
+license  = ["GPL3"]
+deps     = ["pyqt6", "python", "qt6-base", "qt6-declarative", "qt6-webchannel", "qt6-webengine"]
+makedeps = ["pyqt-builder", "sip"]
+
+[[source]]
+url    = "https://pypi.python.org/packages/source/P/PyQt6-WebEngine/pyqt6_webengine-{version}.tar.gz"
+sha256 = "7e8b228d2f35806b50135b8fdc7572f3deea09263d2fe878d2fcae8c47c30f72"
+
+[update]
+source  = "pypi"
+package = "PyQt6-WebEngine"
