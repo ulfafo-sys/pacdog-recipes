@@ -667,6 +667,7 @@ ruby-mustache
 ruby-nokogiri
 ruby-optimist
 ruby-paint
+ruby-rdiscount
 rust-bindgen
 rutabaga-ffi
 samba

@@ -1,0 +1,13 @@
+#!/bin/bash
+# The gemspec lists the folder of a git submodule, which gem refuses. Its sources are already in ext.
+sed -i '/^ *discount$/d' rdiscount.gemspec
+gem build rdiscount.gemspec
+gems=$(gem env gemdir)
+gem install --local --ignore-dependencies --no-document --no-user-install \
+    --install-dir "$PKGDIR$gems" --bindir "$PKGDIR/usr/bin" "rdiscount-$VERSION.gem"
+rm -rf "${PKGDIR:?}$gems"/{cache,build_info,doc}
+
+# What is left from compiling has the paths of the build in it.
+rm -r "${PKGDIR:?}$gems/gems/rdiscount-$VERSION/ext"
+find "${PKGDIR:?}$gems" \( -name mkmf.log -o -name gem_make.out \) -delete
+install -Dm644 man/rdiscount.1 -t "$PKGDIR/usr/share/man/man1"

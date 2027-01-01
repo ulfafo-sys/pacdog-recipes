@@ -1,0 +1,15 @@
+name     = "ruby-rdiscount"
+version  = "2.2.7.5"
+release  = 1
+summary  = "Fast Markdown to HTML converter for Ruby, written in C"
+url      = "https://dafoster.net/projects/rdiscount/"
+license  = ["BSD-3-Clause"]
+deps     = ["ruby"]
+
+[[source]]
+url    = "https://github.com/davidfstr/rdiscount/archive/{version}/rdiscount-{version}.tar.gz"
+sha256 = "614e553b3e7d447985ac8431d16d6078247b22b05d08bbb3ec656e0f5b25aee7"
+
+[update]
+source = "github"
+repo   = "davidfstr/rdiscount"
