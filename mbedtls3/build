@@ -1,0 +1,14 @@
+#!/bin/bash
+# Headers and libraries have their own folders, so version 4 can be installed beside it.
+scripts/config.py set MBEDTLS_HAVE_SSE2
+scripts/config.py set MBEDTLS_THREADING_C
+scripts/config.py set MBEDTLS_THREADING_PTHREAD
+cmake -B build -S . -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+    -D CMAKE_INSTALL_INCLUDEDIR=include/mbedtls3 -D CMAKE_INSTALL_LIBDIR=lib/mbedtls3 \
+    -D CMAKE_SKIP_RPATH=ON -D ENABLE_PROGRAMS=OFF -D ENABLE_TESTING=OFF -D MBEDTLS_FATAL_WARNINGS=OFF \
+    -D USE_SHARED_MBEDTLS_LIBRARY=ON -D USE_STATIC_MBEDTLS_LIBRARY=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+for lib in "$PKGDIR"/usr/lib/mbedtls3/lib*.so.*; do
+    ln -s "mbedtls3/${lib##*/}" "$PKGDIR/usr/lib/${lib##*/}"
+done
