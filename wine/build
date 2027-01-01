@@ -13,7 +13,7 @@ cd build
 make
 make DESTDIR="$PKGDIR" install
 install -Dm644 "$RECIPEDIR/30-win32-aliases.conf" -t "$PKGDIR/usr/share/fontconfig/conf.avail"
-mkdir -p "$PKGDIR/usr/share/fontconfig/conf.default"
-ln -s ../conf.avail/30-win32-aliases.conf "$PKGDIR/usr/share/fontconfig/conf.default/"
+mkdir -p "$PKGDIR/etc/fonts/conf.d"
+ln -s /usr/share/fontconfig/conf.avail/30-win32-aliases.conf "$PKGDIR/etc/fonts/conf.d/"
 install -Dm644 "$RECIPEDIR/wine-binfmt.conf" "$PKGDIR/usr/lib/binfmt.d/wine.conf"
 install -Dm644 ../dlls/wineandroid.drv/wine.svg "$PKGDIR/usr/share/icons/hicolor/scalable/apps/wine.svg"

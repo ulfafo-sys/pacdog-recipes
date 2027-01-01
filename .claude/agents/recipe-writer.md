@@ -11,6 +11,8 @@ recipe from Arch's build files; you turn the drafts into good recipes.
 ## Limits
 - Nobody builds these now. Don't compile, run `pacdog -B` without `-l`, or run anything that came with a
   download: no configure, no setup.py, no scripts. Look at sources with `peek.py` only.
+- Font settings go to `usr/share/fontconfig/conf.avail`, with a link in `etc/fonts/conf.d` as in `noto-fonts`. Arch's
+  `conf.default` is not read here.
 - A build runs as a normal user. Owners, groups, setuid and setgid go into `pkg.toml`, one line for each path, as
   `plocate` and `polkit` show: `[perms]` with `"usr/bin/x" = { mode = "4755" }` or `{ owner = 40, group = 40 }`. Never
   `chown`, `chgrp` or `install -o`/`-g`.

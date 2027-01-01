@@ -4,5 +4,5 @@ install -Dm644 "SymbolsNerdFont-Regular-$VERSION.ttf" "$fonts/SymbolsNerdFont-Re
 install -Dm644 "SymbolsNerdFontMono-Regular-$VERSION.ttf" "$fonts/SymbolsNerdFontMono-Regular.ttf"
 conf=10-nerd-font-symbols.conf
 install -Dm644 "10-nerd-font-symbols-$VERSION.conf" "$PKGDIR/usr/share/fontconfig/conf.avail/$conf"
-mkdir -p "$PKGDIR/usr/share/fontconfig/conf.default"
-ln -s "../conf.avail/$conf" "$PKGDIR/usr/share/fontconfig/conf.default/"
+mkdir -p "$PKGDIR/etc/fonts/conf.d"
+ln -s "/usr/share/fontconfig/conf.avail/$conf" "$PKGDIR/etc/fonts/conf.d/"

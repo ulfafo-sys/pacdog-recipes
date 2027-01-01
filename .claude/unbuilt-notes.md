@@ -52,7 +52,6 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **lirc:** its Python part may not build with Python 3.15.
 - **libgoom2:** C code from 2004, may need more flags.
 - **signond, signon-plugin-oauth2:** commits from the forks Arch uses. signond may miss its D-Bus interface files, which are in a submodule.
-- **noto-fonts:** very large, and not confirmed by Arch's checksum.
 - **xorg-server:** install `xf86-input-libinput` with it, or X has no keyboard and mouse. It isn't in the deps, because that would be a circle.
 - **electron (39, 43, 44):** no recipes. Building it downloads hundreds of pinned pieces of Chromium. Programs that need it can bring their own, like `obsidian` does.
 - **libreoffice-fresh:** no Java, no KDE or GTK 4 look, no Google Drive. A long build with many untested options.

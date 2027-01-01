@@ -1,7 +1,10 @@
 #!/bin/bash
 install -Dm644 fonts/*/hinted/ttf/*.tt[fc] -t "$PKGDIR/usr/share/fonts/noto"
+# The condensed and in-between weights would triple the size.
+rm -f "${PKGDIR:?}"/usr/share/fonts/noto/Noto*{-Condensed,-Semi,-Extra}*.ttf
+install -Dm644 LICENSE -t "$PKGDIR/usr/share/licenses/$NAME"
 install -Dm644 "$RECIPEDIR"/*.conf -t "$PKGDIR/usr/share/fontconfig/conf.avail"
-mkdir -p "$PKGDIR/usr/share/fontconfig/conf.default"
+mkdir -p "$PKGDIR/etc/fonts/conf.d"
 for conf in "$RECIPEDIR"/*.conf; do
-    ln -s "../conf.avail/${conf##*/}" "$PKGDIR/usr/share/fontconfig/conf.default/"
+    ln -s "/usr/share/fontconfig/conf.avail/${conf##*/}" "$PKGDIR/etc/fonts/conf.d/"
 done
