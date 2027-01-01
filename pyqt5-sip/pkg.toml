@@ -1,0 +1,16 @@
+name     = "pyqt5-sip"
+version  = "12.20.2"
+release  = 1
+summary  = "Runtime module for Python bindings built with SIP, as PyQt5 needs it"
+url      = "https://riverbankcomputing.com/software/pyqt/intro"
+license  = ["BSD-2-Clause"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://pypi.python.org/packages/source/P/PyQt5-sip/pyqt5_sip-{version}.tar.gz"
+sha256 = "c62db22bf7ef3a82e196f01276e103523128b3ebbd5c8240811cb4bc4d609aee"
+
+[update]
+source  = "pypi"
+package = "PyQt5-sip"
