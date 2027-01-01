@@ -798,6 +798,7 @@ ptyprocess
 pulseaudio
 pulseaudio-qt
 purpose
+py3c
 pybind11
 pycairo
 pycparser

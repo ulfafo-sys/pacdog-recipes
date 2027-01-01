@@ -1,0 +1,4 @@
+#!/bin/bash
+# Only headers and their pkg-config file. The Python module would just carry another copy of them.
+make prefix=/usr py3c.pc
+make prefix=/usr DESTDIR="$PKGDIR" install

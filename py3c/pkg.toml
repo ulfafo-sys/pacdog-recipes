@@ -1,0 +1,17 @@
+name     = "py3c"
+version  = "1.4"
+release  = 1
+summary  = "Headers that help C extensions work with both Python 2 and 3"
+url      = "https://github.com/encukou/py3c"
+license  = ["MIT"]
+deps     = ["python"]
+
+[[source]]
+url    = "https://github.com/encukou/py3c/archive/v{version}.tar.gz"
+name   = "python-py3c-{version}.tar.gz"
+sha256 = "abc745079ef906148817f4472c3fb4bc41d62a9ea51a746b53e09819494ac006"
+
+[update]
+source = "github"
+repo   = "encukou/py3c"
+prefix = "v"
