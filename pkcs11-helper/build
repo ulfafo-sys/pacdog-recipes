@@ -1,0 +1,10 @@
+#!/bin/bash
+# From upstream, for OpenSSL 4.
+patch -Np1 -i "$RECIPEDIR/patches/01-openssl-4.patch"
+autoreconf -fi
+./configure --prefix=/usr --disable-static --enable-crypto-engine-openssl \
+    --enable-crypto-engine-gnutls --enable-crypto-engine-nss --disable-crypto-engine-mbedtls \
+    --disable-crypto-engine-polarssl --disable-crypto-engine-cryptoapi
+make
+make DESTDIR="$PKGDIR" install
+rm -rf "${PKGDIR:?}/usr/share/doc"
