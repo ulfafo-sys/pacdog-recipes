@@ -1,0 +1,5 @@
+#!/bin/bash
+# Lazarus keeps its settings in the home folder unless told otherwise.
+make LAZBUILDOPTS="--ws=qt6 --lazarusdir=/usr/lib/lazarus --pcp=$SRCDIR/lazarus-config"
+make prefix=/usr libexecdir=/lib DESTDIR="$PKGDIR" install
+ln -s /usr/lib/pascube "$PKGDIR/usr/bin/pascube"

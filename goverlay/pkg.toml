@@ -1,0 +1,18 @@
+name     = "goverlay"
+version  = "2.1.1"
+release  = 1
+summary  = "Graphical settings tool for MangoHud and other game overlays"
+url      = "https://github.com/benjamimgois/goverlay"
+license  = ["GPL-3.0-or-later"]
+deps     = ["7zip", "fontconfig", "glu", "mangohud", "nerd-fonts", "qt6pas", "sdl2-compat", "wget"]
+makedeps = ["lazarus"]
+
+[[source]]
+url    = "https://github.com/benjamimgois/goverlay/archive/{version}.tar.gz"
+name   = "goverlay-{version}.tar.gz"
+sha256 = "addadf50ab70e902eba360055dd1c11b140a5375662ef17057b7b6c8c76024ac"
+
+[update]
+source = "github"
+repo   = "benjamimgois/goverlay"
+ignore = ["pre", "alpha", "beta", "rc", "RC", "nightly"]
