@@ -1,0 +1,19 @@
+#!/bin/bash
+# The number of commits since the tag initial-commit. Projects compare it with the oldest gn they
+# accept, and without git gen.py writes 0.
+position=2615
+
+CXX=g++ AR=ar python3 build/gen.py --allow-warnings --no-static-libstdc++
+cat > out/last_commit_position.h <<END
+#ifndef OUT_LAST_COMMIT_POSITION_H_
+#define OUT_LAST_COMMIT_POSITION_H_
+#define LAST_COMMIT_POSITION_NUM $position
+#define LAST_COMMIT_POSITION "$position (${VERSION#*.})"
+#endif
+END
+ninja -C out gn
+install -Dm755 out/gn -t "$PKGDIR/usr/bin"
+install -Dm644 -t "$PKGDIR/usr/share/doc/gn" docs/*.md
+mkdir -p "$PKGDIR/usr/share/vim/vimfiles"
+cp -r misc/vim/{autoload,ftdetect,ftplugin,syntax} "$PKGDIR/usr/share/vim/vimfiles/"
+install -Dm644 -t "$PKGDIR/usr/share/emacs/site-lisp" misc/emacs/gn-mode.el
