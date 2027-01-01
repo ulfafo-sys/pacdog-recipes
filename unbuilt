@@ -832,6 +832,7 @@ perl-module-build-tiny
 perl-net-http
 perl-parse-yapp
 perl-path-tiny
+perl-sort-versions
 perl-term-readkey
 perl-timedate
 perl-try-tiny
