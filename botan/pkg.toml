@@ -1,0 +1,18 @@
+name     = "botan"
+version  = "3.14.1"
+release  = 1
+summary  = "C++ library for cryptography and TLS, with a command line tool"
+url      = "https://botan.randombit.net/"
+license  = ["BSD-2-Clause"]
+deps     = ["bzip2", "python", "sqlite", "xz", "zlib"]
+makedeps = ["docutils", "python"]
+
+[[source]]
+url    = "https://botan.randombit.net/releases/Botan-{version}.tar.xz"
+sha256 = "5b85cba0f014d344eb8e9919aee0a3bdc31e16acb05816410025be9bee1e0930"
+sig    = "https://botan.randombit.net/releases/Botan-{version}.tar.xz.asc"
+
+[update]
+source = "regex"
+url    = "https://botan.randombit.net/releases/"
+regex  = 'Botan-(\d+.\d+.\d+).tar'

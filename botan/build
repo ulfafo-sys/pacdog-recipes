@@ -1,0 +1,6 @@
+#!/bin/bash
+./configure.py --prefix=/usr --build-targets=shared,cli --disable-static-library \
+    --with-bzip2 --with-lzma --with-zlib --with-sqlite3 --with-os-features=getrandom --with-rst2man
+make
+make DESTDIR="$PKGDIR" install
+rm -r "${PKGDIR:?}/usr/share/doc"
