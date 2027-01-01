@@ -1,0 +1,65 @@
+name     = "gamescope"
+version  = "3.17.4"
+release  = 1
+summary  = "Compositor that runs a game in its own scaled, frame-limited window"
+url      = "https://github.com/ValveSoftware/gamescope"
+license  = ["BSD-2-Clause", "BSD-3-Clause", "LicenseRef-Reshade"]
+deps     = ["hwdata", "lcms2", "libavif", "libcap", "libdecor", "libdrm", "libei", "libinput", "libx11", "libxcb", "libxcomposite", "libxcursor", "libxdamage", "libxext", "libxfixes", "libxi", "libxkbcommon", "libxmu", "libxrender", "libxres", "libxtst", "libxxf86vm", "luajit", "pipewire", "pixman", "sdl2-compat", "seatd", "systemd", "vulkan-loader", "wayland", "xcb-util-errors", "xcb-util-wm", "xwayland"]
+makedeps = ["glslang", "meson", "ninja", "vulkan-headers", "wayland-protocols"]
+
+[[source]]
+url    = "https://github.com/ValveSoftware/gamescope/archive/{version}/gamescope-{version}.tar.gz"
+sha256 = "aee568badb4f0b4f93e0bc1cda2a9d56a68874b1ac4834290d424899c01d7312"
+
+# The other sources are the commits the release has as submodules and meson wraps.
+[[source]]
+url     = "https://gitlab.freedesktop.org/wlroots/wlroots/-/archive/d783533489e1f75d6886c2ab5c5960090ef268f8/wlroots-d783533489e1f75d6886c2ab5c5960090ef268f8.tar.gz"
+name    = "wlroots-d783533489e1.tar.gz"
+sha256  = "d4d7c5f4ff5729d5eff33859b58ab7ced812aca54367b75ecbdaf9aae448fff6"
+extract = false
+
+[[source]]
+url     = "https://gitlab.freedesktop.org/matte-schwartz/libliftoff/-/archive/47b903e6a0c018852ff327ececba2e9ad8c62c37/libliftoff-47b903e6a0c018852ff327ececba2e9ad8c62c37.tar.gz"
+name    = "libliftoff-47b903e6a0c0.tar.gz"
+sha256  = "ed1d297d8f8551e54a5f3827e612f606326e5fe417fcb79d4f7baf987c151aed"
+extract = false
+
+[[source]]
+url     = "https://gitlab.freedesktop.org/emersion/libdisplay-info/-/archive/c67a3e9bedb05ab61c7443704a1a107e76254595/libdisplay-info-c67a3e9bedb05ab61c7443704a1a107e76254595.tar.gz"
+name    = "libdisplay-info-c67a3e9bedb0.tar.gz"
+sha256  = "34f2109f3ba5a56f4e12062210261c98214f32b5568684311aa029da518bf2fd"
+extract = false
+
+[[source]]
+url     = "https://github.com/Joshua-Ashton/vkroots/archive/20733b938267dcac60f6ac105dbb757f9cc8df9c.tar.gz"
+name    = "vkroots-20733b938267.tar.gz"
+sha256  = "863ee36f80faa84d28e1f73b588f6f52d391d210267938a57f7a8fa14b9fd1ce"
+extract = false
+
+[[source]]
+url     = "https://github.com/Joshua-Ashton/reshade/archive/696b14cd6006ae9ca174e6164450619ace043283.tar.gz"
+name    = "reshade-696b14cd6006.tar.gz"
+sha256  = "3aa6feda7773cc8ffa8fb012fe95e6207c776101e29198d0e0d34a0c5e339f6a"
+extract = false
+
+[[source]]
+url     = "https://github.com/KhronosGroup/SPIRV-Headers/archive/d790ced752b5bfc06b6988baadef6eb2d16bdf96.tar.gz"
+name    = "spirv-headers-d790ced752b5.tar.gz"
+sha256  = "90141b3f6261dba643fe546d56b4539e61fe40e307c5c3b9985ea9fa0622ac3f"
+extract = false
+
+[[source]]
+url     = "https://github.com/g-truc/glm/archive/0af55ccecd98d4e5a8d1fad7de25ba429d60e863.tar.gz"
+name    = "glm-0af55ccecd98.tar.gz"
+sha256  = "e7f187d83523f505eb38dd25d297ea6c0d4ed856d733e808f18253f5a8fa88a0"
+extract = false
+
+[[source]]
+url     = "https://github.com/nothings/stb/archive/5736b15f7ea0ffb08dd38af21067c314d6a3aae9.tar.gz"
+name    = "stb-5736b15f7ea0.tar.gz"
+sha256  = "d00921d49b06af62aa6bfb97c1b136bec661dd11dd4eecbcb0da1f6da7cedb4c"
+extract = false
+
+[update]
+source = "github"
+repo   = "ValveSoftware/gamescope"

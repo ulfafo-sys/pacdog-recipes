@@ -1,0 +1,23 @@
+#!/bin/bash
+unpack() {
+    mkdir -p "$2"
+    tar -xf "$SRCDIR/$1.tar.gz" -C "$2" --strip-components=1
+}
+unpack wlroots-d783533489e1 subprojects/wlroots
+unpack libliftoff-47b903e6a0c0 subprojects/libliftoff
+unpack libdisplay-info-c67a3e9bedb0 subprojects/libdisplay-info
+unpack vkroots-20733b938267 subprojects/vkroots
+unpack reshade-696b14cd6006 src/reshade
+unpack spirv-headers-d790ced752b5 thirdparty/SPIRV-Headers
+unpack glm-0af55ccecd98 subprojects/glm
+unpack stb-5736b15f7ea0 subprojects/stb
+cp -r subprojects/packagefiles/glm/. subprojects/glm/
+cp -r subprojects/packagefiles/stb/. subprojects/stb/
+# There is no git checkout to read the version from.
+sed -i "s/^vcs_tag = .*/vcs_tag = '$VERSION'/" src/meson.build
+# These are linked in statically from the bundled copies, as upstream requires.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D force_fallback_for=glm,stb,wlroots,libliftoff,libdisplay-info,vkroots \
+    -D enable_openvr_support=false -D enable_tests=false -D benchmark=disabled -D enable_zenity=false
+ninja -C build
+DESTDIR="$PKGDIR" meson install -C build --skip-subprojects

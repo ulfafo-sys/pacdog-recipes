@@ -18,6 +18,7 @@ ecryptfs-utils
 enchant
 extra-cmake-modules
 foliate
+gamescope
 gd
 gjs
 gpgmepp
