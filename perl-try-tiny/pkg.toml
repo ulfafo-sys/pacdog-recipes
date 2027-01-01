@@ -1,0 +1,16 @@
+name    = "perl-try-tiny"
+version = "0.32"
+release = 1
+summary = "try, catch and finally blocks for Perl that keep $@ intact"
+url     = "https://metacpan.org/dist/Try-Tiny"
+license = ["MIT"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/E/ET/ETHER/Try-Tiny-{version}.tar.gz"
+sha256 = "ef2d6cab0bad18e3ab1c4e6125cc5f695c7e459899f512451c8fa3ef83fa7fc0"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/Try-Tiny"
+regex  = '"archive"\s*:\s*"Try-Tiny-v?([\d.]+)\.t'

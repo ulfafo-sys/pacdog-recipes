@@ -533,6 +533,7 @@ perl-mime-base32
 perl-net-http
 perl-term-readkey
 perl-timedate
+perl-try-tiny
 perl-uri
 pigz
 pillow
