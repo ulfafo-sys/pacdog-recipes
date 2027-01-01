@@ -1,0 +1,20 @@
+name     = "libpgm"
+version  = "5.3.128"
+release  = 1
+summary  = "Reliable multicast with the PGM protocol (OpenPGM)"
+url      = "https://github.com/steve-o/openpgm"
+license  = ["LGPL-2.1-or-later"]
+deps     = []
+makedeps = ["python"]
+
+[[source]]
+url    = "https://github.com/steve-o/openpgm/archive/release-5-3-128/openpgm-release-5-3-128.tar.gz"
+sha256 = "8d707ef8dda45f4a7bc91016d7f2fed6a418637185d76c7ab30b306499c6d393"
+
+[update]
+source       = "git"
+url          = "https://github.com/steve-o/openpgm"
+# No prefix: the dashes have to become dots before versions are picked.
+from_pattern = 'release-(\d+)-(\d+)-(\d+)'
+to_pattern   = '\1.\2.\3'
+ignore       = ["alpha", "beta", "rc"]
