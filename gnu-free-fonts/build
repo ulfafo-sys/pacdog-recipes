@@ -1,0 +1,2 @@
+#!/bin/bash
+install -Dm644 -t "$PKGDIR/usr/share/fonts/gnu-free" ./*.otf

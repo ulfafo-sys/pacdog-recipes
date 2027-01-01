@@ -1,0 +1,17 @@
+name    = "gnu-free-fonts"
+version = "20120503"
+release = 1
+summary = "Free fonts that cover many of the world's scripts"
+url     = "https://www.gnu.org/software/freefont/"
+license = ["GPL-3.0-or-later"]
+deps    = []
+
+[[source]]
+url    = "https://ftp.gnu.org/gnu/freefont/freefont-otf-{version}.tar.gz"
+sha256 = "3a6c51868c71b006c33c4bcde63d90927e6fcca8f51c965b8ad62d021614a860"
+sig    = "https://ftp.gnu.org/gnu/freefont/freefont-otf-{version}.tar.gz.sig"
+
+[update]
+source = "regex"
+url    = "https://ftp.gnu.org/gnu/freefont/"
+regex  = 'freefont-otf-(\d+)\.tar\.gz'
