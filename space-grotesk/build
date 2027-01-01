@@ -1,0 +1,2 @@
+#!/bin/bash
+install -Dm644 fonts/otf/*.otf -t "$PKGDIR/usr/share/fonts/space-grotesk"

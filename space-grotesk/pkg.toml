@@ -1,0 +1,16 @@
+name    = "space-grotesk"
+version = "2.0.0"
+release = 1
+summary = "Proportional sans serif font based on Space Mono"
+url     = "https://github.com/floriankarsten/space-grotesk"
+license = ["OFL-1.1"]
+deps    = []
+
+[[source]]
+url    = "https://github.com/floriankarsten/space-grotesk/archive/refs/tags/{version}.tar.gz"
+name   = "space-grotesk-{version}.tar.gz"
+sha256 = "366da4ddec4f637f6d2d342251c2e5e8b8af67d10653f347a9d9d603cc64547a"
+
+[update]
+source = "github"
+repo   = "floriankarsten/space-grotesk"
