@@ -1,0 +1,16 @@
+name    = "perl-xml-sax-base"
+version = "1.09"
+release = 1
+summary = "Base class for Perl XML parsers and filters that use SAX"
+url     = "https://search.cpan.org/dist/XML-SAX-Base"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://www.cpan.org/authors/id/G/GR/GRANTM/XML-SAX-Base-{version}.tar.gz"
+sha256 = "66cb355ba4ef47c10ca738bd35999723644386ac853abbeb5132841f5e8a2ad0"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/XML-SAX-Base"
+regex  = '"archive"\s*:\s*"XML-SAX-Base-v?([\d.]+)\.t'
