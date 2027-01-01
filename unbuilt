@@ -115,6 +115,7 @@ gc
 gcr-4
 gd
 gdb
+gegl
 gexiv2
 gflags
 gfxstream

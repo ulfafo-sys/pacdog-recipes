@@ -1,0 +1,9 @@
+#!/bin/bash
+# poly2tri-c and libnsgif are only used from the copies that come with gegl.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    --force-fallback-for=poly2tri-c,libnsgif \
+    -D docs=false -D gtk-doc=false -D gi-docgen=disabled -D introspection=true -D workshop=true \
+    -D mrg=disabled -D maxflow=disabled -D sdl2=disabled -D sdl3=disabled -D graphviz=disabled \
+    -D pygobject=disabled -D libav=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
