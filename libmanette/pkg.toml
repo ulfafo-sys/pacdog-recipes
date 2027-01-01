@@ -1,0 +1,18 @@
+name     = "libmanette"
+version  = "0.2.13"
+release  = 1
+summary  = "Reads game controllers in GLib programs"
+url      = "https://gnome.pages.gitlab.gnome.org/libmanette/"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["glib2", "hidapi", "libevdev", "libgudev"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/libmanette/-/archive/{version}/libmanette-{version}.tar.gz"
+sha256 = "a297eedaf95526de8313f87cf4fbea02cbe1f5cf4b7b30ffa64db63e59b302e9"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/libmanette"
+ignore = ["alpha", "beta", "rc"]
