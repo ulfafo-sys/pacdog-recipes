@@ -1,0 +1,17 @@
+name     = "libabw"
+version  = "0.1.4"
+release  = 1
+summary  = "Reads AbiWord documents"
+url      = "https://wiki.documentfoundation.org/DLP/Libraries/libabw"
+license  = ["MPL-2.0"]
+deps     = ["librevenge", "libxml2", "zlib"]
+makedeps = ["boost", "gperf", "pkgconf"]
+
+[[source]]
+url    = "https://dev-www.libreoffice.org/src/libabw/libabw-{version}.tar.xz"
+sha256 = "fa2685a3440da6e03a66a778480d93cb95f6064e4541e58e37397680760fd6a0"
+
+[update]
+source = "git"
+url    = "https://git.libreoffice.org/libabw"
+prefix = "libabw-"
