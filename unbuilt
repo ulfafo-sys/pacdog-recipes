@@ -701,6 +701,7 @@ plasma-integration
 plasma-nm
 plasma-wayland-protocols
 plasma-workspace
+plocate
 plymouth
 polkit-kde-agent
 polkit-qt

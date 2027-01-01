@@ -1,0 +1,12 @@
+#!/bin/bash
+# The daily index update stays off. To use it: systemctl enable --now plocate-updatedb.timer
+# To build the index by hand: /usr/sbin/updatedb
+# findutils has locate, so this one is run as plocate or mlocate.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D install_cron=false -D install_systemd=true -D systemunitdir=/usr/lib/systemd/system -D locategroup=locate
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install
+install -Dm644 "$RECIPEDIR/plocate.tmpfiles" "$PKGDIR/usr/lib/tmpfiles.d/plocate.conf"
+install -Dm644 "$RECIPEDIR/plocate.sysusers" "$PKGDIR/usr/lib/sysusers.d/plocate.conf"
+install -Dm644 "$RECIPEDIR/updatedb.conf" "$PKGDIR/etc/updatedb.conf"
+ln -s plocate "$PKGDIR/usr/bin/mlocate"

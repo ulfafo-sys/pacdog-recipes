@@ -1,0 +1,22 @@
+name     = "plocate"
+version  = "1.1.25"
+release  = 1
+summary  = "Finds files by name quickly in an index of the whole system"
+url      = "https://plocate.sesse.net"
+license  = ["GPL-2.0-or-later", "GPL-2.0-only"]
+deps     = ["liburing", "systemd", "zstd"]
+makedeps = ["meson", "ninja", "pkgconf"]
+backup   = ["etc/updatedb.conf"]
+
+# The group locate, made by plocate.sysusers. 21 as on Arch is gdm here.
+[perms]
+"usr/bin/plocate" = { mode = "2755", group = 95 }
+
+[[source]]
+url    = "https://plocate.sesse.net/download/plocate-{version}.tar.gz"
+sha256 = "68c1d5fbb11864403ae39c1a5937f13afd80b03e68041368831ef58cb613578e"
+
+[update]
+source = "regex"
+url    = "https://plocate.sesse.net"
+regex  = 'Download plocate (\d+\.\d+\.\d+)'
