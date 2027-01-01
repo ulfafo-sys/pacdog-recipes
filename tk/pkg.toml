@@ -1,15 +1,15 @@
 name     = "tk"
-version  = "9.0.4"
+version  = "9.1.0"
 release  = 1
 summary  = "Windows and buttons for Tcl"
 url      = "https://www.tcl-lang.org"
 license  = ["TCL"]
-deps     = ["fontconfig", "libx11", "libxft", "tcl", "zlib"]
+deps     = ["fontconfig", "harfbuzz", "libx11", "libxft", "libxrender", "tcl", "zlib"]
 makedeps = ["libxext", "pkgconf"]
 
 [[source]]
 url    = "https://downloads.sourceforge.net/tcl/tk{version}-src.tar.gz"
-sha256 = "d7a146d2917eb8b5cc95276dbf0e3d03c7464d2b19c1675357857c989301dbb4"
+sha256 = "772ce7a97c07c2db4c957c93af7ab4dff4bd3037772836b6afbcd0974023b3d6"
 
 [update]
 source = "regex"

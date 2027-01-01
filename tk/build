@@ -1,11 +1,13 @@
 #!/bin/bash
 source=$PWD
 cd unix
-# Like in tcl, the scripts go to /usr/lib/tk9.0 instead of the end of the library.
+# It uses ATK when it finds it. There is no switch for that.
+sed -i 's/pkg-config --exists atk /false /' configure
+# Like in tcl, the scripts go to /usr/lib/tk9.1 instead of the end of the library.
 ./configure --prefix=/usr --mandir=/usr/share/man --with-tcl=/usr/lib --disable-rpath --disable-xss \
-    --disable-zipfs
+    --enable-bidi --disable-zipfs
 make
 sed -e "s|$source/unix|/usr/lib|" -e "s|$source|/usr/include|" -i tkConfig.sh
 make DESTDIR="$PKGDIR" install install-private-headers
 chmod 644 "$PKGDIR/usr/lib/libtkstub.a"
-ln -s wish9.0 "$PKGDIR/usr/bin/wish"
+ln -s wish9.1 "$PKGDIR/usr/bin/wish"
