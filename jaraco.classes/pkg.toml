@@ -1,0 +1,16 @@
+name     = "jaraco.classes"
+version  = "3.4.0"
+release  = 1
+summary  = "Helpers for Python classes"
+url      = "https://github.com/jaraco/jaraco.classes"
+license  = ["MIT"]
+deps     = ["more-itertools", "python"]
+makedeps = ["setuptools-scm", "wheel"]
+
+[[source]]
+url    = "https://github.com/jaraco/jaraco.classes/archive/refs/tags/v{version}/jaraco.classes-{version}.tar.gz"
+sha256 = "8caee68fada598a3cf53d550599cc8fc5a7533bd60758bbe9ae6d6445710c7c0"
+
+[update]
+source  = "pypi"
+package = "jaraco.classes"
