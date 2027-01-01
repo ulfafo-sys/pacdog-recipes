@@ -499,6 +499,7 @@ perl-file-sharedir
 perl-html-parser
 perl-html-tagset
 perl-http-cookiejar
+perl-http-cookies
 perl-http-date
 perl-http-message
 perl-io-html
