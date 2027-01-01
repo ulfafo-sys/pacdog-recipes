@@ -363,6 +363,7 @@ qt5-wayland
 qt5-x11extras
 qt6-3d
 qt6-5compat
+qt6-canvaspainter
 qt6-connectivity
 qt6-declarative
 qt6-imageformats
