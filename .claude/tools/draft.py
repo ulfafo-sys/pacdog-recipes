@@ -114,8 +114,10 @@ def update(base, v, urls):
         if m: o = dict(source='gitlab', host='gitlab.gnome.org', repo=f'GNOME/{m[1]}', ignore=['alpha', 'beta', 'rc'])
     for u in urls:
         if o: break
-        m = re.match(r'https://download\.kde\.org/stable/(frameworks|plasma)/[\d.]+/([\w-]+?)-[\d.]+\.tar', u)
+        m = re.match(r'https://download\.kde\.org/stable/(frameworks|plasma)/(?!5\.\d+/)[\d.]+/([\w-]+?)-[\d.]+\.tar', u)
         if m: o = dict(source='gitlab', host='invent.kde.org', repo=f'{m[1]}/{m[2]}', prefix='v', ignore=['rc', 'beta']); break
+        m = re.match(r'https://download\.kde\.org/stable/frameworks/5[\d.]*/(?:portingAids/)?([\w-]+?)-[\d.]+\.tar', u)
+        if m: o = dict(source='git', url=f'https://invent.kde.org/frameworks/{m[1]}.git', prefix='v', ignore=['v6.', '5.24', '-rc', '-beta']); break
         if u.startswith('https://download.kde.org/stable/release-service/'): o = dict(source='regex', url='https://download.kde.org/stable/release-service/', regex=r'href="(\d\d\.\d\d\.\d)/"'); break
         m = re.match(r'https://download\.qt\.io/.*/submodules/(\w+)-everywhere', u)
         if m: o = dict(source='github', repo=f'qt/{m[1]}', prefix='v', ignore=['alpha', 'beta', 'rc']); break

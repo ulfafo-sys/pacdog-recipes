@@ -37,3 +37,6 @@ For whoever builds them first. Delete a line when it's dealt with.
 - **mariadb, postgresql:** several storage engines and plugins are off, see the comments. postgresql stays at 18, because 19 needs the data converted.
 - **kfilemetadata:** reads no PDFs, because `poppler` has no Qt 6 library.
 - **convertlit:** its one patch couldn't be tried by the checker.
+- **kscreenlocker:** its login files use the system's own rules. Without the fingerprint or smart card module they refuse, which was tested. Try unlocking in the VM before relying on it.
+- **kio-extras:** needs `openexr`, `plasma-activities-stats` and `qcoro`.
+- **All names ending in 5 (KDE Frameworks 5):** compare their files with version 6 after the first build; both must fit next to each other. `kauth5` needs `polkit-qt5`.
