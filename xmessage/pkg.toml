@@ -1,0 +1,19 @@
+name     = "xmessage"
+version  = "1.0.7"
+release  = 1
+summary  = "Shows a message or question in a window"
+url      = "https://gitlab.freedesktop.org/xorg/app/xmessage"
+license  = ["X11"]
+deps     = ["libx11", "libxaw", "libxt"]
+makedeps = ["pkgconf", "xorgproto"]
+
+[[source]]
+url    = "https://xorg.freedesktop.org/archive/individual/app/xmessage-{version}.tar.xz"
+sha256 = "703fccb7a0b772d61d7e603c189b9739866aa97ba985c727275420f829a30356"
+sig    = "https://xorg.freedesktop.org/archive/individual/app/xmessage-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+repo   = "xorg/app/xmessage"
+host   = "gitlab.freedesktop.org"
+prefix = "xmessage-"
