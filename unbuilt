@@ -87,6 +87,7 @@ libtatsu
 libtorrent-rasterbar
 libunwind
 liburcu
+libusbmuxd
 libutempter
 libverto
 libxpm

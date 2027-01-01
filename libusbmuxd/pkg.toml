@@ -1,0 +1,16 @@
+name    = "libusbmuxd"
+version = "2.1.1"
+release = 1
+summary = "Library and tools to open connections to iOS devices over USB"
+url     = "https://libimobiledevice.org/"
+license = ["GPL-2.0-or-later AND LGPL-2.1-or-later"]
+deps    = ["libimobiledevice-glue", "libplist"]
+makedeps = ["autoconf", "automake", "libtool", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/libimobiledevice/libusbmuxd/archive/{version}/libusbmuxd-{version}.tar.gz"
+sha256 = "bcc185615a0f4ba80b617696235a084c64b68a1bf546a1dedd85da6b62b8cfbe"
+
+[update]
+source = "github"
+repo   = "libimobiledevice/libusbmuxd"
