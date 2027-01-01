@@ -931,6 +931,7 @@ secretstorage
 semantic-version
 sentry_sdk
 serd
+serf
 setproctitle
 setuptools-rust
 setxkbmap

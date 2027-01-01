@@ -1,0 +1,8 @@
+#!/bin/bash
+for patch in "$RECIPEDIR"/patches/*; do
+    patch -Np1 -i "$patch"
+done
+scons -j"$JOBS" CFLAGS="${CFLAGS:--O2}" LINKFLAGS="${LDFLAGS-}" PREFIX=/usr LIBDIR=/usr/lib \
+    APR=/usr APU=/usr OPENSSL=/usr ZLIB=/usr GSSAPI=/usr/bin/krb5-config
+scons install --install-sandbox="$PKGDIR"
+rm "${PKGDIR:?}/usr/lib/libserf-1.a"

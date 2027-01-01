@@ -1,0 +1,18 @@
+name     = "serf"
+version  = "1.3.10"
+release  = 1
+summary  = "C library for HTTP clients, used by Subversion"
+url      = "https://serf.apache.org"
+license  = ["Apache-2.0"]
+deps     = ["apr", "apr-util", "krb5", "openssl", "zlib"]
+makedeps = ["pkgconf", "scons"]
+
+[[source]]
+url    = "https://www.apache.org/dist/serf/serf-{version}.tar.bz2"
+sha256 = "be81ef08baa2516ecda76a77adf7def7bc3227eeb578b9a33b45f7b41dc064e6"
+sig    = "https://www.apache.org/dist/serf/serf-{version}.tar.bz2.asc"
+
+[update]
+source = "regex"
+url    = "https://archive.apache.org/dist/serf/"
+regex  = 'serf-([\d.]+).tar'
