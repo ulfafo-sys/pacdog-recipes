@@ -459,6 +459,7 @@ libsamplerate
 libsasl
 libsass
 libshout
+libsigc++-3.0
 libsigsegv
 libsixel
 libsodium

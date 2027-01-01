@@ -1,0 +1,18 @@
+name     = "libsigc++-3.0"
+version  = "3.8.1"
+release  = 1
+summary  = "Callbacks for C++ programs, version 3"
+url      = "https://libsigcplusplus.github.io/libsigcplusplus/"
+license  = ["LGPL-2.1-or-later"]
+deps     = []
+makedeps = ["meson", "ninja", "pkgconf", "python"]
+
+# The release archive has the generated files, so mm-common isn't needed.
+[[source]]
+url    = "https://github.com/libsigcplusplus/libsigcplusplus/releases/download/{version}/libsigc++-{version}.tar.xz"
+sha256 = "4ff41d1474e501d3baeced4c989d154338206ac16471e614376496b63fe252d1"
+
+[update]
+source = "github"
+repo   = "libsigcplusplus/libsigcplusplus"
+ignore = ["3.7.", "3.9.", "3.11."]
