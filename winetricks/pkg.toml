@@ -1,0 +1,16 @@
+name    = "winetricks"
+version = "20260125"
+release = 1
+summary = "Installs Windows runtime libraries and programs into Wine"
+url     = "https://wiki.winehq.org/winetricks"
+license = ["LGPL-2.1-or-later"]
+deps    = ["bash", "cabextract", "curl", "perl", "unzip", "wine"]
+
+[[source]]
+url    = "https://github.com/Winetricks/winetricks/archive/{version}.tar.gz"
+name   = "winetricks-{version}.tar.gz"
+sha256 = "2890bd9fbbade4638e58b4999a237273192df03b58516ae7b8771e09c22d2f56"
+
+[update]
+source = "github"
+repo   = "Winetricks/winetricks"

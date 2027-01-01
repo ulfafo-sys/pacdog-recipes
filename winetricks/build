@@ -1,0 +1,2 @@
+#!/bin/bash
+make DESTDIR="$PKGDIR" install
