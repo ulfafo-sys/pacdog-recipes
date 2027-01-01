@@ -1,0 +1,14 @@
+#!/bin/bash
+# obs-websocket is a git submodule, so it comes as its own source. The browser source (obs-browser) needs
+# CEF and is left out, as is everything for NVIDIA.
+cp -r "$SRCDIR"/obs-websocket-*/. plugins/obs-websocket/
+sed -i '/^check_obs_browser()$/d' plugins/CMakeLists.txt
+# Not the newer mbedtls: OBS needs version 3.
+export MbedTLS_DIR=/usr/lib/mbedtls3/cmake/MbedTLS
+cmake -B build -G Ninja -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_LIBDIR=lib \
+    -D CMAKE_COMPILE_WARNING_AS_ERROR=OFF -D OBS_VERSION_OVERRIDE="$VERSION" \
+    -D ENABLE_VLC=ON -D ENABLE_JACK=ON -D ENABLE_LIBFDK=ON \
+    -D ENABLE_WEBRTC=ON -D ENABLE_WEBSOCKET=ON -D ENABLE_VST=ON -D ENABLE_VST3=OFF -D ENABLE_NVENC=OFF \
+    -D ENABLE_AJA=OFF -D ENABLE_NEW_MPEGTS_OUTPUT=OFF -D ENABLE_SNDIO=OFF
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

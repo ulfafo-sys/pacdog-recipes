@@ -1,0 +1,24 @@
+name     = "obs-studio"
+version  = "33.1.0"
+release  = 1
+summary  = "Free, open source software for live streaming and recording"
+url      = "https://obsproject.com"
+license  = ["GPL-2.0-only"]
+deps     = ["alsa-lib", "curl", "fdk-aac", "ffmpeg", "fontconfig", "freetype2", "glib2", "hicolor-icon-theme", "jack2", "jansson", "libdatachannel", "libdrm", "libpulse", "libva", "libvpl", "libx11", "libxcb", "libxkbcommon", "luajit", "mbedtls3", "mesa", "pciutils", "pipewire", "python", "qrcodegen-cmake", "qt6-base", "qt6-svg", "rnnoise", "speexdsp", "systemd", "util-linux", "v4l-utils", "vlc", "wayland", "x264", "zlib"]
+makedeps = ["asio", "cmake", "extra-cmake-modules", "ninja", "nlohmann-json", "pkgconf", "simde", "swig", "uthash", "websocketpp"]
+
+[[source]]
+url    = "https://github.com/obsproject/obs-studio/archive/{version}/obs-studio-{version}.tar.gz"
+sha256 = "a61419aec0b26f0663819e89ffd3ccb52f6db38640e6fb9d02a74d95ef4b3543"
+
+# The commit of the submodule plugins/obs-websocket in this release: change it with each update.
+[[source]]
+url    = "https://github.com/obsproject/obs-websocket/archive/e28f84975984340e84fc4879cfc05741cc0afde1.tar.gz"
+name   = "obs-websocket-e28f849.tar.gz"
+sha256 = "2e200547fd453b8fecb70f3b1d17f3adf447dd26aa5278dcf2dfb989c51ba6a2"
+
+[update]
+source       = "github"
+repo         = "obsproject/obs-studio"
+from_pattern = "-([a-z])"
+to_pattern   = '\1'

@@ -753,6 +753,7 @@ ntsync-autoload
 numactl
 numpy
 nvtop
+obs-studio
 obsidian
 ocaml
 ocean-sound-theme
