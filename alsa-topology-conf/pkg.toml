@@ -1,0 +1,17 @@
+name    = "alsa-topology-conf"
+version = "1.2.5.1"
+release = 1
+summary = "Sound card topology files for ALSA"
+url     = "https://alsa-project.org/"
+license = ["BSD-3-Clause"]
+deps    = []
+
+[[source]]
+url    = "https://www.alsa-project.org/files/pub/lib/alsa-topology-conf-{version}.tar.bz2"
+sha256 = "f7c5bae1545abcd73824bc97f4e72c340e11abea188ba0f1c06f5e0ad776b179"
+sig    = "https://www.alsa-project.org/files/pub/lib/alsa-topology-conf-{version}.tar.bz2.sig"
+
+[update]
+source = "github"
+repo   = "alsa-project/alsa-topology-conf"
+prefix = "v"

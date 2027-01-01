@@ -1,0 +1,4 @@
+#!/bin/bash
+for dir in topology/*; do
+    install -Dm644 "$dir"/*.conf -t "$PKGDIR/usr/share/alsa/topology/${dir##*/}"
+done
