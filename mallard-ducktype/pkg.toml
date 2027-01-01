@@ -1,0 +1,16 @@
+name     = "mallard-ducktype"
+version  = "1.0.2"
+release  = 1
+summary  = "Converts the Ducktype markup syntax to Mallard help pages"
+url      = "http://projectmallard.org"
+license  = ["MIT"]
+deps     = ["python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/projectmallard/mallard-ducktype/archive/{version}/mallard-ducktype-{version}.tar.gz"
+sha256 = "73ac416376dd65c737594ab4b1037b0823390239f33672f1ee1e30725dcef4e9"
+
+[update]
+source = "github"
+repo   = "projectmallard/mallard-ducktype"
