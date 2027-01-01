@@ -1,0 +1,8 @@
+#!/bin/bash
+# The Makefile needs autoconf and then runs pip itself, so do its two steps here.
+for f in doc/*.1.txt; do
+    python3 -m asciidoc.a2x -f manpage "$f"
+done
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps "$PWD"
+pip3 install --root "$PKGDIR" --ignore-installed --no-index --no-deps --find-links dist asciidoc
+install -Dm644 -t "$PKGDIR/usr/share/man/man1" doc/*.1

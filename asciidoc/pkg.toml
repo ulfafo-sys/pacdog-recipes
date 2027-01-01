@@ -1,0 +1,16 @@
+name     = "asciidoc"
+version  = "10.2.1"
+release  = 1
+summary  = "Text document format for short documents, articles, books and UNIX man pages"
+url      = "https://asciidoc-py.github.io"
+license  = ["GPL-2.0-or-later"]
+deps     = ["docbook", "libxslt", "python"]
+makedeps = ["setuptools", "wheel"]
+
+[[source]]
+url    = "https://github.com/asciidoc-py/asciidoc-py/releases/download/{version}/asciidoc-{version}.tar.gz"
+sha256 = "aa7be8ae894f6cc1e67784d76ffa6c6b9e9f96efdc695db43c6bd63820e5072b"
+
+[update]
+source = "github"
+repo   = "asciidoc-py/asciidoc-py"
