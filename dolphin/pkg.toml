@@ -1,0 +1,18 @@
+name     = "dolphin"
+version  = "26.12.0"
+release  = 1
+summary  = "File manager of KDE"
+url      = "https://apps.kde.org/dolphin/"
+license  = ["LGPL-2.0-or-later"]
+deps     = ["baloo", "baloo-widgets", "kbookmarks", "kcmutils", "kcodecs", "kcolorscheme", "kcompletion", "kconfig", "kconfigwidgets", "kcoreaddons", "kcrash", "kdbusaddons", "kfilemetadata", "kguiaddons", "ki18n", "kiconthemes", "kio", "kio-extras", "kjobwidgets", "knewstuff", "knotifications", "kparts", "kservice", "ktextwidgets", "kuserfeedback", "kwidgetsaddons", "kwindowsystem", "kxmlgui", "qt6-base", "qt6-multimedia", "solid"]
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "pkgconf", "kdoctools"]
+
+[[source]]
+url    = "https://download.kde.org/stable/release-service/{version}/src/dolphin-{version}.tar.xz"
+sha256 = "9183717f72c2a937fead2a5819b5d6f400c38b1345e73fa389a456d20d586a16"
+sig    = "https://download.kde.org/stable/release-service/{version}/src/dolphin-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.kde.org/stable/release-service/"
+regex  = 'href="(\d\d\.\d\d\.\d)/"'
