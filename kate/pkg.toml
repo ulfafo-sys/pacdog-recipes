@@ -1,0 +1,18 @@
+name     = "kate"
+version  = "26.12.0"
+release  = 1
+summary  = "Text editor of KDE for programmers, with plugins, and the simpler KWrite"
+url      = "https://apps.kde.org/kate/"
+license  = ["GPL-2.0-or-later", "LGPL-2.0-or-later"]
+deps     = ["bash", "gpgmepp", "karchive", "kbookmarks", "kcolorscheme", "kcompletion", "kconfig", "kconfigwidgets", "kcoreaddons", "kcrash", "kdbusaddons", "kguiaddons", "ki18n", "kiconthemes", "kio", "knewstuff", "kparts", "kservice", "ktexteditor", "kuserfeedback", "kwidgetsaddons", "kwindowsystem", "kxmlgui", "qt6-base", "qtkeychain", "syntax-highlighting"]
+makedeps = ["cmake", "extra-cmake-modules", "kdoctools", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/release-service/{version}/src/kate-{version}.tar.xz"
+sha256 = "960f769992343107917b85f73513ac3e1701928014532faa50b6085436ec5e0b"
+sig    = "https://download.kde.org/stable/release-service/{version}/src/kate-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.kde.org/stable/release-service/"
+regex  = 'href="(\d\d\.\d\d\.\d)/"'
