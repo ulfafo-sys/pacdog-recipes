@@ -1,0 +1,18 @@
+name     = "qt6-connectivity"
+version  = "6.12.1"
+release  = 1
+summary  = "Bluetooth and NFC for Qt"
+url      = "https://www.qt.io"
+license  = ["LGPL-3.0-only", "GPL-3.0-only"]
+deps     = ["bluez", "pcsclite", "qt6-base"]
+makedeps = ["cmake", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.qt.io/official_releases/qt/{major_minor}/{version}/submodules/qtconnectivity-everywhere-src-{version}.tar.xz"
+sha256 = "e0319d2f365bc128b45b051ac9de54240279d26188256bb9b1e89d3a99f3be62"
+
+[update]
+source = "github"
+repo   = "qt/qtconnectivity"
+prefix = "v"
+ignore = ["alpha", "beta", "rc"]
