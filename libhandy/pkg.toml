@@ -1,0 +1,18 @@
+name     = "libhandy"
+version  = "1.8.3"
+release  = 1
+summary  = "GTK 3 widgets for windows that fit both phones and desktops"
+url      = "https://gitlab.gnome.org/GNOME/libhandy"
+license  = ["LGPL-2.1-or-later"]
+deps     = ["at-spi2-core", "cairo", "fribidi", "gdk-pixbuf", "glib2", "gtk3", "pango"]
+makedeps = ["gobject-introspection", "meson", "ninja", "pkgconf", "vala"]
+
+[[source]]
+url    = "https://gitlab.gnome.org/GNOME/libhandy/-/archive/{version}/libhandy-{version}.tar.gz"
+sha256 = "7e7670f5d0a6d0adc24b888da44dab938a6f52472b8944d6dd4e31b6d3569a5f"
+
+[update]
+source = "gitlab"
+host   = "gitlab.gnome.org"
+repo   = "GNOME/libhandy"
+ignore = ["1.9.", "alpha", "beta", "rc"]
