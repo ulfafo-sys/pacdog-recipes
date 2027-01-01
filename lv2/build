@@ -1,0 +1,6 @@
+#!/bin/bash
+# The example plugins need GTK 2.
+meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback --auto-features=enabled \
+    -D plugins=disabled -D docs=disabled -D tests=disabled
+ninja -C build
+DESTDIR="$PKGDIR" ninja -C build install

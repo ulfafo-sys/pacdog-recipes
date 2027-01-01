@@ -1,0 +1,19 @@
+name     = "lv2"
+version  = "1.18.10"
+release  = 1
+summary  = "Plugin standard for audio, with its headers and specifications"
+url      = "https://lv2plug.in/"
+license  = ["ISC"]
+deps     = []
+makedeps = ["meson"]
+
+[[source]]
+url    = "https://lv2plug.in/spec/lv2-{version}.tar.xz"
+sha256 = "78c51bcf21b54e58bb6329accbb4dae03b2ed79b520f9a01e734bd9de530953f"
+sig    = "https://lv2plug.in/spec/lv2-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "gitlab.com"
+repo   = "lv2/lv2"
+prefix = "v"
