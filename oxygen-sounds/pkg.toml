@@ -1,0 +1,20 @@
+name     = "oxygen-sounds"
+version  = "6.8.4"
+release  = 1
+summary  = "Sounds of the Oxygen style for the Plasma desktop"
+url      = "https://kde.org/plasma-desktop/"
+license  = ["LGPL-2.0-or-later"]
+deps     = []
+makedeps = ["cmake", "extra-cmake-modules", "ninja", "qt6-base"]
+
+[[source]]
+url    = "https://download.kde.org/stable/plasma/{version}/oxygen-sounds-{version}.tar.xz"
+sha256 = "158afc279cc4980901bbf0eeb6c6b4ef52bb942a8b34f76701d82bccf7da7d07"
+sig    = "https://download.kde.org/stable/plasma/{version}/oxygen-sounds-{version}.tar.xz.sig"
+
+[update]
+source = "gitlab"
+host   = "invent.kde.org"
+repo   = "plasma/oxygen-sounds"
+prefix = "v"
+ignore = ["rc", "beta"]
