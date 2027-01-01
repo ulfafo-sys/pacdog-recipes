@@ -1,0 +1,17 @@
+name     = "openexr"
+version  = "3.5.5"
+release  = 1
+summary  = "Reads and writes EXR high dynamic range images"
+url      = "https://www.openexr.com/"
+license  = ["BSD-3-Clause"]
+deps     = ["imath", "libdeflate", "openjph", "zstd"]
+makedeps = ["cmake", "help2man", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://github.com/openexr/openexr/archive/v{version}/openexr-{version}.tar.gz"
+sha256 = "c31d62f76cec06f738d4521f4062b51977e3cf6fb2644a1d505de3d291d78e2d"
+
+[update]
+source = "github"
+repo   = "AcademySoftwareFoundation/openexr"
+prefix = "v"
