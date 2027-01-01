@@ -1,0 +1,16 @@
+name    = "perl-io-html"
+version = "1.004"
+release = 1
+summary = "Perl module that opens HTML files in the right character set"
+url     = "https://metacpan.org/release/IO-HTML"
+license = ["GPL-1.0-or-later", "Artistic-1.0-Perl"]
+deps    = ["perl"]
+
+[[source]]
+url    = "https://cpan.metacpan.org/authors/id/C/CJ/CJM/IO-HTML-{version}.tar.gz"
+sha256 = "c87b2df59463bbf2c39596773dfb5c03bde0f7e1051af339f963f58c1cbd8bf5"
+
+[update]
+source = "regex"
+url    = "https://fastapi.metacpan.org/v1/release/IO-HTML"
+regex  = '"archive"\s*:\s*"IO-HTML-v?([\d.]+)\.t'
