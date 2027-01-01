@@ -12,6 +12,7 @@ drbl
 ecryptfs-utils
 extra-cmake-modules
 gpgmepp
+gptfdisk
 kirigami
 krb5
 libbsd
