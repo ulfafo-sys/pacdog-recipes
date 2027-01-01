@@ -1,0 +1,18 @@
+name     = "okular"
+version  = "26.12.0"
+release  = 1
+summary  = "Document viewer of KDE for PDF, e-books and other formats"
+url      = "https://apps.kde.org/okular/"
+license  = ["GPL-2.0-or-later", "LGPL-2.0-or-later"]
+deps     = ["discount", "djvulibre", "ebook-tools", "freetype2", "karchive", "kbookmarks", "kcolorscheme", "kcompletion", "kconfig", "kconfigwidgets", "kcoreaddons", "kcrash", "kdegraphics-mobipocket", "ki18n", "kiconthemes", "kio", "kparts", "ktextwidgets", "kwallet", "kwidgetsaddons", "kwindowsystem", "kxmlgui", "libkexiv2", "libspectre", "libtiff", "poppler", "purpose", "qt6-base", "qt6-declarative", "qt6-multimedia", "qt6-speech", "qt6-svg", "threadweaver", "zlib"]
+makedeps = ["cmake", "extra-cmake-modules", "kdoctools", "ninja", "pkgconf"]
+
+[[source]]
+url    = "https://download.kde.org/stable/release-service/{version}/src/okular-{version}.tar.xz"
+sha256 = "f082e32237f241631ff57e0bda49892450dea4d12f0ab305f5bee19f58243e0c"
+sig    = "https://download.kde.org/stable/release-service/{version}/src/okular-{version}.tar.xz.sig"
+
+[update]
+source = "regex"
+url    = "https://download.kde.org/stable/release-service/"
+regex  = 'href="(\d\d\.\d\d\.\d)/"'
