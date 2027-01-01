@@ -1,0 +1,18 @@
+name     = "libxpm"
+version  = "3.5.20"
+release  = 1
+summary  = "Reads and writes XPM images for X programs"
+url      = "https://xorg.freedesktop.org/"
+license  = ["MIT", "X11-distribute-modifications-variant"]
+deps     = ["libx11", "libxext", "libxt"]
+makedeps = ["libtool", "pkgconf", "util-macros", "xorgproto"]
+
+[[source]]
+url    = "https://gitlab.freedesktop.org/xorg/lib/libxpm/-/archive/libXpm-{version}/libxpm-libXpm-{version}.tar.gz"
+sha256 = "c6560dcb6529a55f17939e5b532b0645c07eb74efc58a15f1e5ef8875d7f87c7"
+
+[update]
+source = "gitlab"
+repo   = "xorg/lib/libXpm"
+host   = "gitlab.freedesktop.org"
+prefix = "libXpm-"
