@@ -1,0 +1,17 @@
+name     = "libltc"
+version  = "1.3.2"
+release  = 1
+summary  = "Encodes and decodes linear timecode (LTC) in audio signals"
+url      = "https://x42.github.io/libltc/"
+license  = ["LGPL-3.0-or-later"]
+deps     = []
+makedeps = []
+
+[[source]]
+url    = "https://github.com/x42/libltc/releases/download/v{version}/libltc-{version}.tar.gz"
+sha256 = "0a6d42cd6c21e925a27fa560dc45ac80057d275f23342102825909c02d3b1249"
+
+[update]
+source = "github"
+repo   = "x42/libltc"
+prefix = "v"
