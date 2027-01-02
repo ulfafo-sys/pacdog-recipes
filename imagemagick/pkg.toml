@@ -11,3 +11,6 @@ makedeps = ["pkgconf"]
 [[source]]
 url    = "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-39/ImageMagick-7.1.2-39.tar.xz"
 sha256 = "d768bbb8f7ff49a9c02fdeae4e04e5497073c4b81ade2c1101044701b32f9c77"
+
+[lint]
+allow = ["la-files"]
