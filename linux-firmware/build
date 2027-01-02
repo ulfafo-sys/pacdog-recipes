@@ -1,5 +1,5 @@
 #!/bin/bash
-cp "$SRCDIR"/WIFI_*MT7925*.bin mediatek/mt7925/
+cp "$SRCDIR"/{WIFI,BT}_*MT7925*.bin mediatek/mt7925/
 ./copy-firmware.sh --zstd ../all
 mkdir -p "$PKGDIR/usr/lib/firmware" "$PKGDIR/boot"
 if [ "$PACDOG_OPT_ALL" = 1 ]; then

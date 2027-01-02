@@ -2,7 +2,7 @@
 # It can be bumped at any time.
 name     = "linux-firmware"
 version  = "20261224"
-release  = 2
+release  = 3
 summary  = "Firmware for graphics, Wi-Fi and other hardware"
 url      = "https://gitlab.com/kernel-firmware/linux-firmware"
 license  = ["LicenseRef-WHENCE"]
@@ -14,8 +14,9 @@ url    = "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-{versi
 sha256 = "c87e3991a53c78308c1eaa96d2ccf546980593eb09831fdba0a100acde37500c"
 sig    = "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-{version}.tar.sign"
 
-# The Wi-Fi firmware for the MT7925 in 20261224 is slow, so these two are from 20261124. Once there is a
-# fixed one, remove both and their line in build. https://github.com/NixOS/nixpkgs/issues/610034
+# The Wi-Fi firmware for the MT7925 in 20261224 is slow, and with its Bluetooth firmware the adapter times
+# out (wmt func ctrl, -110), so these three are from 20261124. Once there are fixed ones, remove them and
+# their line in build. https://github.com/NixOS/nixpkgs/issues/610034
 [[source]]
 url     = "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/20261124/mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin"
 sha256  = "67ff85f1a39d1a100a51abd8e2a26edd2f198d7052514b6b8981948b231e5016"
@@ -24,6 +25,11 @@ extract = false
 [[source]]
 url     = "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/20261124/mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin"
 sha256  = "329c0e27f780550789e4eba47452731b1723f69f9e67f525d0e50bf3cd2978ac"
+extract = false
+
+[[source]]
+url     = "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/20261124/mediatek/mt7925/BT_RAM_CODE_MT7925_1_1_hdr.bin"
+sha256  = "39cab322443450a06965dc93010f8df731e0c2ed0ecabb8276ceb7bfc1c42987"
 extract = false
 
 [options.all]
