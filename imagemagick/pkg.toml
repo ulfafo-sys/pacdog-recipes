@@ -1,7 +1,7 @@
 # Upstream calls it 7.1.2-39. A version can't have a dash here, so the URL has to be changed by hand.
 name     = "imagemagick"
 version  = "7.1.2.39"
-release  = 1
+release  = 2
 summary  = "Converts and changes pictures"
 url      = "https://imagemagick.org"
 license  = ["ImageMagick"]
