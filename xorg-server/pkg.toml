@@ -7,6 +7,10 @@ license  = ["LicenseRef-Adobe-Display-PostScript", "BSD-3-Clause", "LicenseRef-D
 deps     = ["bash", "dbus", "libdrm", "libepoxy", "libpciaccess", "libunwind", "libx11", "libxau", "libxcb", "libxcvt", "libxdmcp", "libxext", "libxfont2", "libxkbfile", "libxshmfence", "mesa", "nettle", "pixman", "setxkbmap", "systemd", "util-macros", "xauth", "xcb-util", "xcb-util-image", "xcb-util-keysyms", "xcb-util-renderutil", "xcb-util-wm", "xkbcomp", "xkeyboard-config", "xorgproto"]
 makedeps = ["font-util", "meson", "ninja", "pkgconf", "xtrans"]
 
+# Starts the X server as root when there is no logind session to give it the devices.
+[perms]
+"usr/lib/Xorg.wrap" = { mode = "4755" }
+
 [[source]]
 url    = "https://gitlab.freedesktop.org/xorg/xserver/-/archive/xorg-server-{version}/xserver-xorg-server-{version}.tar.gz"
 sha256 = "e383e3a8fe57ba1bfbe9c3b7e3a25f27d6f07863738fa51792feac06d6c5541b"
