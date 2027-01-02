@@ -15,3 +15,6 @@ DESTDIR="$PKGDIR" ninja -C build install
 wants=$PKGDIR/usr/lib/systemd/user/sockets.target.wants
 mkdir -p "$wants"
 ln -s ../pipewire.socket ../pipewire-pulse.socket "$wants"
+# Send programs that use ALSA to PipeWire. alsa-lib doesn't read /usr/share/alsa/alsa.conf.d.
+mkdir -p "$PKGDIR/etc/alsa/conf.d"
+ln -s /usr/share/alsa/alsa.conf.d/{50-pipewire,99-pipewire-default}.conf "$PKGDIR/etc/alsa/conf.d"
